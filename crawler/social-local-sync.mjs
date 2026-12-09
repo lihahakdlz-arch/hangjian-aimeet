@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { isHangzhouRelated, isAiRelated, extractEventDate, toIsoDate } from "./lib/normalize.mjs";
@@ -75,11 +76,16 @@ function detectBrowserExecutable() {
 async function launchBrowser(headless) {
   fs.mkdirSync(PROFILE_DIR, { recursive: true });
   const executablePath = detectBrowserExecutable();
+  const args = ["--disable-blink-features=AutomationControlled", "--no-sandbox"];
+  if (headless) {
+    args.push("--headless=new");
+  }
   const opts = {
-    headless,
+    headless: false, // use --headless=new when headless=true so native UA is preserved without HeadlessChrome
     viewport: { width: 1360, height: 900 },
     locale: "zh-CN",
-    args: ["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+    ignoreDefaultArgs: ["--enable-automation"],
+    args,
     ...(executablePath ? { executablePath } : { channel: "msedge" })
   };
   if (PROXY_URL) {
@@ -89,6 +95,12 @@ async function launchBrowser(headless) {
 }
 
 async function syncXiaohongshu(context) {
+  const cookies = await context.cookies("https://www.xiaohongshu.com");
+  if (!cookies.some((c) => c.name === "web_session")) {
+    console.log("⚠️ 小红书尚未登录（缺少 web_session），保留现有 data/xhs-events.json（请运行 一键登录小红书和X.ps1 扫码登录）。");
+    return { ok: false, count: 0 };
+  }
+
   const page = await context.newPage();
   const collected = new Map();
   let authBlocked = false;
@@ -97,11 +109,12 @@ async function syncXiaohongshu(context) {
     for (const kw of XHS_QUERIES) {
       const url = `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(kw)}&source=web_search_result_notes&type=51`;
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
-      await page.waitForTimeout(2500);
+      await page.waitForSelector("section.note-item", { timeout: 12000 }).catch(() => {});
+      await page.waitForTimeout(1500);
 
       const needLogin = await page.evaluate(() => {
         const txt = document.body?.innerText || "";
-        return /登录后查看搜索结果|马上登录|扫码登录/.test(txt) && document.querySelectorAll("section.note-item").length === 0;
+        return /登录后查看搜索结果/.test(txt) && document.querySelectorAll("section.note-item").length === 0;
       });
       if (needLogin) {
         authBlocked = true;
@@ -209,6 +222,16 @@ async function syncXiaohongshu(context) {
 }
 
 async function syncXTwitter(context) {
+  if (process.env.X_AUTH_TOKEN && process.env.X_CT0) {
+    console.log("ℹ️ 检测到已配置 X_AUTH_TOKEN + X_CT0，X 将在下一步直接走极速实时接口抓取。");
+    return { ok: true, count: 0 };
+  }
+  const cookies = await context.cookies("https://x.com");
+  if (!cookies.some((c) => c.name === "auth_token")) {
+    console.log("⚠️ X (Twitter) 尚未登录（缺少 auth_token），保留现有 data/x-events.json（请运行 一键登录小红书和X.ps1 登录 X）。");
+    return { ok: false, count: 0 };
+  }
+
   const page = await context.newPage();
   const collected = new Map();
   let authBlocked = false;
@@ -216,8 +239,14 @@ async function syncXTwitter(context) {
   try {
     for (const q of X_QUERIES) {
       const url = `https://x.com/search?q=${encodeURIComponent(q)}&src=typed_query&f=live`;
-      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
-      await page.waitForTimeout(3200);
+      try {
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+        await page.waitForSelector('article[data-testid="tweet"]', { timeout: 10000 }).catch(() => {});
+        await page.waitForTimeout(2000);
+      } catch (e) {
+        console.log(`⚠️ X 检索跳过 (${q.slice(0, 20)}...): ${e.message.split("\n")[0]}`);
+        continue;
+      }
 
       const curUrl = page.url();
       if (/\/i\/flow\/login|\/login/.test(curUrl)) {
@@ -314,21 +343,36 @@ async function syncXTwitter(context) {
 
 async function main() {
   if (LOGIN_MODE) {
-    console.log("🔐 正在打开持久化浏览器窗口，请在打开的两个标签页里分别登录【小红书】和【X (Twitter)】...");
-    const context = await launchBrowser(false);
-    const p1 = context.pages()[0] || (await context.newPage());
-    await p1.goto("https://www.xiaohongshu.com/explore", { waitUntil: "domcontentloaded" }).catch(() => {});
-    const p2 = await context.newPage();
-    await p2.goto("https://x.com/home", { waitUntil: "domcontentloaded" }).catch(() => {});
+    fs.mkdirSync(PROFILE_DIR, { recursive: true });
+    const exe = detectBrowserExecutable();
+    if (!exe) {
+      console.error("❌ 未找到本地 Edge 或 Chrome 浏览器。");
+      process.exit(1);
+    }
+    console.log("🔐 正在启动【原生无自动化标记】浏览器，请在打开的两个标签页里分别登录【小红书】和【X (Twitter)】...");
+    console.log("   （直接用原生浏览器启动，解决 X 登录被风控拦截 / Google 登录提示不安全的问题）");
+    const spawnArgs = [
+      `--user-data-dir=${PROFILE_DIR}`,
+      "--no-first-run",
+      "--no-default-browser-check",
+      ...(PROXY_URL ? [`--proxy-server=${PROXY_URL}`] : []),
+      "https://www.xiaohongshu.com/explore",
+      "https://x.com/i/flow/login"
+    ];
+    const child = spawn(exe, spawnArgs, { stdio: "ignore", detached: false });
 
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     await new Promise((resolve) =>
-      rl.question("\n✅ 两个网站都登录完成后，回到这里按【回车键】保存登录态并自动测试采集...", () => {
+      rl.question("\n✅ 两个网站都登录成功后，请先【关闭这个浏览器窗口】，再回到这里按【回车键】开始测试采集...", () => {
         rl.close();
         resolve();
       })
     );
-    await context.close();
+    try {
+      child.kill();
+    } catch {
+      // already closed by user
+    }
     console.log("💾 登录态已保存到:", PROFILE_DIR);
     return;
   }
