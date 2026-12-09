@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';
+const data=JSON.parse(await fs.readFile('outputs/ui-preview-20261029/live-after-refresh.json','utf8'));
+const batch={base_revision:data.revision,events:[],candidates:[{title:'Booming Night.AI 万圣前夜派对——AI硬件x出海品牌专场',url:'https://www.brandark.com/activity/30bR5BjD',source:'品牌方舟BrandArk官方活动页',note:'2026-10-29实际阅读官网活动列表与本原文，原文标2026-10-30、杭州拱墅区、限时免费；官网显示10:00—14:00，其他活动平台显示晚间，未擅自换算。具体地址、审核资格与当前免费名额待正式报名页确认；brandark.com未在现有来源白名单，保留待核线索，不进入已确认活动。'}],update_note:'2026-10-29检索杭州未来45天AI线下圈子，扩大至沙龙、圆桌、Coffee Chat、饭局/酒会、社群开放日和Demo活动。实际搜索小红书公开索引、公众号索引、活动行/Luma、社区与场地线索；阅读品牌方舟官方活动列表及Booming Night.AI原文、AI落地圈官网、Luma鲜活人类聊天局。联谱及活动聚合页只用于发现后追溯，未当作核实事实。AI落地圈明确收费；智能体Coffee Chat仅见聚合付费信号，未入库；Luma聊天局满员且缺明确场次日期、带饮品提示，未作为可参加活动。品牌方舟酒会仅存候选（时间冲突、报名资格及新官方域名身份校验待完善）。猫客厅AI野生发布会未找到可核验主理人原帖，未入库。小红书公开搜索未读到有效近期原帖，WaytoAGI活动首页读取超时。没有新增已完整核实活动，不修改旧记录checked_at。城市活动手册UI上线，新增交流方式筛选与官方来源入口，后续云端任务读取扩大后的discovery_focus规则，原6小时更新安排及免费筛选保留。'};
+await fs.writeFile('outputs/ui-preview-20261029/production-import.json',JSON.stringify(batch,null,2));
+console.log('Prepared honest update batch at revision '+data.revision);

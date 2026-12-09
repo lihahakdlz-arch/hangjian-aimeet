@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-09T01:56:23.253Z",
+  "beijingDate": "2026-12-09",
+  "durationMs": 17010,
+  "totals": {
+    "rawFetched": 138,
+    "inWindow": 41,
+    "finalDeduped": 40,
+    "upcoming": 20,
+    "recentPast": 13,
+    "socialLeads": 7,
+    "official": 33,
+    "leads": 7
+  },
+  "bySource": {
+    "lianpu": {
+      "fetched": 93,
+      "errors": []
+    },
+    "waytoagi": {
+      "fetched": 9,
+      "errors": []
+    },
+    "huodongxing": {
+      "fetched": 23,
+      "rawFound": 151,
+      "errors": []
+    },
+    "luma": {
+      "fetched": 2,
+      "errors": []
+    },
+    "official": {
+      "fetched": 2,
+      "errors": []
+    },
+    "x": {
+      "mode": "公开检索(0 Token)",
+      "fetched": 4,
+      "discoveredLumaSlugs": 0,
+      "errors": [
+        "X RSS \"site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:30d\": HTTP 429"
+      ]
+    },
+    "xiaohongshu": {
+      "mode": "公开线索发现(0 Token)",
+      "fetched": 0,
+      "errors": []
+    },
+    "wechat": {
+      "mode": "公开线索发现(0 Token)",
+      "fetched": 0,
+      "errors": []
+    },
+    "news": {
+      "fetched": 5,
+      "errors": [
+        "RSS \"杭州 VibeCoding OR OPC OR 独立开发者 聚会 OR Demo Day when:30d\": HTTP 429"
+      ]
+    }
+  },
+  "byChannel": {
+    "official": 33,
+    "news": 4,
+    "x": 3
+  },
+  "byCategory": {
+    "技术沙龙·实操": 20,
+    "黑客松·Demo": 4,
+    "大厂·行业峰会": 12,
+    "主理人小型局": 4
+  },
+  "byDistrict": {
+    "杭州市区": 20,
+    "滨江区": 5,
+    "拱墅区": 2,
+    "萧山区": 2,
+    "上城区": 2,
+    "余杭区": 3,
+    "西湖区": 3,
+    "临平区": 3
+  }
+}

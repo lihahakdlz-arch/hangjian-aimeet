@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>杭见 AIMEET · 暗夜茶馆（版本 C · 杭州新锐社区风）</title>
+<style>
+  :root {
+    --bg: #0A0D12;
+    --bg-elev: #111620;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-hover: rgba(255, 255, 255, 0.075);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-glow: rgba(16, 185, 129, 0.45);
+    --ink: #F1F5F9;
+    --ink-2: #94A3B8;
+    --ink-3: #64748B;
+    --jade: #10B981;
+    --jade-soft: rgba(16, 185, 129, 0.14);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --violet: #A78BFA;
+    --sans: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Ambient west-lake night aurora */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 460px;
+    background: radial-gradient(ellipse at center, rgba(16,185,129,0.14), rgba(245,158,11,0.06) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(10, 13, 18, 0.80);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-in {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+  .logo-orb {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    display: grid;
+    place-items: center;
+    color: #052E16;
+    font-weight: 900;
+    box-shadow: 0 0 20px rgba(16,185,129,0.35);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 999px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab.active {
+    background: rgba(16,185,129,0.18);
+    color: #34D399;
+    box-shadow: inset 0 0 0 1px rgba(16,185,129,0.35);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    width: 220px;
+  }
+  .search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 24px 80px;
+  }
+
+  /* Host / Circle Spotlight Strip (Core Social Differentiator) */
+  .hosts-strip {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .strip-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hosts-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .host-pill {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .host-pill:hover, .host-pill.active {
+    background: rgba(16,185,129,0.12);
+    border-color: var(--border-glow);
+    transform: translateY(-1px);
+  }
+  .host-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(245,158,11,0.3));
+    border: 1px solid rgba(255,255,255,0.14);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ECFDF5;
+  }
+
+  /* Filter Pills */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .f-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .chip:hover { color: var(--ink); border-color: rgba(255,255,255,0.22); }
+  .chip.active {
+    background: var(--jade);
+    border-color: var(--jade);
+    color: #052E16;
+    font-weight: 700;
+  }
+
+  /* Immersive Agenda Stream */
+  .stream {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .agenda-item {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .time-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 16px;
+    text-align: right;
+    position: relative;
+  }
+  .time-col::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 22px;
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--jade);
+    box-shadow: 0 0 10px var(--jade);
+  }
+  .t-date { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .t-wk { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .t-count {
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .glow-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .glow-card:hover {
+    background: var(--glass-hover);
+    border-color: var(--border-glow);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(16,185,129,0.2);
+    transform: translateY(-2px);
+  }
+  .poster {
+    width: 160px;
+    height: 104px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #161C28;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-info { min-width: 0; }
+  .meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .pill-jade {
+    font-size: 11px; font-weight: 700; color: #34D399; background: var(--jade-soft);
+    padding: 2px 9px; border-radius: 6px;
+  }
+  .pill-amber {
+    font-size: 11px; font-weight: 700; color: #FBBF24; background: var(--amber-soft);
+    padding: 2px 9px; border-radius: 6px;
+  }
+  .pill-ghost {
+    font-size: 11px; color: var(--ink-2); background: rgba(255,255,255,0.05);
+    padding: 2px 9px; border-radius: 6px;
+  }
+  .g-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 6px;
+    line-height: 1.38;
+  }
+  .g-desc {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 0 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .g-loc { font-size: 12px; color: var(--ink-3); }
+  .card-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .go-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #052E16;
+    background: var(--jade);
+    padding: 7px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Circles Grid */
+  .c-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .c-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .c-card:hover { border-color: var(--border-glow); }
+
+  /* Drawer */
+  .mask { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(6px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .mask.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; width: min(490px, 94vw); height: 100vh;
+    background: #111620; border-left: 1px solid var(--border); z-index: 61;
+    transform: translateX(100%); transition: transform 0.26s cubic-bezier(.22,1,.36,1);
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  @media (max-width: 820px) {
+    .agenda-item { grid-template-columns: 1fr; gap: 6px; }
+    .time-col { align-items: flex-start; text-align: left; padding-top: 4px; flex-direction: row; gap: 10px; }
+    .time-col::after { display: none; }
+    .glow-card { grid-template-columns: 1fr; }
+    .poster { width: 100%; height: 150px; }
+    .c-grid { grid-template-columns: 1fr; }
+    .search { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" onclick="setMode('upcoming');return false;">
+      <span class="logo-orb">杭</span>
+      <span>AIMEET <span style="color:var(--jade);font-weight:600;font-size:12px;">NIGHT</span></span>
+    </a>
+    <div class="tabs">
+      <button class="tab active" data-mode="upcoming" onclick="setMode('upcoming')">即将开场</button>
+      <button class="tab" data-mode="all" onclick="setMode('all')">全部场次</button>
+      <button class="tab" data-mode="circles" onclick="setMode('circles')">主理人 & 圈子</button>
+      <button class="tab" data-mode="saved" onclick="setMode('saved')">收藏 <span id="sc">0</span></button>
+    </div>
+    <div class="search">
+      <span style="color:var(--ink-3)">⌕</span>
+      <input id="q" type="search" placeholder="搜活动 / 主理人 / 城区..." oninput="render()" />
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="hostsStrip" class="hosts-strip"></section>
+  <section id="filters" class="filters"></section>
+  <section id="stream"></section>
+</main>
+
+<div id="mask" class="mask" onclick="closeD()"></div>
+<aside id="drawer" class="drawer"></aside>
+
+<script src="./data-bundle.js"></script>
+<script>
+  const RAW = window.HANGJIAN_DATA || { meta: { beijingDate: "2026-12-08" }, events: [] };
+  const CIRCLES = window.HANGJIAN_CIRCLES || [];
+  const TODAY = RAW.meta?.beijingDate || "2026-12-08";
+  const EVENTS = RAW.events || [];
+
+  let st = { mode: "upcoming", cat: "ALL", dist: "ALL", fee: "ALL" };
+  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
+
+  function nightCover(ev) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064E3B"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>
+      <rect width="400" height="260" fill="url(#g)"/>
+      <circle cx="320" cy="40" r="90" fill="rgba(16,185,129,0.22)"/>
+      <text x="22" y="226" fill="#A7F3D0" font-family="sans-serif" font-size="18" font-weight="700">${ev.district} · ${ev.category}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  function wk(d) { return d ? ["周日","周一","周二","周三","周四","周五","周六"][new Date(d + "T00:00:00+08:00").getDay()] : ""; }
+  function md(d) { if (!d) return "待定"; const [,m,day] = d.split("-"); return `${Number(m)}月${Number(day)}日`; }
+  function countdown(d) {
+    if (!d) return "";
+    const diff = Math.round((new Date(d + "T00:00:00+08:00") - new Date(TODAY + "T00:00:00+08:00")) / 86400000);
+    if (diff === 0) return "就是今天";
+    if (diff === 1) return "明天开场";
+    if (diff > 1 && diff <= 7) return `${diff} 天后`;
+    if (diff < 0) return "近期已办";
+    return `${diff} 天后`;
+  }
+
+  function setMode(m) {
+    st.mode = m;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+    render();
+  }
+  function toggleSave(id, e) {
+    if (e) e.stopPropagation();
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    localStorage.setItem("hangjian_saved_v3", JSON.stringify([...saved]));
+    render();
+  }
+
+  function renderHosts() {
+    const el = document.getElementById("hostsStrip");
+    if (st.mode === "circles") { el.style.display = "none"; return; }
+    el.style.display = "block";
+    el.innerHTML = `
+      <div class="strip-head">
+        <div class="strip-title">✦ 杭州活跃 AI 主理人与常驻空间（点选直达或看圈子）</div>
+        <button class="chip" style="padding:3px 10px;font-size:11.5px;" onclick="setMode('circles')">查看全部 ${CIRCLES.length} 个圈子 →</button>
+      </div>
+      <div class="hosts-row">
+        ${CIRCLES.map(c => `
+          <div class="host-pill" onclick="window.open('${c.url}','_blank')">
+            <div class="host-av">${c.name.slice(0,1)}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">${c.name}</div>
+              <div style="font-size:11px;color:var(--ink-3);">${c.district} · ${c.platform}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function render() {
+    document.getElementById("sc").textContent = saved.size;
+    renderHosts();
+    const fl = document.getElementById("filters");
+    const sm = document.getElementById("stream");
+
+    if (st.mode === "circles") {
+      fl.innerHTML = `<div style="font-size:14px;font-weight:700;">杭州 AI 主理人 & 社群档案（${CIRCLES.length} 个）</div>`;
+      sm.innerHTML = `<div class="c-grid">${CIRCLES.map(c => `
+        <article class="c-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill-jade">${c.platform}</span>
+            <span style="font-size:12px;color:var(--ink-3);">📍 ${c.district}</span>
+          </div>
+          <h3 style="margin:0;font-size:17px;">${c.name}</h3>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-2);flex:1;">${c.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);">
+            <div style="display:flex;gap:6px;">${c.tags.map(t => `<span class="pill-ghost">#${t}</span>`).join("")}</div>
+            <a href="${c.url}" target="_blank" style="color:var(--jade);font-size:12.5px;font-weight:700;text-decoration:none;">直达入口 ↗</a>
+          </div>
+        </article>
+      `).join("")}</div>`;
+      return;
+    }
+
+    const cats = ["ALL", "主理人小型局", "技术沙龙·实操", "大厂·行业峰会", "黑客松·Demo"];
+    fl.innerHTML = `
+      <div class="f-group">
+        ${cats.map(c => `<button class="chip ${st.cat===c?'active':''}" onclick="st.cat='${c}';render()">${c==='ALL'?'全部类型':c}</button>`).join("")}
+      </div>
+      <div class="f-group">
+        ${["ALL","免费","收费"].map(f => `<button class="chip ${st.fee===f?'active':''}" onclick="st.fee='${f}';render()">${f==='ALL'?'全部费用':f}</button>`).join("")}
+      </div>
+    `;
+
+    const q = (document.getElementById("q").value || "").trim().toLowerCase();
+    const list = EVENTS.filter(e => {
+      if (st.mode === "upcoming" && e.date && e.date < TODAY) return false;
+      if (st.mode === "saved" && !saved.has(e.id)) return false;
+      if (st.cat !== "ALL" && e.category !== st.cat) return false;
+      if (st.fee !== "ALL" && e.feeType !== st.fee) return false;
+      if (q && !`${e.title} ${e.summary} ${e.venue} ${e.organizer} ${e.district}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (!list.length) {
+      sm.innerHTML = `<div class="c-card" style="text-align:center;padding:56px;color:var(--ink-2);">当前筛选下暂无活动。</div>`;
+      return;
+    }
+
+    sm.innerHTML = `<div class="stream">${list.map(ev => `
+      <div class="agenda-item">
+        <div class="time-col">
+          <div class="t-date">${md(ev.date)}</div>
+          <div class="t-wk">${wk(ev.date)} ${ev.timeText || ""}</div>
+          <div class="t-count">${countdown(ev.date)}</div>
+        </div>
+        <article class="glow-card" onclick="openD('${ev.id}')">
+          <div class="poster">
+            <img src="${ev.coverUrl || nightCover(ev)}" onerror="this.src='${nightCover(ev)}'" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <div class="meta-top">
+              <span class="pill-jade">${ev.category}</span>
+              <span class="pill-ghost">📍 ${ev.district}</span>
+              <span class="${ev.feeType==='免费'?'pill-jade':'pill-amber'}">${ev.feeText}</span>
+            </div>
+            <h3 class="g-title">${ev.title}</h3>
+            <p class="g-desc">${ev.summary || ev.organizer}</p>
+            <div class="g-loc">${ev.venue} · ${ev.organizer}</div>
+          </div>
+          <div class="card-cta">
+            <span class="go-pill">看详情 →</span>
+            <button class="chip" style="padding:4px 10px;font-size:11px;" onclick="toggleSave('${ev.id}', event)">${saved.has(ev.id)?'★ 已收藏':'☆ 收藏'}</button>
+          </div>
+        </article>
+      </div>
+    `).join("")}</div>`;
+  }
+
+  function openD(id) {
+    const ev = EVENTS.find(e => e.id === id);
+    if (!ev) return;
+    const d = document.getElementById("drawer");
+    d.innerHTML = `
+      <div style="height:210px;position:relative;flex-shrink:0;">
+        <img src="${ev.coverUrl || nightCover(ev)}" onerror="this.src='${nightCover(ev)}'" style="width:100%;height:100%;object-fit:cover;" />
+        <button onclick="closeD()" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);background:rgba(10,13,18,0.8);color:#fff;font-size:18px;cursor:pointer;">×</button>
+      </div>
+      <div style="padding:22px 24px;overflow-y:auto;flex:1;">
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <span class="pill-jade">${ev.category}</span>
+          <span class="pill-ghost">${ev.district}</span>
+          <span class="pill-amber">${ev.feeText}</span>
+        </div>
+        <h2 style="margin:0 0 14px;font-size:20px;line-height:1.4;">${ev.title}</h2>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;display:grid;gap:8px;margin-bottom:16px;color:var(--ink-2);">
+          <div><b style="color:var(--ink);">时间：</b>${md(ev.date)} ${wk(ev.date)} ${ev.timeText || ""}</div>
+          <div><b style="color:var(--ink);">地点：</b>${ev.venue}</div>
+          <div><b style="color:var(--ink);">主办：</b>${ev.organizer}</div>
+          <div><b style="color:var(--ink);">来源：</b>${ev.sourceName}</div>
+        </div>
+        <p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">${ev.summary || "点击下方按钮前往官方活动页查看详情与报名条件。"}</p>
+      </div>
+      <div style="padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:12px;">
+        <button class="chip" style="padding:10px 18px;border-radius:12px;" onclick="toggleSave('${ev.id}');openD('${ev.id}')">${saved.has(ev.id)?'★ 已收藏':'☆ 收藏'}</button>
+        <a href="${ev.url}" target="_blank" style="flex:1;text-align:center;text-decoration:none;background:var(--jade);color:#052E16;font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px;">直达官方报名页 ↗</a>
+      </div>
+    `;
+    document.getElementById("mask").classList.add("open");
+    d.classList.add("open");
+  }
+  function closeD() {
+    document.getElementById("mask").classList.remove("open");
+    document.getElementById("drawer").classList.remove("open");
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeD(); });
+  render();
+</script>
+</body>
+</html>

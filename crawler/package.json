@@ -1,0 +1,10 @@
+{
+  "name": "hangjian-crawler",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "杭见 AIMEET 多源自动化活动采集引擎（0 Token 抓取 + 清洗去重）",
+  "scripts": {
+    "crawl": "node --use-env-proxy run.mjs",
+    "crawl:direct": "node run.mjs"
+  }
+}

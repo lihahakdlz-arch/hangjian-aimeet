@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+outputs/
+_杂项归档/
+codex对话记录/
+data/source-cache/

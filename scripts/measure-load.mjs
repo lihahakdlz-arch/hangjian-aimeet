@@ -1,0 +1,6 @@
+import{spawn}from'node:child_process';import fs from'node:fs';
+const url='https://www.dkfile.net/lihaha/hangzhou-ai-radar.html';
+const format=JSON.stringify({status:'%{http_code}',dns:'%{time_namelookup}',connect:'%{time_connect}',tls:'%{time_appconnect}',ttfb:'%{time_starttransfer}',total:'%{time_total}',bytes:'%{size_download}',speed:'%{speed_download}',redirects:'%{num_redirects}'});
+async function probe(route,index){return await new Promise(resolve=>{const args=['--silent','--show-error','--location','--connect-timeout','10','--max-time','25','--output','NUL','--write-out',format,...(route==='direct'?['--noproxy','*']:['--proxy','http://127.0.0.1:7897']),url];const p=spawn('curl.exe',args,{windowsHide:true});let out='',err='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>err+=d);p.on('close',code=>{let timing;try{timing=JSON.parse(out);for(const k of Object.keys(timing))timing[k]=Number(timing[k])}catch{}const result={route,index,exit_code:code,...timing,...(err?{error:err.trim()}:{} )};console.log(JSON.stringify(result));resolve(result)})})}
+const rows=await Promise.all(['direct','system_proxy'].map(async route=>{const results=[];for(let i=1;i<=3;i++)results.push(await probe(route,i));return results}));
+fs.writeFileSync('测速结果-2026-10-23.json',JSON.stringify({url,tested_at:new Date().toISOString(),results:rows.flat()},null,2));

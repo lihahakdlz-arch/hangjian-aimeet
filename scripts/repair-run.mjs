@@ -1,0 +1,8 @@
+import fs from 'node:fs';import{createInterface}from'node:readline';
+process.stdin.setRawMode(true);console.log('Ready for updater access (hidden stdin).');
+const rl=createInterface({input:process.stdin});rl.once('line',async line=>{rl.close();try{
+ const a=JSON.parse(line);async function call(path,method='GET',body){let last;for(let i=0;i<3;i++){try{const r=await fetch(a.origin+path,{method,headers:{'OAI-Sites-Authorization':'Bearer '+a.token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual',signal:AbortSignal.timeout(180000)});const d=await r.json();if(!r.ok)throw Error('HTTP '+r.status+' '+JSON.stringify(d));return d}catch(e){last=e;if(method!=='GET'&&e.cause?.code!=='UND_ERR_CONNECT_TIMEOUT')throw e}}throw last}
+ if(a.action==='snapshot'){const d=await call('/api/radar');fs.writeFileSync('radar-live.json',JSON.stringify(d,null,2));console.log(JSON.stringify({revision:d.revision,events:d.events.length}));}
+ else if(a.action==='run'){const refresh=await call('/api/refresh','POST');console.log(JSON.stringify({refresh}));const d=await call('/api/radar');fs.writeFileSync('radar-live.json',JSON.stringify(d,null,2));const batch=JSON.parse(fs.readFileSync('repair-batch.json','utf8'));const result=await call('/api/import','POST',{...batch,base_revision:d.revision});console.log(JSON.stringify({result}));const after=await call('/api/radar');fs.writeFileSync('radar-live.json',JSON.stringify(after,null,2));console.log(JSON.stringify({readback:after.revision,updated_at:after.updated_at,refresh_at:after.refresh_at}));}
+}catch(e){console.log(JSON.stringify({error:e.message,cause:e.cause?.code}));process.exitCode=1}});
+

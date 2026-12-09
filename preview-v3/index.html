@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>杭见 AIMEET · 三版前端风格对比预览</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    overflow: hidden;
+  }
+  .switcher {
+    height: 56px;
+    background: #0F172A;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sw-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .sw-badge {
+    font-size: 11px;
+    background: rgba(16,185,129,0.18);
+    color: #34D399;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .sw-tabs {
+    display: flex;
+    gap: 8px;
+  }
+  .sw-btn {
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05);
+    color: #CBD5E1;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .sw-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sw-btn.active {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #0F172A;
+  }
+  .sw-open {
+    font-size: 12.5px;
+    color: #93C5FD;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .sw-open:hover { text-decoration: underline; }
+  iframe {
+    width: 100%;
+    height: calc(100vh - 56px);
+    border: none;
+    display: block;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+  <div class="switcher">
+    <div class="sw-left">
+      <span>杭见 AIMEET · 风格对比台</span>
+      <span class="sw-badge">已接入实时抓取数据</span>
+    </div>
+    <div class="sw-tabs">
+      <button class="sw-btn active" onclick="pick('v1-magazine.html', this)">A · 杭城杂志（暖纸青瓷）</button>
+      <button class="sw-btn" onclick="pick('v2-radar.html', this)">B · Luma × Bento 现代雷达</button>
+      <button class="sw-btn" onclick="pick('v3-teahouse.html', this)">C · 暗夜茶馆（新锐社区）</button>
+    </div>
+    <a id="openNew" class="sw-open" href="./v1-magazine.html" target="_blank">单独打开当前版本 ↗</a>
+  </div>
+  <iframe id="frame" src="./v1-magazine.html"></iframe>
+
+  <script>
+    function pick(file, btn) {
+      document.getElementById("frame").src = "./" + file;
+      document.getElementById("openNew").href = "./" + file;
+      document.querySelectorAll(".sw-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>

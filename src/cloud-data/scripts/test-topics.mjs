@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {topicsFor,formatFor,enrichEvent,preferred} from "../lib/activity-topics.mjs";
+assert.deepEqual(topicsFor({title:"Agent智能体与AI编程实操"}),["agents","coding"]);
+assert.deepEqual(topicsFor({title:"AI硬件与模型推理",summary:"机器人算力"}),["hardware","infra"]);
+assert.deepEqual(topicsFor({title:"交流活动",organizer:"Agent模型公司"}),[]);
+assert.deepEqual(topicsFor({title:"其他",topic_tags:["content","unknown","content"]}),["content"]);
+assert.equal(formatFor({title:"AI内容获客实战课"}),"工作坊/课程");
+assert.equal(formatFor({title:"AI展区统一报名"}),"展览/市集");
+assert.equal(formatFor({title:"AI黑客松"}),"黑客松");
+assert.equal(enrichEvent({title:"Agent创业沙龙"}).format,"沙龙交流");
+assert.equal(preferred({id:"watcha-expo",status:"已截止"}),false);
+console.log("PASS: multi-topic classification, organizer exclusion, explicit tags, activity format, closed-event exclusion");

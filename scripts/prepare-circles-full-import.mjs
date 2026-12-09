@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+const data=JSON.parse(await fs.readFile('outputs/ui-preview-20261029/circles-before.json','utf8'));const communities=JSON.parse(await fs.readFile('outputs/ui-preview-20261029/circle-records.json','utf8'));const events=JSON.parse(await fs.readFile('outputs/ui-preview-20261029/new-events.json','utf8'));const now=new Date().toISOString();
+const reviews=[];for(const c of data.candidates){let state,reason;const t=c.title;
+if(/WorkBuddy FDE 精英班|首期媒体FDE/.test(t)){state='promoted';reason='本轮重新阅读正式原文并补齐活动字段，已转为正式活动。'}
+else if(/KCD Hangzhou|一万个回答|当 AI 开始替你做事/.test(t)){state='merged';reason='对应场次已在正式活动清单中，合并重复线索，保留活动原核验时间。'}
+else if(/DevFest|SEE Conf|SEEConf|云桥大会|保证金|押金/.test(t+' '+(c.note||''))){state='archived';reason='已知收费、需保证金或与已排除收费场次重复，按用户要求不公开推荐。'}
+else if(/CCF&#32;YOCSEF|圆满举办|从算力基础设施|当科学家与企业家|科技社团助力|年会在杭州举办|10月10日|三城黑客松|2026观猹大会|AI切磋大会·杭州/.test(t)){state='archived';reason='往期活动/回顾、政策报道或已结束场次，不作为未来活动候选。'}
+else if(t.startsWith('周宇艳')){state='dismissed';reason='抓取到嘉宾介绍段落，非一场可参加活动。'}
+else if(/Booming Night/.test(t)&&c.url!=='https://www.brandark.com/activity/30bR5BjD'){state='merged';reason='同一场活动合并至已核实的品牌方舟官方原文，时段及报名资格仍待确认。'}
+if(state)reviews.push({url:c.url,state,reason});}
+reviews.push({url:'https://www.brandark.com/activity/30bR5BjD',state:'active',reason:'主办方身份、杭州及10月30日日期已核实；具体时段、会场和参加资格尚不完整。',start_date:'2026-10-30',end_date:'2026-10-30',public_visible:true,missing_fields:['准确举办时段','详细会场','报名资格及当前名额']});
+const source_reviews=[{id:'infoq-agicamp-post',url:'https://www.infoq.cn/article/RicHewwNF5jacSMQNy6O',identity_url:'https://www.infoq.cn/article/RicHewwNF5jacSMQNy6O',publisher_name:'模力工场',scope:'exact_url',review_note:'在极客邦旗下InfoQ实际阅读模力工场社区日正式招募文章；正文核对联合组织方、AI实践活动及杭州地点。只登记该篇主办方发布原文，不批准整站用户内容。',review_method:'verified_primary_read',checked_at:now,evidence_extract:'模力工场联合极客邦科技旗下InfoQ、极客时间、AI原住民和OPC组织杭州1024社区日。正文说明地点为杭州云谷中心、时间2026年10月24日，包含AI社区Demo分享、动手工坊、创作市集及社区合作、志愿者招募；参会者免费报名。该场已结束，仅用作圈子组织定位与参与形式依据，后续场次仍需另行核验。',identity_extract:'模力工场在InfoQ发布社区日招募介绍，正文说明与极客邦科技旗下InfoQ、极客时间等共同组织，文末包含参会者、摊主、分享嘉宾、合作社区、志愿者等不同参与入口和要求。网页保留作者署名、发布日期以及极客邦官方版权与联系方式，本轮只登记该篇正式文章的可追溯组织关系。'}];
+const c=communities.find(x=>x.id==='agicamp');c.source_url=source_reviews[0].url;c.evidence_urls=[source_reviews[0].url];
+await fs.writeFile('outputs/ui-preview-20261029/circles-full-import.json',JSON.stringify({base_revision:42,events,communities,candidate_reviews:reviews,source_reviews,update_note:'2026-10-29把活动雷达扩展为活动日历、杭州可关注AI圈子、待确认线索。逐条阅读WaytoAGI官方加入页、Datawhale官网介绍、开源社官网、腾讯云沙龙与杭州FDE页、魔搭官方活动入口、模力工场InfoQ正式招募；添加6个公开圈子入口。新来源持久登记身份页、核验方式与时间；不可读时保留维护端正式原文复核整理。新增腾讯云杭州FDE与首期媒体FDE共创营2场，标明资质审核/职业限制；前者费用待确认，后者首期0元但具体报名表与截止未公开。原活动checked_at不变。归档往期回顾、重复/已入库、付费/保证金线索；品牌方舟酒会仅作为待确认原文线索，明确时段、地点和审核缺口。猫客厅付费会员/课程不推荐，其未来免费场次继续追踪。小红书已读猫客厅官网所链接账号，未读到可核验的近期免费场次原帖；不编造聚会。来源核查此前本日已执行，不把登记圈子当成所有活动重新核验。'},null,2));console.log(JSON.stringify({events:events.length,circles:communities.length,triaged:reviews.length}));

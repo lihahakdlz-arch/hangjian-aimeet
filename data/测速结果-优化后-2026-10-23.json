@@ -1,0 +1,26 @@
+{
+  "tested_at": "2026-10-23T03:20:27.022Z",
+  "results": [
+    {
+      "index": 1,
+      "exit_code": 28,
+      "error": "curl: (28) Connection timed out after 10002 milliseconds\r\n"
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": 200,
+      "ttfb": 5.510035,
+      "total": 6.687441,
+      "bytes": 307213
+    },
+    {
+      "index": 3,
+      "exit_code": 0,
+      "status": 200,
+      "ttfb": 6.864667,
+      "total": 7.812745,
+      "bytes": 307213
+    }
+  ]
+}

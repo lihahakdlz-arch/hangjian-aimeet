@@ -1,0 +1,12 @@
+import fs from 'node:fs';import {spawnSync} from 'node:child_process';
+import {pageTemplate} from './gateway/worker/page-template.js';
+import {renderInitial} from './gateway/worker/render-initial.js';
+const url='https://www.dkfile.net/lihaha/hangzhou-ai-radar.html';
+const r=spawnSync('C:/Program Files/Git/mingw64/bin/curl.exe',['--ipv4','--noproxy','*','--compressed','--connect-timeout','8','--max-time','20','--silent','--show-error','--fail',url],{encoding:'utf8',maxBuffer:3e6,windowsHide:true});
+const match=r.status===0?r.stdout.match(/<script\b[^>]*id=["']radarData["'][^>]*>([\s\S]*?)<\/script>/i):null;
+const data=match?JSON.parse(match[1]):JSON.parse(fs.readFileSync('radar-live.json','utf8'));
+const stamp=new Date(data.updated_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+const notice='<div style="padding:10px 18px;background:#fff4d6;color:#614a10;font:13px/1.6 system-ui">离线备用版 · 数据更新于 '+stamp+'（北京时间）。本文件不会自动更新；报名链接需要联网，参加前请核对主办方公告。</div>';
+const html=pageTemplate.replace('__RADAR_SSR__',()=>renderInitial(data)).replace('__RADAR_DATA__',()=>JSON.stringify(data).replace(/</g,'\\u003c')).replace('<body>','<body>'+notice);
+fs.writeFileSync('杭州AI活动雷达-离线备用版.html',html);
+console.log(JSON.stringify({liveRadarVerified:!!match,revision:data.revision,updated_at:data.updated_at,published_at:data.dkfile_sync?.published_at,events:data.events.length,file:'杭州AI活动雷达-离线备用版.html',bytes:Buffer.byteLength(html),placeholdersRemain:/__RADAR_(DATA|SSR)__/.test(html)}));

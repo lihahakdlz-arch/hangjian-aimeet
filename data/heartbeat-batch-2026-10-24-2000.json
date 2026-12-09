@@ -1,0 +1,133 @@
+{
+  "base_revision": 11,
+  "events": [
+    {
+      "id": "landing-content",
+      "title": "AI内容获客实战课",
+      "start_date": "2026-10-25",
+      "end_date": "2026-10-25",
+      "time": "全天，具体起止时间待确认",
+      "venue": "杭州和盛大厦，楼层待确认",
+      "district": "待确认",
+      "summary": "围绕自己的产品和服务梳理客户需求，现场用AI完成未来7天的获客内容初稿。",
+      "requirements": "适合已有真实产品或服务、希望用内容获客的人；请带电脑及可公开或已脱敏的业务资料。",
+      "fee": "999元/人",
+      "fee_type": "收费",
+      "registration": "从AI落地圈官网咨询本场，确认时间和名额，再依官网指引付款并填写飞书报名表。",
+      "registration_url": "https://www.ailanding.club/index.html",
+      "source_url": "https://www.ailanding.club/index.html",
+      "evidence_urls": [
+        "https://www.ailanding.club/index.html"
+      ],
+      "organizer": "AI落地圈",
+      "category": "行业与应用",
+      "status": "待确认余位",
+      "note": "本轮重读主办方官网，仍公示10月25日全天、和盛大厦、999元/人；余位及具体起止时间需先咨询主理人，付款前确认本场安排。",
+      "city": "杭州",
+      "checked_at": "2026-10-24T12:06:29.593Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "工作坊/课程"
+    },
+    {
+      "id": "landing-business",
+      "title": "如何用AI放大你的小生意",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-27",
+      "time": "下午，具体时间待确认",
+      "venue": "杭州，具体场地待主办方确认",
+      "district": "待确认",
+      "summary": "从现有业务出发，讨论哪些环节适合引入AI。适合关注AI与小企业经营结合的人。",
+      "requirements": "适合有业务问题的经营者、创业者及AI应用推动者；报名门槛尚未公开。",
+      "fee": "本场费用未明确，需咨询",
+      "fee_type": "待确认",
+      "registration": "打开AI落地圈官网，点击本场咨询入口，确认时间、场地、费用与名额后报名。",
+      "registration_url": "https://www.ailanding.club/index.html",
+      "source_url": "https://www.ailanding.club/index.html",
+      "evidence_urls": [
+        "https://www.ailanding.club/index.html"
+      ],
+      "organizer": "AI落地圈",
+      "category": "行业与应用",
+      "status": "信息待补全",
+      "note": "本轮官网仍写10月27日周二下午；具体地点、起止时间与本场收费未公开，先咨询主理人，不能直接据此安排出行。",
+      "city": "杭州",
+      "checked_at": "2026-10-24T12:06:29.593Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "industry"
+      ],
+      "format": "沙龙交流"
+    },
+    {
+      "id": "eaic-2026",
+      "title": "第三届电气人工智能大会 EAIC-2026",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-09",
+      "time": "11/6报到；11/7—8交流；11/9企业参观",
+      "venue": "杭州艺尚雷迪森广场酒店，临平区汀兰街246号",
+      "district": "临平区",
+      "summary": "讨论AI与电气工程、能源及装备的结合，安排主题报告、专业论坛、展览和企业参观。专业性较强，适合关注行业应用的人。",
+      "requirements": "面向相关领域科研、产业人员及师生；在线提交参会信息并缴费，企业参观的名额与条件需另行确认。",
+      "fee": "作者、报告者、院校师生及会员2000元/人；其他代表2500元/人",
+      "fee_type": "收费",
+      "registration": "从中国电工技术学会通知进入指定百格系统，填写参会信息并按官方指引缴费。",
+      "registration_url": "https://www.bagevent.com/event/EAIC-2026",
+      "source_url": "https://www.ces.org.cn/html/report/26091219-1.htm",
+      "evidence_urls": [
+        "https://www.ces.org.cn/html/report/26091219-1.htm"
+      ],
+      "organizer": "中国电工技术学会",
+      "category": "行业与应用",
+      "status": "待确认余位",
+      "note": "学会通知含11月9日企业参观；主办方百格页简介为11月6—9日，但会议信息段为11月6—8日。主会场按6—8日安排；9日参观是否开放及名额另向主办方确认。注册费含资料及餐费，住宿和论文出版费另计。",
+      "city": "杭州",
+      "checked_at": "2026-10-24T12:06:29.593Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "hardware",
+        "industry"
+      ],
+      "format": "大会论坛"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "WorkBuddy FDE 精英班·杭州场（2026年11月21日）",
+      "url": "https://developer.cloud.tencent.com.cn/salon/salon-2555",
+      "source": "腾讯云开发者社区·腾讯云架构师技术同盟",
+      "note": "已读腾讯云官方发布：11月21日09:30—18:00，企业AI工作流闭门实战，报名填写AI工具现状与业务难点，限额审核。杭州场地以审核通知为准，费用未明确。官方.com.cn新域名尚未在当前写入白名单，保留待核验，不冒充正式清单。"
+    },
+    {
+      "title": "AIBDSG 2026·人工智能、大数据与安全治理国际会议（11月6—8日）",
+      "url": "https://aiie.zust.edu.cn/info/1003/1532.htm",
+      "source": "浙江科技大学人工智能与信息工程学院",
+      "note": "已读主办大学正式通知：杭州11月6—8日，6日14—17时签到，7日大会报告和口头报告，8日学术交流；详细场地、参会费用与无论文听众报名要求未核齐。新官方域名待当前接口认可，保留线索。"
+    },
+    {
+      "title": "AI·道高校行系列活动·杭州站（12月4日）",
+      "url": "https://luma.com/fut-hz",
+      "source": "Luma·Finch.AI 发布页",
+      "note": "已读平台原页：12月4日周五14—18时，杭州，具体地址报名后公布，含主题演讲、圆桌、项目展示及人才交流。费用未明确；尚无已核实官网直链证明发布方身份，不能进入正式活动清单。"
+    },
+    {
+      "title": "Google DevFest 2026 杭州站（活动行页面待完整核验）",
+      "url": "https://www.huodongxing.com/event/1879110046300",
+      "source": "活动行·杭州谷歌开发者社区（杭州GDG）",
+      "note": "杭州列表显示10月31日，主办方专页署名杭州GDG，但正文时间地点及票档为动态模板，未读到完整内容；尚未核齐官网直链，保留线索。"
+    },
+    {
+      "title": "品牌方舟新质大会·锚定AI Core（活动行页面待完整核验）",
+      "url": "https://www.huodongxing.com/event/7877775514500",
+      "source": "活动行·品牌方舟BrandArk",
+      "note": "杭州列表显示10月30日；原页显示品牌方舟署名，但正文日期地点票档读取不完整，未核齐官方交叉链接，保留线索。"
+    }
+  ],
+  "update_note": "2026-10-24北京时间20时轮，检索未来45天至12月8日杭州AI线下活动，覆盖厂商社区、学会、高校、主办方官网、活动行、Luma及公众号/小红书公开检索。重读AI落地圈2场及学会EAIC通知和主办票务页，补充实际信息缺口、日期口径冲突；新增腾讯云FDE、高校会议和Luma等5条待核线索。活动行原页部分动态字段未展开；公众号/小红书未获得可核验的新预告；WaytoAGI三城黑客松本轮原文超时，未据旧读取时间更新其核验状态。未绕过登录验证，未把聚合站内容当作事实。来源核查已实际执行。"
+}

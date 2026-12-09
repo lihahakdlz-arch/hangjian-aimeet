@@ -1,0 +1,1314 @@
+{
+  "events": [
+    {
+      "id": "watcha-expo",
+      "title": "观猹大会展区与体验活动",
+      "start_date": "2026-10-24",
+      "end_date": "2026-10-25",
+      "time": "具体开闭场时间以报名页为准",
+      "venue": "杭州茶叶博览会会议会展中心（龙坞展馆），西湖区龙坞茶镇",
+      "district": "西湖区",
+      "summary": "通过AI产品试玩、主题讨论、创作工坊和创始人问答，了解产品背后的应用与团队。适合先逛展、再选择感兴趣的话题交流。",
+      "requirements": "面向AI爱好者、产品人、开发者及创业者；官方说明无AI基础也可参与。部分场次需另行报名。",
+      "fee": "免费展区；金猹奖盛典单独售票",
+      "fee_type": "免费",
+      "registration": "打开观猹官方展区报名页，登录后查看报名状态并完成登记。各主题活动按其专页要求报名。",
+      "registration_url": "https://watcha.cn/activities/dahui2026-expo",
+      "source_url": "https://dahui.watcha.cn/",
+      "evidence_urls": [
+        "https://watcha.cn/activities/dahui2026-expo",
+        "https://dahui.watcha.cn/"
+      ],
+      "organizer": "观猹",
+      "category": "产品与创业",
+      "status": "待确认余位",
+      "note": "大会总档期为10月23—25日；本条展区活动是24—25日。官方页面小时显示存在时区疑点，暂不转换。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "展览/市集"
+    },
+    {
+      "id": "watcha-main",
+      "title": "观猹大会·金猹奖盛典",
+      "start_date": "2026-10-24",
+      "end_date": "2026-10-24",
+      "time": "具体时段请在官方报名页确认",
+      "venue": "杭州茶叶博览会会议会展中心，龙坞",
+      "district": "西湖区",
+      "summary": "围绕AI产品、创造者与OPC展开年度分享与颁奖，并有舞台活动。适合希望了解AI产品生态和创作者的人。",
+      "requirements": "须登录观猹、填写真实报名信息、取得有效电子门票；普通票不包含预留嘉宾席。未成年人按官方规则参加。",
+      "fee": "收费，当前票价登录官方票档查看",
+      "fee_type": "收费",
+      "registration": "在观猹官方活动页登录、选择票档、填写信息并付款；入场出示“我的门票”二维码。",
+      "registration_url": "https://watcha.cn/activities/dahui2026-main",
+      "source_url": "https://watcha.cn/activities/dahui2026-main",
+      "evidence_urls": [
+        "https://watcha.cn/activities/dahui2026-main"
+      ],
+      "organizer": "观猹",
+      "category": "产品与创业",
+      "status": "待确认余位",
+      "note": "官方规则写明10月21日起不接受个人原因退票；最终以购票页规则为准。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "大会论坛"
+    },
+    {
+      "id": "agicamp-1024",
+      "title": "模力工场·1024 AI社区日",
+      "start_date": "2026-10-24",
+      "end_date": "2026-10-24",
+      "time": "10:00—16:30",
+      "venue": "杭州云谷中心·云谷之芯",
+      "district": "待确认",
+      "summary": "上午交流AI进入产品和团队的实践，下午有Demo展示、创意工坊、多模态创作及AI市集。兼顾看案例和动手交流。",
+      "requirements": "面向开发者、产品人、创业者与AI创作者；工作坊装备及单独预约要求以主办方通知为准。",
+      "fee": "官方可读取内容未明确收费，待确认",
+      "fee_type": "待确认",
+      "registration": "进入模力工场官方活动详情，按页面报名入口登记。动态报名控件及余位需在浏览器内确认。",
+      "registration_url": "https://meet.agicamp.com/meet/hangzhou0010?ch=QD089",
+      "source_url": "https://meet.agicamp.com/meet/hangzhou0010?ch=QD089",
+      "evidence_urls": [
+        "https://meet.agicamp.com/meet/hangzhou0010?ch=QD089"
+      ],
+      "organizer": "极客邦科技·模力工场",
+      "category": "社区与实操",
+      "status": "待确认余位",
+      "note": "日期和内容来自官方页面可检索文本；动态控件读取受限，不沿用聚合站的免费结论。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "沙龙交流"
+    },
+    {
+      "id": "waytoagi-qiecuo-hz-20261024",
+      "title": "AI 切磋大会·杭州·未来数智港",
+      "start_date": "2026-10-24",
+      "end_date": "2026-10-25",
+      "summary": "以AI创作为核心的线下黑客松，从想法出发完成作品并展示交流，设用餐、办公、短剧、搜索、OPC和游戏等方向。",
+      "time": "10:00—18:00；页面顶部标为10月24日，正文写10月24—25日，逐日安排待确认",
+      "venue": "杭州东站旁未来数智港1楼",
+      "requirements": "杭州场限50人；每队最多4人。组队、作品提交和评审规则以活动页及参与指引为准。",
+      "fee": "官方页面未公开费用，待确认",
+      "fee_type": "待确认",
+      "registration": "在WaytoAGI官方活动页登录并完成本场报名；成功后查看参与指引。",
+      "registration_url": "https://events.waytoagi.com/events/ai-%E5%88%87%E7%A3%8B%E5%A4%A7%E4%BC%9A-%E6%9D%AD%E5%B7%9E-%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99%E6%97%81%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%99%BA%E6%B8%AF-e_8cc3129d78",
+      "source_url": "https://events.waytoagi.com/events/ai-%E5%88%87%E7%A3%8B%E5%A4%A7%E4%BC%9A-%E6%9D%AD%E5%B7%9E-%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99%E6%97%81%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%99%BA%E6%B8%AF-e_8cc3129d78",
+      "evidence_urls": [
+        "https://events.waytoagi.com/events/ai-%E5%88%87%E7%A3%8B%E5%A4%A7%E4%BC%9A-%E6%9D%AD%E5%B7%9E-%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99%E6%97%81%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%99%BA%E6%B8%AF-e_8cc3129d78",
+        "https://events.waytoagi.com/collections/qiecuo1024"
+      ],
+      "organizer": "WaytoAGI",
+      "category": "AI编程与产品创作",
+      "status": "待确认余位",
+      "checked_at": "2026-10-22T12:04:52.636Z",
+      "city": "杭州",
+      "district": "上城区",
+      "note": "官方页面存在日期口径冲突：顶部写10月24日10:00—18:00，正文写10月24—25日；未擅自推断逐日安排。",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "coding",
+        "products"
+      ],
+      "format": "黑客松"
+    },
+    {
+      "id": "landing-content",
+      "title": "AI内容获客实战课",
+      "start_date": "2026-10-25",
+      "end_date": "2026-10-25",
+      "time": "全天，具体起止时间待确认",
+      "venue": "杭州和盛大厦，楼层待确认",
+      "district": "待确认",
+      "summary": "围绕自己的产品和服务梳理客户需求，现场用AI完成未来7天的获客内容初稿。",
+      "requirements": "适合已有真实产品或服务、希望用内容获客的人；请带电脑及可公开或已脱敏的业务资料。",
+      "fee": "999元/人",
+      "fee_type": "收费",
+      "registration": "从AI落地圈官网咨询本场，确认时间和名额，再依官网指引付款并填写飞书报名表。",
+      "registration_url": "https://www.ailanding.club/index.html",
+      "source_url": "https://www.ailanding.club/index.html",
+      "evidence_urls": [
+        "https://www.ailanding.club/index.html"
+      ],
+      "organizer": "AI落地圈",
+      "category": "行业与应用",
+      "status": "待确认余位",
+      "note": "付费实操课程，费用不代表社交效果；付款前确认本场安排。",
+      "city": "杭州",
+      "checked_at": "2026-10-23T02:15:46.567Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "工作坊/课程"
+    },
+    {
+      "id": "landing-business",
+      "title": "如何用AI放大你的小生意",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-27",
+      "time": "下午，具体时间待确认",
+      "venue": "杭州，具体场地待主办方确认",
+      "district": "待确认",
+      "summary": "从现有业务出发，讨论哪些环节适合引入AI。适合关注AI与小企业经营结合的人。",
+      "requirements": "适合有业务问题的经营者、创业者及AI应用推动者；报名门槛尚未公开。",
+      "fee": "本场费用未明确，需咨询",
+      "fee_type": "待确认",
+      "registration": "打开AI落地圈官网，点击本场咨询入口，确认时间、场地、费用与名额后报名。",
+      "registration_url": "https://www.ailanding.club/index.html",
+      "source_url": "https://www.ailanding.club/index.html",
+      "evidence_urls": [
+        "https://www.ailanding.club/index.html"
+      ],
+      "organizer": "AI落地圈",
+      "category": "行业与应用",
+      "status": "信息待补全",
+      "note": "暂不具备直接安排出行的完整信息。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "industry"
+      ],
+      "format": "沙龙交流"
+    },
+    {
+      "id": "zju-multitask-20261027",
+      "title": "浙大数据科学讲座：分布变化下的稳健多任务学习",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-27",
+      "time": "15:30 开始；结束时间未公布",
+      "venue": "浙江大学紫金港校区行政楼1312会议室，杭州",
+      "summary": "周文心分享多任务机器学习研究，讨论不同任务的数据分布不一致时，如何共享信息并减少无关任务造成的影响。偏研究交流，适合希望认识机器学习研究人员的人。",
+      "requirements": "需要一定统计学和机器学习基础。官网未说明校外人员是否可参加、入校预约规则及名额，前往前须向中心确认。",
+      "fee": "官网未公布费用，待确认；不能据此认定免费。",
+      "fee_type": "待确认",
+      "registration": "官网未提供单独报名表。可通过原文联系中心，邮箱 cds@zju.edu.cn，电话0571-88208268，确认旁听资格与入校方式。",
+      "registration_url": "https://cds.zju.edu.cn/a/jzyg/3839.html",
+      "source_url": "https://cds.zju.edu.cn/a/jzyg/3839.html",
+      "evidence_urls": [
+        "https://cds.zju.edu.cn/a/jzyg/3839.html"
+      ],
+      "organizer": "浙江大学数据科学研究中心",
+      "category": "机器学习与学术交流",
+      "status": "参加资格待确认",
+      "note": "学术讲座，校外参加资格尚未公开。原标题：Robust Nonparametric Multitask Learning under Covariate Shift。",
+      "topic_tags": [
+        "infra"
+      ],
+      "format": "沙龙交流",
+      "checked_at": "2026-10-22T04:09:56.710Z",
+      "city": "杭州",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理"
+    },
+    {
+      "id": "modelscope-embodied-school-20261030",
+      "title": "ROS秋季学校2026·具身智能真机实训营",
+      "start_date": "2026-10-30",
+      "end_date": "2026-11-01",
+      "summary": "连续三天的具身智能真机实训，由企业一线工程师带领实践ROS及机器人开发；三门课程同步开设，每人任选一门。",
+      "time": "三天；每日具体起止时间待官方确认",
+      "venue": "杭州，具体场地未在当前可读取官方页面公开",
+      "requirements": "每人限报一门真机实训课程；基础要求、设备准备和全程参与规则以官方报名页为准。",
+      "fee": "课程公益免费；报名需缴纳200元保证金，按官方要求完成后退还",
+      "fee_type": "免费",
+      "registration": "在魔搭社区官方活动页报名；报名截止2026年10月29日，保证金退还条件以页面规则为准。",
+      "registration_url": "https://modelscope.cn/events/388/%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D",
+      "source_url": "https://modelscope.cn/events/388/%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D",
+      "evidence_urls": [
+        "https://modelscope.cn/events/388/%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D"
+      ],
+      "organizer": "智谷未来",
+      "category": "具身智能与机器人开发",
+      "status": "报名中",
+      "checked_at": "2026-10-22T12:04:52.636Z",
+      "city": "杭州",
+      "district": "待确认",
+      "note": "官方页列出FrontierX、逐际动力、智行墨佐协办；具体场地与每日时段待确认。",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "hardware",
+        "coding"
+      ],
+      "format": "工作坊/课程"
+    },
+    {
+      "id": "msup-ai-final-20261031",
+      "title": "2026 AI杭州·码动未来：AI模型智能体创新大赛决赛",
+      "start_date": "2026-10-31",
+      "end_date": "2026-10-31",
+      "time": "官网日程标明10月31日开始；当日具体时段待公布",
+      "venue": "杭州余杭区·未科阿里中心；决赛具体会场以组委会通知为准",
+      "summary": "入围团队进行现场路演答辩，赛道涉及超级智能体、具身智能和时空智能，并设置落地对接。适合关注AI创业团队和产业项目的人追踪后续开放安排。",
+      "requirements": "参赛报名已截止，面向入围团队开展决赛。官网未明确社会观众能否旁听，不可直接到场。",
+      "fee": "官网未公布观摩费用，待确认。",
+      "fee_type": "待确认",
+      "registration": "参赛报名已截止。若希望观摩或产业交流，请在赛事官网联系组委会确认是否有公众报名入口。",
+      "registration_url": "https://aichallenge.msup.com.cn/",
+      "source_url": "https://aichallenge.msup.com.cn/",
+      "evidence_urls": [
+        "https://aichallenge.msup.com.cn/"
+      ],
+      "organizer": "AI模型智能体创新大赛组委会",
+      "category": "AI产品与创业",
+      "status": "已截止",
+      "note": "本条记录决赛日程。参赛报名和作品提交已于9月19日截止；公众观摩资格待确认。",
+      "topic_tags": [
+        "agents",
+        "products",
+        "hardware"
+      ],
+      "format": "大会论坛",
+      "checked_at": "2026-10-22T04:09:56.710Z",
+      "city": "杭州",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理"
+    },
+    {
+      "id": "eaic-2026",
+      "title": "第三届电气人工智能大会 EAIC-2026",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-09",
+      "time": "11/6报到；11/7—8交流；11/9企业参观",
+      "venue": "杭州艺尚雷迪森广场酒店，临平区汀兰街246号",
+      "district": "临平区",
+      "summary": "讨论AI与电气工程、能源及装备的结合，安排主题报告、专业论坛、展览和企业参观。专业性较强，适合关注行业应用的人。",
+      "requirements": "面向相关领域科研、产业人员及师生；在线提交参会信息并缴费，企业参观的名额与条件需另行确认。",
+      "fee": "作者、报告者、院校师生及会员2000元/人；其他代表2500元/人",
+      "fee_type": "收费",
+      "registration": "从中国电工技术学会通知进入指定百格系统，填写参会信息并按官方指引缴费。",
+      "registration_url": "https://www.bagevent.com/event/EAIC-2026",
+      "source_url": "https://www.ces.org.cn/html/report/26091219-1.htm",
+      "evidence_urls": [
+        "https://www.ces.org.cn/html/report/26091219-1.htm"
+      ],
+      "organizer": "中国电工技术学会",
+      "category": "行业与应用",
+      "status": "待确认余位",
+      "note": "注册费含会议资料及餐费，论文出版费另计；日期以主办学会正式通知为依据。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "hardware",
+        "industry"
+      ],
+      "format": "大会论坛"
+    },
+    {
+      "id": "gaic-hz",
+      "title": "GAIC 全球人工智能大会·杭州峰会",
+      "start_date": "2026-11-16",
+      "end_date": "2026-11-19",
+      "time": "具体分论坛时间待确认",
+      "venue": "杭州，分论坛会场待官方进一步确认",
+      "district": "待确认",
+      "summary": "覆盖智能体、算力、具身智能及AI行业应用等主题，提供产业交流与论坛活动。先按具体分论坛选择是否参加。",
+      "requirements": "按官网观众登记流程报名；身份审核、分论坛准入及是否独立购票尚需确认。",
+      "fee": "官方可读取内容未明确各票种费用",
+      "fee_type": "待确认",
+      "registration": "进入GAIC官网，使用“观众登记”入口，按页面登录注册及登记指引操作。",
+      "registration_url": "https://www.thegaic.com/",
+      "source_url": "https://www.thegaic.com/",
+      "evidence_urls": [
+        "https://www.thegaic.com/"
+      ],
+      "organizer": "GAIC组委会",
+      "category": "行业与应用",
+      "status": "信息待补全",
+      "note": "官方首页确认杭州11/16—19；未独立验证其宣传嘉宾名单和参会规模。",
+      "city": "杭州",
+      "checked_at": "2026-10-22T03:19:13Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "agents",
+        "hardware",
+        "industry",
+        "infra"
+      ],
+      "format": "大会论坛"
+    },
+    {
+      "id": "seeconf-2026",
+      "title": "SEEConf 2026 蚂蚁终端体验科技大会",
+      "start_date": "2026-11-28",
+      "end_date": "2026-11-28",
+      "time": "一天；具体签到时间以主办方参会指南为准",
+      "venue": "杭州蚂蚁集团A空间，具体楼栋及导航以官方参会指南为准",
+      "district": "待确认",
+      "summary": "交流AI时代的用户体验和工程实践，涵盖AI创新体验、工程落地、新交互与多端等方向。适合了解AI产品体验和研发协作。",
+      "requirements": "需实名购票，一张门票对应一个证件和手机号；港澳台居民按票务页联系主办方核验。",
+      "fee": "超级早鸟79元，截至2026-10-24 23:59，限200张；早鸟99元，截至11月8日23:59，均售完即止；其他票档以报名页为准。",
+      "fee_type": "收费",
+      "registration": "点击大会官网“立即购票”，进入主办方百格页面选择有效票档并填写信息。",
+      "registration_url": "https://www.bagevent.com/event/9280283",
+      "source_url": "https://seeconf.antgroup.com/",
+      "evidence_urls": [
+        "https://seeconf.antgroup.com/",
+        "https://www.bagevent.com/event/9280283"
+      ],
+      "organizer": "蚂蚁终端技术委员会",
+      "category": "开发与工程",
+      "status": "待确认余位",
+      "note": "票务页明确不支持退票，购票前核对行程；0.1元为无效测试票，VIP免费票需主办方审核，不代表普通参会免费。",
+      "city": "杭州",
+      "checked_at": "2026-10-23T02:15:46.567Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "coding",
+        "products",
+        "industry"
+      ],
+      "format": "大会论坛"
+    }
+  ],
+  "sources": [
+    {
+      "id": "watcha",
+      "name": "观猹官方活动",
+      "url": "https://watcha.cn/activities",
+      "kind": "主办方/官方社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "watcha-conference",
+      "name": "观猹大会官网",
+      "url": "https://dahui.watcha.cn/",
+      "kind": "主办方",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "waytoagi",
+      "name": "WaytoAGI官方活动",
+      "url": "https://events.waytoagi.com/",
+      "kind": "官方社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "agicamp",
+      "name": "模力工场",
+      "url": "https://meet.agicamp.com/",
+      "kind": "官方社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "modelscope",
+      "name": "魔搭社区",
+      "url": "https://modelscope.cn/events",
+      "kind": "官方社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "hcdg",
+      "name": "华为云HCDG",
+      "url": "https://developer.huaweicloud.com/hdz.html",
+      "kind": "厂商社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯云开发者沙龙",
+      "url": "https://cloud.tencent.com/developer/salon/activities",
+      "kind": "厂商社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "aliyun",
+      "name": "阿里云开发者",
+      "url": "https://developer.aliyun.com/",
+      "kind": "厂商社区",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "gdg",
+      "name": "杭州GDG主办方页",
+      "url": "https://hangzhougdg.huodongxing.com/",
+      "kind": "主办方发布页",
+      "discover": true,
+      "platform": "活动平台",
+      "access_mode": "direct"
+    },
+    {
+      "id": "landing",
+      "name": "AI落地圈",
+      "url": "https://www.ailanding.club/index.html",
+      "kind": "主办方",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "ces",
+      "name": "中国电工技术学会",
+      "url": "https://www.ces.org.cn/",
+      "kind": "学会",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "gaic",
+      "name": "GAIC官方",
+      "url": "https://www.thegaic.com/",
+      "kind": "主办方",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "seeconf",
+      "name": "蚂蚁SEEConf",
+      "url": "https://seeconf.antgroup.com/",
+      "kind": "主办方",
+      "discover": true,
+      "platform": "官网与官方社区",
+      "access_mode": "direct"
+    },
+    {
+      "id": "wechat",
+      "name": "微信公众号",
+      "url": "https://mp.weixin.qq.com/",
+      "platform": "社交平台",
+      "access_mode": "search_only",
+      "note": "公众号原文可能受访问限制；通过主办方官网交叉核对。",
+      "query": "site:mp.weixin.qq.com 杭州 AI 沙龙 活动 2026",
+      "provenance_url": "https://www.ailanding.club/index.html",
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书 · WaytoAGI",
+      "url": "https://www.xiaohongshu.com/user/profile/6457d2e4000000001f030dbe",
+      "platform": "社交平台",
+      "access_mode": "login_limited",
+      "note": "WaytoAGI 官网链接的账号；本轮访问跳转登录，尚不能读取笔记。",
+      "query": "site:xiaohongshu.com 杭州 AI 活动 沙龙",
+      "provenance_url": "https://www.waytoagi.com/events",
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "hdx-discover",
+      "name": "活动行 · 杭州",
+      "url": "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E",
+      "platform": "活动平台",
+      "access_mode": "search_only",
+      "note": "城市列表用于发现；逐场核对发布主办方与正式报名页。",
+      "query": "site:huodongxing.com/event 杭州 AI Agent 沙龙 2026",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "luma",
+      "name": "Luma / lu.ma",
+      "url": "https://luma.com/discover",
+      "platform": "活动平台",
+      "access_mode": "search_only",
+      "note": "公开活动页可检索；部分隐藏地址或日期，须核对主办方与场次。",
+      "query": "site:luma.com 杭州 AI meetup 2026 OR site:lu.ma 杭州 AI",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "bagevent",
+      "name": "百格活动",
+      "url": "https://www.bagevent.com/",
+      "platform": "活动平台",
+      "access_mode": "search_only",
+      "note": "优先追踪由主办方官网链接的会议报名页。",
+      "query": "site:bagevent.com/event 杭州 AI 人工智能 2026",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "juejin",
+      "name": "稀土掘金",
+      "url": "https://juejin.cn/",
+      "platform": "开发者平台",
+      "access_mode": "search_only",
+      "note": "技术活动发现入口；仅主办方账号原帖或官网可核对的发布入库。",
+      "query": "site:juejin.cn 杭州 AI Meetup 活动 2026",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "oschina",
+      "name": "开源中国",
+      "url": "https://www.oschina.net/",
+      "platform": "开发者平台",
+      "access_mode": "search_only",
+      "note": "发现开源社区交流活动；转载须回溯主办方原文。",
+      "query": "site:oschina.net 杭州 AI 沙龙 活动 2026",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "meetup",
+      "name": "Meetup",
+      "url": "https://www.meetup.com/",
+      "platform": "活动平台",
+      "access_mode": "search_only",
+      "note": "补充英语与国际社区活动；核对杭州线下地址及主办方。",
+      "query": "site:meetup.com Hangzhou AI artificial intelligence",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "url": "https://www.bilibili.com/",
+      "platform": "社交平台",
+      "access_mode": "search_only",
+      "note": "关注主办方预告；视频回放与往期总结不当作待报名活动。",
+      "query": "site:bilibili.com 杭州 AI 活动 沙龙 报名 2026",
+      "provenance_url": null,
+      "kind": "发现渠道 · 逐条核验",
+      "discover": true
+    },
+    {
+      "id": "ccf-events",
+      "name": "中国计算机学会 · 会议活动",
+      "url": "https://conf.ccf.org.cn/index.htm",
+      "platform": "学会与协会",
+      "note": "全国会议平台，筛选杭州和AI主题；动态页面内容需结合搜索核对。",
+      "query": "site:ccf.org.cn 杭州 AI 活动",
+      "authority_host": "conf.ccf.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "ccf-hz",
+      "name": "CCF YOCSEF 杭州",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/",
+      "platform": "学会与协会",
+      "note": "本地技术与观点论坛；新闻回顾不视为待报名通知。",
+      "query": "site:ccf.org.cn/YOCSEF 杭州 人工智能 论坛",
+      "authority_host": "www.ccf.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "zju-cds",
+      "name": "浙江大学数据科学研究中心 · 讲座",
+      "url": "https://cds.zju.edu.cn/jzyg.html",
+      "platform": "高校与科研",
+      "note": "官方讲座日历，覆盖机器学习和大模型；校外参加资格与入校条件单独确认。",
+      "query": "site:cds.zju.edu.cn 讲座 机器学习 大模型",
+      "authority_host": "cds.zju.edu.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "zju-edp",
+      "name": "浙江大学管理学院 EDP · 活动",
+      "url": "https://edp.zju.edu.cn/lectures/694",
+      "platform": "高校与科研",
+      "note": "已找到AI产业沙龙官方发布；部分页面读取超时。该链接是往期示例，用于追踪后续预告。",
+      "query": "site:edp.zju.edu.cn/lectures AI 沙龙 杭州",
+      "authority_host": "edp.zju.edu.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "zju-biomed",
+      "name": "浙江大学 · 生物医学 AI 培训",
+      "url": "https://bis.zju.edu.cn/training/",
+      "platform": "高校与科研",
+      "note": "2026国际培训项目官方页；面向发展中国家生物医学研究人员，不能作为普通社交活动推荐。",
+      "query": "site:bis.zju.edu.cn/training Biomedical AI",
+      "authority_host": "bis.zju.edu.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "zj-internet",
+      "name": "浙江省互联网协会",
+      "url": "https://www.iszj.org.cn/",
+      "platform": "学会与协会",
+      "note": "协会及人工智能专委会活动；本轮可检索到公开信息，直接打开超时。",
+      "query": "site:iszj.org.cn 人工智能 活动 杭州",
+      "authority_host": "www.iszj.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "zj-robot",
+      "name": "浙江省机器人产业发展协会",
+      "url": "https://www.zria.org.cn/",
+      "platform": "学会与协会",
+      "note": "机器人与智能制造产业交流；本轮直接打开超时，继续通过正式通知核对。",
+      "query": "site:zria.org.cn 论坛 活动 杭州",
+      "authority_host": "www.zria.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "hz-kexie",
+      "name": "杭州市科学技术协会",
+      "url": "https://www.hkx.org.cn/",
+      "platform": "政府与公共服务",
+      "note": "关注青科交流和AI学术活动；本轮主页直接读取超时，可用搜索发现正式通知。",
+      "query": "site:hkx.org.cn AI 活动 青科 杭州",
+      "authority_host": "www.hkx.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "isaca",
+      "name": "ISACA 中国 · 会议与活动",
+      "url": "https://isaca.org.cn/events",
+      "platform": "学会与协会",
+      "note": "关注AI治理、安全与企业IT交流；须核对具体城市，本轮首页未发现新的杭州预告。",
+      "query": "site:isaca.org.cn/events 杭州 AI 沙龙",
+      "authority_host": "isaca.org.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "tusstar",
+      "name": "启迪之星 · 孵化器活动",
+      "url": "https://www.tusstar.com/consult",
+      "platform": "园区与孵化器",
+      "note": "官网有杭州AI赛事组织信息，关注路演、产业对接与创业交流；往期消息仅作来源线索。",
+      "query": "site:tusstar.com 杭州 AI 活动 路演",
+      "authority_host": "www.tusstar.com",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "msup-ai",
+      "name": "麦思博 · AI模型智能体创新大赛",
+      "url": "https://aichallenge.msup.com.cn/",
+      "platform": "赛事与产业社区",
+      "note": "官网公布10月31日决赛；参赛报名已截止，公众观摩资格未公布。",
+      "query": "site:aichallenge.msup.com.cn 决赛 活动",
+      "authority_host": "aichallenge.msup.com.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "hz-hrss",
+      "name": "杭州人社 · 创客天下",
+      "url": "https://rchkt.hrss.hangzhou.gov.cn/page/competition.html",
+      "platform": "政府与公共服务",
+      "note": "官方AI创新创业赛事及项目对接；参赛有海外经历等条件，不能当作无门槛活动。",
+      "query": "site:hrss.hangzhou.gov.cn AI 创业 活动",
+      "authority_host": "rchkt.hrss.hangzhou.gov.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "hz-ql",
+      "name": "杭州市侨联 · 创投对接",
+      "url": "https://ql.hangzhou.gov.cn/col/col1229597834/art/2026/art_0ff5faa9a21cd67d4ae3f0f622a4e750.html",
+      "platform": "政府与公共服务",
+      "note": "已找到AI项目资本对接的正式回顾；追踪下一场招募，回顾本身不进入近期清单。",
+      "query": "site:ql.hangzhou.gov.cn AI 对接 报名",
+      "authority_host": "ql.hangzhou.gov.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "caai",
+      "name": "中国人工智能学会 · 自主无人系统",
+      "url": "https://aus.caai.cn/news.html",
+      "platform": "学会与协会",
+      "note": "官方学会活动线索；必须核对举办城市，本轮查到的近期大会在长沙，不收录为杭州活动。",
+      "query": "site:caai.cn 杭州 人工智能 活动",
+      "authority_host": "aus.caai.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    },
+    {
+      "id": "yuhang",
+      "name": "余杭政府 · AI生态与园区",
+      "url": "https://www.yuhang.gov.cn/art/2025/12/9/art_1532128_59164713.html",
+      "platform": "政府与公共服务",
+      "note": "AI生态人才基金及创业指导营正式信息；继续追踪园区活动招募，政策报道不等于报名通知。",
+      "query": "site:yuhang.gov.cn AI 活动 园区 报名",
+      "authority_host": "www.yuhang.gov.cn",
+      "kind": "正式机构发布",
+      "access_mode": "direct",
+      "discover": true
+    }
+  ],
+  "updated_at": "2026-10-23T02:30:10.818Z",
+  "update_note": "2026-10-23本轮真实检索核验：搜索杭州未来活动及WaytoAGI、模力工场、AI落地圈和SEEConf正式来源。实际重读AI落地圈官网和SEEConf主办方百格报名页，更新2条活动的准备要求、票价截止、实名及退票说明；WaytoAGI新页面存在日期地点冲突，保留候选线索；模力原页动态内容未完整读取。未宣称已读取全部37渠道。已将缺少Sites接口的旧云端任务替换为当前Codex会话六小时任务；此任务需电脑联网且Codex运行。",
+  "revision": 10,
+  "refresh_at": "2026-10-23T02:29:35.897Z",
+  "source_checks": [
+    {
+      "id": "watcha-conference",
+      "name": "观猹大会官网",
+      "url": "https://dahui.watcha.cn/",
+      "status": "partial",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "8a1dbc90f018581d224d09ff3c37379a372e44faa4f90713a7a244438fa14cba",
+      "changed": false,
+      "note": "动态页面或访问验证，自动读取不完整"
+    },
+    {
+      "id": "watcha",
+      "name": "观猹官方活动",
+      "url": "https://watcha.cn/activities",
+      "status": "partial",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "5cced92142313ed375aa378661adf9f48b516379478a445e446a91cd411cd621",
+      "changed": false,
+      "note": "动态页面或访问验证，自动读取不完整"
+    },
+    {
+      "id": "waytoagi",
+      "name": "WaytoAGI官方活动",
+      "url": "https://events.waytoagi.com/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "7db3d6e3705385f58865c15b93d9431679a082c6581c9dd175c0d51b9713cf5d",
+      "changed": true,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "agicamp",
+      "name": "模力工场",
+      "url": "https://meet.agicamp.com/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "6662b8ddce776f8bc1f838b703f97cfdf8ebfefac564640531230990153bf70e",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "hcdg",
+      "name": "华为云HCDG",
+      "url": "https://developer.huaweicloud.com/hdz.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "9a46d01d06cf8886214eba7cd41950b754632ad3ac89ad7ea3c095d4c3c6bc75",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "modelscope",
+      "name": "魔搭社区",
+      "url": "https://modelscope.cn/events",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "da4b92ce2659309e45e3dcbb923361aa555758443b684b8f1ad6cc2c57be9cac",
+      "changed": true,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "gdg",
+      "name": "杭州GDG主办方页",
+      "url": "https://hangzhougdg.huodongxing.com/",
+      "status": "partial",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "6a734a3252c624698458b8b2f3c038c2369a3d2114c8f6428db917daea6a55ad",
+      "changed": true,
+      "note": "动态页面或访问验证，自动读取不完整"
+    },
+    {
+      "id": "aliyun",
+      "name": "阿里云开发者",
+      "url": "https://developer.aliyun.com/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "4dd4d12282e1741c7c73f6dcca2aa64d779e1a2adeb331569dc62d85bc3ee34e",
+      "changed": true,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯云开发者沙龙",
+      "url": "https://cloud.tencent.com/developer/salon/activities",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "5c0024ca5306520bd24e84f9080f8c7381add7c04e362591e1a7be0736c8b8e9",
+      "changed": true,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "landing",
+      "name": "AI落地圈",
+      "url": "https://www.ailanding.club/index.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "4d814e4a00984f5bd3ac8219908aeca1b2e946f797d660db885c12f3df4f5a4c",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "gaic",
+      "name": "GAIC官方",
+      "url": "https://www.thegaic.com/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "311f8dce51b6cdb599a8cc6c8c26f23023deec868cff7465dff5008e0d346c5a",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "ces",
+      "name": "中国电工技术学会",
+      "url": "https://www.ces.org.cn/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "0d44ffb8de9b8c2ec306ee44d20ae3774fa25a0ad0cbe7c5e44a2a6bf3e2b152",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "wechat",
+      "name": "微信公众号",
+      "url": "https://mp.weixin.qq.com/",
+      "status": "search_only",
+      "note": "公众号原文可能受访问限制；通过主办方官网交叉核对。"
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书 · WaytoAGI",
+      "url": "https://www.xiaohongshu.com/user/profile/6457d2e4000000001f030dbe",
+      "status": "login_limited",
+      "note": "WaytoAGI 官网链接的账号；本轮访问跳转登录，尚不能读取笔记。"
+    },
+    {
+      "id": "seeconf",
+      "name": "蚂蚁SEEConf",
+      "url": "https://seeconf.antgroup.com/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "d52b9b78dec04563262efcbec3d5fb3a64baa6a9d629cbff426dd82bda872e67",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "hdx-discover",
+      "name": "活动行 · 杭州",
+      "url": "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E",
+      "status": "search_only",
+      "note": "城市列表用于发现；逐场核对发布主办方与正式报名页。"
+    },
+    {
+      "id": "luma",
+      "name": "Luma / lu.ma",
+      "url": "https://luma.com/discover",
+      "status": "search_only",
+      "note": "公开活动页可检索；部分隐藏地址或日期，须核对主办方与场次。"
+    },
+    {
+      "id": "bagevent",
+      "name": "百格活动",
+      "url": "https://www.bagevent.com/",
+      "status": "search_only",
+      "note": "优先追踪由主办方官网链接的会议报名页。"
+    },
+    {
+      "id": "juejin",
+      "name": "稀土掘金",
+      "url": "https://juejin.cn/",
+      "status": "search_only",
+      "note": "技术活动发现入口；仅主办方账号原帖或官网可核对的发布入库。"
+    },
+    {
+      "id": "oschina",
+      "name": "开源中国",
+      "url": "https://www.oschina.net/",
+      "status": "search_only",
+      "note": "发现开源社区交流活动；转载须回溯主办方原文。"
+    },
+    {
+      "id": "meetup",
+      "name": "Meetup",
+      "url": "https://www.meetup.com/",
+      "status": "search_only",
+      "note": "补充英语与国际社区活动；核对杭州线下地址及主办方。"
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "url": "https://www.bilibili.com/",
+      "status": "search_only",
+      "note": "关注主办方预告；视频回放与往期总结不当作待报名活动。"
+    },
+    {
+      "id": "ccf-events",
+      "name": "中国计算机学会 · 会议活动",
+      "url": "https://conf.ccf.org.cn/index.htm",
+      "status": "partial",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "db5b0eb5e3e1c7d79dbd91f2b0e95ec64a9f70e36470a68710fcacee1d9a285b",
+      "changed": false,
+      "note": "动态页面或访问验证，自动读取不完整"
+    },
+    {
+      "id": "ccf-hz",
+      "name": "CCF YOCSEF 杭州",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "e9bd4ebb41c5101fbe7a1ec15cb996f7c562641445f5baf5bf3b0de5874dc53a",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "zju-edp",
+      "name": "浙江大学管理学院 EDP · 活动",
+      "url": "https://edp.zju.edu.cn/lectures/694",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "7c617c30e15ef7ba8a54cdb28cf8f271624f2fd5033cdb61ffa7221b73a2122f",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "zju-biomed",
+      "name": "浙江大学 · 生物医学 AI 培训",
+      "url": "https://bis.zju.edu.cn/training/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "d4057a129115dc1198db4964e0af5459e8fa1e13b6ce5dd7d4c522ea51f7d704",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "zju-cds",
+      "name": "浙江大学数据科学研究中心 · 讲座",
+      "url": "https://cds.zju.edu.cn/jzyg.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "b402713009334dfdd3a06b9bba29c7ee91449887e8d3a0b90cfcd01873dcc497",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "zj-internet",
+      "name": "浙江省互联网协会",
+      "url": "https://www.iszj.org.cn/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "5b39f16995d0974469332a191d38af5265dde43413efcb964f09294ed2b66354",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "zj-robot",
+      "name": "浙江省机器人产业发展协会",
+      "url": "https://www.zria.org.cn/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "211be57f0cbf8f32bb2300172ef5669acb1397bb3b74efb87d0d4690b4aa9160",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "hz-kexie",
+      "name": "杭州市科学技术协会",
+      "url": "https://www.hkx.org.cn/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "0f46145f1447491cb9ab7aa21baff836292fcce5fc69bf48b966dcf854e5f443",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "msup-ai",
+      "name": "麦思博 · AI模型智能体创新大赛",
+      "url": "https://aichallenge.msup.com.cn/",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "66fc48562f3b68a59a1aaadd5df35cd642d4c910703476313966422fe1f5ec9f",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "isaca",
+      "name": "ISACA 中国 · 会议与活动",
+      "url": "https://isaca.org.cn/events",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "bb699a89dd86489d47d16e7c01204d9b1c5a2462045c02e889580560da98ace4",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "tusstar",
+      "name": "启迪之星 · 孵化器活动",
+      "url": "https://www.tusstar.com/consult",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "b41b93e9e594e5860f7e3f265ecec53b473b09a5a181a088c35098f405af7ded",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "caai",
+      "name": "中国人工智能学会 · 自主无人系统",
+      "url": "https://aus.caai.cn/news.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "1eb9abb91593e8971dd9b6db948d0b9ea3b275f39b2e943fd1ae6d2560385498",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "hz-ql",
+      "name": "杭州市侨联 · 创投对接",
+      "url": "https://ql.hangzhou.gov.cn/col/col1229597834/art/2026/art_0ff5faa9a21cd67d4ae3f0f622a4e750.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "5544ebbb4f18b55c54c12ca68ddfa05bb561c38cd48705e30c4a147d79339831",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "hz-hrss",
+      "name": "杭州人社 · 创客天下",
+      "url": "https://rchkt.hrss.hangzhou.gov.cn/page/competition.html",
+      "status": "ok",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "content_hash": "67ce93edd6a6360683e2664d2a9faaaab5124b4f3b610afaa2e292ab1b986e32",
+      "changed": false,
+      "note": "网页读取完成；具体字段由每日核验更新"
+    },
+    {
+      "id": "yuhang",
+      "name": "余杭政府 · AI生态与园区",
+      "url": "https://www.yuhang.gov.cn/art/2025/12/9/art_1532128_59164713.html",
+      "status": "failed",
+      "checked_at": "2026-10-23T02:29:35.897Z",
+      "note": "HTTP 530"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "即将开始 黑客松 2026-10-24 周六 – 10-25 周日 杭州/宁波/温州 杭甬温三城黑客松 主办： INTERCITY HACK",
+      "url": "https://events.waytoagi.com/events/%E6%9D%AD%E7%94%AC%E6%B8%A9%E4%B8%89%E5%9F%8E%E9%BB%91%E5%AE%A2%E6%9D%BE-e_b2bf35fb74",
+      "source": "WaytoAGI官方活动",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "2026观猹大会 进行中 🕐10.23-10.25 🕹️杭州茶叶博览会展中心 一场关于AI产品、创作者与真实用户的线下盛会。 在这里，遇见最值得关注的AI产品、最有创造力的开发者，和一群同样热爱探索的观猹员。 开发者线下沙龙 类型 杭州 地点 2026-10-24 16:00 报名截止 主办方 立即报名",
+      "url": "https://modelscope.cn/events/381/%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D",
+      "source": "魔搭社区",
+      "discovered_at": "2026-10-22T04:06:18.630Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "周宇艳 杭州灵伴科技全资子公司灵伴智能副总裁 拥有超过十五年的跨行业科技战略管理与组织发展经验，深度参与并推动了 农业互联网、新能源汽车、消费电子及人工智能增强现实（AI+AR）等多个 技术变革周期。曾先后任职于中国农业网、铁牛集团旗下的众泰新能源汽车、 魅族科技，并于2017年加入灵伴科技，任灵伴智能副总裁，分管公司战略、 组织建设及政府公共事务等。 作为",
+      "url": "https://www.thegaic.com/inpage.html",
+      "source": "GAIC官方",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "第四届CCF数字医学大会（2026年11月27—29日，杭州）",
+      "url": "https://ccf.org.cn/DMS2026/brief_3005",
+      "source": "中国计算机学会（CCF）",
+      "note": "正式页面显示聚焦医学大模型、AI4S、AI制药、手术机器人和脑机接口，地点为杭州平行世界酒店，早鸟截至11月6日；当前来源主机与站点白名单主机格式不一致，先保留线索。",
+      "discovered_at": "2026-10-22T12:04:59.434Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "KCD Hangzhou 2026：Agent时代的云原生、大模型推理与可观测性（2026年11月28日）",
+      "url": "https://sessionize.com/kcd-hangzhou-2026/",
+      "source": "KCD Hangzhou 2026",
+      "note": "Sessionize活动页确认11月28日在杭州云谷中心举办；演讲征集已关闭，公开参会入口、费用和普通观众资格尚未公布。",
+      "discovered_at": "2026-10-22T12:04:59.434Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "CCF&#32;YOCSEF杭州举办观点论坛：AI赋能临床医疗如何走好最后一公里",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/lt/2026-09-26/935369.shtml",
+      "source": "CCF YOCSEF 杭州",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "CCF&#32;YOCSEF杭州举办技术论坛：多模态医学大模型大一统，产学研医共同探讨国际化发展之路",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/lt/2026-01-16/858777.shtml",
+      "source": "CCF YOCSEF 杭州",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "CCF&#32;YOCSEF杭州举办观点论坛——“工业大模型如何在纺织行业落地？”",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/lt/2025-10-04/849252.shtml",
+      "source": "CCF YOCSEF 杭州",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "CCF&#32;YOCSEF杭州举办观点论坛——“工业大模型如何在纺织行业落地？”",
+      "url": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/2025-10-03/849246.shtml",
+      "source": "CCF YOCSEF 杭州",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "从算力基础设施到AI生态构建：杭州移动智算赋能 “Care+”计划助力高校数智化转型 智能时代的算力革命浪潮正奔涌向前。AI+产业已经成为推动经济社会发展的重要力量...",
+      "url": "https://www.iszj.org.cn/news-detail-606141.html",
+      "source": "浙江省互联网协会",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "当科学家与企业家同题共答，杭州如何打通AI产业化&ldquo;最后一公里&rdquo;",
+      "url": "https://www.hkx.org.cn/index/gzdt/13882.html",
+      "source": "杭州市科学技术协会",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "科创筑梦・智启未来 | 杭州市科协2026年度学术交流（科技创新）活动暨&ldquo;数据要素 &times; 人工智能&rdquo; 创新发展交流活动在杭科院圆满举办 2026-06-11",
+      "url": "https://www.hkx.org.cn/index/xhhd/13776.html",
+      "source": "杭州市科学技术协会",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "科技社团助力人工智能产业发展高地建设​ &mdash;&mdash;杭州市科技合作促进会发布两项专题研究报告​",
+      "url": "https://www.hkx.org.cn/index/xhhd/12967.html",
+      "source": "杭州市科学技术协会",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "ISACA x 千问办公｜AI安全治理的边界、合规与产业实践杭州沙龙活动",
+      "url": "https://isaca.org.cn/events/detail?activityid=325",
+      "source": "ISACA 中国 · 会议与活动",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "12 2026.10 2026全球人工智能创新创业大赛决赛及颁奖仪式在杭州举行 10月10日，2026全球人工智能创新创业大赛决赛及颁奖仪式在杭州举行，专家学者、政府领导企业家、投资人与青年创业者齐聚一堂，共同见证人工智能创新创业的高光时刻。",
+      "url": "https://www.tusstar.com/consult_detail?type=video&id=14228",
+      "source": "启迪之星 · 孵化器活动",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "CAAI自主无人系统专委会学术年会在杭州举办",
+      "url": "https://aus.caai.cn/news-CAAI-full-CAAI%E8%87%AA%E4%B8%BB%E6%97%A0%E4%BA%BA%E7%B3%BB%E7%BB%9F%E4%B8%93%E5%A7%94%E4%BC%9A%E5%AD%A6%E6%9C%AF%E5%B9%B4%E4%BC%9A%E5%9C%A8%E6%9D%AD%E5%B7%9E%E4%B8%BE%E5%8A%9E.html",
+      "source": "中国人工智能学会 · 自主无人系统",
+      "discovered_at": "2026-10-23T02:29:35.897Z",
+      "status": "待核验，尚未进入活动清单"
+    },
+    {
+      "title": "AI切磋大会·杭州·未来数智港：场次及地点信息冲突待核",
+      "url": "https://events.waytoagi.com/events/ai-%E5%88%87%E7%A3%8B%E5%A4%A7%E4%BC%9A-%E6%9D%AD%E5%B7%9E-%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%99%BA%E6%B8%AF-e_ce3e54f9cb",
+      "source": "WaytoAGI官方活动",
+      "note": "本轮实际打开官方原文：顶部写上城区及10月24日，正文写云谷中心暂定及10月24—25日；与既有东站场次链接不同，保留线索待主办方确认，不自动合并替换。",
+      "discovered_at": "2026-10-23T02:30:10.818Z",
+      "status": "待核验，尚未进入活动清单"
+    }
+  ],
+  "topics": [
+    {
+      "id": "agents",
+      "label": "Agent 与工作流",
+      "hint": "智能体、自动化与工作流"
+    },
+    {
+      "id": "coding",
+      "label": "AI 编程与开发",
+      "hint": "AI Coding、工程与研发"
+    },
+    {
+      "id": "products",
+      "label": "AI 产品与创业",
+      "hint": "产品、OPC、创业与生态"
+    },
+    {
+      "id": "content",
+      "label": "AIGC 与内容营销",
+      "hint": "内容、视频、设计与营销"
+    },
+    {
+      "id": "hardware",
+      "label": "AI 硬件与具身",
+      "hint": "智能硬件、机器人与具身智能"
+    },
+    {
+      "id": "industry",
+      "label": "企业与行业应用",
+      "hint": "企业落地、制造、金融与能源"
+    },
+    {
+      "id": "infra",
+      "label": "模型与算力",
+      "hint": "模型服务、Token、推理与算力"
+    }
+  ],
+  "formats": [
+    "全部形式",
+    "大会论坛",
+    "沙龙交流",
+    "工作坊/课程",
+    "展览/市集",
+    "黑客松"
+  ]
+}

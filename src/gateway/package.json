@@ -1,0 +1,13 @@
+{
+  "name": "sites-worker-esm-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs"
+  },
+  "devDependencies": {
+    "preact": "^11.0.1",
+    "preact-render-to-string": "^6.8.1"
+  }
+}

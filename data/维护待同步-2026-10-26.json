@@ -1,0 +1,48 @@
+{
+  "run_date":"2026-10-26",
+  "window_start":"2026-10-26",
+  "window_end":"2026-12-10",
+  "publication_status":"blocked_network_not_imported",
+  "last_confirmed_published_revision":12,
+  "update_note":"本轮实时公开检索覆盖杭州AI未来45天，搜索主办官网、WaytoAGI、AI落地圈、腾讯云、学会高校、公众号、小红书、活动行、Luma、掘金、开源中国、Meetup。公众号及小红书未获取可追溯的新预告，其他部分搜索返回聚合或历史活动，不直接入库。实际重读AI落地圈、WaytoAGI新Workshop及其直链Luma、SEEConf官网及直链百格。私有后台连接超时/TLS握手失败；系统代理虽启用但127.0.0.1:7897端口不可达，未更改设置。未完成后台说明和数据读取、来源refresh确认及导入，保留线上版本12，不能宣称更新成功。以下为待后续重新读取后台并校验后提交的核验结果，非线上数据。",
+  "verified_findings":[
+    {
+      "id":"waytoagi-midnight-permission-hz-20261031",
+      "title":"杭州 Workshop｜当 AI 开始替你做事，谁来管住它的手？",
+      "start_date":"2026-10-31",
+      "end_date":"2026-10-31",
+      "time":"19:00签到，19:30—21:00正式活动",
+      "venue":"杭州和光AI空间，具体门牌待确认",
+      "summary":"通过Agent权限演示、隐私案例及互动练习，讨论自动操作、人工确认及拒绝执行的边界。",
+      "requirements":"面向AI开发者、产品创作者及感兴趣者；无需编程基础；Luma报名需主办方审核。",
+      "fee":"免费",
+      "fee_type":"免费",
+      "registration":"从WaytoAGI原文进入其直链Luma，提交加入申请，等待主办方审核；出行前确认地址及名额。",
+      "registration_url":"https://luma.com/b31uqcuo",
+      "source_url":"https://events.waytoagi.com/events/e_c1a5f6728f",
+      "evidence_urls":["https://events.waytoagi.com/events/e_c1a5f6728f","https://luma.com/b31uqcuo"],
+      "organizer":"Midnight中文社区 / C-Star AI Hub（平台署名）",
+      "category":"开发与工程",
+      "topic_tags":["agents","products"],
+      "format":"工作坊/课程",
+      "note":"WaytoAGI发布页和其直链Luma日期内容相符；平台报名截止写10月31日23:59，晚于活动结束，不能将其视作可晚到，建议提前完成审核。此记录尚未提交后台身份校验。"
+    },
+    {
+      "id":"seeconf-2026",
+      "fee":"79元超级早鸟已于10月24日23:59结束；早鸟99元，截至11月8日23:59且限量；普通票199元，晚鸟票169元等实际可选票档以结算页为准；VIP免费票需审核。",
+      "time":"11月28日全天，官网指南09:00—09:20打印访客证及领取出行牌",
+      "venue":"杭州蚂蚁A空间2号楼1楼大厅，地铁3号线古墩路站C口，按官方导航入场",
+      "registration_url":"https://www.bagevent.com/event/SEEConf2026",
+      "source_url":"https://seeconf.antgroup.com/",
+      "note":"官网直链百格已核对；0.1元测试票明确无效，不得当作参会票；实名购票且不支持退票。保留原id，后续应重新读后台revision并合并。"
+    },
+    {
+      "id":"landing-business",
+      "source_url":"https://www.ailanding.club/",
+      "note":"本轮官网仍列10月27日周二下午，杭州；具体场地、起止时间及本场收费未公开，需先咨询主理人。"
+    }
+  ],
+  "candidate_cautions":[
+    {"url":"https://www.aifair.com.cn/Exhibition-News/36.html","note":"搜索索引仍显示2026年11月11—13日，但本轮实际打开官网及同一新闻已改为2027年5月，未来45天不应按旧索引入库。"}
+  ]
+}

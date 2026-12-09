@@ -1,0 +1,92 @@
+{
+  "url": "https://www.dkfile.net/lihaha/hangzhou-ai-radar.html",
+  "tested_at": "2026-10-23T02:40:25.364Z",
+  "results": [
+    {
+      "route": "direct",
+      "index": 1,
+      "exit_code": 0,
+      "status": 200,
+      "dns": 0.181601,
+      "connect": 0.06029,
+      "tls": 5.908177,
+      "ttfb": 6.599735,
+      "total": 9.673226,
+      "bytes": 475816,
+      "speed": 49188,
+      "redirects": 0
+    },
+    {
+      "route": "direct",
+      "index": 2,
+      "exit_code": 0,
+      "status": 200,
+      "dns": 0.0208,
+      "connect": 0.022035,
+      "tls": 1.460612,
+      "ttfb": 4.234873,
+      "total": 5.887917,
+      "bytes": 475816,
+      "speed": 80812,
+      "redirects": 0
+    },
+    {
+      "route": "direct",
+      "index": 3,
+      "exit_code": 28,
+      "status": 0,
+      "dns": 0.03837,
+      "connect": 0,
+      "tls": 0,
+      "ttfb": 10.009011,
+      "total": 10.009014,
+      "bytes": 0,
+      "speed": 0,
+      "redirects": 0,
+      "error": "curl: (28) Connection timed out after 10008 milliseconds"
+    },
+    {
+      "route": "system_proxy",
+      "index": 1,
+      "exit_code": 0,
+      "status": 200,
+      "dns": 0.000048,
+      "connect": 0.000949,
+      "tls": 6.153471,
+      "ttfb": 6.843324,
+      "total": 11.616729,
+      "bytes": 475816,
+      "speed": 40959,
+      "redirects": 0
+    },
+    {
+      "route": "system_proxy",
+      "index": 2,
+      "exit_code": 28,
+      "status": 0,
+      "dns": 0.000029,
+      "connect": 0,
+      "tls": 0,
+      "ttfb": 10.003631,
+      "total": 10.003633,
+      "bytes": 0,
+      "speed": 0,
+      "redirects": 0,
+      "error": "curl: (28) Connection timed out after 10002 milliseconds"
+    },
+    {
+      "route": "system_proxy",
+      "index": 3,
+      "exit_code": 0,
+      "status": 200,
+      "dns": 0.000031,
+      "connect": 0.000808,
+      "tls": 5.613387,
+      "ttfb": 5.97953,
+      "total": 9.250477,
+      "bytes": 475816,
+      "speed": 51436,
+      "redirects": 0
+    }
+  ]
+}

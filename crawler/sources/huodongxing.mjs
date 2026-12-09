@@ -1,0 +1,166 @@
+import { fetchText, mapPool } from "../lib/http.mjs";
+import { decodeHtml, stripTags, normalizeEvent, isAiRelated, toIsoDate } from "../lib/normalize.mjs";
+
+function parseListPage(html) {
+  const items = [];
+  const blocks = html.split('<div class="search-tab-content-item').slice(1);
+  for (const b of blocks) {
+    const idMatch = b.match(/href="(\/event\/(\d+)[^"]*)"/i);
+    if (!idMatch) continue;
+    const eventId = idMatch[2];
+    const url = `https://www.huodongxing.com/event/${eventId}`;
+
+    const imgMatch = b.match(/<img[^>]+class="item-logo"[^>]+src="([^"]+)"/i);
+    const coverUrl = imgMatch ? decodeHtml(imgMatch[1]) : "";
+
+    const titleMatch = b.match(/<a[^>]+class="item-title"[^>]*>([\s\S]*?)<\/a>/i);
+    const title = titleMatch ? stripTags(titleMatch[1]) : "";
+    if (!title) continue;
+
+    // Extract time, address, price from text inside card
+    const cardText = stripTags(b.slice(0, 2200));
+    const dateMatch = cardText.match(/(202\d[-/.年]\d{1,2}[-/.月]\d{1,2}|\d{1,2}月\d{1,2}日)/);
+    let date = dateMatch ? toIsoDate(dateMatch[1]) : null;
+    if (!date && dateMatch && /(\d{1,2})月(\d{1,2})日/.test(dateMatch[1])) {
+      const m = dateMatch[1].match(/(\d{1,2})月(\d{1,2})日/);
+      const now = new Date();
+      let yr = now.getFullYear();
+      const month = Number(m[1]);
+      if (now.getMonth() + 1 >= 11 && month <= 2) yr += 1;
+      date = `${yr}-${String(month).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}`;
+    }
+
+    const timeRange = cardText.match(/\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2}/) || cardText.match(/\d{1,2}:\d{2}/);
+    const feeMatch = cardText.match(/免费|¥\s*\d+(?:\.\d+)?起?|￥\s*\d+(?:\.\d+)?起?|\d+元起?/);
+    const feeText = feeMatch ? feeMatch[0] : "待确认";
+
+    // Address extraction
+    const addrMatch = b.match(/<span[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/span>/i) ||
+      b.match(/<div[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/div>/i) ||
+      b.match(/<p[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/p>/i);
+    const venue = addrMatch ? stripTags(addrMatch[1]) : "";
+
+    items.push({
+      id: `hdx-${eventId}`,
+      title,
+      date,
+      timeText: timeRange ? timeRange[0] : "",
+      venue,
+      feeText,
+      coverUrl,
+      url
+    });
+  }
+  return items;
+}
+
+async function enrichHdxDetail(item) {
+  const res = await fetchText(item.url, { timeoutMs: 12000, retries: 0 });
+  if (!res.ok) return item;
+  const html = res.text;
+
+  // Address from JS var addressContent or HTML
+  const addrVar = html.match(/addressContent\s*=\s*`([^`]+)`/);
+  if (addrVar && addrVar[1]) {
+    item.venue = decodeHtml(addrVar[1]);
+  }
+  // Start date/time from detail page
+  const dtMatch = html.match(/(202\d[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2})/);
+  if (dtMatch) {
+    item.date = toIsoDate(dtMatch[1]);
+    item.timeText = dtMatch[1];
+  }
+  // Organizer name
+  const orgMatch =
+    html.match(/class="[^"]*media-heading[^"]*"[^>]*>([\s\S]*?)<\/h\d>/i) ||
+    html.match(/<a[^>]+href="\/org\/\d+"[^>]*>([\s\S]*?)<\/a>/i);
+  if (orgMatch) {
+    const org = stripTags(orgMatch[1]);
+    if (org && org.length < 60) item.organizer = org;
+  }
+  // Meta description
+  const descMatch = html.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i);
+  if (descMatch) item.summary = decodeHtml(descMatch[1]);
+
+  // Price from detail page
+  if (item.feeText === "待确认") {
+    const priceM = html.match(/免费票|免费|¥\s*\d+(?:\.\d+)?|￥\s*\d+(?:\.\d+)?/);
+    if (priceM) item.feeText = priceM[0];
+  }
+  return item;
+}
+
+export async function crawlHuodongxing(cfg) {
+  if (!cfg?.enabled) return { source: "huodongxing", events: [], stats: { skipped: true } };
+  const city = encodeURIComponent(cfg.city || "杭州");
+  const keywords = cfg.keywords || ["AI", "大模型", "Agent"];
+  const maxPages = cfg.maxPagesPerKeyword || 2;
+
+  const tasks = [];
+  for (const kw of keywords) {
+    for (let page = 1; page <= maxPages; page++) {
+      tasks.push({
+        kw,
+        url: `https://www.huodongxing.com/eventlist?orderby=n&city=${city}&qs=${encodeURIComponent(kw)}&page=${page}`
+      });
+    }
+  }
+
+  const errors = [];
+  const rawMap = new Map();
+
+  // Throttle concurrency to avoid Huodongxing rate limiting
+  await mapPool(tasks, 2, async (t) => {
+    await new Promise((r) => setTimeout(r, 350));
+    const res = await fetchText(t.url, { timeoutMs: 12000 });
+    if (!res.ok) {
+      errors.push(`${t.kw}: HTTP ${res.status}`);
+      return;
+    }
+    const items = parseListPage(res.text);
+    for (const it of items) {
+      if (!rawMap.has(it.id)) {
+        rawMap.set(it.id, { ...it, tags: [t.kw] });
+      } else {
+        rawMap.get(it.id).tags.push(t.kw);
+      }
+    }
+  });
+
+  // Pre-filter AI-related & non-online & non-outdated-year before detail fetch
+  const candidates = [...rawMap.values()]
+    .filter((it) => {
+      if (/线上路演|线上活动|在线直播|线上分享|在线分享|线上公开课|网络研讨会|直播课|线上训练营/.test(it.title)) return false;
+      if (/202[0-5]/.test(it.title)) return false;
+      if (/心里有没有你|情感|心理测试|相亲/.test(it.title)) return false;
+      return isAiRelated(it.title, "", it.tags || []);
+    })
+    .slice(0, 45);
+  const enriched = await mapPool(candidates, 2, async (it) => {
+    await new Promise((r) => setTimeout(r, 250));
+    return enrichHdxDetail(it);
+  });
+
+  const events = enriched
+    .filter((it) => {
+      const isOnlineOnly = /^线上活动?$/.test((it.venue || "").trim()) || /线上路演|线上活动|在线分享|网络研讨会/.test(it.title);
+      if (isOnlineOnly) return false;
+      return isAiRelated(it.title, it.summary || "", it.tags || []);
+    })
+    .map((it) =>
+      normalizeEvent({
+        ...it,
+        venue: it.venue || "杭州（详见活动行）",
+        organizer: it.organizer || "活动行主办方",
+        sourceId: "huodongxing",
+        sourceName: "活动行 · 杭州",
+        trustLevel: "official"
+      })
+    );
+
+  return {
+    source: "huodongxing",
+    events,
+    stats: { fetched: events.length, rawFound: rawMap.size, errors }
+  };
+}

@@ -1,0 +1,79 @@
+{
+  "events": [
+    {
+      "id": "landing-content",
+      "title": "AI内容获客实战课",
+      "start_date": "2026-10-25",
+      "end_date": "2026-10-25",
+      "time": "全天，具体起止时间待确认",
+      "venue": "杭州和盛大厦，楼层待确认",
+      "district": "待确认",
+      "summary": "围绕自己的产品和服务梳理客户需求，现场用AI完成未来7天的获客内容初稿。",
+      "requirements": "适合已有真实产品或服务、希望用内容获客的人；请带电脑及可公开或已脱敏的业务资料。",
+      "fee": "999元/人",
+      "fee_type": "收费",
+      "registration": "从AI落地圈官网咨询本场，确认时间和名额，再依官网指引付款并填写飞书报名表。",
+      "registration_url": "https://www.ailanding.club/index.html",
+      "source_url": "https://www.ailanding.club/index.html",
+      "evidence_urls": [
+        "https://www.ailanding.club/index.html"
+      ],
+      "organizer": "AI落地圈",
+      "category": "行业与应用",
+      "status": "待确认余位",
+      "note": "付费实操课程，费用不代表社交效果；付款前确认本场安排。",
+      "city": "杭州",
+      "checked_at": "2026-10-23T02:15:46.567Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "products",
+        "content"
+      ],
+      "format": "工作坊/课程"
+    },
+    {
+      "id": "seeconf-2026",
+      "title": "SEEConf 2026 蚂蚁终端体验科技大会",
+      "start_date": "2026-11-28",
+      "end_date": "2026-11-28",
+      "time": "一天；具体签到时间以主办方参会指南为准",
+      "venue": "杭州蚂蚁集团A空间，具体楼栋及导航以官方参会指南为准",
+      "district": "待确认",
+      "summary": "交流AI时代的用户体验和工程实践，涵盖AI创新体验、工程落地、新交互与多端等方向。适合了解AI产品体验和研发协作。",
+      "requirements": "需实名购票，一张门票对应一个证件和手机号；港澳台居民按票务页联系主办方核验。",
+      "fee": "超级早鸟79元，截至2026-10-24 23:59，限200张；早鸟99元，截至11月8日23:59，均售完即止；其他票档以报名页为准。",
+      "fee_type": "收费",
+      "registration": "点击大会官网“立即购票”，进入主办方百格页面选择有效票档并填写信息。",
+      "registration_url": "https://www.bagevent.com/event/9280283",
+      "source_url": "https://seeconf.antgroup.com/",
+      "evidence_urls": [
+        "https://seeconf.antgroup.com/",
+        "https://www.bagevent.com/event/9280283"
+      ],
+      "organizer": "蚂蚁终端技术委员会",
+      "category": "开发与工程",
+      "status": "待确认余位",
+      "note": "票务页明确不支持退票，购票前核对行程；0.1元为无效测试票，VIP免费票需主办方审核，不代表普通参会免费。",
+      "city": "杭州",
+      "checked_at": "2026-10-23T02:15:46.567Z",
+      "source_type": "官方/主办方",
+      "summary_method": "正式来源核验整理",
+      "topic_tags": [
+        "coding",
+        "products",
+        "industry"
+      ],
+      "format": "大会论坛"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "AI切磋大会·杭州·未来数智港：场次及地点信息冲突待核",
+      "url": "https://events.waytoagi.com/events/ai-%E5%88%87%E7%A3%8B%E5%A4%A7%E4%BC%9A-%E6%9D%AD%E5%B7%9E-%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%99%BA%E6%B8%AF-e_ce3e54f9cb",
+      "source": "WaytoAGI官方活动",
+      "note": "本轮实际打开官方原文：顶部写上城区及10月24日，正文写云谷中心暂定及10月24—25日；与既有东站场次链接不同，保留线索待主办方确认，不自动合并替换。"
+    }
+  ],
+  "update_note": "2026-10-23本轮真实检索核验：搜索杭州未来活动及WaytoAGI、模力工场、AI落地圈和SEEConf正式来源。实际重读AI落地圈官网和SEEConf主办方百格报名页，更新2条活动的准备要求、票价截止、实名及退票说明；WaytoAGI新页面存在日期地点冲突，保留候选线索；模力原页动态内容未完整读取。未宣称已读取全部37渠道。已将缺少Sites接口的旧云端任务替换为当前Codex会话六小时任务；此任务需电脑联网且Codex运行。"
+}
