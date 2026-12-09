@@ -96,8 +96,12 @@ export async function crawlLuma(cfg, extraSlugs = []) {
       { timeoutMs: 10000 }
     );
     for (const entry of items.data?.entries || []) {
+      const ev = entry.event || entry;
+      const geo = ev?.geo_address_info || {};
+      const rawPlace = `${ev?.name || ""} ${geo.city || ""} ${geo.city_state || ""} ${geo.address || ""} ${geo.full_address || ""}`;
+      if (!isHangzhouRelated(rawPlace)) continue;
       const mapped = mapLumaEntry(entry, `Luma · ${slug}`);
-      if (mapped && isHangzhouRelated(`${mapped.title} ${mapped.venue} ${mapped.summary}`)) {
+      if (mapped) {
         events.push(mapped);
       }
     }

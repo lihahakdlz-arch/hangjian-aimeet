@@ -105,6 +105,66 @@ const circles = [
     url: "https://si-labs.cn/peifengshe.html",
     tags: ["下午茶", "项目路演", "上城"],
     keyword: "AI"
+  },
+  {
+    id: "circle-tencent-hz",
+    name: "腾讯云开发者沙龙 · 杭州",
+    platform: "官网 / 公众号",
+    platformKey: "wechat",
+    district: "杭州市区",
+    type: "大厂开发者沙龙",
+    desc: "腾讯云官方在杭州举办的 AI 垂直落地实战日、WorkBuddy FDE 精英班与架构师峰会。",
+    url: "https://cloud.tencent.com/developer/salon/activities?city=1098",
+    tags: ["腾讯云", "FDE", "免费"],
+    keyword: "腾讯云"
+  },
+  {
+    id: "circle-watcha",
+    name: "观猹 · AI 爱好者活动",
+    platform: "官网 / 小红书",
+    platformKey: "xiaohongshu",
+    district: "杭州市区",
+    type: "AI 产品与创作者聚会",
+    desc: "前沿科技与 AI 产品爱好者社区，不定期在杭州举办观猹线下沙龙与观猹大会。",
+    url: "https://watcha.cn/activities",
+    tags: ["AI产品", "创作者", "观猹"],
+    keyword: "观猹"
+  },
+  {
+    id: "circle-agicamp",
+    name: "模力工场 · AGI Camp",
+    platform: "官网 / 公众号",
+    platformKey: "wechat",
+    district: "杭州市区",
+    type: "大模型开源社区",
+    desc: "聚焦大模型应用与 AI 开发者实战的社区活动平台，覆盖线下技术沙龙与共创营。",
+    url: "https://meet.agicamp.com/",
+    tags: ["大模型", "开源", "实操"],
+    keyword: "模力"
+  },
+  {
+    id: "circle-ccf-hz",
+    name: "CCF YOCSEF 杭州",
+    platform: "学会官网",
+    platformKey: "wechat",
+    district: "西湖区 / 浙大",
+    type: "硬核学术与观点论坛",
+    desc: "中国计算机学会青年计算机科技论坛杭州分论坛，高频举办 AI、OPC 与产学研深度思辨会。",
+    url: "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/",
+    tags: ["CCF", "学术", "观点论坛"],
+    keyword: "CCF"
+  },
+  {
+    id: "circle-gdg-hz",
+    name: "杭州 GDG（谷歌开发者社区）",
+    platform: "活动行 / 官网",
+    platformKey: "x",
+    district: "杭州市区",
+    type: "国际化开发者社群",
+    desc: "杭州历史最悠久的开放技术社区之一，定期举办 DevFest、Build with AI 与 Gemini 实战工作坊。",
+    url: "https://hangzhougdg.huodongxing.com/",
+    tags: ["GDG", "BuildWithAI", "开源"],
+    keyword: "GDG"
   }
 ];
 

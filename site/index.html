@@ -272,8 +272,25 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     font-size: 12px; color: var(--ink-3);
   }
+  .src-link {
+    color: var(--teal-dark); text-decoration: none; font-weight: 500;
+  }
+  .src-link:hover { text-decoration: underline; }
+  .src-name-link {
+    color: var(--ink); text-decoration: none;
+  }
+  .src-name-link:hover { color: var(--teal-dark); text-decoration: underline; }
+  .src-sublinks {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+  }
+  .src-sublink {
+    font-size: 11px; color: var(--teal-dark); background: var(--teal-soft);
+    border: 1px solid var(--teal-border); padding: 1px 7px; border-radius: 99px;
+    text-decoration: none; font-weight: 500;
+  }
+  .src-sublink:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
 
-  .row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .row-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
   .row-thumb {
     width: 88px; height: 62px; border-radius: 7px; object-fit: cover;
     background: var(--bg); border: 1px solid var(--border); display: block;
@@ -281,9 +298,11 @@
   .save-mini {
     border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
     font-size: 11.5px; padding: 3px 9px; border-radius: 6px; cursor: pointer;
-    width: 88px; text-align: center;
+    width: 88px; text-align: center; text-decoration: none; display: inline-block;
   }
   .save-mini:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .save-mini.open-mini { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-dark); font-weight: 600; }
+  .save-mini.open-mini:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
   .save-mini.saved { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); font-weight: 600; }
 
   /* Circles & Source Tables */
@@ -658,12 +677,19 @@
     `;
   }
 
+  function hasRealCover(ev) {
+    return Boolean(ev && typeof ev.coverUrl === "string" && /^https?:\/\//i.test(ev.coverUrl.trim()));
+  }
+
   function renderEventRow(ev, isSocialMode = false) {
     const ch = CHANNEL_META[ev.channel] || CHANNEL_META.official;
     const ct = formatCompactTime(ev);
     const timeCol = isSocialMode
       ? `<div class="row-time">${ev.date ? md(ev.date) : (ev.publishedAt ? md(ev.publishedAt) : "近期")}<small>${ev.date ? "活动日" : "发帖日"}</small></div>`
       : `<div class="row-time">${ct.main}${ct.span ? `<span class="span-badge">${ct.span}</span>` : `<small>${ev.district}</small>`}</div>`;
+    const thumbHtml = hasRealCover(ev)
+      ? `<img class="row-thumb" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.remove()" loading="lazy" alt="" />`
+      : "";
 
     return `
       <article class="event-row" onclick="openDrawer('${ev.id}')">
@@ -680,12 +706,13 @@
           <p class="row-desc">${ev.summary || "点击查看详细时间、地址与原帖报名方式。"}</p>
           <div class="row-foot">
             <span>📍 ${ev.venue}</span>
-            <span>来源：${ev.sourceName}</span>
+            <a class="src-link" href="${ev.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">来源：${ev.sourceName} ↗</a>
             ${isSocialMode && ev.publishedAt ? `<span>发帖：${ev.publishedAt}</span>` : ''}
           </div>
         </div>
         <div class="row-right">
-          <img class="row-thumb" src="${ev.coverUrl || fallbackThumb(ev)}" onerror="this.src='${fallbackThumb(ev)}'" loading="lazy" alt="" />
+          ${thumbHtml}
+          <a class="save-mini open-mini" href="${ev.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">直达原文 ↗</a>
           <button class="save-mini ${saved.has(ev.id)?'saved':''}" onclick="toggleSave('${ev.id}', event)">${saved.has(ev.id)?'已收藏 ★':'收藏 ☆'}</button>
         </div>
       </article>
@@ -748,48 +775,54 @@
     // 2. Sources View
     if (st.view === "sources") {
       const bs = RAW.meta?.bySource || {};
-      const mkRow = (name, key, defaultMode, desc) => {
+      const mkRow = (name, key, defaultMode, desc, primaryUrl, sublinks = []) => {
         const s = bs[key] || {};
         const count = s.fetched ?? 0;
         const dot = s.fromCache ? "st-cache" : count > 0 ? "st-ok" : "st-idle";
         const mode = s.fromCache ? "源级缓存保底" : (s.mode || defaultMode);
+        const nameHtml = primaryUrl
+          ? `<a class="src-name-link" href="${primaryUrl}" target="_blank" rel="noopener"><b>${name}</b> ↗</a>`
+          : `<b>${name}</b>`;
+        const pillsHtml = sublinks.length
+          ? `<div class="src-sublinks">${sublinks.map(([lbl, u]) => `<a class="src-sublink" href="${u}" target="_blank" rel="noopener">${lbl} ↗</a>`).join("")}</div>`
+          : "";
         return `<tr>
-          <td><span class="status-dot ${dot}"></span><b>${name}</b></td>
+          <td><span class="status-dot ${dot}"></span>${nameHtml}</td>
           <td style="font-variant-numeric:tabular-nums;font-weight:600;">${count}</td>
           <td><span class="tag tag-cat">${mode}</span></td>
-          <td style="color:var(--ink-2)">${desc}</td>
+          <td style="color:var(--ink-2)">${desc}${pillsHtml}</td>
         </tr>`;
       };
       main.innerHTML = `
         <div class="panel-card">
           <div class="date-head">
-            <span class="date-label">官方活动平台（日历主源）<span>0 Token 自动化 · 源级缓存防掉量</span></span>
+            <span class="date-label">官方活动平台（日历主源）<span>0 Token 自动化 · 点击任意数据源直达原站</span></span>
             <span class="date-num">原始 ${RAW.meta?.totals?.rawFetched || 0} → 去重 ${EVENTS.length} 条</span>
           </div>
           <table class="src-table">
-            <thead><tr><th>数据源</th><th>本轮抓取</th><th>运行模式</th><th>覆盖说明</th></tr></thead>
+            <thead><tr><th>数据源（可点击直达）</th><th>本轮抓取</th><th>运行模式</th><th>覆盖说明与直达入口</th></tr></thead>
             <tbody>
-              ${mkRow("联谱 · 杭州 AI / OPC", "lianpu", "公开直连", "高频覆盖杭州本地沙龙、黑客松、主理人 OPC 创业局")}
-              ${mkRow("WaytoAGI 活动日历", "waytoagi", "公开直连", "全国最大 AI 共学社区杭州线下专场与共创营")}
-              ${mkRow("Luma 杭州发现 & 社区日历", "luma", "公开 API", "出海/AI Builders/独立开发者/VibeCoding 主阵地")}
-              ${mkRow("国内官方社区（TRAE/思否/启师傅/魔搭）", "official", "公开直连", "大厂开源生态（含魔搭云谷）与杭州本地主理人官网")}
-              ${mkRow("活动行 · 杭州 AI 多词", "huodongxing", "公开直连（防限流）", "按 8 组 AI 关键词扫杭州线下活动，自动过滤纯线上")}
+              ${mkRow("联谱 · 杭州 AI / OPC", "lianpu", "公开直连", "高频覆盖杭州本地沙龙、黑客松、主理人 OPC 创业局", "https://lianpu.com/topics/hangzhou-ai", [["杭州 AI", "https://lianpu.com/topics/hangzhou-ai"], ["杭州 OPC", "https://lianpu.com/topics/hangzhou-opc"]])}
+              ${mkRow("WaytoAGI 活动日历", "waytoagi", "公开直连", "全国最大 AI 共学社区杭州线下专场与共创营", "https://events.waytoagi.com/", [["WaytoAGI 官网", "https://events.waytoagi.com/"]])}
+              ${mkRow("Luma 杭州发现 & 社区日历", "luma", "公开 API", "出海/AI Builders/独立开发者/VibeCoding 主阵地", "https://lu.ma/discover", [["Luma 发现", "https://lu.ma/discover"], ["Dify", "https://lu.ma/dify-event"], ["Cursor", "https://lu.ma/cursor-hangzhou"]])}
+              ${mkRow("国内官方社区 & 学会 & Meetup", "official", "公开直连", "覆盖腾讯云沙龙、魔搭云谷、TRAE、思否、启师傅、CCF YOCSEF 杭州与 Meetup 杭州", "https://cloud.tencent.com/developer/salon/activities?city=1098", [["腾讯云杭州", "https://cloud.tencent.com/developer/salon/activities?city=1098"], ["魔搭社区", "https://modelscope.cn/events"], ["TRAE 论坛", "https://forum.trae.cn/c/6-category/6"], ["启师傅", "https://qishifu.ai/demoday/"], ["思否活动", "https://segmentfault.com/events"], ["CCF YOCSEF 杭州", "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/"], ["Meetup 杭州", "https://www.meetup.com/find/?keywords=AI&location=cn--Hangzhou&source=EVENTS"]])}
+              ${mkRow("活动行 · 杭州 AI 多词", "huodongxing", "公开直连（防限流）", "按 10 组 AI/OPC/独立开发者关键词扫杭州线下活动，自动过滤纯线上", "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E&keyword=AI", [["活动行杭州 AI", "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E&keyword=AI"], ["杭州 GDG", "https://hangzhougdg.huodongxing.com/"]])}
             </tbody>
           </table>
         </div>
 
         <div class="panel-card">
           <div class="date-head">
-            <span class="date-label">社媒情报源（X / 小红书 / 公众号 / 资讯）<span>独立分流 · 智能提取活动日期</span></span>
+            <span class="date-label">社媒情报源（X / 小红书 / 公众号 / 媒体直连 RSS）<span>独立分流 · 队列防限流 · 智能提取活动日期</span></span>
             <span class="date-num">社媒线索 ${EVENTS.filter(isSocialItem).length} 条</span>
           </div>
           <table class="src-table">
-            <thead><tr><th>平台源</th><th>本轮抓取</th><th>运行模式</th><th>能力与扩展方式</th></tr></thead>
+            <thead><tr><th>平台源（可点击直达）</th><th>本轮抓取</th><th>运行模式</th><th>能力与直达检索</th></tr></thead>
             <tbody>
-              ${mkRow("X (Twitter) 杭州 AI 情报", "x", "公开检索 + FxTwitter", "免登录检索 site:x.com 近期活动贴 + 自动提取内嵌 lu.ma 报名链；配置 X_AUTH_TOKEN 可升级实时搜索")}
-              ${mkRow("小红书 · 杭州主理人线索", "xiaohongshu", "笔记直采 + 公开检索", "支持 seedNoteUrls 笔记直链解析、RSSHub 订阅源与公开线索发现")}
-              ${mkRow("微信公众号 · 活动通知", "wechat", "文章直采 + 公开检索", "支持 mp.weixin.qq.com 原文直采（自动拆活动日期/场地/费用）与 WeWe-RSS/WeChat2RSS 订阅")}
-              ${mkRow("全网活动新闻 RSS", "news", "公开 RSS", "补充 InfoQ/36Kr/媒体发布的杭州 AI 峰会与行业大会线索")}
+              ${mkRow("X (Twitter) 杭州 AI 情报", "x", "公开检索 + FxTwitter", "免登录检索 site:x.com 近期活动贴 + 自动提取内嵌 lu.ma 报名链；配置 X_AUTH_TOKEN 可升级实时搜索", "https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup%20OR%20lu.ma)&f=live", [["X 实时搜杭州 AI", "https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup%20OR%20lu.ma)&f=live"]])}
+              ${mkRow("小红书 · 杭州主理人线索", "xiaohongshu", "笔记直采 + 公开检索", "自动发现杭州主理人/OPC/Demo/VibeCoding 线下活动线索，支持 seedNoteUrls 笔记直采与 RSSHub 订阅", "https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8%20%E6%B2%99%E9%BE%99", [["小红书搜杭州 AI 活动", "https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8%20%E6%B2%99%E9%BE%99"], ["WaytoAGI 小红书", "https://www.xiaohongshu.com/user/profile/6457d2e4000000001f030dbe"]])}
+              ${mkRow("微信公众号 · 活动通知", "wechat", "文章直采 + 公开检索", "自动抓取杭州 AI 活动/沙龙/工作坊报名线索，支持 mp.weixin.qq.com 原文直采与 WeWe-RSS/WeChat2RSS 订阅", "https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D", [["搜狗微信搜杭州 AI", "https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D"]])}
+              ${mkRow("科技媒体直连 RSS & 全网情报", "news", "直连 RSS + 队列检索", "直连 InfoQ / 量子位 / 极客公园官方 RSS，结合全网新闻检索补充杭州 AI 峰会与行业大会", "https://www.infoq.cn/", [["InfoQ", "https://www.infoq.cn/"], ["量子位", "https://www.qbitai.com/"], ["极客公园", "https://www.geekpark.net/"]])}
             </tbody>
           </table>
         </div>
@@ -983,7 +1016,7 @@
         <button onclick="closeAll()" style="border:none;background:transparent;font-size:20px;color:var(--ink-2);cursor:pointer;">×</button>
       </div>
       <div class="drawer-body">
-        <img class="drawer-img" src="${ev.coverUrl || fallbackThumb(ev)}" onerror="this.src='${fallbackThumb(ev)}'" alt="${ev.title}" />
+        ${hasRealCover(ev) ? `<img class="drawer-img" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.remove()" alt="${ev.title}" />` : ""}
         <div class="row-tags" style="margin-bottom:8px;">
           <span class="tag ${ch.cls}">${ch.label}</span>
           <span class="tag tag-cat">${ev.category}</span>
@@ -999,7 +1032,7 @@
           <div><span class="meta-k">杭州城区</span><span class="meta-v">${ev.district}</span></div>
           <div><span class="meta-k">活动地点</span><span class="meta-v">${ev.venue}</span></div>
           <div><span class="meta-k">主办/发帖</span><span class="meta-v">${ev.organizer}</span></div>
-          <div><span class="meta-k">采集来源</span><span class="meta-v">${ev.sourceName}</span></div>
+          <div><span class="meta-k">采集来源</span><span class="meta-v"><a class="src-link" href="${ev.url}" target="_blank" rel="noopener">${ev.sourceName} ↗</a></span></div>
         </div>
         <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2);">${ev.summary || "请点击下方按钮前往原页面查看完整议程、适合人群与报名条件。"}</div>
         ${ev.altSources?.length ? `

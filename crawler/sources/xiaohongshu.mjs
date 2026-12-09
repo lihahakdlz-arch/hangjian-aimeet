@@ -1,4 +1,7 @@
-import { fetchText, mapPool } from "../lib/http.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { fetchText, fetchGoogleNewsRss, mapPool } from "../lib/http.mjs";
 import {
   decodeHtml,
   stripTags,
@@ -119,16 +122,16 @@ async function parseRssFeed(feed) {
 async function discoverXhsViaRss(queries = []) {
   const events = [];
   const errors = [];
+  const seen = new Set();
   for (const q of queries) {
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`;
-    const res = await fetchText(url, { timeoutMs: 18000 });
+    const res = await fetchGoogleNewsRss(q, 18000);
     if (!res.ok) {
       errors.push(`XHS Discover "${q}": HTTP ${res.status}`);
       continue;
     }
     const items = [
       ...res.text.matchAll(
-        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
+        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?(?:<description>([\s\S]*?)<\/description>)?[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
       )
     ];
     for (const m of items) {
@@ -137,33 +140,35 @@ async function discoverXhsViaRss(queries = []) {
       const media = parts.length > 1 ? parts.pop().trim() : "小红书线索";
       const title = parts.join(" - ").trim();
       const link = decodeHtml(m[2]);
-      const pubDate = toIsoDate(m[3]);
-      if (!title || NOISE_RE.test(title)) continue;
-      if (!isHangzhouRelated(title) || !isAiRelated(title) || !EVENT_SIGNAL_RE.test(title)) continue;
+      const desc = stripTags((m[3] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).slice(0, 240);
+      const pubDate = toIsoDate(m[4]);
+      const hay = `${title} ${desc}`;
+      if (!title || seen.has(title) || NOISE_RE.test(title)) continue;
+      if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
-        if (diffDays > 25 || diffDays < -2) continue;
+        if (diffDays > 35 || diffDays < -2) continue;
       }
-
-      const eventDate = extractEventDate(title, pubDate);
+      seen.add(title);
+      const eventDate = extractEventDate(hay, pubDate);
       events.push(
         normalizeEvent({
           title,
-          summary: `小红书相关杭州 AI 活动线索（来源：${media}，发布于 ${pubDate || "近期"}），点击核对报名方式。`,
+          summary: `小红书/主理人相关杭州 AI 活动线索（来源：${media}，发布于 ${pubDate || "近期"}），点击核对报名方式。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,
           venue: "杭州（详见原文）",
           organizer: media,
           feeText: "待确认",
-          registrationStatus: "小红书线索",
+          registrationStatus: "小红书/主理人线索",
           url: link,
           sourceId: "xiaohongshu",
-          sourceName: `小红书线索 · ${media}`,
+          sourceName: `小红书/主理人 · ${media}`,
           channel: "xiaohongshu",
           contentType: eventDate ? "event" : "lead",
           trustLevel: "lead",
-          tags: ["小红书", "社媒情报", "AI"]
+          tags: ["小红书", "主理人", "AI"]
         })
       );
     }
@@ -179,6 +184,33 @@ export async function crawlXiaohongshu(cfg) {
   const events = [];
   const errors = [];
   const modes = [];
+
+  // Layer 0: Browser-synced real Xiaohongshu events (data/xhs-events.json)
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const xhsLocalPath = path.resolve(__dirname, "../../data/xhs-events.json");
+  if (fs.existsSync(xhsLocalPath)) {
+    try {
+      const localArr = JSON.parse(fs.readFileSync(xhsLocalPath, "utf8"));
+      if (Array.isArray(localArr) && localArr.length > 0) {
+        modes.push(`登录态实采(${localArr.length})`);
+        for (const item of localArr) {
+          events.push(
+            normalizeEvent({
+              ...item,
+              dateConfirmed: Boolean(item.date),
+              sourceId: "xiaohongshu",
+              sourceName: item.sourceName || `小红书 · ${item.organizer || "主理人"}`,
+              channel: "xiaohongshu",
+              contentType: item.date ? "event" : "lead",
+              trustLevel: item.date ? "official" : "lead"
+            })
+          );
+        }
+      }
+    } catch (err) {
+      errors.push(`xhs-events.json: ${err.message}`);
+    }
+  }
 
   // Layer 1: Direct seed note URLs
   if (Array.isArray(cfg.seedNoteUrls) && cfg.seedNoteUrls.length > 0) {
@@ -211,10 +243,10 @@ export async function crawlXiaohongshu(cfg) {
 
   return {
     source: "xiaohongshu",
-    events: events.slice(0, 15),
+    events: events.slice(0, 40),
     stats: {
       mode: modes.join(" + "),
-      fetched: Math.min(events.length, 15),
+      fetched: Math.min(events.length, 40),
       errors
     }
   };

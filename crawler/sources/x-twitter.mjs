@@ -1,4 +1,7 @@
-import { fetchJson, fetchText, mapPool } from "../lib/http.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { fetchJson, fetchText, fetchGoogleNewsRss, mapPool } from "../lib/http.mjs";
 import {
   decodeHtml,
   normalizeEvent,
@@ -53,8 +56,7 @@ async function searchXViaGoogleRss(queries = []) {
   const found = [];
   const errors = [];
   for (const q of queries) {
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`;
-    const res = await fetchText(url, { timeoutMs: 12000 });
+    const res = await fetchGoogleNewsRss(q, 18000);
     if (!res.ok) {
       errors.push(`X RSS "${q}": HTTP ${res.status}`);
       continue;
@@ -73,10 +75,10 @@ async function searchXViaGoogleRss(queries = []) {
       if (CHATTER_NOISE_RE.test(text)) continue;
       if (!isHangzhouRelated(text) || !isAiRelated(text) || !EVENT_SIGNAL_RE.test(text)) continue;
 
-      // Only keep posts published within recent 25 days
+      // Only keep posts published within recent 35 days
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
-        if (diffDays > 25 || diffDays < -2) continue;
+        if (diffDays > 35 || diffDays < -2) continue;
       }
 
       found.push({
@@ -170,6 +172,43 @@ async function searchXWithCookie(query, authToken, ct0) {
   return { ok: true, status: 200, tweets };
 }
 
+// Zero-auth official X Syndication timeline (best-effort; succeeds on clean cloud IPs, silently skips on 429)
+async function fetchSyndicationTimeline(handle) {
+  const res = await fetchText(`https://syndication.twitter.com/srv/timeline-profile/screen-name/${encodeURIComponent(handle)}`, {
+    timeoutMs: 9000,
+    retries: 0
+  });
+  if (!res.ok) return [];
+  const nm = res.text.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!nm) return [];
+  try {
+    const data = JSON.parse(nm[1]);
+    const entries = data?.props?.pageProps?.timeline?.entries || [];
+    const out = [];
+    for (const e of entries) {
+      const tw = e?.content?.tweet;
+      if (!tw || !tw.full_text) continue;
+      const text = tw.full_text;
+      if (CHATTER_NOISE_RE.test(text)) continue;
+      if (!isHangzhouRelated(text) || !isAiRelated(text) || !EVENT_SIGNAL_RE.test(text)) continue;
+      const expandedUrls = (tw.entities?.urls || []).map((u) => u.expanded_url || u.url).join(" ");
+      out.push({
+        id: `x-${tw.id_str}`,
+        author: tw.user?.name || handle,
+        handle: tw.user?.screen_name || handle,
+        text,
+        createdAt: tw.created_at,
+        coverUrl: tw.entities?.media?.[0]?.media_url_https || "",
+        url: `https://x.com/${tw.user?.screen_name || handle}/status/${tw.id_str}`,
+        lumaSlugs: extractLumaSlugs(`${text} ${expandedUrls}`)
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 export async function crawlXTwitter(cfg) {
   if (!cfg?.enabled) {
     return { source: "x", events: [], discoveredLumaSlugs: [], stats: { skipped: true } };
@@ -182,15 +221,52 @@ export async function crawlXTwitter(cfg) {
   const errors = [];
   const modes = [];
 
-  // Layer 1: Zero-login Google News site:x.com RSS discovery
+  // Layer 0: Local 0-token browser-synced X tweets (data/x-events.json)
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const xLocalPath = path.resolve(__dirname, "../../data/x-events.json");
+  if (fs.existsSync(xLocalPath)) {
+    try {
+      const localArr = JSON.parse(fs.readFileSync(xLocalPath, "utf8"));
+      if (Array.isArray(localArr) && localArr.length > 0) {
+        modes.push(`本地实采(${localArr.length})`);
+        for (const item of localArr) {
+          tweets.push({
+            id: item.id || null,
+            author: item.author || item.organizer || "X 主理人",
+            handle: item.handle || "x.com",
+            text: item.text || `${item.title || ""}\n${item.summary || ""}`,
+            createdAt: item.publishedAt || item.createdAt || null,
+            coverUrl: item.coverUrl || "",
+            url: item.url,
+            lumaSlugs: extractLumaSlugs(`${item.text || ""} ${item.summary || ""} ${item.url || ""}`),
+            fromSeed: true
+          });
+        }
+      }
+    } catch (err) {
+      errors.push(`x-events.json: ${err.message}`);
+    }
+  }
+
+  // Layer 1: Zero-login Google News site:x.com RSS discovery (5 queries via anti-429 queue)
   const rssQueries = cfg.rssQueries || [
-    "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:30d",
-    "site:x.com Hangzhou AI Hackathon OR Meetup OR Demo OR lu.ma when:30d"
+    "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:45d",
+    "site:x.com Hangzhou AI Hackathon OR Meetup OR Demo OR lu.ma when:45d"
   ];
   const rssRes = await searchXViaGoogleRss(rssQueries);
   tweets.push(...rssRes.tweets);
   errors.push(...rssRes.errors);
   modes.push("公开检索(0 Token)");
+
+  // Layer 1.5: Zero-auth X Syndication Timeline for watched handles (best-effort on clean IPs)
+  if (Array.isArray(cfg.watchHandles) && cfg.watchHandles.length > 0) {
+    const synLists = await mapPool(cfg.watchHandles.slice(0, 8), 2, fetchSyndicationTimeline);
+    const synTweets = synLists.flat();
+    if (synTweets.length > 0) {
+      tweets.push(...synTweets);
+      modes.push(`官方时间线(${synTweets.length})`);
+    }
+  }
 
   // Layer 2: Authenticated live search (optional upgrade)
   if (authToken && ct0) {
@@ -250,11 +326,11 @@ export async function crawlXTwitter(cfg) {
 
   return {
     source: "x",
-    events: events.slice(0, 20),
+    events: events.slice(0, 35),
     discoveredLumaSlugs: [...discoveredLumaSlugs],
     stats: {
       mode: modes.join(" + "),
-      fetched: Math.min(events.length, 20),
+      fetched: Math.min(events.length, 35),
       discoveredLumaSlugs: discoveredLumaSlugs.size,
       errors
     }

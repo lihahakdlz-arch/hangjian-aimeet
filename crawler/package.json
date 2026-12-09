@@ -6,5 +6,8 @@
   "scripts": {
     "crawl": "node --use-env-proxy run.mjs",
     "crawl:direct": "node run.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
   }
 }

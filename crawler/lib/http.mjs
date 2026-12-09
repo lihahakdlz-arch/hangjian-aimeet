@@ -58,3 +58,19 @@ export async function mapPool(items, concurrency, fn) {
   await Promise.all(workers);
   return results;
 }
+
+// Shared sequential queue for Google News RSS to prevent concurrent HTTP 429 rate-limits
+let gnChain = Promise.resolve();
+let lastGnAt = 0;
+
+export function fetchGoogleNewsRss(query, timeoutMs = 18000) {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`;
+  const task = gnChain.then(async () => {
+    const wait = Math.max(0, 1100 - (Date.now() - lastGnAt));
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    lastGnAt = Date.now();
+    return fetchText(url, { timeoutMs });
+  });
+  gnChain = task.catch(() => {});
+  return task;
+}

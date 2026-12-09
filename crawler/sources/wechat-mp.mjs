@@ -1,4 +1,4 @@
-import { fetchText, mapPool } from "../lib/http.mjs";
+import { fetchText, fetchGoogleNewsRss, mapPool } from "../lib/http.mjs";
 import {
   decodeHtml,
   stripTags,
@@ -139,16 +139,16 @@ async function parseWechatRssFeed(feed) {
 async function discoverWechatViaRss(queries = []) {
   const events = [];
   const errors = [];
+  const seen = new Set();
   for (const q of queries) {
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`;
-    const res = await fetchText(url, { timeoutMs: 18000 });
+    const res = await fetchGoogleNewsRss(q, 18000);
     if (!res.ok) {
       errors.push(`WeChat Discover "${q}": HTTP ${res.status}`);
       continue;
     }
     const items = [
       ...res.text.matchAll(
-        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
+        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?(?:<description>([\s\S]*?)<\/description>)?[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
       )
     ];
     for (const m of items) {
@@ -157,15 +157,17 @@ async function discoverWechatViaRss(queries = []) {
       const media = parts.length > 1 ? parts.pop().trim() : "微信公众号";
       const title = parts.join(" - ").trim();
       const link = decodeHtml(m[2]);
-      const pubDate = toIsoDate(m[3]);
-      if (!title || NOISE_RE.test(title)) continue;
-      if (!isHangzhouRelated(title) || !isAiRelated(title) || !EVENT_SIGNAL_RE.test(title)) continue;
+      const desc = stripTags((m[3] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).slice(0, 240);
+      const pubDate = toIsoDate(m[4]);
+      const hay = `${title} ${desc}`;
+      if (!title || seen.has(title) || NOISE_RE.test(title)) continue;
+      if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
-        if (diffDays > 25 || diffDays < -2) continue;
+        if (diffDays > 35 || diffDays < -2) continue;
       }
-
-      const eventDate = extractEventDate(title, pubDate);
+      seen.add(title);
+      const eventDate = extractEventDate(hay, pubDate);
       events.push(
         normalizeEvent({
           title,

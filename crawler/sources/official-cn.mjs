@@ -1,5 +1,5 @@
 import { fetchJson, fetchText } from "../lib/http.mjs";
-import { normalizeEvent, stripTags, isHangzhouRelated, isAiRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
+import { decodeHtml, normalizeEvent, stripTags, isHangzhouRelated, isAiRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
 
 export async function crawlOfficialCn(cfg) {
   if (!cfg?.enabled) return { source: "official", events: [], stats: { skipped: true } };
@@ -136,6 +136,151 @@ export async function crawlOfficialCn(cfg) {
       }
     } else {
       errors.push(`ModelScope: HTTP ${res.status}`);
+    }
+  }
+
+  // 5. Tencent Cloud Developer Salon (Hangzhou city=1098)
+  if (cfg.tencentSalonUrl) {
+    const res = await fetchText(cfg.tencentSalonUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const cardRe =
+        /<a[^>]+href="(https:\/\/cloud\.tencent\.com\/developer\/salon\/[^"]+)"[^>]*class="[^"]*com-2-activity-panel[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+      const seenTc = new Set();
+      for (const m of res.text.matchAll(cardRe)) {
+        const url = m[1];
+        const block = m[2];
+        if (seenTc.has(url)) continue;
+        const title = decodeHtml((block.match(/com-2-activity-panel-title">([\s\S]*?)<\/h3>/i)?.[1] || "").trim());
+        if (!title) continue;
+        const infos = [...block.matchAll(/com-2-activity-panel-info">([\s\S]*?)<\/span>/gi)].map((x) =>
+          stripTags(x[1]).trim()
+        );
+        const date = toIsoDate(infos[0] || "");
+        const city = infos[1] || "";
+        const status = stripTags(block.match(/mark-cnt">([\s\S]*?)<\/span>/i)?.[1] || "") || "报名开放";
+        if (city && !/杭州/.test(city) && !isHangzhouRelated(title)) continue;
+        if (!isAiRelated(title) && !/WorkBuddy|FDE|架构师|开发者|智能|模型|Agent/i.test(title)) continue;
+        const cover = block.match(/background-image:url\(([^)]+)\)/i)?.[1]?.replace(/["']/g, "") || "";
+        seenTc.add(url);
+        events.push(
+          normalizeEvent({
+            id: `tencent-${url.split("/").pop()}`,
+            title,
+            summary: `腾讯云开发者社区杭州线下技术沙龙（状态：${status}），点击直达腾讯云官方页面报名。`,
+            date,
+            dateConfirmed: Boolean(date),
+            venue: "杭州（详见腾讯云开发者沙龙页）",
+            organizer: "腾讯云开发者社区",
+            feeText: "免费",
+            registrationStatus: status,
+            coverUrl: cover,
+            url,
+            sourceId: "official",
+            sourceName: "腾讯云开发者沙龙",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["腾讯云", "开发者", "AI"]
+          })
+        );
+      }
+    } else {
+      errors.push(`TencentSalon: HTTP ${res.status}`);
+    }
+  }
+
+  // 6. CCF YOCSEF 杭州
+  if (cfg.ccfYocsefUrl) {
+    const res = await fetchText(cfg.ccfYocsefUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const linkRe = /<a[^>]+href="([^"]*\/YOCSEF\/Branches\/Hangzhou\/News\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+      const seenCcf = new Set();
+      for (const m of res.text.matchAll(linkRe)) {
+        const rawHref = m[1];
+        const title = decodeHtml(stripTags(m[2])).trim();
+        if (!title || title.length < 6) continue;
+        const url = rawHref.startsWith("http") ? rawHref : `https://www.ccf.org.cn${rawHref}`;
+        if (seenCcf.has(url)) continue;
+        if (!isAiRelated(title) && !/OPC|智能|大模型|算法|算力|机器人|AI/i.test(title)) continue;
+        const dm = rawHref.match(/(\d{4}-\d{2}-\d{2})/);
+        const pubDate = dm ? dm[1] : null;
+        const eventDate = extractEventDate(title, pubDate) || pubDate;
+        seenCcf.add(url);
+        events.push(
+          normalizeEvent({
+            id: `ccf-hz-${url.split("/").pop().replace(/\..*$/, "")}`,
+            title,
+            summary: `CCF YOCSEF 杭州技术论坛与观点论坛（发布于 ${pubDate || "近期"}），点击查看官方公告。`,
+            date: eventDate,
+            dateConfirmed: Boolean(eventDate),
+            publishedAt: pubDate,
+            venue: "杭州（详见 CCF YOCSEF 杭州公告）",
+            organizer: "CCF YOCSEF 杭州",
+            feeText: "免费",
+            registrationStatus: "官方公告",
+            url,
+            sourceId: "official",
+            sourceName: "CCF YOCSEF 杭州",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["CCF", "学术论坛", "AI"]
+          })
+        );
+      }
+    } else {
+      errors.push(`CCF-YOCSEF: HTTP ${res.status}`);
+    }
+  }
+
+  // 7. Meetup Hangzhou AI (__NEXT_DATA__ __APOLLO_STATE__)
+  if (cfg.meetupUrl) {
+    const res = await fetchText(cfg.meetupUrl, { timeoutMs: 14000 });
+    if (res.ok) {
+      const nm = res.text.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+      if (nm) {
+        try {
+          const nextData = JSON.parse(nm[1]);
+          const apollo = nextData?.props?.pageProps?.__APOLLO_STATE__ || {};
+          const seenMu = new Set();
+          for (const val of Object.values(apollo)) {
+            if (!val || val.__typename !== "Event" || !val.title || !val.eventUrl) continue;
+            if (seenMu.has(val.eventUrl)) continue;
+            const venueObj = val.venue?.__ref ? apollo[val.venue.__ref] : val.venue;
+            const venueStr = [venueObj?.name, venueObj?.city, venueObj?.address].filter(Boolean).join(" · ");
+            const hay = `${val.title} ${venueStr}`;
+            if (!isAiRelated(hay)) continue;
+            if (val.isOnline || !isHangzhouRelated(hay)) continue;
+            seenMu.add(val.eventUrl);
+            const date = val.dateTime ? toIsoDate(val.dateTime) : null;
+            events.push(
+              normalizeEvent({
+                id: `meetup-${val.id || seenMu.size}`,
+                title: val.title,
+                summary: `Meetup 杭州国际化 AI 社群活动，点击前往 Meetup 官方页面查看详情与 RSVP。`,
+                startAt: val.dateTime || null,
+                date,
+                dateConfirmed: Boolean(date),
+                venue: venueStr || "杭州（详见 Meetup 页面）",
+                organizer: "Meetup · Hangzhou",
+                feeText: "待确认",
+                registrationStatus: "RSVP 开放",
+                url: val.eventUrl,
+                sourceId: "official",
+                sourceName: "Meetup · 杭州",
+                channel: "official",
+                contentType: "event",
+                trustLevel: "official",
+                tags: ["Meetup", "国际化", "AI"]
+              })
+            );
+          }
+        } catch {
+          errors.push("Meetup: parse __NEXT_DATA__ failed");
+        }
+      }
+    } else {
+      errors.push(`Meetup: HTTP ${res.status}`);
     }
   }
 

@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-09T01:56:23.253Z",
+  "generatedAt": "2026-12-09T06:48:43.077Z",
   "beijingDate": "2026-12-09",
-  "durationMs": 17010,
+  "durationMs": 26300,
   "totals": {
-    "rawFetched": 138,
-    "inWindow": 41,
-    "finalDeduped": 40,
-    "upcoming": 20,
+    "rawFetched": 220,
+    "inWindow": 107,
+    "finalDeduped": 97,
+    "upcoming": 51,
     "recentPast": 13,
-    "socialLeads": 7,
-    "official": 33,
-    "leads": 7
+    "socialLeads": 46,
+    "official": 63,
+    "leads": 34
   },
   "bySource": {
     "lianpu": {
-      "fetched": 93,
+      "fetched": 94,
       "errors": []
     },
     "waytoagi": {
@@ -22,8 +22,8 @@
       "errors": []
     },
     "huodongxing": {
-      "fetched": 23,
-      "rawFound": 151,
+      "fetched": 39,
+      "rawFound": 182,
       "errors": []
     },
     "luma": {
@@ -31,53 +31,52 @@
       "errors": []
     },
     "official": {
-      "fetched": 2,
+      "fetched": 21,
       "errors": []
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 4,
+      "fetched": 18,
       "discoveredLumaSlugs": 0,
-      "errors": [
-        "X RSS \"site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:30d\": HTTP 429"
-      ]
+      "errors": []
     },
     "xiaohongshu": {
-      "mode": "公开线索发现(0 Token)",
-      "fetched": 0,
+      "mode": "登录态实采(23) + 公开线索发现(0 Token)",
+      "fetched": 24,
       "errors": []
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 0,
+      "fetched": 4,
       "errors": []
     },
     "news": {
-      "fetched": 5,
-      "errors": [
-        "RSS \"杭州 VibeCoding OR OPC OR 独立开发者 聚会 OR Demo Day when:30d\": HTTP 429"
-      ]
+      "fetched": 9,
+      "errors": []
     }
   },
   "byChannel": {
-    "official": 33,
-    "news": 4,
-    "x": 3
+    "official": 51,
+    "xiaohongshu": 23,
+    "x": 16,
+    "wechat": 3,
+    "news": 4
   },
   "byCategory": {
-    "技术沙龙·实操": 20,
-    "黑客松·Demo": 4,
-    "大厂·行业峰会": 12,
-    "主理人小型局": 4
+    "技术沙龙·实操": 46,
+    "主理人小型局": 22,
+    "大厂·行业峰会": 21,
+    "黑客松·Demo": 8
   },
   "byDistrict": {
-    "杭州市区": 20,
-    "滨江区": 5,
-    "拱墅区": 2,
+    "杭州市区": 64,
+    "滨江区": 9,
+    "拱墅区": 4,
     "萧山区": 2,
-    "上城区": 2,
-    "余杭区": 3,
-    "西湖区": 3,
-    "临平区": 3
+    "上城区": 3,
+    "余杭区": 4,
+    "西湖区": 6,
+    "临平区": 3,
+    "良渚": 2
   }
 }

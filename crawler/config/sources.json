@@ -14,7 +14,7 @@
   "huodongxing": {
     "enabled": true,
     "city": "杭州",
-    "keywords": ["AI", "人工智能", "大模型", "Agent", "智能体", "黑客松", "具身智能", "AIGC"],
+    "keywords": ["AI", "人工智能", "大模型", "Agent", "智能体", "黑客松", "具身智能", "AIGC", "OPC", "独立开发者"],
     "maxPagesPerKeyword": 2
   },
   "waytoagi": {
@@ -33,7 +33,11 @@
       "dreamina",
       "cursor-hangzhou",
       "hangzhou-ai",
-      "waytoagi"
+      "waytoagi",
+      "ai-builders",
+      "cursor",
+      "trae",
+      "vibecoding"
     ],
     "knownEventSlugs": [
       "aichristmas2026"
@@ -42,14 +46,21 @@
   "officialCn": {
     "enabled": true,
     "traeForumCategoryJson": "https://forum.trae.cn/c/6-category/6.json",
-    "tencentSalonUrl": "https://developer.cloud.tencent.cn/salon/activities?type=1&topic=2212",
+    "tencentSalonUrl": "https://cloud.tencent.com/developer/salon/activities?city=1098",
     "segmentfaultUrl": "https://segmentfault.com/events",
     "qishifuUrl": "https://qishifu.ai/demoday/",
     "modelscopeUrl": "https://modelscope.cn/events",
-    "maoketingUrl": "https://maoketing.com/events"
+    "maoketingUrl": "https://maoketing.com/events",
+    "ccfYocsefUrl": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/",
+    "meetupUrl": "https://www.meetup.com/find/?keywords=AI&location=cn--Hangzhou&source=EVENTS"
   },
   "newsRss": {
     "enabled": true,
+    "directFeeds": [
+      { "name": "InfoQ", "url": "https://www.infoq.cn/feed" },
+      { "name": "量子位", "url": "https://www.qbitai.com/feed" },
+      { "name": "极客公园", "url": "https://www.geekpark.net/rss" }
+    ],
     "queries": [
       "杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 when:30d",
       "杭州 大模型 OR Agent OR 智能体 线下活动 OR 开发者 when:30d",
@@ -58,10 +69,13 @@
   },
   "xTwitter": {
     "enabled": true,
-    "note": "三层采集：1) 免登录公开检索 site:x.com 近期杭州 AI 活动贴；2) 可选配置 X_AUTH_TOKEN & X_CT0 开启实时搜索；3) seedTweetUrls 通过 FxTwitter 解析并自动补全内嵌 Luma 链接",
+    "note": "全自动 0 Token 采集：1) 5组精准 site:x.com 公开检索（防限流队列）+ 自动提取 lu.ma；2) 官方公开 Syndication 时间线（免登录追踪主理人）；3) 可选 X_AUTH_TOKEN 升级实时 GraphQL",
     "rssQueries": [
-      "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:30d",
-      "site:x.com Hangzhou AI Hackathon OR Meetup OR Demo OR lu.ma when:30d"
+      "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:45d",
+      "site:x.com Hangzhou AI OR Agent OR Hackathon OR Meetup OR Demo OR lu.ma when:45d",
+      "site:x.com 杭州 OPC OR VibeCoding OR 独立开发者 OR 良渚 OR 云谷 OR 滨江 AI when:45d",
+      "site:x.com 杭州 Cursor OR Dify OR TRAE OR 魔搭 OR WaytoAGI OR Claude 线下 OR 聚会 when:60d",
+      "site:x.com (WaytoAGI OR dify_ai OR cursor_ai OR ModelScope2022 OR Heni_Sharon) 杭州 OR Hangzhou when:60d"
     ],
     "searchQueries": [
       "杭州 (AI OR Agent OR Meetup OR 沙龙 OR 黑客松 OR VibeCoding) -is:retweet",
@@ -72,26 +86,31 @@
       "dify_ai",
       "cursor_ai",
       "Trae_ai",
-      "ModelScope2022"
+      "ModelScope2022",
+      "Heni_Sharon",
+      "li9292",
+      "cgnot996"
     ],
     "seedTweetUrls": []
   },
   "xiaohongshu": {
     "enabled": true,
-    "note": "三层采集：1) seedNoteUrls 支持小红书笔记/分享短链直采；2) rssFeeds 支持接入 RSSHub 小红书博主/关键词订阅；3) 免登录公开线索发现",
+    "note": "三层采集：1) seedNoteUrls 支持小红书笔记/分享短链直采；2) rssFeeds 支持接入 RSSHub 小红书博主/关键词订阅；3) 免登录公开线索发现（主理人/OPC/Demo/VibeCoding/小红书活动）",
     "rssQueries": [
-      "小红书 杭州 AI 活动 OR 沙龙 OR 聚会 OR 黑客松 OR Demo when:30d",
-      "site:xiaohongshu.com 杭州 AI 活动 OR 沙龙 OR Meetup when:30d"
+      "杭州 AI 主理人 OR 独立开发者 OR VibeCoding OR OPC 聚会 OR 活动 OR 沙龙 when:45d",
+      "杭州 AI Demo Day OR 黑客松 OR 共创 OR 市集 OR 开源 线下 when:45d",
+      "小红书 杭州 AI 活动 OR 沙龙 OR 聚会 OR 黑客松 when:60d"
     ],
     "rssFeeds": [],
     "seedNoteUrls": []
   },
   "wechatMp": {
     "enabled": true,
-    "note": "三层采集：1) seedArticleUrls 直接解析 mp.weixin.qq.com/s/... 文章并提取活动真实日期与场地；2) rssFeeds 支持接入 WeWe-RSS / WeChat2RSS / RSSHub 公众号订阅；3) 免登录公开线索发现",
+    "note": "三层采集：1) seedArticleUrls 直接解析 mp.weixin.qq.com/s/... 文章并提取活动真实日期与场地；2) rssFeeds 支持接入 WeWe-RSS / WeChat2RSS / RSSHub 公众号订阅；3) 免登录公开线索发现（公众号/社群报名通知）",
     "rssQueries": [
-      "公众号 杭州 AI 沙龙 OR 峰会 OR 黑客松 OR 工作坊 OR 报名 when:30d",
-      "site:mp.weixin.qq.com 杭州 AI 活动 OR 沙龙 when:30d"
+      "杭州 AI 活动 OR 沙龙 OR 工作坊 OR 训练营 报名 when:30d",
+      "杭州 大模型 OR 智能体 OR 具身智能 峰会 OR 论坛 OR 开发者 报名 when:30d",
+      "杭州 公众号 AI 沙龙 OR 峰会 OR 黑客松 OR 报名 when:60d"
     ],
     "rssFeeds": [],
     "seedArticleUrls": []
