@@ -1,19 +1,19 @@
 // Auto-generated from data/events-live.json
 window.HANGJIAN_DATA = {
   "meta": {
-    "generatedAt": "2026-12-10T05:59:50.211Z",
+    "generatedAt": "2026-12-10T13:37:58.195Z",
     "beijingDate": "2026-12-10",
-    "durationMs": 21284,
+    "durationMs": 44737,
     "totals": {
-      "rawFetched": 218,
-      "inWindow": 101,
-      "filteredOnlineOrNoise": 4,
-      "finalDeduped": 97,
-      "upcoming": 44,
-      "recentPast": 17,
-      "socialLeads": 55,
-      "official": 56,
-      "leads": 41
+      "rawFetched": 236,
+      "inWindow": 116,
+      "filteredOnlineOrNoise": 5,
+      "finalDeduped": 112,
+      "upcoming": 54,
+      "recentPast": 19,
+      "socialLeads": 59,
+      "official": 67,
+      "leads": 45
     },
     "bySource": {
       "lianpu": {
@@ -21,15 +21,13 @@ window.HANGJIAN_DATA = {
         "errors": []
       },
       "waytoagi": {
-        "fetched": 9,
+        "fetched": 10,
         "errors": []
       },
       "huodongxing": {
-        "fetched": 23,
-        "rawFound": 0,
-        "errors": [],
-        "fromCache": true,
-        "cacheSavedAt": "2026-12-10T05:57:36.167Z"
+        "fetched": 37,
+        "rawFound": 168,
+        "errors": []
       },
       "luma": {
         "fetched": 3,
@@ -41,7 +39,7 @@ window.HANGJIAN_DATA = {
       },
       "x": {
         "mode": "公开检索(0 Token)",
-        "fetched": 18,
+        "fetched": 21,
         "discoveredLumaSlugs": 0,
         "errors": []
       },
@@ -52,29 +50,29 @@ window.HANGJIAN_DATA = {
       },
       "wechat": {
         "mode": "公开线索发现(0 Token)",
-        "fetched": 3,
+        "fetched": 2,
         "errors": []
       },
       "news": {
-        "fetched": 7,
+        "fetched": 8,
         "errors": []
       }
     },
     "byChannel": {
-      "official": 42,
+      "official": 53,
       "xiaohongshu": 35,
-      "x": 16,
-      "wechat": 2,
-      "news": 2
+      "x": 19,
+      "wechat": 1,
+      "news": 4
     },
     "byCategory": {
-      "技术沙龙·实操": 40,
-      "黑客松·Demo": 10,
-      "大厂·行业峰会": 19,
-      "主理人小型局": 28
+      "技术沙龙·实操": 51,
+      "主理人小型局": 32,
+      "大厂·行业峰会": 20,
+      "黑客松·Demo": 9
     },
     "byDistrict": {
-      "杭州市区": 62,
+      "杭州市区": 75,
       "滨江区": 10,
       "拱墅区": 4,
       "萧山区": 3,
@@ -82,19 +80,19 @@ window.HANGJIAN_DATA = {
       "钱塘区": 1,
       "余杭区": 4,
       "西湖区": 5,
-      "良渚": 2,
-      "临平区": 2
+      "良渚": 3,
+      "临平区": 3
     }
   },
   "events": [
     {
-      "id": "hdx-5739117022122",
-      "title": "NVIDIA大模型日之大模型落地应用实践",
+      "id": "hdx-4886670605500",
+      "title": "【无限可能】AI影视培训计划-中国电视剧制作产业协会-AI短剧、AI中长剧、AI影视、AI互动影游",
       "summary": "",
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
@@ -106,58 +104,89 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/5739117022122",
+      "url": "https://www.huodongxing.com/event/4886670605500",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
       "contentType": "event",
       "trustLevel": "official",
       "tags": [
-        "大模型"
+        "AI"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
-      "id": "hdx-7773242373123",
-      "title": "AIGC与大模型",
+      "id": "hdx-7890876135300",
+      "title": "【AI中国行】2026企业AI落地实战营（三天两夜·闭门实战）",
       "summary": "",
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
       "venue": "杭州（详见活动行）",
       "mode": "线下",
-      "category": "技术沙龙·实操",
+      "category": "主理人小型局",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/7773242373123",
+      "url": "https://www.huodongxing.com/event/7890876135300",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
       "contentType": "event",
       "trustLevel": "official",
       "tags": [
-        "大模型",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-6889630207100",
+      "title": "杭州AIGC Ai短视频 Ai漫剧 Ai工程师7天免费",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "免费",
+      "feeType": "免费",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/6889630207100",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI",
         "AIGC"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
-      "id": "hdx-3773852932522",
-      "title": "企业级大模型应用探讨",
+      "id": "hdx-2889574854423",
+      "title": "限时特惠 · 智慧芽「AI尊享包」/「AI增效包」，让AI更懂研发与知识产权",
       "summary": "",
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
@@ -169,26 +198,26 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/3773852932522",
+      "url": "https://www.huodongxing.com/event/2889574854423",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
       "contentType": "event",
       "trustLevel": "official",
       "tags": [
-        "大模型"
+        "AI"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
-      "id": "hdx-8753641669623",
-      "title": "用了大模型，效果却不及预期？聊聊企业中大模型落地",
+      "id": "hdx-7888826956200",
+      "title": "企业管理者AI共学计划｜从麻省理工学习观察到中国企业AI落地六问",
       "summary": "",
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
@@ -200,7 +229,259 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/8753641669623",
+      "url": "https://www.huodongxing.com/event/7888826956200",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-7886709344722",
+      "title": "AI全媒体运营师",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/7886709344722",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-5884982927622",
+      "title": "2026 OPC 简单可操作可执行项目 · AI+宠物+创业+OPC+出海 AI赋能宠物行业-猫砂OPC创业宠物项目发布会",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "主理人小型局",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/5884982927622",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "OPC"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-8887894429100",
+      "title": "诺丁汉大学校友人工智能论坛·2026杭州名校校友科创交流会",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "大厂·行业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/8887894429100",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-3885798908500",
+      "title": "【资料领取】人工智能驱动企业全域数智变革 企业数智化运营体系搭建与实操",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/3885798908500",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能",
+        "智能体"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-8890842377100",
+      "title": "12.12来这场AI实战工坊，重构企业智能营销与办公新生态",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/8890842377100",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-5889149758422",
+      "title": "智能体应用工程师—OPC学习专题",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "主理人小型局",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/5889149758422",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能",
+        "智能体",
+        "OPC"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-4887701018200",
+      "title": "中国人力资源开发研究会智能分会2026年会",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "大厂·行业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/4887701018200",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-4887679438922",
+      "title": "GEO优化教程｜小白也能学会的 AI 大模型搜索实战课",
+      "summary": "",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "2026-12-10 21:37",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/4887679438922",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
@@ -209,7 +490,7 @@ window.HANGJIAN_DATA = {
       "tags": [
         "大模型"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
@@ -219,7 +500,7 @@ window.HANGJIAN_DATA = {
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
@@ -240,17 +521,17 @@ window.HANGJIAN_DATA = {
       "tags": [
         "大模型"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
-      "id": "hdx-4709294272200",
-      "title": "GPT大模型与AIGC应用分享",
+      "id": "hdx-8801712735323",
+      "title": "如何构建大模型训练语料库和数据集（文本/视频/音乐）",
       "summary": "",
       "date": "2026-12-10",
       "endDate": "2026-12-10",
       "publishedAt": null,
-      "timeText": "2026-12-10 13:57",
+      "timeText": "2026-12-10 21:37",
       "startAt": "2026-12-10T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
@@ -262,7 +543,7 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/4709294272200",
+      "url": "https://www.huodongxing.com/event/8801712735323",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
@@ -271,8 +552,13 @@ window.HANGJIAN_DATA = {
       "tags": [
         "大模型"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
-      "altSources": []
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": [
+        {
+          "sourceName": "活动行 · 杭州",
+          "url": "https://www.huodongxing.com/event/7806033488611"
+        }
+      ]
     },
     {
       "id": "lianpu-fcc8d7c738",
@@ -303,7 +589,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.874Z",
       "altSources": []
     },
     {
@@ -336,7 +622,7 @@ window.HANGJIAN_DATA = {
         "AI落地",
         "企业转型"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -369,7 +655,7 @@ window.HANGJIAN_DATA = {
         "混沌杭州",
         "工作坊"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -401,7 +687,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -433,7 +719,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.874Z",
       "altSources": []
     },
     {
@@ -465,7 +751,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.874Z",
       "altSources": []
     },
     {
@@ -497,7 +783,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -529,7 +815,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -561,69 +847,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
-      "altSources": []
-    },
-    {
-      "id": "hdx-8887894429100",
-      "title": "诺丁汉大学校友人工智能论坛·2026杭州名校校友科创交流会",
-      "summary": "",
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2026-12-12T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "大厂·行业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/8887894429100",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "人工智能"
-      ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
-      "altSources": []
-    },
-    {
-      "id": "hdx-8890842377100",
-      "title": "12.12来这场AI实战工坊，重构企业智能营销与办公新生态",
-      "summary": "",
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2026-12-12T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "技术沙龙·实操",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/8890842377100",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "人工智能"
-      ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -655,7 +879,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -688,7 +912,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "AI创业"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -721,7 +945,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "工作流"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -754,7 +978,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "创业大赛"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -787,7 +1011,7 @@ window.HANGJIAN_DATA = {
         "活动汇总",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -820,7 +1044,7 @@ window.HANGJIAN_DATA = {
         "拱墅",
         "跨境出海"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -853,7 +1077,38 @@ window.HANGJIAN_DATA = {
         "开发者",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:43.154Z",
+      "crawledAt": "2026-12-10T13:37:25.252Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-1890583060600",
+      "title": "杭州AI股票量化交易沙龙",
+      "summary": "",
+      "date": "2026-12-13",
+      "endDate": "2026-12-13",
+      "publishedAt": null,
+      "timeText": "",
+      "startAt": "2026-12-13T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/1890583060600",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
@@ -886,7 +1141,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "找合伙人"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -918,7 +1173,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -950,7 +1205,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -982,7 +1237,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1014,7 +1269,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1046,7 +1301,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1080,7 +1335,7 @@ window.HANGJIAN_DATA = {
         "Agent",
         "Datawhale"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1112,7 +1367,39 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
+      "altSources": []
+    },
+    {
+      "id": "lianpu-a0572ffbcb",
+      "title": "AI 时代，悬浮的青年如何安顿自我？",
+      "summary": "一场探讨 AI 时代青年自我安顿与意义重建的轻学术沙龙。",
+      "date": "2026-12-17",
+      "endDate": "2026-12-17",
+      "publishedAt": null,
+      "timeText": "12月18日 20:00 - 23:59",
+      "startAt": "2026-12-17T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州 / Record Cafe · 方家花苑西区店",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "碰头俱乐部",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17968821553676566_md.webp",
+      "url": "https://lianpu.com/event/ai-shidai-fuxiao-de-qingnian-ruhe-antun-zwo",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "杭州"
+      ],
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1145,7 +1432,7 @@ window.HANGJIAN_DATA = {
         "阿里巴巴",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1178,7 +1465,7 @@ window.HANGJIAN_DATA = {
         "黑客松",
         "谷歌云"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1210,7 +1497,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1242,7 +1529,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -1252,8 +1539,8 @@ window.HANGJIAN_DATA = {
       "date": "2026-12-19",
       "endDate": "2026-12-19",
       "publishedAt": null,
-      "timeText": "14:00",
-      "startAt": "2026-12-19T06:00:00.000Z",
+      "timeText": "13:00",
+      "startAt": "2026-12-19T05:00:00.000Z",
       "city": "杭州",
       "district": "杭州市区",
       "venue": "浙江省杭州市",
@@ -1263,7 +1550,7 @@ window.HANGJIAN_DATA = {
       "feeType": "收费",
       "registrationStatus": "需审核",
       "organizer": "EPIC Connector / articuler.ai",
-      "coverUrl": "https://images.lumacdn.com/uploads/mk/c438f3df-bc9d-4e04-8cc7-2c2a81c8b21c.png",
+      "coverUrl": "https://images.lumacdn.com/uploads/rw/29b3df2f-90b2-41b8-be73-b1cb02a92eb2.png",
       "url": "https://lu.ma/aichristmas2026",
       "sourceId": "luma",
       "sourceName": "Luma · 杭州发现",
@@ -1274,8 +1561,48 @@ window.HANGJIAN_DATA = {
         "Luma",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:40.833Z",
+      "crawledAt": "2026-12-10T13:37:19.080Z",
       "altSources": []
+    },
+    {
+      "id": "waytoagi-e_bcd52e6de8",
+      "title": "2026云谷·AI源点嘉年华",
+      "summary": "云谷中心、ModelScope 魔搭社区、涌现互动 杭州线下活动",
+      "date": "2026-12-19",
+      "endDate": "2026-12-19",
+      "publishedAt": null,
+      "timeText": "13:30-17:30",
+      "startAt": "2026-12-19T09:00:00+08:00",
+      "city": "杭州",
+      "district": "西湖区",
+      "venue": "杭州云谷中心",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "云谷中心",
+      "coverUrl": "",
+      "url": "https://fm.alibaba-inc.com/nu/agora?s=TS&topicId=yungu-ai-nexus-carnival&channelCode=PARTNER_WAYTOA02",
+      "sourceId": "waytoagi",
+      "sourceName": "WaytoAGI 活动日历",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "开源",
+        "开发者",
+        "创业",
+        "嘉年华"
+      ],
+      "crawledAt": "2026-12-10T13:37:23.209Z",
+      "altSources": [
+        {
+          "sourceName": "WaytoAGI 活动日历",
+          "url": "https://fm.alibaba-inc.com/nu/agora?s=AD&activityId=113007"
+        }
+      ]
     },
     {
       "id": "tencent-salon-2605",
@@ -1307,7 +1634,38 @@ window.HANGJIAN_DATA = {
         "开发者",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:43.154Z",
+      "crawledAt": "2026-12-10T13:37:25.251Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-7887962096011",
+      "title": "12月19日 深度解读《世界经济论坛白皮书——AI优先的模式创新》，拥抱AI时代【线上+线下】",
+      "summary": "",
+      "date": "2026-12-19",
+      "endDate": "2026-12-19",
+      "publishedAt": null,
+      "timeText": "",
+      "startAt": "2026-12-19T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "大厂·行业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/7887962096011",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "人工智能"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
@@ -1340,7 +1698,7 @@ window.HANGJIAN_DATA = {
         "开源",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:42.730Z",
+      "crawledAt": "2026-12-10T13:37:23.854Z",
       "altSources": []
     },
     {
@@ -1373,29 +1731,29 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
-      "id": "hdx-4887701018200",
-      "title": "中国人力资源开发研究会智能分会2026年会",
+      "id": "hdx-5890125989900",
+      "title": "人才培训|第四期FDE（前线部署工程师）实战训练营暨人工智能高级工程师培训班的通知",
       "summary": "",
-      "date": "2026-12-20",
-      "endDate": "2026-12-20",
+      "date": "2026-12-21",
+      "endDate": "2026-12-21",
       "publishedAt": null,
       "timeText": "",
-      "startAt": "2026-12-20T09:00:00+08:00",
+      "startAt": "2026-12-21T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
       "venue": "杭州（详见活动行）",
       "mode": "线下",
-      "category": "大厂·行业峰会",
+      "category": "技术沙龙·实操",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/4887701018200",
+      "url": "https://www.huodongxing.com/event/5890125989900",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
@@ -1404,13 +1762,13 @@ window.HANGJIAN_DATA = {
       "tags": [
         "人工智能"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
       "id": "luma-evt-iRt7SL3MbvpwBtM",
       "title": "Signal Circle：一笔跨境付款的闯关之旅",
-      "summary": "WIDTH 发起的杭州线下活动",
+      "summary": "WIDTH / Interlace 发起的杭州线下活动",
       "date": "2026-12-22",
       "endDate": "2026-12-22",
       "publishedAt": null,
@@ -1424,8 +1782,8 @@ window.HANGJIAN_DATA = {
       "feeText": "免费",
       "feeType": "免费",
       "registrationStatus": "需审核",
-      "organizer": "WIDTH",
-      "coverUrl": "https://images.lumacdn.com/uploads/uz/380548ba-e9d4-4e24-930f-f8215e9f0e3b.png",
+      "organizer": "WIDTH / Interlace",
+      "coverUrl": "https://images.lumacdn.com/uploads/jo/b38f1092-2129-42f3-bee9-e540db9be3dc.png",
       "url": "https://lu.ma/zi0p9q4w",
       "sourceId": "luma",
       "sourceName": "Luma · 杭州发现",
@@ -1436,7 +1794,7 @@ window.HANGJIAN_DATA = {
         "Luma",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:40.834Z",
+      "crawledAt": "2026-12-10T13:37:19.080Z",
       "altSources": []
     },
     {
@@ -1469,38 +1827,40 @@ window.HANGJIAN_DATA = {
         "路演",
         "AI轻创业"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
-      "id": "hdx-1873019120000",
-      "title": "限时免费领｜2026 WAIC 世界人工智能大会全量完整演讲稿合集",
-      "summary": "",
-      "date": "2027-02-10",
-      "endDate": "2027-02-10",
-      "publishedAt": null,
+      "id": "x-33c7421da9",
+      "title": "刚刚突然意识到，咱们「良渚疯狂星期四」的聚会常客，大多都是有一个一岁左右宝宝的奶爸，于是我们日常交流 AI 话题的时候，还会聊育娃话题。这种氛围也是很难",
+      "summary": "刚刚突然意识到，咱们「良渚疯狂星期四」的聚会常客，大多都是有一个一岁左右宝宝的奶爸，于是我们日常交流 AI 话题的时候，还会聊育娃话题。这种氛围也是很难得，哈哈。",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-10",
       "timeText": "",
-      "startAt": "2027-02-10T09:00:00+08:00",
+      "startAt": null,
       "city": "杭州",
-      "district": "杭州市区",
-      "venue": "杭州（详见活动行）",
+      "district": "良渚",
+      "venue": "杭州（详见 X 原帖）",
       "mode": "线下",
-      "category": "大厂·行业峰会",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/1873019120000",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "contentType": "event",
-      "trustLevel": "official",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZdW5Ha0xMbFlxWjI0RlR3U1FrSW5MWDl6bFhrcW9ZY29pelFmMGZiekhnQzBwYVZPYWlLMmVpcERhaEZadUxXNnR5UEJTd2FUekcwWGVVWXdVR0NkYmNj?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "contentType": "lead",
+      "trustLevel": "lead",
       "tags": [
-        "人工智能"
+        "X",
+        "社媒情报",
+        "AI"
       ],
-      "crawledAt": "2026-12-10T05:57:36.157Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
       "altSources": []
     },
     {
@@ -1533,7 +1893,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "Coffee Chat"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1566,7 +1926,7 @@ window.HANGJIAN_DATA = {
         "独立开发",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1598,7 +1958,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1631,7 +1991,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -1664,7 +2024,7 @@ window.HANGJIAN_DATA = {
         "OPC",
         "FDE"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1697,7 +2057,7 @@ window.HANGJIAN_DATA = {
         "AI实战",
         "创业者"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1730,7 +2090,7 @@ window.HANGJIAN_DATA = {
         "AIGC",
         "漫剧"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1763,7 +2123,7 @@ window.HANGJIAN_DATA = {
         "圆桌",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1796,7 +2156,7 @@ window.HANGJIAN_DATA = {
         "工作流",
         "实战"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1829,7 +2189,7 @@ window.HANGJIAN_DATA = {
         "Datawhale",
         "CES"
       ],
-      "crawledAt": "2026-12-10T05:59:39.447Z",
+      "crawledAt": "2026-12-10T13:37:18.366Z",
       "altSources": []
     },
     {
@@ -1861,7 +2221,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1893,7 +2253,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1925,40 +2285,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
-      "altSources": []
-    },
-    {
-      "id": "x-15763248a8",
-      "title": "魔幻！Token 居然开始抢占线下广告位了！😂 杭州电商人，Token 我包了！ 阿里千问办公直接送一个月会员。 以前满大街都是运营商送流量，现在轮到",
-      "summary": "魔幻！Token 居然开始抢占线下广告位了！😂 杭州电商人，Token 我包了！ 阿里千问办公直接送一个月会员。 以前满大街都是运营商送流量，现在轮到 AI 大厂送 Token 了。 从流量时代到 Token 时代，连街头广告都变天了。",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-05",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "技术沙龙·实操",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DalJXaS1FbTJZNzJvZFkyeDBPdXl0Z2xaaVA5N0JUeHFHWjdIWVN3VGJGd2g0R21VOVk0RjlmbUphd2QzWDlIWkFlQkVIYVVXczhRLVNLQWxHMXdzNnc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "contentType": "lead",
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -1991,7 +2318,40 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
+      "altSources": []
+    },
+    {
+      "id": "x-bbbbe2526e",
+      "title": "魔幻！Token 居然开始抢占线下广告位了！😂 杭州电商人，Token 我包了！ 阿里千问办公直接送一个月会员。 以前满大街都是运营商送流量，现在轮到",
+      "summary": "魔幻！Token 居然开始抢占线下广告位了！😂 杭州电商人，Token 我包了！ 阿里千问办公直接送一个月会员。 以前满大街都是运营商送流量，现在轮到 AI 大厂送 Token 了。 从流量时代到 Token 时代，连街头广告都变天了。",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-05",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzR3lwQnBVRmN6a2V6VzhUV1B4bS1YWnVEV1otaGhPV1Z1a1VocWhsbkNPalJ0SFo5TElHZjlNYTR5TmtJWklzcVRsZnIyTl9pdkdoZTh3NlNOdXZXUlNndXhCTWNkSVNV?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "contentType": "lead",
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -2024,7 +2384,7 @@ window.HANGJIAN_DATA = {
         "VibeCoding",
         "线下课"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2056,7 +2416,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2088,11 +2448,11 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
-      "id": "x-95c3fe0ff4",
+      "id": "x-96c50aed15",
       "title": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制",
       "summary": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制 马斯克却在疯狂拉近与中国用户的距离 看来老马是真想把中国AI市场这块蛋糕吃下来了！！",
       "date": null,
@@ -2110,7 +2470,7 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "X 社区动态",
       "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwbllucGJ6VmJIbnpkQzVmdFNDNnN6VTduYnZHNE03WXRzT0VXcXhFZ3R3V09MS0xRam5rb1FGMUdHcnZMRGVTNGdBbFd5LTk4blphU1pYZWhYRlhuWE5B?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8yUWpEZ2RPbGxFdXZCR2RhNHdwVm1iZzdhYUxtLTdaZURuT2VnaVFsamRWYzJOSmRBbmZ2SHBkOWc2VU1jSmVrX3pFZXRSVVVsZ0ZrWExyWXdjNXZpbWlpNkFzZmJWTW1RR1E?oc=5",
       "sourceId": "x",
       "sourceName": "X · 杭州 AI 情报",
       "channel": "x",
@@ -2121,7 +2481,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -2154,7 +2514,7 @@ window.HANGJIAN_DATA = {
         "数字员工",
         "Agent"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2187,7 +2547,7 @@ window.HANGJIAN_DATA = {
         "学术酒吧",
         "夜话"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2220,7 +2580,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.414Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
       "altSources": []
     },
     {
@@ -2253,7 +2613,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.416Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -2286,11 +2646,11 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.414Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
       "altSources": []
     },
     {
-      "id": "x-52397153e9",
+      "id": "x-262ec259fc",
       "title": "卧槽！卧槽！！ 杭州某 AI 实验室核心人士刚刚告诉我： Grok Bot 线下交流会 SpaceX 大规模采购英伟达算力 马斯克收购Cursor 这一",
       "summary": "卧槽！卧槽！！ 杭州某 AI 实验室核心人士刚刚告诉我： Grok Bot 线下交流会 SpaceX 大规模采购英伟达算力 马斯克收购Cursor 这一切，竟然都指向 AI 圈那件大事！！ 😱😱😱😱😱😱",
       "date": null,
@@ -2308,7 +2668,7 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "X 社区动态",
       "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1WZmFpZjNVUDNyaWJMbC1mWURGS1NRYzNDLVpmR09RSHp5NzJuNU1MdWNyLWZPUHBWOHNuZUJ2VG90YklsQTNHWTZTbUdXbV8xb1lCcktiZDJCZVFq?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9yR1owX0VRSTljVGpxbHRPTWVIWnNpU1NsVmU4bTNKWF9hWHhaQUNIbHJlUV96RkZKQnQwTng4UWFGZUJoWGFEMmFwbjVCckd3Y3RMLUoxV0xXaWUtSGJEN0NyZHhNT0E?oc=5",
       "sourceId": "x",
       "sourceName": "X · 杭州 AI 情报",
       "channel": "x",
@@ -2319,13 +2679,13 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
-      "id": "x-a6f708a809",
-      "title": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没",
-      "summary": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没有中国大陆 有些公司担心中国人使用自己的AI 马斯克担心的是 中国人使用得还不够多",
+      "id": "x-fb7fcd83ec",
+      "title": "在深圳这6天过得是真精彩呀，见了有十几位朋友，参加了KOSX的线下交流会，现场氛围超级棒！现在已经在机场准备回杭州了 这几天忙着线下没有宣传Claude",
+      "summary": "在深圳这6天过得是真精彩呀，见了有十几位朋友，参加了KOSX的线下交流会，现场氛围超级棒！现在已经在机场准备回杭州了 这几天忙着线下没有宣传Claude，每天还是陆陆续续的十几单在开，很多都是老客户回购，因为上星期claude大风控，我们现在免k号开出来",
       "date": null,
       "endDate": null,
       "publishedAt": "2026-11-30",
@@ -2341,7 +2701,7 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "X 社区动态",
       "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1qNl9Da1JwMjY2WFRmR0xIcXI4ODJiTWdKZWxIVmszeXBaRzM0RldfUmMwUlg1NWViRzJ0cVlGX25sdmlHWXpENFozTk9KbHVfWW5uMGlEUWFycGVG?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1vajRkeGppWU5IQ0FOWElfX2RsS0pjU1dkSUhScGR1U0ppRFBCVm9DYV83Y2Q0b2F0N3pLZElQbXZGLXFMVFNodlpqamUwQVhvNWZ0Q0JxdE5Xd3ZFUUE?oc=5",
       "sourceId": "x",
       "sourceName": "X · 杭州 AI 情报",
       "channel": "x",
@@ -2352,7 +2712,40 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
+      "altSources": []
+    },
+    {
+      "id": "x-485b8a594d",
+      "title": "🚀 不出意外的话，老叶 @leaf_sanren 将在下个月的杭州 Antigravity 开发者大会上分享 国内把 Antigravity + ge",
+      "summary": "🚀 不出意外的话，老叶 @leaf_sanren 将在下个月的杭州 Antigravity 开发者大会上分享 国内把 Antigravity + gemini 系列模型玩得这么精通的很少了 昨晚饭局上我们和 谷歌的中国区域负责人一起聊了 Antigravity 和新系列模型的现状和 X 上大家使用的反馈，表示这些",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "主理人小型局",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GbXo1YWdSSFhpOXh4dkxNR204UWl1cy1LSkwyQ3VCN3BIcDFyaW1fZjdqa0VpLXdSRGtoVmhsYUhEVjJkTVFDXzNPb3hSMjNLMmpPeG5odWwwWk9WY3c?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "contentType": "lead",
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -2385,13 +2778,13 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.416Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
-      "id": "x-4c2ae69f6f",
-      "title": "🚀 不出意外的话，老叶 @leaf_sanren 将在下个月的杭州 Antigravity 开发者大会上分享 国内把 Antigravity + ge",
-      "summary": "🚀 不出意外的话，老叶 @leaf_sanren 将在下个月的杭州 Antigravity 开发者大会上分享 国内把 Antigravity + gemini 系列模型玩得这么精通的很少了 昨晚饭局上我们和 谷歌的中国区域负责人一起聊了 Antigravity 和新系列模型的现状和 X 上大家使用的反馈，表示这些",
+      "id": "x-5c44fd0d28",
+      "title": "看来还是谁先支持中国人，谁有机会先赢啊。 杭州一场Grok聚会 来了1100多人 老马都忍不住在评论区里说 cool Claude官方支持的名单里还没有",
+      "summary": "看来还是谁先支持中国人，谁有机会先赢啊。 杭州一场Grok聚会 来了1100多人 老马都忍不住在评论区里说 cool Claude官方支持的名单里还没有中国大陆。 就说中国人得给 grok bot积累多少数据吧",
       "date": null,
       "endDate": null,
       "publishedAt": "2026-11-30",
@@ -2401,13 +2794,13 @@ window.HANGJIAN_DATA = {
       "district": "杭州市区",
       "venue": "杭州（详见 X 原帖）",
       "mode": "线下",
-      "category": "主理人小型局",
+      "category": "技术沙龙·实操",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "X 社区动态",
       "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2MGpOVElzNF9zNlMyRWFHMzUxdFRVLS1MSExKQVZjbzYtRV9FUE55TjhfQ3paU0FDMnhkd0tqa0o3NFEzSGNMa1h2SjNZVWR4Umc1azVGUzQ4MGlJR29yNmQ5T1pUYS16?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBuM2tNeHdnaGR2cEZPcV9hb2piYmpiZ3BXLTRVZHJhVXQ4UFM0cTlqMldVQkQtc29FNWJzNXROWG0yVk9sUzVLT2JWOWptTWFJTXVsdlpibDNYLWx0eXdGag?oc=5",
       "sourceId": "x",
       "sourceName": "X · 杭州 AI 情报",
       "channel": "x",
@@ -2418,7 +2811,40 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.416Z",
+      "crawledAt": "2026-12-10T13:37:18.359Z",
+      "altSources": []
+    },
+    {
+      "id": "x-2b95985897",
+      "title": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没",
+      "summary": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没有中国大陆 有些公司担心中国人使用自己的AI 马斯克担心的是 中国人使用得还不够多",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9FdHIwXzBCdkhmd04tb1AwV2M5MHM0SzRNUXhZV0M3MFJJdnhab1VYblFYZmlhNldCWkV2MmpNbjJrSmc5MEJRbUV5Y1h0d1pkMGVaNUNsU25QMFowS3BpQWE4NWFzYVU?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "contentType": "lead",
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:18.359Z",
       "altSources": []
     },
     {
@@ -2451,7 +2877,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.416Z",
+      "crawledAt": "2026-12-10T13:37:18.360Z",
       "altSources": []
     },
     {
@@ -2483,7 +2909,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2516,7 +2942,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.414Z",
+      "crawledAt": "2026-12-10T13:37:18.357Z",
       "altSources": []
     },
     {
@@ -2549,7 +2975,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.415Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
       "altSources": []
     },
     {
@@ -2581,7 +3007,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2613,7 +3039,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2645,7 +3071,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "OPC"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -2678,7 +3104,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.414Z",
+      "crawledAt": "2026-12-10T13:37:18.358Z",
       "altSources": []
     },
     {
@@ -2709,13 +3135,13 @@ window.HANGJIAN_DATA = {
       "tags": [
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:57:36.156Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
-      "id": "hdx-5890614690100",
-      "title": "GAIC 全球人工智能大会 · 杭州大会",
-      "summary": "GAIC 全球人工智能大会 · 杭州大会,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等",
+      "id": "hdx-8884831976300",
+      "title": "GAIC 全球人工智能大会・算力论坛",
+      "summary": "GAIC 全球人工智能大会・算力论坛,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等",
       "date": "2026-12-09",
       "endDate": "2026-12-09",
       "publishedAt": null,
@@ -2723,7 +3149,7 @@ window.HANGJIAN_DATA = {
       "startAt": "2026-12-09T09:00:00+08:00",
       "city": "杭州",
       "district": "萧山区",
-      "venue": "浙江杭州杭州国际博览中心",
+      "venue": "浙江杭州杭州国际博览中心(1期)",
       "mode": "线下",
       "category": "大厂·行业峰会",
       "feeText": "免费票",
@@ -2731,7 +3157,7 @@ window.HANGJIAN_DATA = {
       "registrationStatus": "报名开放",
       "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/5890614690100",
+      "url": "https://www.huodongxing.com/event/8884831976300",
       "sourceId": "huodongxing",
       "sourceName": "活动行 · 杭州",
       "channel": "official",
@@ -2740,13 +3166,39 @@ window.HANGJIAN_DATA = {
       "tags": [
         "人工智能"
       ],
-      "crawledAt": "2026-12-10T05:57:36.156Z",
-      "altSources": [
-        {
-          "sourceName": "活动行 · 杭州",
-          "url": "https://www.huodongxing.com/event/8884831976300"
-        }
-      ]
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-8890879719322",
+      "title": "AI大模型全流程实践，实现高效AI办公提效自动化｜限时免费学",
+      "summary": "",
+      "date": "2026-12-09",
+      "endDate": "2026-12-09",
+      "publishedAt": null,
+      "timeText": "",
+      "startAt": "2026-12-09T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "免费",
+      "feeType": "免费",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/8890879719322",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
+      "tags": [
+        "大模型"
+      ],
+      "crawledAt": "2026-12-10T13:37:58.061Z",
+      "altSources": []
     },
     {
       "id": "wechat-f484d4dde2",
@@ -2778,7 +3230,7 @@ window.HANGJIAN_DATA = {
         "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:41.455Z",
+      "crawledAt": "2026-12-10T13:37:20.364Z",
       "altSources": []
     },
     {
@@ -2810,7 +3262,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -2842,7 +3294,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -2874,7 +3326,39 @@ window.HANGJIAN_DATA = {
         "情报线索",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:48.363Z",
+      "crawledAt": "2026-12-10T13:37:51.514Z",
+      "altSources": []
+    },
+    {
+      "id": "news-fbfb48bd9e",
+      "title": "100+消费与科技独角兽同台 2026产业独角兽大会落地杭州临平",
+      "summary": "来自「杭州网」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": "2026-12-08T09:00:00+08:00",
+      "city": "杭州",
+      "district": "临平区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "大厂·行业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "杭州网",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBBRUltUVk5WnVjUW5NUFBtNURxZHlsb2VmTWwzUG1MMWhZcS1nWXVlS19mVmdjN3pMUnNxeUlHbTU4QUI5VE1FOXNBcDAtUlViRW45SllIb2pnTUtzMjJHRUVVX09JY1RIRF9ScGZrdzRzaUNSY25JWGJhWnpWQQ?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · 杭州网",
+      "channel": "news",
+      "contentType": "lead",
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:51.514Z",
       "altSources": []
     },
     {
@@ -2906,7 +3390,7 @@ window.HANGJIAN_DATA = {
         "情报线索",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:48.363Z",
+      "crawledAt": "2026-12-10T13:37:51.514Z",
       "altSources": []
     },
     {
@@ -2938,43 +3422,7 @@ window.HANGJIAN_DATA = {
         "小红书",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:39.448Z",
-      "altSources": []
-    },
-    {
-      "id": "waytoagi-e_92b8354c9e",
-      "title": "中国云谷高校训练营·AI游戏创作者专场",
-      "summary": "云谷中心、ModelScope 魔搭社区、涌现互动 杭州线下活动",
-      "date": "2026-12-05",
-      "endDate": "2026-12-05",
-      "publishedAt": null,
-      "timeText": "09:30-18:30",
-      "startAt": "2026-12-05T09:00:00+08:00",
-      "city": "杭州",
-      "district": "西湖区",
-      "venue": "魔搭开发者中心 B1栋二楼 · 杭州市西湖区灯彩街1009号云谷中心",
-      "mode": "线下",
-      "category": "黑客松·Demo",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "云谷中心、ModelScope 魔搭社区、涌现互动",
-      "coverUrl": "",
-      "url": "https://fm.alibaba-inc.com/nu/agora?s=AD&activityId=113007",
-      "sourceId": "waytoagi",
-      "sourceName": "WaytoAGI 活动日历",
-      "channel": "official",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "AI游戏",
-        "训练营",
-        "魔搭社区",
-        "黑客松",
-        "独立游戏",
-        "知识互动"
-      ],
-      "crawledAt": "2026-12-10T05:59:39.997Z",
+      "crawledAt": "2026-12-10T13:37:18.367Z",
       "altSources": []
     },
     {
@@ -3006,7 +3454,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -3038,7 +3486,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -3070,7 +3518,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -3102,7 +3550,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -3134,7 +3582,7 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
@@ -3151,8 +3599,8 @@ window.HANGJIAN_DATA = {
       "venue": "杭州 / 杭州市萧山区永晖路 233 号杭州湾智慧谷 30F 萧山国际人才俱乐部",
       "mode": "线下",
       "category": "大厂·行业峰会",
-      "feeText": "免费",
-      "feeType": "免费",
+      "feeText": "待确认",
+      "feeType": "待确认",
       "registrationStatus": "报名开放",
       "organizer": "一线数智",
       "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17960332229322636_md.webp",
@@ -3166,40 +3614,38 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
       "altSources": []
     },
     {
-      "id": "wechat-990ceda334",
-      "title": "AI·道高校行系列活动-杭州站",
-      "summary": "公众号/社群发布的杭州 AI 活动通知（来源：深潮TechFlow，发布于 2026-12-03），点击原文查看报名入口。",
+      "id": "hdx-8889848570500",
+      "title": "杭州AI创业CoffeeChat",
+      "summary": "",
       "date": "2026-12-03",
       "endDate": "2026-12-03",
-      "publishedAt": "2026-12-03",
+      "publishedAt": null,
       "timeText": "",
       "startAt": "2026-12-03T09:00:00+08:00",
       "city": "杭州",
       "district": "杭州市区",
-      "venue": "杭州（详见公众号原文）",
+      "venue": "杭州（详见活动行）",
       "mode": "线下",
-      "category": "技术沙龙·实操",
+      "category": "主理人小型局",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "公众号动态",
-      "organizer": "深潮TechFlow",
+      "registrationStatus": "报名开放",
+      "organizer": "活动行主办方",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1yMDZvNG5VUzNQZllHQUlCTmExdUlKWGlJZUtqRkZ4UWEzblk5WU5jYi1pNHUwTzVQd3JaLTBkdTdYbnNfeFRhZGk3Y3pnN1J4elE?oc=5",
-      "sourceId": "wechat",
-      "sourceName": "公众号线索 · 深潮TechFlow",
-      "channel": "wechat",
-      "contentType": "lead",
-      "trustLevel": "lead",
+      "url": "https://www.huodongxing.com/event/8889848570500",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "contentType": "event",
+      "trustLevel": "official",
       "tags": [
-        "公众号",
-        "社媒情报",
         "AI"
       ],
-      "crawledAt": "2026-12-10T05:59:41.455Z",
+      "crawledAt": "2026-12-10T13:37:58.061Z",
       "altSources": []
     },
     {
@@ -3231,7 +3677,39 @@ window.HANGJIAN_DATA = {
         "AI",
         "杭州"
       ],
-      "crawledAt": "2026-12-10T05:59:47.621Z",
+      "crawledAt": "2026-12-10T13:37:32.875Z",
+      "altSources": []
+    },
+    {
+      "id": "news-990ceda334",
+      "title": "AI·道高校行系列活动-杭州站",
+      "summary": "来自「深潮TechFlow」的最新活动情报（发布于 2026-12-03），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-03",
+      "endDate": "2026-12-03",
+      "publishedAt": "2026-12-03",
+      "timeText": "",
+      "startAt": "2026-12-03T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "技术沙龙·实操",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "深潮TechFlow",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1yMDZvNG5VUzNQZllHQUlCTmExdUlKWGlJZUtqRkZ4UWEzblk5WU5jYi1pNHUwTzVQd3JaLTBkdTdYbnNfeFRhZGk3Y3pnN1J4elE?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · 深潮TechFlow",
+      "channel": "news",
+      "contentType": "lead",
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "crawledAt": "2026-12-10T13:37:52.636Z",
       "altSources": []
     }
   ]

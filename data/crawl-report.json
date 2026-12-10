@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-10T05:59:50.211Z",
+  "generatedAt": "2026-12-10T13:37:58.195Z",
   "beijingDate": "2026-12-10",
-  "durationMs": 21284,
+  "durationMs": 44737,
   "totals": {
-    "rawFetched": 218,
-    "inWindow": 101,
-    "filteredOnlineOrNoise": 4,
-    "finalDeduped": 97,
-    "upcoming": 44,
-    "recentPast": 17,
-    "socialLeads": 55,
-    "official": 56,
-    "leads": 41
+    "rawFetched": 236,
+    "inWindow": 116,
+    "filteredOnlineOrNoise": 5,
+    "finalDeduped": 112,
+    "upcoming": 54,
+    "recentPast": 19,
+    "socialLeads": 59,
+    "official": 67,
+    "leads": 45
   },
   "bySource": {
     "lianpu": {
@@ -19,15 +19,13 @@
       "errors": []
     },
     "waytoagi": {
-      "fetched": 9,
+      "fetched": 10,
       "errors": []
     },
     "huodongxing": {
-      "fetched": 23,
-      "rawFound": 0,
-      "errors": [],
-      "fromCache": true,
-      "cacheSavedAt": "2026-12-10T05:57:36.167Z"
+      "fetched": 37,
+      "rawFound": 168,
+      "errors": []
     },
     "luma": {
       "fetched": 3,
@@ -39,7 +37,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 18,
+      "fetched": 21,
       "discoveredLumaSlugs": 0,
       "errors": []
     },
@@ -50,29 +48,29 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 3,
+      "fetched": 2,
       "errors": []
     },
     "news": {
-      "fetched": 7,
+      "fetched": 8,
       "errors": []
     }
   },
   "byChannel": {
-    "official": 42,
+    "official": 53,
     "xiaohongshu": 35,
-    "x": 16,
-    "wechat": 2,
-    "news": 2
+    "x": 19,
+    "wechat": 1,
+    "news": 4
   },
   "byCategory": {
-    "技术沙龙·实操": 40,
-    "黑客松·Demo": 10,
-    "大厂·行业峰会": 19,
-    "主理人小型局": 28
+    "技术沙龙·实操": 51,
+    "主理人小型局": 32,
+    "大厂·行业峰会": 20,
+    "黑客松·Demo": 9
   },
   "byDistrict": {
-    "杭州市区": 62,
+    "杭州市区": 75,
     "滨江区": 10,
     "拱墅区": 4,
     "萧山区": 3,
@@ -80,7 +78,7 @@
     "钱塘区": 1,
     "余杭区": 4,
     "西湖区": 5,
-    "良渚": 2,
-    "临平区": 2
+    "良渚": 3,
+    "临平区": 3
   }
 }
