@@ -2,7 +2,7 @@ const DEFAULT_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 export async function fetchText(url, options = {}) {
-  const { timeoutMs = 15000, headers = {}, method = "GET", body, retries = 1 } = options;
+  const { timeoutMs = 15000, headers = {}, method = "GET", body, retries = 2 } = options;
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     const ctrl = new AbortController();
@@ -29,7 +29,8 @@ export async function fetchText(url, options = {}) {
       clearTimeout(timer);
     }
   }
-  return { ok: false, status: 0, text: "", error: lastErr?.message || "fetch failed", url };
+  const causeCode = lastErr?.cause?.code ? ` (${lastErr.cause.code})` : "";
+  return { ok: false, status: 0, text: "", error: `${lastErr?.message || "fetch failed"}${causeCode}`, url };
 }
 
 export async function fetchJson(url, options = {}) {

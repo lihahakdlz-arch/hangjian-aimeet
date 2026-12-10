@@ -10,7 +10,7 @@ import { crawlNewsRss } from "./sources/news-rss.mjs";
 import { crawlXTwitter } from "./sources/x-twitter.mjs";
 import { crawlXiaohongshu } from "./sources/xiaohongshu.mjs";
 import { crawlWechatMp } from "./sources/wechat-mp.mjs";
-import { deduplicateEvents, normalizeEvent } from "./lib/normalize.mjs";
+import { deduplicateEvents, normalizeEvent, isOnlineOrNoiseEvent } from "./lib/normalize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -84,7 +84,7 @@ const minMs = todayMs - (cfg.windowDaysPast ?? 7) * 86400000;
 const maxMs = todayMs + (cfg.windowDaysFuture ?? 90) * 86400000;
 const minLeadMs = todayMs - 25 * 86400000;
 
-const inWindow = rawCombined.filter((ev) => {
+const inWindowAll = rawCombined.filter((ev) => {
   if (ev.date) {
     const ms = new Date(`${ev.date}T00:00:00+08:00`).getTime();
     if (Number.isNaN(ms)) return true;
@@ -97,6 +97,13 @@ const inWindow = rawCombined.filter((ev) => {
   }
   return true;
 });
+
+const inWindow = inWindowAll.filter((ev) => {
+  if (ev.mode === "线上") return false;
+  if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) return false;
+  return true;
+});
+const filteredOnlineOrNoise = inWindowAll.length - inWindow.length;
 
 const deduped = deduplicateEvents(inWindow);
 
@@ -123,6 +130,7 @@ const report = {
   totals: {
     rawFetched: rawCombined.length,
     inWindow: inWindow.length,
+    filteredOnlineOrNoise,
     finalDeduped: deduped.length,
     upcoming: upcomingCount,
     recentPast: recentPastCount,

@@ -19,16 +19,27 @@ export function stripTags(html = "") {
 }
 
 const DISTRICT_RULES = [
-  { name: "良渚", pattern: /良渚|文化村|大谷仓|大屋顶|瓶窑/ },
-  { name: "余杭区", pattern: /余杭|未来科技城|梦想小镇|亲橙里|阿里巴巴西溪|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇/ },
-  { name: "西湖区", pattern: /西湖区|云谷|紫金港|西溪谷|浙大|玉泉|文三|黄龙|转塘|云栖|艺创|西湖大学|灯彩街|天目里|古墩路/ },
-  { name: "滨江区", pattern: /滨江|高新区|物联网街|网易|海康|大华|长河|星光大道|宝龙城|江陵路|白马湖|网商路|信诚路/ },
-  { name: "上城区", pattern: /上城|钱江新城|市民中心|近江|吴山|湖滨|来福士|新业路|UDC|望江|彭埠|丁兰|钱江世纪城北/ },
-  { name: "拱墅区", pattern: /拱墅|运河|杭钢|武林|申花|远洋乐堤港|新天地|智慧网谷|城北|大关|祥符|东新/ },
-  { name: "萧山区", pattern: /萧山|钱江世纪城|奥体|国际博览中心|信息港|图灵小镇|湘湖|博奥/ },
+  { name: "良渚", pattern: /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|良渚新城/ },
+  { name: "余杭区", pattern: /余杭|未来科技城|梦想小镇|亲橙里|阿里巴巴西溪|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇|云城|杭州西站|同花顺|字节跳动/ },
+  { name: "西湖区", pattern: /西湖区|云谷|紫金港|西溪谷|浙大|玉泉|文三|黄龙|转塘|云栖|艺创|西湖大学|灯彩街|天目里|古墩路|文一西路|学院路|教工路|西溪|蚂蚁|三墩|蒋村/ },
+  { name: "滨江区", pattern: /滨江|高新区|物联网街|物联网|智造谷|网易|海康|大华|长河|星光大道|宝龙城|江陵路|白马湖|网商路|信诚路|江南大道|滨康路|浦沿|火炬大道|阿里中心/ },
+  { name: "上城区", pattern: /上城|钱江新城|市民中心|近江|吴山|湖滨|来福士|新业路|UDC|望江|彭埠|丁兰|钱江世纪城北|南星|钱江路|庆春/ },
+  { name: "拱墅区", pattern: /拱墅|运河|杭钢|武林|申花|远洋乐堤港|新天地|智慧网谷|城北|大关|祥符|东新|湖墅|莫干山路|大悦城/ },
+  { name: "萧山区", pattern: /萧山|钱江世纪城|奥体|国际博览中心|信息港|图灵小镇|湘湖|博奥|宁围|亚运村|传化/ },
   { name: "钱塘区", pattern: /钱塘|下沙|医药港|大江东/ },
   { name: "临平区", pattern: /临平|艺尚小镇|算力小镇/ }
 ];
+
+const ONLINE_ONLY_RE = /线上招商|官方线上|纯线上|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|腾讯会议|飞书会议|zoom会议|webinar|直播间观看/i;
+const OFFLINE_HINT_RE = /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层/;
+const NOISE_PROMO_RE = /官方线上招商会|招商加盟|代理招募|财税筹划|股权激励|企业出海财税|算力代理|中转分销|分销平台|加盟.*发布会|合伙人计划|产品免费试用|RFID|阅读器/;
+
+export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
+  const tv = `${title} ${venue}`;
+  if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
+  if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
+  return false;
+}
 
 export function detectDistrict(text = "") {
   for (const rule of DISTRICT_RULES) {
@@ -150,19 +161,31 @@ export function normalizeEvent(raw) {
   const summary = decodeHtml(raw.summary || "").slice(0, 260);
   const venue = decodeHtml(raw.venue || raw.location || "杭州（具体场地见报名页）").slice(0, 120);
   const organizer = decodeHtml(raw.organizer || raw.sourceName || "主办方见原文").slice(0, 80);
-  const date = toIsoDate(raw.date || raw.startAt);
+  const publishedAt = toIsoDate(raw.publishedAt);
+  const extractedDate = !raw.date && !raw.startAt ? extractEventDate(`${title} ${summary} ${raw.timeText || ""}`, publishedAt) : null;
+  const date = toIsoDate(raw.date || raw.startAt) || extractedDate;
   const endDate = toIsoDate(raw.endDate || raw.endAt) || date;
   const tags = [...new Set((raw.tags || []).map((t) => decodeHtml(t)).filter(Boolean))].slice(0, 8);
-  const district = raw.district || detectDistrict(`${venue} ${title} ${summary}`);
+  const district = raw.district && raw.district !== "杭州市区" ? raw.district : detectDistrict(`${venue} ${title} ${summary}`);
   const category = raw.category || detectCategory(title, summary, tags);
-  const feeText = decodeHtml(raw.feeText || "待确认").slice(0, 60);
-  const feeType = raw.feeType || detectFeeType(feeText);
-  const mode = raw.mode || (district === "线上" ? "线上" : "线下");
+  let feeText = decodeHtml(raw.feeText || "待确认").slice(0, 60);
+  if (!feeText || feeText === "待确认") {
+    const hay = `${title} ${summary}`;
+    if (/免费|0元|公益开放|free\s*entry/i.test(hay)) feeText = "免费";
+    else if (/AA制|茶水费|饮品自理|点单/i.test(hay)) feeText = "AA/饮品";
+    else {
+      const pm = hay.match(/(?:早鸟票|门票|报名费|收费)?\s*(\d{2,4})\s*元/);
+      if (pm) feeText = `${pm[1]}元`;
+    }
+  }
+  const feeType = raw.feeType && raw.feeType !== "待确认" ? raw.feeType : detectFeeType(feeText);
+  const isOnline = isOnlineOrNoiseEvent(title, venue, summary) || district === "线上";
+  const mode = raw.mode && raw.mode !== "线下" ? raw.mode : (isOnline ? "线上" : "线下");
   const trustLevel = raw.trustLevel || "official"; // "official" | "lead"
   const sourceId = raw.sourceId || "unknown";
   const channel = raw.channel || detectChannel(sourceId, raw.url || "");
-  const publishedAt = toIsoDate(raw.publishedAt) || (trustLevel === "lead" ? date : null);
-  const contentType = raw.contentType || (date && trustLevel === "official" ? "event" : date && raw.dateConfirmed ? "event" : "lead");
+  const finalPublishedAt = publishedAt || (trustLevel === "lead" ? date : null);
+  const contentType = raw.contentType || (date && trustLevel === "official" ? "event" : date && (raw.dateConfirmed || extractedDate) ? "event" : "lead");
 
   return {
     id: raw.id || makeStableId(sourceId || "evt", raw.url || `${date || publishedAt || "na"}-${title}`),
@@ -170,7 +193,7 @@ export function normalizeEvent(raw) {
     summary,
     date,
     endDate,
-    publishedAt,
+    publishedAt: finalPublishedAt,
     timeText: decodeHtml(raw.timeText || ""),
     startAt: raw.startAt || (date ? `${date}T09:00:00+08:00` : null),
     city: raw.city || "杭州",

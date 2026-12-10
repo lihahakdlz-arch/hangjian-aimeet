@@ -8,9 +8,18 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   crawl:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -30,12 +39,6 @@ jobs:
       - name: Build frontend data bundle
         run: node crawler/build-bundle.mjs
 
-      - name: Deploy to Netlify (if token configured)
-        if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        run: node crawler/deploy-netlify.mjs site aimeet-hz
-
       - name: Commit updated events if changed
         run: |
           git config user.name "hangjian-bot"
@@ -47,3 +50,15 @@ jobs:
           else
             echo "No event changes detected."
           fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

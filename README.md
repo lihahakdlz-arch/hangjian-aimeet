@@ -17,5 +17,5 @@
 
 ## 常用入口
 
-- 推荐公开入口：`https://www.dkfile.net/lihaha/hangzhou-ai-meet.html`
-- 周历 / 圈子入口：`hangzhou-ai-week.html` / `hangzhou-ai-club.html`
+- 正式线上主站（GitHub Pages，免费不限次）：`https://lihahakdlz-arch.github.io/hangjian-aimeet/`
+- 历史 Netlify 站点（额度已满）：`https://aimeet-hz.netlify.app`
