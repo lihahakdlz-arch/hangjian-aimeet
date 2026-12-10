@@ -384,6 +384,25 @@
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
     font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; cursor: pointer;
   }
+  .btn-ingest {
+    background: var(--teal); color: #fff; border: none; border-radius: 8px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .btn-ingest:hover { background: var(--teal-dark); }
+  .ingest-modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 440px; max-width: calc(100vw - 24px); background: var(--surface);
+    border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(0,0,0,0.16);
+    z-index: 95; display: none; flex-direction: column; overflow: hidden;
+  }
+  .ingest-modal.open { display: flex; }
+  .ingest-body { padding: 16px 20px; display: grid; gap: 12px; }
+  .ingest-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+  .ingest-field input, .ingest-field textarea {
+    width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px;
+    font-family: inherit; font-size: 13px; outline: none; color: var(--ink);
+  }
+  .ingest-field input:focus, .ingest-field textarea:focus { border-color: var(--teal); }
 
   @media (max-width: 860px) {
     aside.sidebar { transform: translateX(-100%); transition: transform 0.22s ease; }
@@ -414,6 +433,7 @@
           <span style="color:var(--ink-3)">⌕</span>
           <input id="q" type="search" placeholder="搜索活动、主办方、地点... (/)" oninput="render()" />
         </div>
+        <button class="btn-ingest" onclick="openIngestModal()">+ 投喂活动</button>
       </div>
     </header>
 
@@ -423,6 +443,43 @@
 
 <div id="mask" class="mask" onclick="closeAll()"></div>
 <aside id="drawer" class="drawer"></aside>
+<div id="ingestModal" class="ingest-modal" role="dialog" aria-label="投喂活动链接">
+  <div class="drawer-head">
+    <strong>+ 投喂杭州 AI 活动（小红书 / Luma / X / 公众号）</strong>
+    <button onclick="closeAll()" style="border:none;background:transparent;font-size:20px;color:var(--ink-2);cursor:pointer;">×</button>
+  </div>
+  <div class="ingest-body">
+    <div style="font-size:12px;color:var(--ink-2);line-height:1.5;">
+      在手机或电脑刷到活动后复制链接贴进来，点击提交会跳转到 GitHub 确认页，点一次 Submit 即可自动解析并更新到线上雷达（零账号风控）。
+    </div>
+    <div class="ingest-field">
+      <label>活动链接（必填）</label>
+      <input id="ingUrl" type="url" placeholder="https://xhslink.com/... 或 https://lu.ma/..." />
+    </div>
+    <div class="ingest-field">
+      <label>活动标题（选填，留空自动解析）</label>
+      <input id="ingTitle" type="text" placeholder="例如：12.15 良渚 AI Builder 夜话" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="ingest-field">
+        <label>活动日期（选填）</label>
+        <input id="ingDate" type="date" />
+      </div>
+      <div class="ingest-field">
+        <label>费用（选填）</label>
+        <input id="ingFee" type="text" placeholder="免费 / AA / 68元" />
+      </div>
+    </div>
+    <div class="ingest-field">
+      <label>地点/城区（选填）</label>
+      <input id="ingVenue" type="text" placeholder="例如：余杭区良渚文化村" />
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn-ghost" onclick="closeAll()">取消</button>
+    <button class="btn-primary" style="border:none;cursor:pointer;" onclick="submitIngest()">生成提交并自动入库 ↗</button>
+  </div>
+</div>
 
 <script src="./data-live.js"></script>
 <script>
@@ -527,7 +584,38 @@
     document.getElementById("sidebar").classList.remove("mobile-open");
     document.getElementById("drawer").classList.remove("open");
     document.getElementById("mask").classList.remove("open");
+    document.getElementById("ingestModal").classList.remove("open");
     if (location.hash.startsWith("#event/")) history.replaceState(null, "", location.pathname);
+  }
+
+  function openIngestModal() {
+    closeAll();
+    document.getElementById("mask").classList.add("open");
+    document.getElementById("ingestModal").classList.add("open");
+    setTimeout(() => document.getElementById("ingUrl").focus(), 50);
+  }
+
+  function submitIngest() {
+    const url = document.getElementById("ingUrl").value.trim();
+    const title = document.getElementById("ingTitle").value.trim();
+    const date = document.getElementById("ingDate").value.trim();
+    const fee = document.getElementById("ingFee").value.trim();
+    const venue = document.getElementById("ingVenue").value.trim();
+    if (!url && !title) {
+      alert("请至少填写活动链接或活动标题");
+      return;
+    }
+    const issueTitle = title ? `[投喂] ${title}` : "[投喂] 自助投喂活动";
+    const lines = [
+      url ? `链接: ${url}` : "",
+      title ? `标题: ${title}` : "",
+      date ? `日期: ${date}` : "",
+      venue ? `地点: ${venue}` : "",
+      fee ? `费用: ${fee}` : ""
+    ].filter(Boolean).join("\n");
+    const target = `https://github.com/lihahakdlz-arch/hangjian-aimeet/issues/new?labels=ingest-event&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(lines)}`;
+    window.open(target, "_blank", "noopener");
+    closeAll();
   }
 
   function setView(v) {

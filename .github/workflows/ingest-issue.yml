@@ -1,0 +1,86 @@
+name: 自助投喂活动自动入库
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >
+      contains(github.event.issue.labels.*.name, 'ingest-event') &&
+      github.event.issue.user.login == 'lihahakdlz-arch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Parse and ingest submitted link
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node crawler/ingest-issue.mjs
+
+      - name: Rebuild events and frontend bundle
+        env:
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
+        run: |
+          node crawler/run.mjs
+          node crawler/build-bundle.mjs
+
+      - name: Commit updated manual-events and data bundle
+        run: |
+          git config user.name "hangjian-bot"
+          git config user.email "bot@hangjian.local"
+          git add data/manual-events.json data/events-live.json data/crawl-report.json site/data-live.js preview-v3/data-bundle.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ingest): add submitted event from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '✅ 已自动解析收录并更新到线上雷达：https://lihahakdlz-arch.github.io/hangjian-aimeet/'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
