@@ -300,6 +300,14 @@
     width: 88px; height: 62px; border-radius: 7px; object-fit: cover;
     background: var(--bg); border: 1px solid var(--border); display: block;
   }
+  .row-badge {
+    width: 88px; height: 62px; border-radius: 7px; border: 1px solid var(--border);
+    background: linear-gradient(135deg, #F0FDFA 0%, #F8FAFC 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px 6px; text-align: center; gap: 2px;
+  }
+  .row-badge-date { font-size: 12px; font-weight: 700; color: var(--teal-dark); line-height: 1.2; }
+  .row-badge-sub { font-size: 10.5px; color: var(--ink-2); line-height: 1.2; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .save-mini {
     border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
     font-size: 11.5px; padding: 3px 9px; border-radius: 6px; cursor: pointer;
@@ -780,9 +788,12 @@
     const timeCol = isSocialMode
       ? `<div class="row-time">${ev.date ? md(ev.date) : (ev.publishedAt ? md(ev.publishedAt) : "近期")}<small>${ev.date ? "活动日" : "发帖日"}</small></div>`
       : `<div class="row-time">${ct.main}${ct.span ? `<span class="span-badge">${ct.span}</span>` : `<small>${ev.district}</small>`}</div>`;
+    const badgeTitle = ev.date ? md(ev.date) : (ev.publishedAt ? md(ev.publishedAt) : "AI 线索");
+    const badgeSub = ch.label.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "");
+    const noCoverBadge = `<div class="row-badge"><span class="row-badge-date">${badgeTitle}</span><span class="row-badge-sub">${badgeSub}</span></div>`;
     const thumbHtml = hasRealCover(ev)
-      ? `<img class="row-thumb" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.remove()" loading="lazy" alt="" />`
-      : "";
+      ? `<img class="row-thumb" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'row-badge\\'><span class=\\'row-badge-date\\'>${badgeTitle}</span><span class=\\'row-badge-sub\\'>${badgeSub}</span></div>'" loading="lazy" alt="" />`
+      : noCoverBadge;
 
     return `
       <article class="event-row" onclick="openDrawer('${ev.id}')">
@@ -1137,11 +1148,50 @@
       </div>
       <div class="drawer-foot">
         <button class="btn-ghost" onclick="toggleSave('${ev.id}');openDrawer('${ev.id}')">${saved.has(ev.id)?'已收藏 ★':'加入收藏 ☆'}</button>
+        ${ev.date ? `<button class="btn-ghost" onclick="downloadIcs('${ev.id}')">📅 加入日历</button>` : ""}
         <a class="btn-primary" href="${ev.url}" target="_blank" rel="noopener">${ev.channel === "official" ? "直达官方报名页 ↗" : "前往原帖核对/报名 ↗"}</a>
       </div>
     `;
     document.getElementById("mask").classList.add("open");
     dr.classList.add("open");
+  }
+
+  function escapeIcs(s = "") {
+    return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+
+  function downloadIcs(id) {
+    const ev = EVENTS.find(e => e.id === id);
+    if (!ev || !ev.date) return;
+    const hm = (ev.timeText || "").match(/(\d{1,2}):(\d{2})/);
+    const hh = hm ? hm[1].padStart(2, "0") : "14";
+    const mm = hm ? hm[2].padStart(2, "0") : "00";
+    const ymd = ev.date.replace(/-/g, "");
+    const endH = String(Math.min(23, Number(hh) + 2)).padStart(2, "0");
+    const uid = `${ev.id}@hangjian-aimeet`;
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Hangjian AIMEET//CN",
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART;TZID=Asia/Shanghai:${ymd}T${hh}${mm}00`,
+      `DTEND;TZID=Asia/Shanghai:${ymd}T${endH}${mm}00`,
+      `SUMMARY:${escapeIcs(ev.title)}`,
+      `LOCATION:${escapeIcs(ev.venue || ev.district || "杭州")}`,
+      `DESCRIPTION:${escapeIcs((ev.summary || "") + "\\n报名/详情: " + ev.url)}`,
+      `URL:${ev.url}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${ev.date}-${ev.title.slice(0, 20).replace(/[\\/:*?"<>|]/g, "_")}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
   }
 
   document.addEventListener("keydown", e => {

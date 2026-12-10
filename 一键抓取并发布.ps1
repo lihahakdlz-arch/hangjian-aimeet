@@ -33,7 +33,7 @@ node "D:\ai工作区\Gemini\杭见\crawler\build-bundle.mjs"
 
 Write-Host "4/4 正在推送到 GitHub 并自动发布到 GitHub Pages..." -ForegroundColor Cyan
 Set-Location "D:\ai工作区\Gemini\杭见"
-git add data/events-live.json data/crawl-report.json data/xhs-events.json data/x-events.json site/data-live.js preview-v3/data-bundle.js 2>$null
+git add data/events-live.json data/crawl-report.json data/xhs-events.json data/x-events.json site/data-live.js 2>$null
 $staged = git diff --cached --name-only
 if ($staged) {
   $ts = Get-Date -Format "yyyy-MM-dd HH:mm"

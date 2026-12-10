@@ -4,9 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
-const outDir = path.resolve(__dirname, "../preview-v3");
-fs.mkdirSync(outDir, { recursive: true });
-
 const live = JSON.parse(fs.readFileSync(eventsPath, "utf8"));
 
 const circles = [
@@ -169,8 +166,7 @@ const circles = [
 ];
 
 const bundleJs = `// Auto-generated from data/events-live.json\nwindow.HANGJIAN_DATA = ${JSON.stringify(live, null, 2)};\nwindow.HANGJIAN_CIRCLES = ${JSON.stringify(circles, null, 2)};\n`;
-fs.writeFileSync(path.join(outDir, "data-bundle.js"), bundleJs, "utf8");
 const siteDir = path.resolve(__dirname, "../site");
 fs.mkdirSync(siteDir, { recursive: true });
 fs.writeFileSync(path.join(siteDir, "data-live.js"), bundleJs, "utf8");
-console.log("✅ 已同步生成 preview-v3/data-bundle.js 与 site/data-live.js，活动数:", live.events.length, "圈子数:", circles.length);
+console.log("✅ 已生成 site/data-live.js，活动数:", live.events.length, "圈子数:", circles.length);

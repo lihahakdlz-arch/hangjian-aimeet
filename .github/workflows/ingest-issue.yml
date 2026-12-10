@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "hangjian-bot"
           git config user.email "bot@hangjian.local"
-          git add data/manual-events.json data/events-live.json data/crawl-report.json site/data-live.js preview-v3/data-bundle.js
+          git add data/manual-events.json data/events-live.json data/crawl-report.json site/data-live.js
           if ! git diff --cached --quiet; then
             git commit -m "chore(ingest): add submitted event from issue #${{ github.event.issue.number }}"
             git push
