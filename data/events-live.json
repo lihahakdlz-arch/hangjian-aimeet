@@ -1,30 +1,32 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T07:27:30.135Z",
+    "generatedAt": "2026-12-11T07:43:59.423Z",
     "beijingDate": "2026-12-11",
-    "durationMs": 38958,
-    "llmEnabled": false,
+    "durationMs": 263574,
+    "llmEnabled": true,
     "llmStats": {
-      "enabled": false,
-      "baseUrl": null,
-      "model": null,
+      "enabled": true,
+      "baseUrl": "https://api.hoperun-token.cn/v1",
+      "model": "deepseek-v4.1-flash-1017",
       "cached": 0,
-      "enriched": 0,
-      "filteredSpam": 0,
-      "errors": []
+      "enriched": 72,
+      "filteredSpam": 9,
+      "errors": [
+        "Batch 8: The operation was aborted due to timeout"
+      ]
     },
     "totals": {
-      "rawFetched": 318,
-      "inWindow": 126,
-      "filteredOnlineOrNoise": 26,
-      "filteredByLlmSpam": 0,
-      "finalDeduped": 116,
-      "events": 60,
-      "leads": 56,
-      "upcoming": 37,
-      "recentPast": 23,
-      "socialLeads": 74,
-      "official": 49
+      "rawFetched": 317,
+      "inWindow": 121,
+      "filteredOnlineOrNoise": 24,
+      "filteredByLlmSpam": 9,
+      "finalDeduped": 102,
+      "events": 51,
+      "leads": 51,
+      "upcoming": 31,
+      "recentPast": 20,
+      "socialLeads": 69,
+      "official": 40
     },
     "bySource": {
       "lianpu": {
@@ -37,10 +39,8 @@
       },
       "huodongxing": {
         "fetched": 65,
-        "rawFound": 0,
-        "errors": [],
-        "fromCache": true,
-        "cacheSavedAt": "2026-12-11T06:00:23.760Z"
+        "rawFound": 211,
+        "errors": []
       },
       "luma": {
         "fetched": 3,
@@ -52,16 +52,16 @@
       },
       "hangzhou-hubs": {
         "fetched": 12,
-        "rawScanned": 67,
+        "rawScanned": 66,
         "errors": []
       },
       "extraPlatforms": {
-        "fetched": 11,
+        "fetched": 10,
         "byPlatform": {
           "juejin": 6,
           "eventbrite": 1,
           "mediaRss": 0,
-          "expoAndLabs": 4
+          "expoAndLabs": 3
         },
         "errors": []
       },
@@ -83,161 +83,52 @@
       },
       "news": {
         "fetched": 17,
-        "errors": []
+        "errors": [
+          "DirectRSS \"极客公园\": HTTP 0"
+        ]
       }
     },
     "byChannel": {
-      "official": 40,
+      "official": 31,
       "news": 10,
-      "xiaohongshu": 27,
-      "hubs": 8,
-      "x": 30,
+      "xiaohongshu": 26,
+      "hubs": 7,
+      "x": 27,
       "wechat": 1
     },
     "byCategory": {
-      "创始人·主理人局": 28,
-      "黑客松·Demo": 12,
-      "跨界与学术沙龙": 48,
-      "实操工作坊": 8,
-      "产业与商业峰会": 20
+      "黑客松·Demo": 11,
+      "跨界与学术沙龙": 42,
+      "创始人·主理人局": 24,
+      "产业与商业峰会": 18,
+      "实操工作坊": 7
     },
     "byHub": {
       "良渚": 5,
       "未来科技城": 3,
       "云谷·西湖": 6,
-      "滨江高新": 8,
+      "滨江高新": 7,
       "钱江新城": 7,
-      "其他片区": 87
+      "其他片区": 74
     },
     "byIntent": {
-      "knowledge": 32,
-      "collab": 59,
-      "both": 25
+      "knowledge": 18,
+      "collab": 49,
+      "both": 35
     },
     "byDistrict": {
-      "滨江区": 8,
-      "萧山区": 4,
       "上城区": 4,
+      "滨江区": 7,
+      "杭州市区": 68,
       "拱墅区": 3,
-      "杭州市区": 80,
       "余杭区": 3,
-      "西湖区": 6,
+      "萧山区": 2,
+      "西湖区": 7,
       "良渚": 5,
       "临平区": 3
     }
   },
   "events": [
-    {
-      "id": "lianpu-c39432352b",
-      "title": "城市主理人・AI 创业局",
-      "summary": "汇聚城市主理人与创业专家，探讨 AI 赋能个体创业的实操经验与资源扶持。",
-      "date": "2026-12-11",
-      "endDate": "2026-12-11",
-      "publishedAt": null,
-      "timeText": "12月12日 09:30 - 12:00",
-      "startAt": "2026-12-11T09:00:00+08:00",
-      "city": "杭州",
-      "district": "滨江区",
-      "hubZone": "滨江高新",
-      "venue": "滨江区智造谷产业服务综合体 5 号楼",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "半径青年",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17967198476119364_md.webp",
-      "url": "https://lianpu.com/event/city-maker-ai-entrepreneurship-bureau",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": true,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州"
-      ],
-      "knowledgeScore": 79,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 94,
-      "collabTags": [
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "overallScore": 89,
-      "primaryIntent": "collab",
-      "qualityScore": 89,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "实操工作坊",
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "汇聚城市主理人与创业专家，探讨 AI 赋能个体创业的实操经验与资源扶持。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.598Z",
-      "altSources": []
-    },
-    {
-      "id": "lianpu-4a406a6cda",
-      "title": "AI 个人事业共创沙龙",
-      "summary": "6 — 8 人小聚，探讨 AI 在自媒体与项目中的应用、能力梳理及资源链接，重新认识并链接共创伙伴。",
-      "date": "2026-12-11",
-      "endDate": "2026-12-11",
-      "publishedAt": null,
-      "timeText": "12月12日 13:30 - 17:00",
-      "startAt": "2026-12-11T09:00:00+08:00",
-      "city": "杭州",
-      "district": "萧山区",
-      "hubZone": "其他片区",
-      "venue": "萧山东巢",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "初隅创业社群",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17967199836664262_md.webp",
-      "url": "https://lianpu.com/event/ai-personal-business-co-creation-salon",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": true,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州"
-      ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [],
-      "collabScore": 100,
-      "collabTags": [
-        "路演/投融资",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 84,
-      "primaryIntent": "collab",
-      "qualityScore": 84,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "路演/投融资",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "6 — 8 人小聚，探讨 AI 在自媒体与项目中的应用、能力梳理及资源链接，重新认识并链接共创伙伴。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
-      "altSources": []
-    },
     {
       "id": "lianpu-e67476332b",
       "title": "We Love AI 创新创业大赛",
@@ -273,91 +164,34 @@
         "OPC",
         "创业大赛"
       ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 87,
+      "knowledgeScore": 72,
+      "knowledgeTags": [
+        "路演实战",
+        "AI创业"
+      ],
+      "collabScore": 92,
       "collabTags": [
         "路演/投融资",
+        "创始人/决策者",
         "生态合作"
       ],
-      "overallScore": 77,
+      "overallScore": 85,
       "primaryIntent": "collab",
-      "qualityScore": 77,
+      "qualityScore": 85,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "路演/投融资",
-        "生态合作"
+        "路演实战",
+        "AI创业",
+        "路演/投融资"
       ],
-      "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
-      "recommendReason": "首届 We Love AI 大赛，聚焦 AI 赛道，为创新项目打造路演展示舞台。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI创业者与投资人",
+      "recommendReason": "AI项目路演舞台，能集中见到创始人与创投机构。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": [
         {
           "sourceName": "小红书 · Liora星星 / OPC创投基金（小红书）",
           "url": "https://www.xiaohongshu.com/explore/6b12b768000000001203f536?xsec_token=ABbabLRRkEODQllt0MhdHrsuugkgrazPkF8WXuRZrGEJg=&xsec_source=pc_search"
-        }
-      ]
-    },
-    {
-      "id": "lianpu-0b7769edbb",
-      "title": "诺丁汉大学校友人工智能论坛",
-      "summary": "12 月 12 日在杭州举行，联动名校校友，探讨 AI 前沿技术与产业转化。",
-      "date": "2026-12-11",
-      "endDate": "2026-12-11",
-      "publishedAt": null,
-      "timeText": "12月12日 09:00 - 17:00",
-      "startAt": "2026-12-11T09:00:00+08:00",
-      "city": "杭州",
-      "district": "拱墅区",
-      "hubZone": "其他片区",
-      "venue": "杭州城北文澜大酒店 文澜厅",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "报名开放",
-      "organizer": "宁波诺丁汉大学校友总会",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17961117250054625_md.webp",
-      "url": "https://lianpu.com/event/nottingham-alumni-ai-forum",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州",
-        "人工智能"
-      ],
-      "knowledgeScore": 81,
-      "knowledgeTags": [
-        "学术前沿",
-        "行业洞察"
-      ],
-      "collabScore": 65,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 75,
-      "primaryIntent": "knowledge",
-      "qualityScore": 75,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "学术前沿",
-        "行业洞察",
-        "生态合作"
-      ],
-      "audienceHint": "高校校友、产学研专家与科创项目发起人",
-      "recommendReason": "12 月 12 日在杭州举行，联动名校校友，探讨 AI 前沿技术与产业转化。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.598Z",
-      "altSources": [
-        {
-          "sourceName": "活动行 · 杭州",
-          "url": "https://www.huodongxing.com/event/8887894429100"
         }
       ]
     },
@@ -393,75 +227,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 75,
-      "collabTags": [
-        "路演/投融资"
-      ],
-      "overallScore": 69,
-      "primaryIntent": "collab",
-      "qualityScore": 69,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "路演/投融资"
-      ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "一个下午，抽取真实需求并组队，用 AI 工具完成可体验 Demo。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
-      "altSources": []
-    },
-    {
-      "id": "hdx-7888826956200",
-      "title": "企业管理者AI共学计划｜从麻省理工学习观察到中国企业AI落地六问",
-      "summary": "",
-      "date": "2026-12-11",
-      "endDate": "2026-12-11",
-      "publishedAt": null,
-      "timeText": "2026-12-11 14:00",
-      "startAt": "2026-12-11T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "实操工作坊",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/7888826956200",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "AI"
-      ],
-      "knowledgeScore": 78,
+      "knowledgeScore": 80,
       "knowledgeTags": [
         "实操工作坊",
-        "开源共学"
+        "技术深度",
+        "黑客松"
       ],
-      "collabScore": 48,
-      "collabTags": [],
-      "overallScore": 68,
-      "primaryIntent": "knowledge",
-      "qualityScore": 68,
-      "qualityTier": "优质",
+      "collabScore": 78,
+      "collabTags": [
+        "生态合作",
+        "组队共创"
+      ],
+      "overallScore": 79,
+      "primaryIntent": "both",
+      "qualityScore": 79,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "实操工作坊",
-        "开源共学"
+        "技术深度",
+        "黑客松"
       ],
-      "audienceHint": "企业管理者、业务一号位与 AI 落地负责人",
-      "recommendReason": "杭州本地线下实操工作坊，聚焦「企业管理者AI共学计划」的实操工作坊与开源共学，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.750Z",
-      "isCoffeeChat": false,
+      "audienceHint": "AI开发者与独立创客",
+      "recommendReason": "半天从真实需求到可体验Demo，是快速验证AI想法并现场找到搭档的高效场",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": []
     },
     {
@@ -496,126 +285,153 @@
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 64,
+      "knowledgeScore": 76,
       "knowledgeTags": [
-        "硬件/具身"
+        "硬件/具身",
+        "实操工作坊"
       ],
-      "collabScore": 68,
+      "collabScore": 80,
       "collabTags": [
+        "产业对接",
+        "生态合作",
         "路演/投融资"
       ],
-      "overallScore": 67,
+      "overallScore": 79,
       "primaryIntent": "both",
-      "qualityScore": 67,
-      "qualityTier": "优质",
+      "qualityScore": 79,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
-        "路演/投融资"
+        "实操工作坊",
+        "产业对接"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由杭州政协发起，兼顾硬件/具身与路演/投融资，围绕「1:1复刻真实岗位、引入“赛中验标” 第」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:17.634Z",
+      "audienceHint": "具身机器人创业团队",
+      "recommendReason": "1:1复刻真实岗位场景并引入赛中验标，考验真落地能力，也是被产业方看见的机会。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:23.941Z",
       "altSources": []
     },
     {
-      "id": "hdx-8888999966222",
-      "title": "AI漫剧工程师",
-      "summary": "",
+      "id": "lianpu-0b7769edbb",
+      "title": "诺丁汉大学校友人工智能论坛",
+      "summary": "12 月 12 日在杭州举行，联动名校校友，探讨 AI 前沿技术与产业转化。",
       "date": "2026-12-11",
       "endDate": "2026-12-11",
       "publishedAt": null,
-      "timeText": "2026-12-11 14:00",
+      "timeText": "12月12日 09:00 - 17:00",
       "startAt": "2026-12-11T09:00:00+08:00",
       "city": "杭州",
-      "district": "杭州市区",
+      "district": "拱墅区",
       "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
+      "venue": "杭州城北文澜大酒店 文澜厅",
       "mode": "线下",
       "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
+      "feeText": "免费",
+      "feeType": "免费",
       "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/8888999966222",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
+      "organizer": "宁波诺丁汉大学校友总会",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17961117250054625_md.webp",
+      "url": "https://lianpu.com/event/nottingham-alumni-ai-forum",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
-        "AI"
+        "AI",
+        "杭州",
+        "人工智能"
       ],
-      "knowledgeScore": 65,
+      "knowledgeScore": 78,
       "knowledgeTags": [
-        "技术深度"
+        "学术前沿",
+        "行业洞察",
+        "AI转化"
       ],
-      "collabScore": 48,
-      "collabTags": [],
-      "overallScore": 59,
-      "primaryIntent": "knowledge",
-      "qualityScore": 59,
-      "qualityTier": "常规",
+      "collabScore": 78,
+      "collabTags": [
+        "校友网络",
+        "生态合作",
+        "创始人/决策者"
+      ],
+      "overallScore": 78,
+      "primaryIntent": "both",
+      "qualityScore": 78,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "技术深度"
+        "学术前沿",
+        "行业洞察",
+        "AI转化"
       ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「AI漫剧工程师」的技术深度，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.750Z",
-      "isCoffeeChat": false,
-      "altSources": []
+      "audienceHint": "AI从业者与校友",
+      "recommendReason": "名校校友网络联动AI前沿与产业转化，适合跨界交流。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
+      "altSources": [
+        {
+          "sourceName": "活动行 · 杭州",
+          "url": "https://www.huodongxing.com/event/8887894429100"
+        }
+      ]
     },
     {
-      "id": "hdx-2874904380500",
-      "title": "AI for Finance AI金融｜解锁智能金融新范式，GAIC AI金融论坛重磅启幕",
-      "summary": "",
+      "id": "lianpu-c39432352b",
+      "title": "城市主理人・AI 创业局",
+      "summary": "汇聚城市主理人与创业专家，探讨 AI 赋能个体创业的实操经验与资源扶持。",
       "date": "2026-12-11",
       "endDate": "2026-12-11",
       "publishedAt": null,
-      "timeText": "2026-12-11 14:00",
+      "timeText": "12月12日 09:30 - 12:00",
       "startAt": "2026-12-11T09:00:00+08:00",
       "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
+      "district": "滨江区",
+      "hubZone": "滨江高新",
+      "venue": "滨江区智造谷产业服务综合体 5 号楼",
       "mode": "线下",
-      "category": "跨界与学术沙龙",
+      "category": "创始人·主理人局",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/2874904380500",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
+      "organizer": "半径青年",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17967198476119364_md.webp",
+      "url": "https://lianpu.com/event/city-maker-ai-entrepreneurship-bureau",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": true,
       "trustLevel": "official",
       "tags": [
-        "AI"
+        "AI",
+        "杭州"
       ],
-      "knowledgeScore": 61,
+      "knowledgeScore": 62,
       "knowledgeTags": [
-        "行业洞察"
+        "实操经验",
+        "AI赋能"
       ],
-      "collabScore": 48,
-      "collabTags": [],
-      "overallScore": 56,
-      "primaryIntent": "knowledge",
-      "qualityScore": 56,
-      "qualityTier": "常规",
+      "collabScore": 84,
+      "collabTags": [
+        "主理人闭门",
+        "创始人/决策者",
+        "生态合作"
+      ],
+      "overallScore": 76,
+      "primaryIntent": "collab",
+      "qualityScore": 76,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "行业洞察"
+        "实操经验",
+        "AI赋能",
+        "主理人闭门"
       ],
-      "audienceHint": "金融科技从业者、AI 应用负责人与机构决策者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「AI for Finance AI金融」的行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.750Z",
-      "isCoffeeChat": false,
+      "audienceHint": "城市主理人与个体创业者",
+      "recommendReason": "主理人视角聊AI如何改造个体生意，人少话实，资源对接比听讲更有价值。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": []
     },
     {
@@ -672,7 +488,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "OPC+AI微创业工作坊，限30人免费报名，聚焦如何把AI变成一个人的轻创业。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.986Z",
+      "crawledAt": "2026-12-11T07:39:41.859Z",
       "altSources": []
     },
     {
@@ -724,7 +540,7 @@
       "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
       "recommendReason": "拱墅区周六小型线下交流局，聚焦 AI 工具应用与跨境出海实战。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -760,26 +576,30 @@
         "开发者",
         "AI"
       ],
-      "knowledgeScore": 65,
+      "knowledgeScore": 78,
       "knowledgeTags": [
-        "技术深度"
+        "技术培训",
+        "AI交付",
+        "实操工作坊"
       ],
-      "collabScore": 60,
+      "collabScore": 52,
       "collabTags": [
-        "生态合作"
+        "开发者生态",
+        "技术同好"
       ],
-      "overallScore": 63,
-      "primaryIntent": "both",
-      "qualityScore": 63,
+      "overallScore": 69,
+      "primaryIntent": "knowledge",
+      "qualityScore": 69,
       "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度",
-        "生态合作"
+        "技术培训",
+        "AI交付",
+        "实操工作坊"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "由腾讯云开发者社区发起，免费开放报名，兼顾技术深度与生态合作，围绕「WorkBuddy FDE 精英班」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:06.884Z",
+      "audienceHint": "AI交付工程师与技术骨干",
+      "recommendReason": "腾讯云官方FDE敏捷班，适合关注AI交付能力；报名已满需候补。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:47.614Z",
       "altSources": []
     },
     {
@@ -814,29 +634,31 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 83,
+      "knowledgeScore": 78,
       "knowledgeTags": [
+        "行业洞察",
         "技术深度",
-        "行业洞察"
+        "AI Agent"
       ],
-      "collabScore": 93,
+      "collabScore": 88,
       "collabTags": [
-        "路演/投融资",
-        "产业对接"
+        "产业对接",
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 90,
+      "overallScore": 85,
       "primaryIntent": "collab",
-      "qualityScore": 90,
+      "qualityScore": 85,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "技术深度",
         "行业洞察",
-        "路演/投融资"
+        "技术深度",
+        "AI Agent"
       ],
-      "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
-      "recommendReason": "12.16-12.17 举办智能体应用生态大会、AI 生产力大赛决赛及百业 Agent 智造街区。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI应用创业者与生态方",
+      "recommendReason": "阿里中心场域下的智能体生态大会加生产力大赛决赛，一次看齐百业Agent落地样本。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": []
     },
     {
@@ -871,28 +693,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 81,
+      "knowledgeScore": 70,
       "knowledgeTags": [
         "学术前沿",
-        "行业洞察"
+        "概念拆解",
+        "实操工作坊"
       ],
-      "collabScore": 73,
+      "collabScore": 62,
       "collabTags": [
-        "路演/投融资"
+        "生态合作",
+        "主理人闭门"
       ],
-      "overallScore": 78,
+      "overallScore": 67,
       "primaryIntent": "both",
-      "qualityScore": 78,
-      "qualityTier": "精选",
+      "qualityScore": 67,
+      "qualityTier": "优质",
       "qualityHighlights": [
         "学术前沿",
-        "行业洞察",
-        "路演/投融资"
+        "概念拆解",
+        "实操工作坊"
       ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "通过理性拆解 AI 运行方式与名词，现场共创功能思路，配套轻学术酒吧社交。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI入门者与跨界从业者",
+      "recommendReason": "用咖啡馆轻学术方式把AI底层概念讲清并现场共创，适合补齐认知再谈应用。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": []
     },
     {
@@ -929,83 +753,31 @@
         "Agent",
         "Datawhale"
       ],
-      "knowledgeScore": 76,
+      "knowledgeScore": 84,
       "knowledgeTags": [
-        "技术深度",
-        "开源共学"
+        "实操工作坊",
+        "硬件/具身",
+        "行业洞察"
       ],
-      "collabScore": 100,
+      "collabScore": 88,
       "collabTags": [
+        "创始人/决策者",
         "路演/投融资",
-        "产业对接",
         "生态合作"
       ],
-      "overallScore": 92,
-      "primaryIntent": "collab",
-      "qualityScore": 92,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "技术深度",
-        "开源共学",
-        "路演/投融资"
-      ],
-      "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
-      "recommendReason": "百业Agent智造街区80+展位、超级个体创造营OPC、12/16千问办公AI生产力大赛决赛（21支队伍路演）…",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.987Z",
-      "altSources": []
-    },
-    {
-      "id": "lianpu-69248e9f6a",
-      "title": "AI 探索课必修二 · AI 工具写法",
-      "summary": "杭州轻学术酒吧 AI 工作坊，现场制作并测试个人 AI Skill。",
-      "date": "2026-12-16",
-      "endDate": "2026-12-16",
-      "publishedAt": null,
-      "timeText": "12月17日 19:30 - 23:59",
-      "startAt": "2026-12-16T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "Record Cafe · 方家花苑西区店",
-      "mode": "线下",
-      "category": "实操工作坊",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "碰头俱乐部",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17967983383740735_md.webp",
-      "url": "https://lianpu.com/event/ai-taoluo-ke-bixiu-er-ai-gujuxiezhi",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州"
-      ],
-      "knowledgeScore": 92,
-      "knowledgeTags": [
-        "实操工作坊",
-        "学术前沿"
-      ],
-      "collabScore": 53,
-      "collabTags": [],
-      "overallScore": 78,
-      "primaryIntent": "knowledge",
-      "qualityScore": 78,
+      "overallScore": 87,
+      "primaryIntent": "both",
+      "qualityScore": 87,
       "qualityTier": "精选",
       "qualityHighlights": [
         "实操工作坊",
-        "学术前沿"
+        "硬件/具身",
+        "行业洞察"
       ],
-      "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
-      "recommendReason": "杭州轻学术酒吧 AI 工作坊，现场制作并测试个人 AI Skill。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI应用与Agent创业者",
+      "recommendReason": "80+Agent展位加21队决赛路演，两天可一次性摸清阿里生态落地资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.859Z",
       "altSources": []
     },
     {
@@ -1044,28 +816,31 @@
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 77,
+      "knowledgeScore": 82,
       "knowledgeTags": [
-        "硬件/具身",
+        "产业峰会",
+        "低空经济",
         "行业洞察"
       ],
-      "collabScore": 68,
+      "collabScore": 88,
       "collabTags": [
-        "产业对接"
+        "产业对接",
+        "创始人/决策者",
+        "生态合作"
       ],
-      "overallScore": 74,
+      "overallScore": 86,
       "primaryIntent": "both",
-      "qualityScore": 74,
-      "qualityTier": "优质",
+      "qualityScore": 86,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "硬件/具身",
-        "行业洞察",
-        "产业对接"
+        "产业峰会",
+        "低空经济",
+        "行业洞察"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由低空经济资源网发起（钱江新城），兼顾硬件/具身与行业洞察，围绕「年度重磅！2026低空装备产业创新发展大」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:10.662Z",
+      "audienceHint": "低空经济与装备产业决策者",
+      "recommendReason": "低空装备年度产业大会，适合对接政策、供应链与场景方。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:50.381Z",
       "altSources": []
     },
     {
@@ -1100,23 +875,88 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 52,
-      "knowledgeTags": [],
-      "collabScore": 70,
+      "knowledgeScore": 82,
+      "knowledgeTags": [
+        "实操工作坊",
+        "技术深度",
+        "黑客松"
+      ],
+      "collabScore": 80,
       "collabTags": [
-        "路演/投融资"
+        "生态合作",
+        "产业对接"
       ],
-      "overallScore": 64,
-      "primaryIntent": "collab",
-      "qualityScore": 64,
-      "qualityTier": "优质",
+      "overallScore": 81,
+      "primaryIntent": "both",
+      "qualityScore": 81,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "路演/投融资"
+        "实操工作坊",
+        "技术深度",
+        "黑客松"
       ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "72 小时共创与一年成长陪伴，连接企业真实课题。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "硬核开发者与产品人",
+      "recommendReason": "72小时围绕企业真实课题共创，并有一年成长陪伴，投入产出比高于普通黑客松",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
+      "altSources": []
+    },
+    {
+      "id": "lianpu-69248e9f6a",
+      "title": "AI 探索课必修二 · AI 工具写法",
+      "summary": "杭州轻学术酒吧 AI 工作坊，现场制作并测试个人 AI Skill。",
+      "date": "2026-12-16",
+      "endDate": "2026-12-16",
+      "publishedAt": null,
+      "timeText": "12月17日 19:30 - 23:59",
+      "startAt": "2026-12-16T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "Record Cafe · 方家花苑西区店",
+      "mode": "线下",
+      "category": "实操工作坊",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "碰头俱乐部",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17967983383740735_md.webp",
+      "url": "https://lianpu.com/event/ai-taoluo-ke-bixiu-er-ai-gujuxiezhi",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "杭州"
+      ],
+      "knowledgeScore": 88,
+      "knowledgeTags": [
+        "实操工作坊",
+        "AI工具",
+        "技能进阶"
+      ],
+      "collabScore": 55,
+      "collabTags": [
+        "同好交流",
+        "轻社交"
+      ],
+      "overallScore": 76,
+      "primaryIntent": "knowledge",
+      "qualityScore": 76,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "实操工作坊",
+        "AI工具",
+        "技能进阶"
+      ],
+      "audienceHint": "AI工具进阶者",
+      "recommendReason": "现场动手制作并测试AI Skill，比纯听讲更能带走方法。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     },
     {
@@ -1151,26 +991,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 66,
+      "knowledgeScore": 70,
       "knowledgeTags": [
-        "行业洞察"
+        "行业洞察",
+        "企业AI落地"
       ],
-      "collabScore": 71,
+      "collabScore": 88,
       "collabTags": [
-        "产业对接"
+        "创始人/决策者",
+        "产业对接",
+        "生态合作"
       ],
-      "overallScore": 69,
-      "primaryIntent": "both",
-      "qualityScore": 69,
-      "qualityTier": "优质",
+      "overallScore": 82,
+      "primaryIntent": "collab",
+      "qualityScore": 82,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "行业洞察",
-        "产业对接"
+        "企业AI落地",
+        "创始人/决策者"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "e 签宝等联合举办的跨年跨界盛会，共话企业 AI 落地趋势。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "企业服务创始人及CIO",
+      "recommendReason": "崔牛会与e签宝搭台的跨界年会，企业AI落地趋势与决策者密度都够",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     },
     {
@@ -1205,23 +1049,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 67,
+      "knowledgeScore": 55,
       "knowledgeTags": [
-        "学术前沿"
+        "轻学术",
+        "人文思辨",
+        "行业洞察"
       ],
-      "collabScore": 50,
-      "collabTags": [],
-      "overallScore": 61,
+      "collabScore": 45,
+      "collabTags": [
+        "社群交流",
+        "跨界对话"
+      ],
+      "overallScore": 52,
       "primaryIntent": "knowledge",
-      "qualityScore": 61,
-      "qualityTier": "优质",
+      "qualityScore": 52,
+      "qualityTier": "常规",
       "qualityHighlights": [
-        "学术前沿"
+        "轻学术",
+        "人文思辨",
+        "行业洞察"
       ],
-      "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
-      "recommendReason": "一场探讨 AI 时代青年自我安顿与意义重建的轻学术沙龙。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI从业者与青年探索者",
+      "recommendReason": "以AI时代青年处境切入，适合在咖啡馆做深度对话与自我复盘。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     },
     {
@@ -1258,27 +1109,89 @@
       ],
       "knowledgeScore": 66,
       "knowledgeTags": [
+        "全球化",
         "行业洞察"
       ],
-      "collabScore": 100,
+      "collabScore": 90,
       "collabTags": [
         "创始人/决策者",
         "路演/投融资",
-        "主理人闭门"
+        "生态合作"
       ],
-      "overallScore": 88,
+      "overallScore": 82,
       "primaryIntent": "collab",
-      "qualityScore": 88,
+      "qualityScore": 82,
       "qualityTier": "精选",
       "qualityHighlights": [
+        "全球化",
         "行业洞察",
-        "创始人/决策者",
-        "路演/投融资"
+        "创始人/决策者"
       ],
-      "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
-      "recommendReason": "杭向硅谷 ·AI 圣诞峰会，AI 创始人与投资人齐聚杭州，探讨技术与全球化。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.599Z",
+      "audienceHint": "AI创始人与出海投资人",
+      "recommendReason": "杭州与硅谷双线视角的创始人投资人闭门局，谈技术与全球化，人脉密度高。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
+      "altSources": []
+    },
+    {
+      "id": "hangzhou-hubs-6b5e15f968",
+      "title": "​论坛倒计时 | 2026钱江经血管植入器械产业论坛12月19日杭州见！",
+      "summary": "​论坛倒计时 | 2026钱江经血管植入器械产业论坛12月19日杭州见！ 中华网",
+      "date": "2026-12-19",
+      "endDate": "2026-12-19",
+      "publishedAt": "2026-12-10",
+      "timeText": "",
+      "startAt": "2026-12-19T09:00:00+08:00",
+      "city": "杭州",
+      "district": "滨江区",
+      "hubZone": "滨江高新",
+      "venue": "滨江高新区/物联网街（详见原文）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "园区活动资讯",
+      "organizer": "中华网",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBpZlhub1Q4bnh2REdDeEltSXFVaXp1cFR0THdrTks1ZHlYRVBqSTN2N3VzYTVNN21GTUk4d0tlaTZkcGNWaHlwdzdvZ3hmZDFHN1lFMHJqMjhsejVqRTdtUzZxOGNnZm9ucnlySw?oc=5",
+      "sourceId": "hangzhou-hubs",
+      "sourceName": "滨江高新·物联网街 · 中华网",
+      "channel": "hubs",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "滨江高新",
+        "物联网",
+        "产业生态",
+        "杭州园区"
+      ],
+      "knowledgeScore": 84,
+      "knowledgeTags": [
+        "学术前沿",
+        "技术深度",
+        "产业对接"
+      ],
+      "collabScore": 78,
+      "collabTags": [
+        "产业对接",
+        "生态合作",
+        "创始人/决策者"
+      ],
+      "overallScore": 82,
+      "primaryIntent": "both",
+      "qualityScore": 82,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "学术前沿",
+        "技术深度",
+        "产业对接"
+      ],
+      "audienceHint": "医疗器械研发与投资从业者",
+      "recommendReason": "经血管植入器械这一细分赛道的专业产业论坛，落地滨江器械产业带，技术与人脉密度都高。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:02.594Z",
       "altSources": []
     },
     {
@@ -1292,7 +1205,7 @@
       "startAt": "2026-12-19T09:00:00+08:00",
       "city": "杭州",
       "district": "西湖区",
-      "hubZone": "云谷·西湖",
+      "hubZone": "钱江新城",
       "venue": "浙江杭州党群服务中心(上城区之江路 1078 号钱江新城城市阳台)",
       "mode": "线下",
       "category": "实操工作坊",
@@ -1315,29 +1228,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 94,
+      "knowledgeScore": 86,
       "knowledgeTags": [
         "实操工作坊",
-        "技术深度"
+        "技术深度",
+        "行业洞察"
       ],
-      "collabScore": 89,
+      "collabScore": 68,
       "collabTags": [
-        "生态合作",
-        "创始人/决策者"
+        "开发者生态",
+        "生态合作"
       ],
-      "overallScore": 92,
-      "primaryIntent": "both",
-      "qualityScore": 92,
+      "overallScore": 80,
+      "primaryIntent": "knowledge",
+      "qualityScore": 80,
       "qualityTier": "精选",
       "qualityHighlights": [
         "实操工作坊",
         "技术深度",
-        "生态合作"
+        "行业洞察"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "WorkBuddy 开发者沙龙杭州站，聚焦 AI 垂直落地，含 4 场实战分享与 Demo Jam。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:06.883Z",
+      "audienceHint": "AI开发者与企业技术负责人",
+      "recommendReason": "四场垂直落地实战加Demo Jam，适合看AI如何进业务。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:47.614Z",
       "altSources": [
         {
           "sourceName": "联谱 · 杭州 AI",
@@ -1383,29 +1297,30 @@
         "社媒情报",
         "AI"
       ],
-      "knowledgeScore": 93,
+      "knowledgeScore": 88,
       "knowledgeTags": [
         "实操工作坊",
-        "硬件/具身"
+        "硬件/具身",
+        "技术深度"
       ],
-      "collabScore": 75,
+      "collabScore": 62,
       "collabTags": [
-        "路演/投融资",
-        "生态合作"
+        "生态合作",
+        "技术同好"
       ],
-      "overallScore": 87,
+      "overallScore": 79,
       "primaryIntent": "knowledge",
-      "qualityScore": 87,
+      "qualityScore": 79,
       "qualityTier": "精选",
       "qualityHighlights": [
         "实操工作坊",
         "硬件/具身",
-        "路演/投融资"
+        "技术深度"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "观点跃迁 | STACK ANYWAY（佳一 × 美式）杭州线下工作坊：1小时讲清楚一个 AI 硬件点子如何变成原型…",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:30.031Z",
+      "audienceHint": "AI硬件开发者与创业者",
+      "recommendReason": "从AI硬件点子到原型现场动手，冠军带做，适合快速验证。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.852Z",
       "altSources": [
         {
           "sourceName": "X · 杭州 AI 情报",
@@ -1445,83 +1360,30 @@
         "Luma",
         "AI"
       ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [],
-      "collabScore": 92,
+      "knowledgeScore": 65,
+      "knowledgeTags": [
+        "行业洞察",
+        "AI趋势"
+      ],
+      "collabScore": 85,
       "collabTags": [
         "创始人/决策者",
-        "主理人闭门"
+        "生态合作",
+        "跨境资源"
       ],
-      "overallScore": 79,
+      "overallScore": 78,
       "primaryIntent": "collab",
-      "qualityScore": 79,
+      "qualityScore": 78,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "EPIC Connector / articuler.ai 发起的杭州线下活动。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:03.439Z",
-      "altSources": []
-    },
-    {
-      "id": "hangzhou-hubs-6b5e15f968",
-      "title": "​论坛倒计时 | 2026钱江经血管植入器械产业论坛12月19日杭州见！",
-      "summary": "​论坛倒计时 | 2026钱江经血管植入器械产业论坛12月19日杭州见！ 中华网",
-      "date": "2026-12-19",
-      "endDate": "2026-12-19",
-      "publishedAt": "2026-12-10",
-      "timeText": "",
-      "startAt": "2026-12-19T09:00:00+08:00",
-      "city": "杭州",
-      "district": "滨江区",
-      "hubZone": "滨江高新",
-      "venue": "滨江高新区/物联网街（详见原文）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "园区活动资讯",
-      "organizer": "中华网",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBpZlhub1Q4bnh2REdDeEltSXFVaXp1cFR0THdrTks1ZHlYRVBqSTN2N3VzYTVNN21GTUk4d0tlaTZkcGNWaHlwdzdvZ3hmZDFHN1lFMHJqMjhsejVqRTdtUzZxOGNnZm9ucnlySw?oc=5",
-      "sourceId": "hangzhou-hubs",
-      "sourceName": "滨江高新·物联网街 · 中华网",
-      "channel": "hubs",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "official",
-      "tags": [
-        "滨江高新",
-        "物联网",
-        "产业生态",
-        "杭州园区"
-      ],
-      "knowledgeScore": 77,
-      "knowledgeTags": [
-        "硬件/具身",
-        "行业洞察"
-      ],
-      "collabScore": 68,
-      "collabTags": [
-        "产业对接"
-      ],
-      "overallScore": 74,
-      "primaryIntent": "both",
-      "qualityScore": 74,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "硬件/具身",
         "行业洞察",
-        "产业对接"
+        "AI趋势",
+        "创始人/决策者"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由中华网发起（滨江高新），兼顾硬件/具身与行业洞察，围绕「​论坛倒计时」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:29.079Z",
+      "audienceHint": "AI创始人出海从业者",
+      "recommendReason": "杭向硅谷主题的AI圣诞峰会，适合创始人对接跨境资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:42.125Z",
       "altSources": []
     },
     {
@@ -1550,85 +1412,35 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
         "人工智能"
       ],
-      "knowledgeScore": 59,
+      "knowledgeScore": 66,
       "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 54,
-      "primaryIntent": "knowledge",
-      "qualityScore": 54,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "行业洞察"
-      ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「12月19日 深度解读《世界经济论坛白皮」的行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.752Z",
-      "isCoffeeChat": false,
-      "altSources": []
-    },
-    {
-      "id": "hdx-4887701018200",
-      "title": "中国人力资源开发研究会智能分会2026年会",
-      "summary": "",
-      "date": "2026-12-20",
-      "endDate": "2026-12-20",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2026-12-20T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/4887701018200",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "人工智能",
-        "开源"
-      ],
-      "knowledgeScore": 80,
-      "knowledgeTags": [
-        "技术深度",
         "行业洞察",
-        "开源共学"
+        "模式创新",
+        "白皮书解读"
       ],
-      "collabScore": 64,
+      "collabScore": 48,
       "collabTags": [
-        "产业对接"
+        "跨界交流",
+        "生态合作"
       ],
-      "overallScore": 74,
+      "overallScore": 60,
       "primaryIntent": "knowledge",
-      "qualityScore": 74,
+      "qualityScore": 60,
       "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度",
         "行业洞察",
-        "开源共学"
+        "模式创新",
+        "白皮书解读"
       ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下产业与商业峰会，聚焦「中国人力资源开发研究会智能分会2026年」的技术深度与行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.752Z",
-      "isCoffeeChat": false,
+      "audienceHint": "AI战略与创新负责人",
+      "recommendReason": "以WEF白皮书为纲拆解AI优先模式创新，适合战略层获取框架。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.851Z",
       "altSources": []
     },
     {
@@ -1667,25 +1479,88 @@
         "AI工具",
         "启师傅AI客厅"
       ],
-      "knowledgeScore": 52,
-      "knowledgeTags": [],
+      "knowledgeScore": 74,
+      "knowledgeTags": [
+        "行业洞察",
+        "Demo展示",
+        "AI工具"
+      ],
       "collabScore": 82,
       "collabTags": [
-        "路演/投融资",
-        "生态合作"
+        "创作者社群",
+        "生态合作",
+        "独立开发"
       ],
-      "overallScore": 72,
-      "primaryIntent": "collab",
-      "qualityScore": 72,
-      "qualityTier": "优质",
+      "overallScore": 79,
+      "primaryIntent": "both",
+      "qualityScore": 79,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "路演/投融资",
+        "行业洞察",
+        "Demo展示",
+        "AI工具"
+      ],
+      "audienceHint": "AI创作者与独立开发者",
+      "recommendReason": "良渚AI创作者年度聚会，Demo与工具实战，适合独立开发者连接同好。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:43.388Z",
+      "altSources": []
+    },
+    {
+      "id": "hdx-4887701018200",
+      "title": "中国人力资源开发研究会智能分会2026年会",
+      "summary": "",
+      "date": "2026-12-20",
+      "endDate": "2026-12-20",
+      "publishedAt": null,
+      "timeText": "",
+      "startAt": "2026-12-20T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见活动行）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "中国人力资源开发研究会智能分会",
+      "coverUrl": "",
+      "url": "https://www.huodongxing.com/event/4887701018200",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "人工智能",
+        "开源"
+      ],
+      "knowledgeScore": 72,
+      "knowledgeTags": [
+        "行业洞察",
+        "HR+AI"
+      ],
+      "collabScore": 78,
+      "collabTags": [
+        "产业对接",
         "生态合作"
       ],
-      "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
-      "recommendReason": "由开始AI在良渚举办，围绕「第一届「开始AI」创造者大会丨启师傅AI」切入路演/投融资与生态合作，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:02.339Z",
+      "overallScore": 76,
+      "primaryIntent": "both",
+      "qualityScore": 76,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "行业洞察",
+        "HR+AI",
+        "产业对接"
+      ],
+      "audienceHint": "HR与AI从业者",
+      "recommendReason": "人力资源与AI交叉年会，适合组织数字化与产业资源对接。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.851Z",
       "altSources": []
     },
     {
@@ -1714,28 +1589,35 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
         "Agent"
       ],
-      "knowledgeScore": 63,
+      "knowledgeScore": 84,
       "knowledgeTags": [
-        "技术深度"
+        "技术深度",
+        "工程化",
+        "AI设计"
       ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 57,
+      "collabScore": 55,
+      "collabTags": [
+        "技术交流",
+        "生态合作"
+      ],
+      "overallScore": 74,
       "primaryIntent": "knowledge",
-      "qualityScore": 57,
-      "qualityTier": "常规",
+      "qualityScore": 74,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度"
+        "技术深度",
+        "工程化",
+        "AI设计"
       ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「《AI一次只能读3万字，卷宗却有几千万字」的技术深度，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.753Z",
-      "isCoffeeChat": false,
+      "audienceHint": "AI工程化与创意从业者",
+      "recommendReason": "司法Agent工程化与AI广告实战双案例，兼顾技术深度与落地经验。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.852Z",
       "altSources": []
     },
     {
@@ -1764,30 +1646,93 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
         "人工智能"
       ],
-      "knowledgeScore": 85,
+      "knowledgeScore": 82,
       "knowledgeTags": [
         "实操工作坊",
-        "技术深度"
+        "技术深度",
+        "AI工程实践"
       ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 71,
+      "collabScore": 45,
+      "collabTags": [
+        "技术人脉",
+        "生态合作"
+      ],
+      "overallScore": 69,
       "primaryIntent": "knowledge",
-      "qualityScore": 71,
+      "qualityScore": 69,
       "qualityTier": "优质",
       "qualityHighlights": [
         "实操工作坊",
-        "技术深度"
+        "技术深度",
+        "AI工程实践"
       ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "杭州本地线下实操工作坊，聚焦「人才培训」的实操工作坊与技术深度，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
+      "audienceHint": "AI工程师与技术负责人",
+      "recommendReason": "围绕FDE前线部署岗位的实战训练，适合补足AI工程落地能力的团队骨干",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.851Z",
+      "altSources": []
+    },
+    {
+      "id": "luma-evt-iRt7SL3MbvpwBtM",
+      "title": "Signal Circle：一笔跨境付款的闯关之旅",
+      "summary": "WIDTH / Interlace 发起的杭州线下活动",
+      "date": "2026-12-22",
+      "endDate": "2026-12-22",
+      "publishedAt": null,
+      "timeText": "14:00",
+      "startAt": "2026-12-22T06:00:00.000Z",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "龙井路",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "免费",
+      "feeType": "免费",
+      "registrationStatus": "需审核",
+      "organizer": "WIDTH / Interlace",
+      "coverUrl": "https://images.lumacdn.com/uploads/jo/b38f1092-2129-42f3-bee9-e540db9be3dc.png",
+      "url": "https://lu.ma/zi0p9q4w",
+      "sourceId": "luma",
+      "sourceName": "Luma · 杭州发现",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
       "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "Luma",
+        "AI"
+      ],
+      "knowledgeScore": 68,
+      "knowledgeTags": [
+        "行业洞察",
+        "跨境支付",
+        "合规"
+      ],
+      "collabScore": 62,
+      "collabTags": [
+        "产业对接",
+        "生态合作"
+      ],
+      "overallScore": 66,
+      "primaryIntent": "both",
+      "qualityScore": 66,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "行业洞察",
+        "跨境支付",
+        "合规"
+      ],
+      "audienceHint": "跨境支付与出海团队",
+      "recommendReason": "用一笔跨境付款拆解链路，适合出海团队补支付与合规认知。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:42.125Z",
       "altSources": []
     },
     {
@@ -1816,78 +1761,34 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": true,
       "trustLevel": "official",
       "tags": [
         "AI"
       ],
-      "knowledgeScore": 70,
+      "knowledgeScore": 60,
       "knowledgeTags": [
-        "实操工作坊"
+        "实操工作坊",
+        "企业AI落地"
       ],
-      "collabScore": 63,
+      "collabScore": 58,
       "collabTags": [
-        "主理人闭门"
+        "创始人/决策者",
+        "闭门交流"
       ],
-      "overallScore": 68,
+      "overallScore": 59,
       "primaryIntent": "both",
-      "qualityScore": 68,
-      "qualityTier": "优质",
+      "qualityScore": 59,
+      "qualityTier": "常规",
       "qualityHighlights": [
         "实操工作坊",
-        "主理人闭门"
+        "企业AI落地",
+        "创始人/决策者"
       ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "杭州本地线下创始人·主理人局，兼顾实操工作坊与主理人闭门，围绕「2026企业AI落地实战营」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
-      "isCoffeeChat": true,
-      "altSources": []
-    },
-    {
-      "id": "luma-evt-iRt7SL3MbvpwBtM",
-      "title": "Signal Circle：一笔跨境付款的闯关之旅",
-      "summary": "WIDTH / Interlace 发起的杭州线下活动",
-      "date": "2026-12-24",
-      "endDate": "2026-12-24",
-      "publishedAt": null,
-      "timeText": "14:00",
-      "startAt": "2026-12-24T06:00:00.000Z",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "龙井路",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "需审核",
-      "organizer": "WIDTH / Interlace",
-      "coverUrl": "https://images.lumacdn.com/uploads/jo/b38f1092-2129-42f3-bee9-e540db9be3dc.png",
-      "url": "https://lu.ma/zi0p9q4w",
-      "sourceId": "luma",
-      "sourceName": "Luma · 杭州发现",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "official",
-      "tags": [
-        "Luma",
-        "AI"
-      ],
-      "knowledgeScore": 52,
-      "knowledgeTags": [],
-      "collabScore": 50,
-      "collabTags": [],
-      "overallScore": 51,
-      "primaryIntent": "both",
-      "qualityScore": 51,
-      "qualityTier": "常规",
-      "qualityHighlights": [],
-      "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
-      "recommendReason": "WIDTH / Interlace 发起的杭州线下活动。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:03.440Z",
+      "audienceHint": "企业AI落地负责人",
+      "recommendReason": "两天一夜闭门形式便于深聊落地路径，但主办方信息模糊，报名前需核实议程",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.850Z",
       "altSources": []
     },
     {
@@ -1942,7 +1843,7 @@
       "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
       "recommendReason": "文三数字生活街区 × AURA AI × 初隅linkup联合主办，免费报名限50人，含案例复盘与合作对接。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.986Z",
+      "crawledAt": "2026-12-11T07:39:41.859Z",
       "altSources": []
     },
     {
@@ -1971,28 +1872,35 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
         "Agent"
       ],
-      "knowledgeScore": 63,
+      "knowledgeScore": 78,
       "knowledgeTags": [
-        "技术深度"
+        "技术深度",
+        "Agent",
+        "行业洞察"
       ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 57,
+      "collabScore": 55,
+      "collabTags": [
+        "技术交流",
+        "生态合作"
+      ],
+      "overallScore": 70,
       "primaryIntent": "knowledge",
-      "qualityScore": 57,
-      "qualityTier": "常规",
+      "qualityScore": 70,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度"
+        "技术深度",
+        "Agent",
+        "行业洞察"
       ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「Ignite 2026 延展季」的技术深度，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.752Z",
-      "isCoffeeChat": false,
+      "audienceHint": "AI Agent开发者与产品人",
+      "recommendReason": "直击Agent落地瓶颈，适合关注大模型工程化与产品化的技术人。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.852Z",
       "altSources": []
     },
     {
@@ -2013,7 +1921,7 @@
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
+      "organizer": "OFweek维科网",
       "coverUrl": "",
       "url": "https://www.huodongxing.com/event/5888714710300",
       "sourceId": "huodongxing",
@@ -2021,133 +1929,34 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "人工智能"
-      ],
-      "knowledgeScore": 59,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 54,
-      "primaryIntent": "knowledge",
-      "qualityScore": 54,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "行业洞察"
-      ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，聚焦「维科杯·OFweek 2026人工智能行」的行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
       "isCoffeeChat": false,
-      "altSources": []
-    },
-    {
-      "id": "hdx-4889714464511",
-      "title": "顺势・共创・成事｜可落地人工智能项目AI合伙人计划",
-      "summary": "",
-      "date": "2027-01-31",
-      "endDate": "2027-01-31",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2027-01-31T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/4889714464511",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
       "trustLevel": "official",
       "tags": [
         "人工智能"
       ],
-      "knowledgeScore": 48,
-      "knowledgeTags": [],
-      "collabScore": 88,
-      "collabTags": [
-        "创始人/决策者",
-        "路演/投融资"
+      "knowledgeScore": 50,
+      "knowledgeTags": [
+        "行业洞察",
+        "品牌曝光"
       ],
-      "overallScore": 74,
+      "collabScore": 65,
+      "collabTags": [
+        "产业对接",
+        "生态合作"
+      ],
+      "overallScore": 60,
       "primaryIntent": "collab",
-      "qualityScore": 74,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "创始人/决策者",
-        "路演/投融资"
-      ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，围绕「顺势・共创・成事」切入创始人/决策者与路演/投融资，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
-      "isCoffeeChat": false,
-      "altSources": []
-    },
-    {
-      "id": "hdx-1873019120000",
-      "title": "限时免费领｜2026 WAIC 世界人工智能大会全量完整演讲稿合集",
-      "summary": "",
-      "date": "2027-02-10",
-      "endDate": "2027-02-10",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2027-02-10T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/1873019120000",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "人工智能"
-      ],
-      "knowledgeScore": 59,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 64,
-      "collabTags": [
-        "产业对接"
-      ],
-      "overallScore": 62,
-      "primaryIntent": "both",
-      "qualityScore": 62,
+      "qualityScore": 60,
       "qualityTier": "优质",
       "qualityHighlights": [
         "行业洞察",
+        "品牌曝光",
         "产业对接"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "杭州本地线下产业与商业峰会，免费开放报名，兼顾行业洞察与产业对接，围绕「限时免费领」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
-      "isCoffeeChat": false,
+      "audienceHint": "AI企业品牌市场负责人",
+      "recommendReason": "年度评选具产业曝光与对接价值，适合AI企业展示案例。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:29.851Z",
       "altSources": []
     },
     {
@@ -2206,65 +2015,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "面向杭州独立开发者、技术极客与流量操盘手的线下合作对接局。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "x-ef59dd7f27",
-      "title": "同样是 Grok Bot 活动，欧美和杭州都在喊两小时做产品、人人当 CTO，昨天我在西安几十人的小局，听到的却是另一面。 现场有个干了 12 年开发、",
-      "summary": "同样是 Grok Bot 活动，欧美和杭州都在喊两小时做产品、人人当 CTO，昨天我在西安几十人的小局，听到的却是另一面。 现场有个干了 12 年开发、交过三四百套系统的老板，上台直接泼了盆冷水。 以前做套产品十几万是门槛，现在人人都在 Vibe Coding，产品量是指数",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-07",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4bS1JTWtIQWd2NGZmektfbWcyNzRYNy1QcWwtQzdDOUVadFFuMTNMQU82Zkp1blFjMDQtWE4yQU9Sd3RSOHlzRWt4TDd6VXlvdG5xUDE5QlE4ODhNLXlQbg?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": true,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 69,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 96,
-      "collabTags": [
-        "创始人/决策者",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 87,
-      "primaryIntent": "collab",
-      "qualityScore": 87,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "实操工作坊",
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "交过三四百套系统的老板，上台直接泼了盆冷水。以前做套产品十几万是门槛，现在人人都在 Vibe Coding，产品量是指数。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -2322,7 +2073,7 @@
       "audienceHint": "寻找融资与项目的 AI 创始人、早期投资人",
       "recommendReason": "做了很多关于Ai线下活动和项目。她是企业AI转型商业顾问｜AI造浪者、自由良渚AI实验室发起人 前创投FA北京负责人、阿里。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -2359,55 +2110,56 @@
         "产业峰会",
         "杭州"
       ],
-      "knowledgeScore": 72,
+      "knowledgeScore": 74,
       "knowledgeTags": [
         "硬件/具身",
+        "产品落地",
         "行业洞察"
       ],
-      "collabScore": 95,
+      "collabScore": 82,
       "collabTags": [
-        "路演/投融资",
-        "产业对接",
-        "生态合作"
+        "创始人/决策者",
+        "生态合作",
+        "路演/投融资"
       ],
-      "overallScore": 87,
-      "primaryIntent": "collab",
-      "qualityScore": 87,
+      "overallScore": 79,
+      "primaryIntent": "both",
+      "qualityScore": 79,
       "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
-        "行业洞察",
-        "路演/投融资"
+        "产品落地",
+        "行业洞察"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由36Kr发起，围绕「36氪AI Builder MeetUp」切入硬件/具身与行业洞察，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:10.662Z",
+      "audienceHint": "AI硬件创业者与产品经理",
+      "recommendReason": "36氪亲办的Builder聚会，一线年轻创业者讲AI硬件到量产的真实路径，适合找同路人。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:50.381Z",
       "altSources": []
     },
     {
-      "id": "hangzhou-hubs-df4ee9db5b",
-      "title": "世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心开业暨学术论坛在杭启幕",
-      "summary": "世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心开业暨学术论坛在杭启幕 世界浙商网",
+      "id": "hangzhou-hubs-97a842711c",
+      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
+      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
       "date": null,
       "endDate": null,
-      "publishedAt": "2026-12-07",
+      "publishedAt": "2026-11-24",
       "timeText": "",
       "startAt": null,
       "city": "杭州",
-      "district": "拱墅区",
+      "district": "上城区",
       "hubZone": "钱江新城",
-      "venue": "杭启幕 世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心",
+      "venue": "钱江新城/钱江世纪城（详见原文）",
       "mode": "线下",
       "category": "产业与商业峰会",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "园区情报线索",
-      "organizer": "世界浙商网",
+      "organizer": "新华网浙江",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zM3RyVkZST2RlSkp4X2hNcHdQeE1uYVN3amxPMVh1T0w1akh2V3JKanR5bDU0cWNQTVNDTGZPSlBWS0tIX3NobFQyZmFkdGtDdEE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
       "sourceId": "hangzhou-hubs",
-      "sourceName": "钱江新城·产业商界 · 世界浙商网",
+      "sourceName": "钱江新城·产业商界 · 新华网浙江",
       "channel": "hubs",
       "recordType": "lead",
       "contentType": "lead",
@@ -2419,29 +2171,29 @@
         "投融资",
         "杭州园区"
       ],
-      "knowledgeScore": 78,
+      "knowledgeScore": 55,
       "knowledgeTags": [
-        "学术前沿",
         "行业洞察"
       ],
-      "collabScore": 88,
+      "collabScore": 90,
       "collabTags": [
+        "路演/投融资",
+        "产业对接",
+        "生态合作"
+      ],
+      "overallScore": 78,
+      "primaryIntent": "collab",
+      "qualityScore": 78,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "行业洞察",
         "路演/投融资",
         "产业对接"
       ],
-      "overallScore": 85,
-      "primaryIntent": "collab",
-      "qualityScore": 85,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "学术前沿",
-        "行业洞察",
-        "路演/投融资"
-      ],
-      "audienceHint": "寻找融资与项目的 AI 创始人、早期投资人",
-      "recommendReason": "由世界浙商网在杭启幕 世界浙商网-科创赋能临床落地!中科健举办，围绕「世界浙商网-科创赋能临床落地!中科健兰转」切入学术前沿与行业洞察，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:29.079Z",
+      "audienceHint": "海归创业者与投资人",
+      "recommendReason": "海外英才集中对接，一次见到项目方、资本与政府三方资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:02.594Z",
       "altSources": []
     },
     {
@@ -2478,29 +2230,30 @@
         "产学研",
         "杭州园区"
       ],
-      "knowledgeScore": 96,
+      "knowledgeScore": 78,
       "knowledgeTags": [
         "技术深度",
         "学术前沿",
-        "行业洞察"
+        "开源生态"
       ],
-      "collabScore": 65,
+      "collabScore": 72,
       "collabTags": [
-        "产业对接"
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 85,
-      "primaryIntent": "knowledge",
-      "qualityScore": 85,
+      "overallScore": 76,
+      "primaryIntent": "both",
+      "qualityScore": 76,
       "qualityTier": "精选",
       "qualityHighlights": [
         "技术深度",
         "学术前沿",
-        "行业洞察"
+        "开源生态"
       ],
-      "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
-      "recommendReason": "由凤凰网发起（云谷·西湖），聚焦「开源下一代，杭州启新篇」的技术深度与学术前沿，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:29.079Z",
+      "audienceHint": "开源开发者与技术负责人",
+      "recommendReason": "COSCon首度落地杭州，开源上下游一次对齐，适合找共建者。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:02.594Z",
       "altSources": []
     },
     {
@@ -2538,283 +2291,53 @@
       ],
       "knowledgeScore": 62,
       "knowledgeTags": [
-        "技术深度"
+        "行业洞察",
+        "商业模式"
       ],
-      "collabScore": 96,
+      "collabScore": 80,
       "collabTags": [
         "创始人/决策者",
         "主理人闭门",
-        "生态合作"
+        "产业对接"
       ],
-      "overallScore": 84,
+      "overallScore": 74,
       "primaryIntent": "collab",
-      "qualityScore": 84,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "技术深度",
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
-      "recommendReason": "拓界会｜AI时代企业家创新联盟10-15人小型交流局，探讨OPC一人公司商业模式、AI智能体与个人创业…",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "x-52397153e9",
-      "title": "卧槽！卧槽！！ 杭州某 AI 实验室核心人士刚刚告诉我： Grok Bot 线下交流会 SpaceX 大规模采购英伟达算力 马斯克收购Cursor 这一",
-      "summary": "卧槽！卧槽！！ 杭州某 AI 实验室核心人士刚刚告诉我： Grok Bot 线下交流会 SpaceX 大规模采购英伟达算力 马斯克收购Cursor 这一切，竟然都指向 AI 圈那件大事！！ 😱😱😱😱😱😱",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-01",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1WZmFpZjNVUDNyaWJMbC1mWURGS1NRYzNDLVpmR09RSHp5NzJuNU1MdWNyLWZPUHBWOHNuZUJ2VG90YklsQTNHWTZTbUdXbV8xb1lCcktiZDJCZVFq?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 99,
-      "knowledgeTags": [
-        "实操工作坊",
-        "技术深度",
-        "学术前沿"
-      ],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 84,
-      "primaryIntent": "knowledge",
-      "qualityScore": 84,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "实操工作坊",
-        "技术深度",
-        "学术前沿"
-      ],
-      "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
-      "recommendReason": "切，竟然都指向 AI 圈那件大事！！",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
-      "altSources": []
-    },
-    {
-      "id": "xhs-6b168529000000001203b5c6",
-      "title": "Datawhale · CES 2027 行前见面会",
-      "summary": "Datawhale 开源社区发布的 CES 2027 行前线下见面会与 AI 硬件/出海交流。",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 Datawhale 小红书）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "小红书报名",
-      "organizer": "Datawhale",
-      "coverUrl": "",
-      "url": "https://www.xiaohongshu.com/explore/6b168529000000001203b5c6?xsec_token=ABG1A0py35xYz65dj7wi5Fq4Ik6MzkUNAgQ9u3wa7xlVA=&xsec_source=pc_search",
-      "sourceId": "xiaohongshu",
-      "sourceName": "小红书 · Datawhale（小红书）",
-      "channel": "xiaohongshu",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "小红书",
-        "Datawhale",
-        "CES"
-      ],
-      "knowledgeScore": 93,
-      "knowledgeTags": [
-        "技术深度",
-        "硬件/具身",
-        "行业洞察"
-      ],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 80,
-      "primaryIntent": "knowledge",
-      "qualityScore": 80,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "技术深度",
-        "硬件/具身",
-        "行业洞察"
-      ],
-      "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
-      "recommendReason": "Datawhale 开源社区发布的 CES 2027 行前线下见面会与 AI 硬件/出海交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "x-c0d7f9f973",
-      "title": "AI 时代什么事情最重要？多到线下活动与真实、优质的朋友们链接，肯定是其中之一！！ 比如来参加韭二老师 @li9292 和铁柱老师 @cgnot996",
-      "summary": "AI 时代什么事情最重要？多到线下活动与真实、优质的朋友们链接，肯定是其中之一！！ 比如来参加韭二老师 @li9292 和铁柱老师 @cgnot996 组织的 Grok bot 杭州千人大会！！ 相信我！你很难想象这个大会的大佬密度有多高！！！！",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-25",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQVZZWS1IWGhzWExsWVVMaGdyRHMwTlVvNVUzSkpTcUpPRXU1SUFSRG9Mc1A2SDFBa2h4eWZlUkUyWjJ5SWowSnFxcGpodHUwZlJ4LUtpUHZfVXVCdGxwVHBZQmprWEZkMXNKai1B?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 58,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 92,
-      "collabTags": [
-        "产业对接",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 80,
-      "primaryIntent": "collab",
-      "qualityScore": 80,
-      "qualityTier": "精选",
+      "qualityScore": 74,
+      "qualityTier": "优质",
       "qualityHighlights": [
         "行业洞察",
-        "产业对接",
-        "主理人闭门"
+        "商业模式",
+        "创始人/决策者"
       ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "组织的 Grok bot 杭州千人大会！！",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.965Z",
+      "audienceHint": "AI创业者与一人公司实践者",
+      "recommendReason": "10-15人闭门小局，聚焦OPC一人公司与AI获客落地路径，人少话题深，适合换真名片。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
-      "id": "xhs-6b17fe98000000000e0036b9",
-      "title": "杭州线下AI学习｜不写代码的老板也能用起来",
-      "summary": "AI圆桌派发起的杭州线下实战分享，面向非技术背景创业者与老板，交流用 AI 提效与变现路径。",
+      "id": "hangzhou-hubs-df4ee9db5b",
+      "title": "世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心开业暨学术论坛在杭启幕",
+      "summary": "世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心开业暨学术论坛在杭启幕 世界浙商网",
       "date": null,
       "endDate": null,
-      "publishedAt": "2026-12-08",
+      "publishedAt": "2026-12-07",
       "timeText": "",
       "startAt": null,
       "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见小红书原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "小红书线索",
-      "organizer": "AI圆桌派",
-      "coverUrl": "",
-      "url": "https://www.xiaohongshu.com/explore/6b17fe98000000000e0036b9?xsec_token=ABFRwIAwaYtkOpx91DmhFtjUIvSULUeXWCJZ1YfK53JkE=&xsec_source=pc_search",
-      "sourceId": "xiaohongshu",
-      "sourceName": "小红书 · AI圆桌派（小红书）",
-      "channel": "xiaohongshu",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "小红书",
-        "AI实战",
-        "创业者"
-      ],
-      "knowledgeScore": 69,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 84,
-      "collabTags": [
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "overallScore": 79,
-      "primaryIntent": "collab",
-      "qualityScore": 79,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "实操工作坊",
-        "创始人/决策者",
-        "主理人闭门"
-      ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "AI圆桌派发起的杭州线下实战分享，面向非技术背景创业者与老板，交流用 AI 提效与变现路径。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "hangzhou-hubs-97a842711c",
-      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
-      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-24",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "上城区",
+      "district": "拱墅区",
       "hubZone": "钱江新城",
-      "venue": "钱江新城/钱江世纪城（详见原文）",
+      "venue": "杭启幕 世界浙商网-科创赋能临床落地!中科健兰转化医学杭州中心",
       "mode": "线下",
       "category": "产业与商业峰会",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "园区情报线索",
-      "organizer": "新华网浙江",
+      "organizer": "世界浙商网",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zM3RyVkZST2RlSkp4X2hNcHdQeE1uYVN3amxPMVh1T0w1akh2V3JKanR5bDU0cWNQTVNDTGZPSlBWS0tIX3NobFQyZmFkdGtDdEE?oc=5",
       "sourceId": "hangzhou-hubs",
-      "sourceName": "钱江新城·产业商界 · 新华网浙江",
+      "sourceName": "钱江新城·产业商界 · 世界浙商网",
       "channel": "hubs",
       "recordType": "lead",
       "contentType": "lead",
@@ -2826,28 +2349,88 @@
         "投融资",
         "杭州园区"
       ],
-      "knowledgeScore": 60,
+      "knowledgeScore": 70,
       "knowledgeTags": [
-        "行业洞察"
+        "学术前沿",
+        "技术深度"
       ],
-      "collabScore": 85,
+      "collabScore": 74,
       "collabTags": [
-        "路演/投融资",
-        "产业对接"
+        "产业对接",
+        "路演/投融资"
       ],
-      "overallScore": 76,
-      "primaryIntent": "collab",
-      "qualityScore": 76,
-      "qualityTier": "精选",
+      "overallScore": 73,
+      "primaryIntent": "both",
+      "qualityScore": 73,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "行业洞察",
-        "路演/投融资",
+        "学术前沿",
+        "技术深度",
         "产业对接"
       ],
-      "audienceHint": "寻找融资与项目的 AI 创始人、早期投资人",
-      "recommendReason": "由新华网浙江发起（钱江新城），围绕「跨越山海赴约 智汇钱塘弄潮 第21届海外」切入行业洞察与路演/投融资，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:29.079Z",
+      "audienceHint": "医疗科技与转化医学者",
+      "recommendReason": "转化医学中心的临床落地论坛，看科研项目如何真进医院与产业链。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:02.594Z",
+      "altSources": []
+    },
+    {
+      "id": "x-0a683000e8",
+      "title": "欢迎大家周末来 @li9292 韭二老师和 @cgnot996 铁柱老师组织的杭州 Grok Bot Meetup Plus Ultra Max 千人场",
+      "summary": "欢迎大家周末来 @li9292 韭二老师和 @cgnot996 铁柱老师组织的杭州 Grok Bot Meetup Plus Ultra Max 千人场 找我和 @TATALAB_AI 塔塔老师和 @ai_xiaomu 小木哥和 @AdrianPunk115 Punk神和其他好多我记不住了的大佬玩哦～ 报名链接：https://t.co/0hQZYMI",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-25",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9iVjdjOHZGbGxZMnRMRzNzR1IzZVNaV3hQUkdQazJ0c3pRNl83c2lUdFA0M1Q0SmRYMWRUSS1oX3pvVjFHYmE4QjJmTVVrcVRlX2diRE9MMzczSFFpOGNaXzd2R1h2bk5KSHc?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 65,
+      "knowledgeTags": [
+        "AI工具",
+        "实操分享",
+        "行业热度"
+      ],
+      "collabScore": 78,
+      "collabTags": [
+        "大型社群",
+        "人脉"
+      ],
+      "overallScore": 73,
+      "primaryIntent": "collab",
+      "qualityScore": 73,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "AI工具",
+        "实操分享",
+        "行业热度"
+      ],
+      "audienceHint": "AI从业者与Grok用户",
+      "recommendReason": "杭州千人级Grok Bot Meetup，集中接触AI工具实践者与社群大佬。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -2884,87 +2467,88 @@
         "硬科技",
         "杭州园区"
       ],
-      "knowledgeScore": 81,
+      "knowledgeScore": 74,
       "knowledgeTags": [
-        "技术深度",
         "行业洞察",
-        "开源共学"
+        "技术深度"
       ],
-      "collabScore": 65,
+      "collabScore": 70,
       "collabTags": [
+        "生态合作",
         "产业对接"
       ],
-      "overallScore": 75,
-      "primaryIntent": "knowledge",
-      "qualityScore": 75,
+      "overallScore": 73,
+      "primaryIntent": "both",
+      "qualityScore": 73,
       "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度",
         "行业洞察",
-        "开源共学"
+        "技术深度",
+        "生态合作"
       ],
-      "audienceHint": "产业负责人、生态合作方与业务决策者",
-      "recommendReason": "由央广网发起（云谷·西湖），聚焦「中国开源年会首次落地杭州」的技术深度与行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:29.079Z",
+      "audienceHint": "关注开源生态的从业者",
+      "recommendReason": "从城市视角看开源生态如何共建，适合判断杭州技术社区的机会。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:02.594Z",
       "altSources": []
     },
     {
-      "id": "extra-platforms-03ef530964",
-      "title": "智能建筑展_2027第十六届杭州智能建筑展览会：精准对接工程需求，拓展品牌合作",
-      "summary": "智能建筑展_2027第十六届杭州智能建筑展览会：精准对接工程需求，拓展品牌合作 财富号",
+      "id": "xhs-6b168529000000001203b5c6",
+      "title": "Datawhale · CES 2027 行前见面会",
+      "summary": "Datawhale 开源社区发布的 CES 2027 行前线下见面会与 AI 硬件/出海交流。",
       "date": null,
       "endDate": null,
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-08",
       "timeText": "",
       "startAt": null,
       "city": "杭州",
-      "district": "萧山区",
-      "hubZone": "钱江新城",
-      "venue": "杭州国际博览中心/大会展中心（详见原文）",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 Datawhale 小红书）",
       "mode": "线下",
-      "category": "产业与商业峰会",
+      "category": "跨界与学术沙龙",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "会展/科研线索",
-      "organizer": "财富号",
+      "registrationStatus": "小红书报名",
+      "organizer": "Datawhale",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mN0Rkd2YxZkVsb0lZVnFIWGJjb19wc3g4aGpaQWtJYWpBR19SclktRkQxa0wySmFuaHJfU0dKbnJYWVc1TDBkZWxsQ284SHZ4WlNjTlAzcjB1UHlXTnZyUGZibEVWZHpNR1Zr?oc=5",
-      "sourceId": "extra-platforms",
-      "sourceName": "杭州国际会展 · 财富号",
-      "channel": "hubs",
+      "url": "https://www.xiaohongshu.com/explore/6b168529000000001203b5c6?xsec_token=ABG1A0py35xYz65dj7wi5Fq4Ik6MzkUNAgQ9u3wa7xlVA=&xsec_source=pc_search",
+      "sourceId": "xiaohongshu",
+      "sourceName": "小红书 · Datawhale（小红书）",
+      "channel": "xiaohongshu",
       "recordType": "lead",
       "contentType": "lead",
       "isCoffeeChat": false,
       "trustLevel": "lead",
       "tags": [
-        "行业展会",
-        "峰会",
-        "产业",
-        "杭州"
+        "小红书",
+        "Datawhale",
+        "CES"
       ],
-      "knowledgeScore": 75,
+      "knowledgeScore": 72,
       "knowledgeTags": [
-        "技术深度",
-        "行业洞察"
+        "行业洞察",
+        "硬件/具身",
+        "出海"
       ],
-      "collabScore": 65,
+      "collabScore": 70,
       "collabTags": [
-        "产业对接"
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 72,
-      "primaryIntent": "knowledge",
-      "qualityScore": 72,
+      "overallScore": 71,
+      "primaryIntent": "both",
+      "qualityScore": 71,
       "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度",
         "行业洞察",
-        "产业对接"
+        "硬件/具身",
+        "出海"
       ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "由财富号发起（钱江新城），聚焦「智能建筑展_2027第十六届杭州智能建筑」的技术深度与行业洞察，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:10.662Z",
+      "audienceHint": "AI硬件与出海从业者",
+      "recommendReason": "开源社区Datawhale组局，借CES行前聊AI硬件与出海，信息差与人脉一次拿。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3000,28 +2584,87 @@
         "VibeCoding",
         "线下课"
       ],
-      "knowledgeScore": 80,
+      "knowledgeScore": 82,
       "knowledgeTags": [
         "实操工作坊",
-        "行业洞察"
+        "技术深度",
+        "VibeCoding"
       ],
-      "collabScore": 57,
+      "collabScore": 45,
       "collabTags": [
         "生态合作"
       ],
-      "overallScore": 72,
+      "overallScore": 69,
       "primaryIntent": "knowledge",
-      "qualityScore": 72,
+      "qualityScore": 69,
       "qualityTier": "优质",
       "qualityHighlights": [
         "实操工作坊",
-        "行业洞察",
-        "生态合作"
+        "技术深度",
+        "VibeCoding"
       ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "面向产品经理与创作者的 2 天 VibeCoding 线下实战工作坊。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "audienceHint": "产品经理与独立开发者",
+      "recommendReason": "两天纯动手的VibeCoding实战、已开十期有沉淀，能把原型真正跑出来。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
+      "altSources": []
+    },
+    {
+      "id": "x-c0d7f9f973",
+      "title": "AI 时代什么事情最重要？多到线下活动与真实、优质的朋友们链接，肯定是其中之一！！ 比如来参加韭二老师 @li9292 和铁柱老师 @cgnot996",
+      "summary": "AI 时代什么事情最重要？多到线下活动与真实、优质的朋友们链接，肯定是其中之一！！ 比如来参加韭二老师 @li9292 和铁柱老师 @cgnot996 组织的 Grok bot 杭州千人大会！！ 相信我！你很难想象这个大会的大佬密度有多高！！！！",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-25",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQVZZWS1IWGhzWExsWVVMaGdyRHMwTlVvNVUzSkpTcUpPRXU1SUFSRG9Mc1A2SDFBa2h4eWZlUkUyWjJ5SWowSnFxcGpodHUwZlJ4LUtpUHZfVXVCdGxwVHBZQmprWEZkMXNKai1B?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 45,
+      "knowledgeTags": [
+        "行业洞察"
+      ],
+      "collabScore": 82,
+      "collabTags": [
+        "生态合作",
+        "创始人/决策者",
+        "路演/投融资"
+      ],
+      "overallScore": 69,
+      "primaryIntent": "collab",
+      "qualityScore": 69,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "行业洞察",
+        "生态合作",
+        "创始人/决策者"
+      ],
+      "audienceHint": "杭州AI从业者与创业者",
+      "recommendReason": "Grok Bot杭州千人大会的现场爆料帖，本地AI圈大佬密度高，适合一次性扫完生态。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.847Z",
       "altSources": []
     },
     {
@@ -3057,190 +2700,29 @@
         "圆桌",
         "AI"
       ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 82,
-      "collabTags": [
-        "路演/投融资",
-        "主理人闭门"
-      ],
-      "overallScore": 70,
-      "primaryIntent": "collab",
-      "qualityScore": 70,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "路演/投融资",
-        "主理人闭门"
-      ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "青来AnW发起的杭州AI圆桌线下讨论局，面向关注 AI 产品与应用的本地同频伙伴。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "xhs-6b17fb11000000001b02b2d6",
-      "title": "生财有术 AI 项目路演｜一线业务体感",
-      "summary": "小红书主理人「BobBang」发布的最新杭州线下活动/约局线索（昨天 20:41），点击直达小红书原帖查看详情与报名。",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见小红书原帖）",
-      "mode": "线下",
-      "category": "黑客松·Demo",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "小红书线索",
-      "organizer": "BobBang",
-      "coverUrl": "",
-      "url": "https://www.xiaohongshu.com/explore/6b17fb11000000001b02b2d6",
-      "sourceId": "xiaohongshu",
-      "sourceName": "小红书 · BobBang（小红书）",
-      "channel": "xiaohongshu",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": true,
-      "trustLevel": "lead",
-      "tags": [
-        "小红书",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 82,
-      "collabTags": [
-        "路演/投融资",
-        "主理人闭门"
-      ],
-      "overallScore": 70,
-      "primaryIntent": "collab",
-      "qualityScore": 70,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "路演/投融资",
-        "主理人闭门"
-      ],
-      "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
-      "recommendReason": "小红书主理人「BobBang」发布的最新杭州线下活动/约局线索（昨天 20:41），详情与报名。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "x-12d4a2d8f0",
-      "title": "上周杭州 Grok Bot 活动临时搬到户外挤进 1100 多人，看着风口大得不行。 但我翻了今年的一人公司调研，三成多 OPC 还没收入，很多社区工位",
-      "summary": "上周杭州 Grok Bot 活动临时搬到户外挤进 1100 多人，看着风口大得不行。 但我翻了今年的一人公司调研，三成多 OPC 还没收入，很多社区工位空了三成。 昨天在西安小局，听办过 44 场活动的主办方复盘，算把这里面的死结看清了。 很多社群每晚一百多人聊得热火朝",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-07",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5qR2NxTzdMV2xQN0hRVDF1RHBZcXVUSDA5N3M3LVpaUFdwZVM1T3NRa2duWURGeUhiSUxQWHlQWFVnSGxTQXpxMTlMRkNWVnd2REo3WXRnTWIwQ2ZNWktxZw?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": true,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 58,
+      "knowledgeScore": 55,
       "knowledgeTags": [
-        "行业洞察"
+        "行业洞察",
+        "AI产品"
       ],
-      "collabScore": 74,
+      "collabScore": 72,
       "collabTags": [
-        "主理人闭门",
-        "生态合作"
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 68,
+      "overallScore": 66,
       "primaryIntent": "collab",
-      "qualityScore": 68,
+      "qualityScore": 66,
       "qualityTier": "优质",
       "qualityHighlights": [
         "行业洞察",
-        "主理人闭门",
+        "AI产品",
         "生态合作"
       ],
-      "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
-      "recommendReason": "空了三成。昨天在西安小局，听办过 44 场活动的主办方复盘，算把这里面的死结看清了。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
-      "altSources": []
-    },
-    {
-      "id": "x-24a59e54bc",
-      "title": "帮扩一下，去年在良渚旅居了几个月，真是好地方，有山有水有好玩的人 还参加了Cursor的meetup，没想到一年之后就变成grok bot了，AI时代变",
-      "summary": "帮扩一下，去年在良渚旅居了几个月，真是好地方，有山有水有好玩的人 还参加了Cursor的meetup，没想到一年之后就变成grok bot了，AI时代变化太快⚡️",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-25",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "良渚",
-      "hubZone": "良渚",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVMTlYVkpxMTJKcU5NZGdEZmNsOUtsLU53R1A5NVl1MWRBdjJVN3dCeUlBNkFHUUtWbzdPNUtJc1JJV3ZabjZHc0h5LWh5UFhySDlGSTB5emplM194QkRoY1BiWDJnSlo1QWtBTy1B?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 71,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 59,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 67,
-      "primaryIntent": "knowledge",
-      "qualityScore": 67,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "实操工作坊",
-        "生态合作"
-      ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "由X 杭州 AI 社区发起，聚焦「帮扩一下，去年在良渚旅居了几个月，真是好」的实操工作坊与生态合作，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
+      "audienceHint": "本地AI产品同频伙伴",
+      "recommendReason": "小规模圆桌共创而非单向听课，话题开放，适合快速扎进杭州AI产品圈。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3294,7 +2776,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "杭州本地主理人发起的 OPC × AI 获客 Coffee Chat 小型约局。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3347,116 +2829,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "小红书主理人「轻创opc×AI-小智」发布的最新杭州线下活动/约局线索（5小时前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
-      "altSources": []
-    },
-    {
-      "id": "x-59a65757ae",
-      "title": "明晚周日六点半，我在西安雁塔区科技路 27 号 E 阳国际 Grok Bot 线下小聚。 不搞大厂发布会那套虚的，就是晚上聚一聚，当面拆实际用法、交换",
-      "summary": "明晚周日六点半，我在西安雁塔区科技路 27 号 E 阳国际 https://t.co/7lKzWHBbd8攒了个 Grok Bot 线下小聚。 不搞大厂发布会那套虚的，就是晚上聚一聚，当面拆实际用法、交换各自踩过的坑。 杭州那场听说挤了一千多人临时改户外，西安这边咱们小范围聊透，在本地",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-05",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvTmg5Skp2TDVvelRFSmNKRXJyMnM1dmQ1VFU2ZkIyeHp6Q1cwV2YwYjBBaFB0SlkzY014NF9IcEtTWldqZXhMNmROYmRuNU03Z09MdzBjUHNvbHlHRXZuMg?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": true,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 74,
-      "collabTags": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 65,
-      "primaryIntent": "collab",
-      "qualityScore": 65,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "各自踩过的坑。杭州那场听说挤了一千多人临时改户外，西安这边咱们小范围聊透，在本地。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
-      "altSources": []
-    },
-    {
-      "id": "x-95c3fe0ff4",
-      "title": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制",
-      "summary": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制 马斯克却在疯狂拉近与中国用户的距离 看来老马是真想把中国AI市场这块蛋糕吃下来了！！",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-12-04",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwbllucGJ6VmJIbnpkQzVmdFNDNnN6VTduYnZHNE03WXRzT0VXcXhFZ3R3V09MS0xRam5rb1FGMUdHcnZMRGVTNGdBbFd5LTk4blphU1pYZWhYRlhuWE5B?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 69,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 65,
-      "primaryIntent": "knowledge",
-      "qualityScore": 65,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "实操工作坊",
-        "生态合作"
-      ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "马斯克却在疯狂拉近与中国用户的距离 看来老马是真想把中国AI市场这块蛋糕吃下来了！",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.861Z",
       "altSources": []
     },
     {
@@ -3511,117 +2884,7 @@
       "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
       "recommendReason": "杭州轻学术酒吧 12 月主题分享与跨界思辨活动月历（含 AI/科技与人文夜话）。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
-      "altSources": []
-    },
-    {
-      "id": "x-7e9c713264",
-      "title": "杭州的Grok Bot Meetup，现场来了1100多人，据说是全球规模最大的一场🔥 Grok Bot 真是对我们友好啊，claude、openai",
-      "summary": "杭州的Grok Bot Meetup，现场来了1100多人，据说是全球规模最大的一场🔥 Grok Bot 真是对我们友好啊，claude、openai估计都来过吧",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-30",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Uc2ZMMjZTb0RXR005NHhxRUtNTHYycm1rY1Vqd0RSWVFjbE1SWk5WeW1wbjJ4Y29tNmxpNVhXVy1IT3JLTmYxelJZc05NLVdFZ213d29MVHV0WUF4emp1RFp2RG1kUkNGMzFF?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 69,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 65,
-      "primaryIntent": "knowledge",
-      "qualityScore": 65,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "实操工作坊",
-        "生态合作"
-      ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "由X 杭州 AI 社区发起，聚焦「杭州的Grok Bot Meetup，现」的实操工作坊与生态合作，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
-      "altSources": []
-    },
-    {
-      "id": "x-7537b3625d",
-      "title": "老马真牛逼！！！ Grok在国内也开始火起来了！🔥 杭州的一场线下交流会，居然直接把Grok Bot作为了活动的主角！ 我觉得这个现象挺有意思的，以前",
-      "summary": "老马真牛逼！！！ Grok在国内也开始火起来了！🔥 杭州的一场线下交流会，居然直接把Grok Bot作为了活动的主角！ 我觉得这个现象挺有意思的，以前国内讨论国外AI，基本上都是GPT、Claude和Gemini，现在Grok也开始有自己的用户圈子了。 如果老马能在模型能力",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-30",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11ZmpIeU9DUm5QREI4M1VvVEdlN3F1dTdRRXIzQllEQ0dKbFlqZmxDNGtwOUd6Z1hNLWd1ZDU1ZlZhYmYyeUIyTFA5VE1ud3BTS3BLMm40bjJCMlJxT3QzUUkxc19UWGE4S1BDWmpR?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 69,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 65,
-      "primaryIntent": "knowledge",
-      "qualityScore": 65,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "实操工作坊",
-        "生态合作"
-      ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "国内讨论国外AI，基本上都是GPT、Claude和Gemini，现在Grok也开始有自己的用户圈子了。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3676,7 +2939,62 @@
       "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
       "recommendReason": "有中国大陆 有些公司担心中国人使用自己的AI 马斯克担心的是 中国人使用得还不够多。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
+      "altSources": []
+    },
+    {
+      "id": "x-fb7fcd83ec",
+      "title": "在深圳这6天过得是真精彩呀，见了有十几位朋友，参加了KOSX的线下交流会，现场氛围超级棒！现在已经在机场准备回杭州了 这几天忙着线下没有宣传Claude",
+      "summary": "在深圳这6天过得是真精彩呀，见了有十几位朋友，参加了KOSX的线下交流会，现场氛围超级棒！现在已经在机场准备回杭州了 这几天忙着线下没有宣传Claude，每天还是陆陆续续的十几单在开，很多都是老客户回购，因为上星期claude大风控，我们现在免k号开出来",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1vajRkeGppWU5IQ0FOWElfX2RsS0pjU1dkSUhScGR1U0ppRFBCVm9DYV83Y2Q0b2F0N3pLZElQbXZGLXFMVFNodlpqamUwQVhvNWZ0Q0JxdE5Xd3ZFUUE?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 69,
+      "knowledgeTags": [
+        "实操工作坊"
+      ],
+      "collabScore": 57,
+      "collabTags": [
+        "生态合作"
+      ],
+      "overallScore": 65,
+      "primaryIntent": "knowledge",
+      "qualityScore": 65,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "实操工作坊",
+        "生态合作"
+      ],
+      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
+      "recommendReason": "每天还是陆陆续续的十几单在开，很多都是老客户回购，因为上星期claude大风控，我们现在免k号开出来。",
+      "enrichedBy": "rules",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
       "altSources": []
     },
     {
@@ -3729,7 +3047,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "小红书主理人「ONEHUB OPC社区全国官方账号」发布的最新杭州线下活动/约局线索（11-28），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3782,61 +3100,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "小红书主理人「XY=Z」发布的最新杭州线下活动/约局线索（11-26），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
-      "altSources": []
-    },
-    {
-      "id": "x-0a683000e8",
-      "title": "欢迎大家周末来 @li9292 韭二老师和 @cgnot996 铁柱老师组织的杭州 Grok Bot Meetup Plus Ultra Max 千人场",
-      "summary": "欢迎大家周末来 @li9292 韭二老师和 @cgnot996 铁柱老师组织的杭州 Grok Bot Meetup Plus Ultra Max 千人场 找我和 @TATALAB_AI 塔塔老师和 @ai_xiaomu 小木哥和 @AdrianPunk115 Punk神和其他好多我记不住了的大佬玩哦～ 报名链接：https://t.co/0hQZYMI",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-25",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9iVjdjOHZGbGxZMnRMRzNzR1IzZVNaV3hQUkdQazJ0c3pRNl83c2lUdFA0M1Q0SmRYMWRUSS1oX3pvVjFHYmE4QjJmTVVrcVRlX2diRE9MMzczSFFpOGNaXzd2R1h2bk5KSHc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 74,
-      "collabTags": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 65,
-      "primaryIntent": "collab",
-      "qualityScore": 65,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "找我和 @TATALAB_AI 塔塔老师和 @ai_xiaomu 小木哥和 @AdrianPunk115…",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
+      "crawledAt": "2026-12-11T07:39:41.861Z",
       "altSources": []
     },
     {
@@ -3889,7 +3153,7 @@
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "小红书主理人「阳光」发布的最新杭州线下活动/约局线索（11-25），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
+      "crawledAt": "2026-12-11T07:39:41.861Z",
       "altSources": []
     },
     {
@@ -3941,7 +3205,7 @@
       "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
       "recommendReason": "AI壹号位发起的杭州线下实战沙龙，现场手把手搭建业务 AI 工作流。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -3996,7 +3260,66 @@
       "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
       "recommendReason": "t时代 欢迎找我玩！大家待会儿见！",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
+      "crawledAt": "2026-12-11T07:39:41.848Z",
+      "altSources": []
+    },
+    {
+      "id": "xhs-6b17fe98000000000e0036b9",
+      "title": "杭州线下AI学习｜不写代码的老板也能用起来",
+      "summary": "AI圆桌派发起的杭州线下实战分享，面向非技术背景创业者与老板，交流用 AI 提效与变现路径。",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见小红书原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "小红书线索",
+      "organizer": "AI圆桌派",
+      "coverUrl": "",
+      "url": "https://www.xiaohongshu.com/explore/6b17fe98000000000e0036b9?xsec_token=ABFRwIAwaYtkOpx91DmhFtjUIvSULUeXWCJZ1YfK53JkE=&xsec_source=pc_search",
+      "sourceId": "xiaohongshu",
+      "sourceName": "小红书 · AI圆桌派（小红书）",
+      "channel": "xiaohongshu",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "小红书",
+        "AI实战",
+        "创业者"
+      ],
+      "knowledgeScore": 60,
+      "knowledgeTags": [
+        "实操工作坊",
+        "行业洞察",
+        "AI提效"
+      ],
+      "collabScore": 55,
+      "collabTags": [
+        "创始人/决策者",
+        "生态合作"
+      ],
+      "overallScore": 58,
+      "primaryIntent": "both",
+      "qualityScore": 58,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "实操工作坊",
+        "行业洞察",
+        "AI提效"
+      ],
+      "audienceHint": "非技术背景的老板与创业者",
+      "recommendReason": "专为不写代码的老板设计，讲AI提效与可落地变现场景，门槛低、可直接照搬。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4047,7 +3370,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「草莓蛋挞kk」发布的最新杭州线下活动/约局线索（2天前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4098,7 +3421,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「Aura」发布的最新杭州线下活动/约局线索（2天前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
+      "crawledAt": "2026-12-11T07:39:41.861Z",
       "altSources": []
     },
     {
@@ -4149,7 +3472,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「念念不肉」发布的最新杭州线下活动/约局线索（5天前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4200,7 +3523,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「AI搭子小兔」发布的最新杭州线下活动/约局线索（5天前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4251,7 +3574,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「cat can roll」发布的最新杭州线下活动/约局线索（11-29），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4303,7 +3626,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "由X 杭州 AI 社区发起，围绕「刚刚突然意识到，咱们「良渚疯狂星期四」的」切入生态合作，适合带项目现场交流。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -4355,7 +3678,59 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "的仲泰追加了周边跟抽奖，来参与的嘉宾们也都是自负车马。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
+      "altSources": []
+    },
+    {
+      "id": "x-c4de54e673",
+      "title": "🚀 Grok Bot Meetup 杭州场筹办以后我们发现一些问题，在宁波场都会优化 ❌ 报名表单没有让留下微信号，导致很多愿意分享的同学根本联系不上",
+      "summary": "🚀 Grok Bot Meetup 杭州场筹办以后我们发现一些问题，在宁波场都会优化 ❌ 报名表单没有让留下微信号，导致很多愿意分享的同学根本联系不上，邮件通信在国内还是过于理想了 ❌ 没有提醒大家认真填写报名表单，这次加了一个必填项是确认要认真填写，杭州场就是",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-04",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "西湖区",
+      "hubZone": "云谷·西湖",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBfRmVPNUY5YjdyelBJWTRfS0tjcmphQW51MjdtcEVHNUZmb19XdXlrSzVicWR5eDFsVWU1dWphb1JaNlM0NVpZc1ZrMjJ2Y3RiSld6WG1heWY1M3Y3N2c?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 49,
+      "knowledgeTags": [],
+      "collabScore": 59,
+      "collabTags": [
+        "生态合作"
+      ],
+      "overallScore": 56,
+      "primaryIntent": "collab",
+      "qualityScore": 56,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "生态合作"
+      ],
+      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
+      "recommendReason": "邮件通信在国内还是过于理想了 ❌ 没有提醒大家认真填写报名表单，这次加了一个必填项是确认要认真填写，杭州场就是。",
+      "enrichedBy": "rules",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -4407,7 +3782,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "由X 杭州 AI 社区发起，围绕「介绍一个值得关注的漂亮小姐姐，经常在杭州」切入生态合作，适合带项目现场交流。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.966Z",
+      "crawledAt": "2026-12-11T07:39:41.848Z",
       "altSources": []
     },
     {
@@ -4459,7 +3834,7 @@
       "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
       "recommendReason": "聚焦 AI 数字员工与 Agent 自动化落地的杭州线下技术与业务沙龙。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -4511,7 +3886,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "AI 大厂送 Token 了。从流量时代到 Token 时代，连街头广告都变天了。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
       "altSources": []
     },
     {
@@ -4563,7 +3938,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "ok Bot Meetup just wrapped — 1,500 sign-ups and over 1,100 in…",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.966Z",
+      "crawledAt": "2026-12-11T07:39:41.847Z",
       "altSources": []
     },
     {
@@ -4615,7 +3990,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "划的 Slack 频道提交了整场活动的图文汇报 终于有时间坐下来，好好回味这段经历了 8 天，3 座城市。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
       "altSources": []
     },
     {
@@ -4667,7 +4042,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "@grok 还是你最疼中国用户，对吧？😘。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.965Z",
+      "crawledAt": "2026-12-11T07:39:41.847Z",
       "altSources": []
     },
     {
@@ -4719,7 +4094,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "连接感，离不开 SpaceXSI 社区大使负责人 @benln 一直以来对中国区的支持，谢谢 Ben。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.965Z",
+      "crawledAt": "2026-12-11T07:39:41.847Z",
       "altSources": []
     },
     {
@@ -4771,7 +4146,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "的第二场 Grok Bot Meetup，也跟着帮了一些小忙。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -4823,59 +4198,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "搞钱的建议，感谢@ai_xiaomu 老师组局(^🙏^)期待一下我和其他老师们的互动。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.970Z",
-      "altSources": []
-    },
-    {
-      "id": "x-2ee3ef39a1",
-      "title": "这是一条发自内心的感谢帖。❤️ 昨天杭州 Grok Bot Meetup 圆满结束，1500 人报名，1100 多人实际到场，甚至还收到了马斯克本人的回",
-      "summary": "这是一条发自内心的感谢帖。❤️ 昨天杭州 Grok Bot Meetup 圆满结束，1500 人报名，1100 多人实际到场，甚至还收到了马斯克本人的回复 兴奋过后，我更想好好感谢一下这场活动背后默默付出的人 首先要感谢韭二老师 @li9292 这次活动能办得这么成功，最辛苦的",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-30",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBVUEllWVRVOXYxWHVwUDdOR0c4NEpSNkdSX21jUEExMklFQzdIeE8wbHprb045aEtwYUU0Yk5WbUdnTmxWMm9Ka2Q2SEdxYXlmZWhON3pFX3NWcHpPNnc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 54,
-      "primaryIntent": "collab",
-      "qualityScore": 54,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "复 兴奋过后，我更想好好感谢一下这场活动背后默默付出的人 首先要感谢韭二老师 @li9292 这次活动能办得这么成功，最辛苦的。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.970Z",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
       "altSources": []
     },
     {
@@ -4927,7 +4250,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "由X 杭州 AI 社区发起，围绕「杭州的Grok @bot 社区活动 有1」切入生态合作，适合带项目现场交流。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.963Z",
+      "crawledAt": "2026-12-11T07:39:41.846Z",
       "altSources": []
     },
     {
@@ -4979,7 +4302,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "tentially making it the largest Grok Bot meetup in the world…",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
+      "crawledAt": "2026-12-11T07:39:41.848Z",
       "altSources": []
     },
     {
@@ -5031,7 +4354,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "规模最大的 Grok Bot Meetup！",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.967Z",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
@@ -5083,16 +4406,16 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "我四点就走了。仅从我个人的感受来说，开阔了一些视野，但收获不多。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.969Z",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
       "altSources": []
     },
     {
-      "id": "x-b15a9be3f1",
-      "title": "🚀 SpaceXSI 社区大使负责人也给杭州活动点赞了！ 这次筹办也是我通过 Bot 密切和 @benln 沟通筹办的事项等等 全程 Bot 作为我的",
-      "summary": "🚀 SpaceXSI 社区大使负责人也给杭州活动点赞了！ 这次筹办也是我通过 Bot 密切和 @benln 沟通筹办的事项等等 全程 Bot 作为我的翻译以及信息监控，从 Slack 获取频道，私信的信息 读取 Notion 里的 Meetup 筹办指南给我指导，然后帮我拟定沟通的英文草稿，我只",
+      "id": "x-59a65757ae",
+      "title": "明晚周日六点半，我在西安雁塔区科技路 27 号 E 阳国际 Grok Bot 线下小聚。 不搞大厂发布会那套虚的，就是晚上聚一聚，当面拆实际用法、交换",
+      "summary": "明晚周日六点半，我在西安雁塔区科技路 27 号 E 阳国际 https://t.co/7lKzWHBbd8攒了个 Grok Bot 线下小聚。 不搞大厂发布会那套虚的，就是晚上聚一聚，当面拆实际用法、交换各自踩过的坑。 杭州那场听说挤了一千多人临时改户外，西安这边咱们小范围聊透，在本地",
       "date": null,
       "endDate": null,
-      "publishedAt": "2026-11-29",
+      "publishedAt": "2026-12-05",
       "timeText": "",
       "startAt": null,
       "city": "杭州",
@@ -5100,149 +4423,330 @@
       "hubZone": "其他片区",
       "venue": "杭州（详见 X 原帖）",
       "mode": "线下",
-      "category": "跨界与学术沙龙",
+      "category": "创始人·主理人局",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "X 社区动态",
       "organizer": "X 杭州 AI 社区",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HSm1CdlhaTWgyVFQ5R3lSTVQySk54TjlaLTA2RnpQVEw3amVfSThpR2s4YTVaSjFuUUk4SlJ0eTJ5U3RnZ2VfUzRWZFp0ZU1INXctM2VJYk9tVHltb1h0SGJ0NHBacUdQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvTmg5Skp2TDVvelRFSmNKRXJyMnM1dmQ1VFU2ZkIyeHp6Q1cwV2YwYjBBaFB0SlkzY014NF9IcEtTWldqZXhMNmROYmRuNU03Z09MdzBjUHNvbHlHRXZuMg?oc=5",
       "sourceId": "x",
       "sourceName": "X · 杭州 AI 情报",
       "channel": "x",
       "recordType": "lead",
       "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 54,
-      "primaryIntent": "collab",
-      "qualityScore": 54,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "翻译以及信息监控，从 Slack 获取频道，私信的信息 读取 Notion 里的 Meetup 筹办指南给我指导…",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.970Z",
-      "altSources": []
-    },
-    {
-      "id": "x-8521462b1c",
-      "title": "🤣 感觉自己像个人贩子， @jackzhang123vip 梦老师本来找我问郑州场还能不能报名来着 郑州 Grok Bot Meetup 爆满了，可能",
-      "summary": "🤣 感觉自己像个人贩子， @jackzhang123vip 梦老师本来找我问郑州场还能不能报名来着 郑州 Grok Bot Meetup 爆满了，可能进去站的地方都没有，我说那你来合肥场吧，正好做分享嘉宾！梦老师被我说服了 然后我说都到合肥了，来杭州场玩玩吧，梦老师太忙了，犹豫",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-26",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1KbjVjcGhhSlZzS3pid1JoRDlUUjB4dHgxbmhnS0Vya2FzMXFnVURYellzM2xFMjFoU1BybzF0QV9DSGp4VHhfamZOWlNpbG1zV05oZ1VFMloteXgtcEE?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 57,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 54,
-      "primaryIntent": "collab",
-      "qualityScore": 54,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "进去站的地方都没有，我说那你来合肥场吧，正好做分享嘉宾！",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.968Z",
-      "altSources": []
-    },
-    {
-      "id": "lianpu-fcc8d7c738",
-      "title": "酷 AI 市集",
-      "summary": "杭州 12 月酷 AI 市集，免费摆摊、黑客松、主理人认证。",
-      "date": "2026-12-10",
-      "endDate": "2026-12-10",
-      "publishedAt": null,
-      "timeText": "12月11日 00:00 - 12月12日 23:59",
-      "startAt": "2026-12-10T09:00:00+08:00",
-      "city": "杭州",
-      "district": "滨江区",
-      "hubZone": "滨江高新",
-      "venue": "滨江区智造谷·国家人工智能应用中试基地",
-      "mode": "线下",
-      "category": "黑客松·Demo",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "报名开放",
-      "organizer": "浙江省向日葵爱心助学志愿者协会",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17961117418681726_md.webp",
-      "url": "https://lianpu.com/event/ku-ai-shi-ji",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
       "isCoffeeChat": true,
-      "trustLevel": "official",
+      "trustLevel": "lead",
       "tags": [
-        "AI",
-        "杭州"
+        "X",
+        "社媒情报",
+        "AI"
       ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 100,
+      "knowledgeScore": 45,
+      "knowledgeTags": [
+        "实操拆解",
+        "AI工具"
+      ],
+      "collabScore": 50,
       "collabTags": [
-        "路演/投融资",
-        "主理人闭门",
-        "生态合作"
+        "小范围交流"
       ],
-      "overallScore": 85,
-      "primaryIntent": "collab",
-      "qualityScore": 85,
-      "qualityTier": "精选",
+      "overallScore": 48,
+      "primaryIntent": "both",
+      "qualityScore": 48,
+      "qualityTier": "常规",
       "qualityHighlights": [
-        "路演/投融资",
-        "主理人闭门",
-        "生态合作"
+        "实操拆解",
+        "AI工具",
+        "小范围交流"
       ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "杭州 12 月酷 AI 市集，免费摆摊、黑客松、主理人认证。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.598Z",
+      "audienceHint": "西安本地Grok玩家",
+      "recommendReason": "实为西安小局，拆Grok Bot用法与踩坑，杭州读者仅参考形式。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
+      "altSources": []
+    },
+    {
+      "id": "x-7e9c713264",
+      "title": "杭州的Grok Bot Meetup，现场来了1100多人，据说是全球规模最大的一场🔥 Grok Bot 真是对我们友好啊，claude、openai",
+      "summary": "杭州的Grok Bot Meetup，现场来了1100多人，据说是全球规模最大的一场🔥 Grok Bot 真是对我们友好啊，claude、openai估计都来过吧",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Uc2ZMMjZTb0RXR005NHhxRUtNTHYycm1rY1Vqd0RSWVFjbE1SWk5WeW1wbjJ4Y29tNmxpNVhXVy1IT3JLTmYxelJZc05NLVdFZ213d29MVHV0WUF4emp1RFp2RG1kUkNGMzFF?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 25,
+      "knowledgeTags": [
+        "AI Meetup",
+        "行业热度"
+      ],
+      "collabScore": 35,
+      "collabTags": [
+        "大型社群"
+      ],
+      "overallScore": 32,
+      "primaryIntent": "collab",
+      "qualityScore": 32,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "AI Meetup",
+        "行业热度",
+        "大型社群"
+      ],
+      "audienceHint": "了解杭州AI热度者",
+      "recommendReason": "千人Grok Bot聚会已结束，仅作杭州AI社群规模与热度参考。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.848Z",
+      "altSources": []
+    },
+    {
+      "id": "x-12d4a2d8f0",
+      "title": "上周杭州 Grok Bot 活动临时搬到户外挤进 1100 多人，看着风口大得不行。 但我翻了今年的一人公司调研，三成多 OPC 还没收入，很多社区工位",
+      "summary": "上周杭州 Grok Bot 活动临时搬到户外挤进 1100 多人，看着风口大得不行。 但我翻了今年的一人公司调研，三成多 OPC 还没收入，很多社区工位空了三成。 昨天在西安小局，听办过 44 场活动的主办方复盘，算把这里面的死结看清了。 很多社群每晚一百多人聊得热火朝",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-07",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "创始人·主理人局",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5qR2NxTzdMV2xQN0hRVDF1RHBZcXVUSDA5N3M3LVpaUFdwZVM1T3NRa2duWURGeUhiSUxQWHlQWFVnSGxTQXpxMTlMRkNWVnd2REo3WXRnTWIwQ2ZNWktxZw?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": true,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 35,
+      "knowledgeTags": [
+        "行业洞察",
+        "社群复盘"
+      ],
+      "collabScore": 20,
+      "collabTags": [
+        "社媒情报"
+      ],
+      "overallScore": 30,
+      "primaryIntent": "knowledge",
+      "qualityScore": 30,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "行业洞察",
+        "社群复盘",
+        "社媒情报"
+      ],
+      "audienceHint": "关注AI社群运营者",
+      "recommendReason": "偏活动复盘与OPC数据讨论，非报名入口，可读社群运营信号。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
+      "altSources": []
+    },
+    {
+      "id": "x-7537b3625d",
+      "title": "老马真牛逼！！！ Grok在国内也开始火起来了！🔥 杭州的一场线下交流会，居然直接把Grok Bot作为了活动的主角！ 我觉得这个现象挺有意思的，以前",
+      "summary": "老马真牛逼！！！ Grok在国内也开始火起来了！🔥 杭州的一场线下交流会，居然直接把Grok Bot作为了活动的主角！ 我觉得这个现象挺有意思的，以前国内讨论国外AI，基本上都是GPT、Claude和Gemini，现在Grok也开始有自己的用户圈子了。 如果老马能在模型能力",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11ZmpIeU9DUm5QREI4M1VvVEdlN3F1dTdRRXIzQllEQ0dKbFlqZmxDNGtwOUd6Z1hNLWd1ZDU1ZlZhYmYyeUIyTFA5VE1ud3BTS3BLMm40bjJCMlJxT3QzUUkxc19UWGE4S1BDWmpR?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 20,
+      "knowledgeTags": [
+        "行业观察",
+        "AI社群"
+      ],
+      "collabScore": 20,
+      "collabTags": [
+        "社媒情报"
+      ],
+      "overallScore": 20,
+      "primaryIntent": "both",
+      "qualityScore": 20,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "行业观察",
+        "AI社群",
+        "社媒情报"
+      ],
+      "audienceHint": "AI行业观察者",
+      "recommendReason": "对Grok杭州热度的评论，非活动报名，可作社群风向参考。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
+      "altSources": []
+    },
+    {
+      "id": "x-24a59e54bc",
+      "title": "帮扩一下，去年在良渚旅居了几个月，真是好地方，有山有水有好玩的人 还参加了Cursor的meetup，没想到一年之后就变成grok bot了，AI时代变",
+      "summary": "帮扩一下，去年在良渚旅居了几个月，真是好地方，有山有水有好玩的人 还参加了Cursor的meetup，没想到一年之后就变成grok bot了，AI时代变化太快⚡️",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-25",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "良渚",
+      "hubZone": "良渚",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVMTlYVkpxMTJKcU5NZGdEZmNsOUtsLU53R1A5NVl1MWRBdjJVN3dCeUlBNkFHUUtWbzdPNUtJc1JJV3ZabjZHc0h5LWh5UFhySDlGSTB5emplM194QkRoY1BiWDJnSlo1QWtBTy1B?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 20,
+      "knowledgeTags": [
+        "良渚AI",
+        "社媒情报"
+      ],
+      "collabScore": 15,
+      "collabTags": [
+        "社群氛围"
+      ],
+      "overallScore": 18,
+      "primaryIntent": "both",
+      "qualityScore": 18,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "良渚AI",
+        "社媒情报",
+        "社群氛围"
+      ],
+      "audienceHint": "良渚AI爱好者围观",
+      "recommendReason": "仅侧面印证良渚AI氛围，无具体时间地点，不宜作参会依据。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.849Z",
+      "altSources": []
+    },
+    {
+      "id": "x-95c3fe0ff4",
+      "title": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制",
+      "summary": "我艹！！ Grok Bot明天又要在南京搞线下见面会了 杭州刚结束，南京紧接着就来了！ OpenAI、Claude、Google还在对中国用户各种限制 马斯克却在疯狂拉近与中国用户的距离 看来老马是真想把中国AI市场这块蛋糕吃下来了！！",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-12-04",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwbllucGJ6VmJIbnpkQzVmdFNDNnN6VTduYnZHNE03WXRzT0VXcXhFZ3R3V09MS0xRam5rb1FGMUdHcnZMRGVTNGdBbFd5LTk4blphU1pYZWhYRlhuWE5B?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 15,
+      "knowledgeTags": [
+        "社媒情报"
+      ],
+      "collabScore": 15,
+      "collabTags": [
+        "活动预告"
+      ],
+      "overallScore": 15,
+      "primaryIntent": "both",
+      "qualityScore": 15,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "社媒情报",
+        "活动预告"
+      ],
+      "audienceHint": "关注Grok巡回者",
+      "recommendReason": "南京活动预告，杭州场已结束，仅作Grok社群扩张动态参考。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:41.850Z",
       "altSources": []
     },
     {
@@ -5277,28 +4781,31 @@
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 75,
+      "knowledgeScore": 86,
       "knowledgeTags": [
         "硬件/具身",
+        "技术深度",
         "行业洞察"
       ],
-      "collabScore": 66,
+      "collabScore": 80,
       "collabTags": [
-        "产业对接"
+        "产业对接",
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 72,
+      "overallScore": 84,
       "primaryIntent": "both",
-      "qualityScore": 72,
-      "qualityTier": "优质",
+      "qualityScore": 84,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
-        "行业洞察",
-        "产业对接"
+        "技术深度",
+        "行业洞察"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由Jiemian.com发起，兼顾硬件/具身与行业洞察，围绕「具身向实，智塑领军」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:17.634Z",
+      "audienceHint": "具身智能与机器人从业者",
+      "recommendReason": "机器人行业年度级会议，具身智能落地路径与产业链上下游一次看全，适合找方向也找人。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:23.941Z",
       "altSources": []
     },
     {
@@ -5333,26 +4840,144 @@
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 64,
+      "knowledgeScore": 74,
       "knowledgeTags": [
-        "硬件/具身"
+        "硬件/具身",
+        "实操工作坊"
       ],
-      "collabScore": 68,
+      "collabScore": 82,
       "collabTags": [
-        "路演/投融资"
+        "路演/投融资",
+        "产业对接",
+        "生态合作"
       ],
-      "overallScore": 67,
+      "overallScore": 79,
       "primaryIntent": "both",
-      "qualityScore": 67,
-      "qualityTier": "优质",
+      "qualityScore": 79,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
+        "实操工作坊",
         "路演/投融资"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由凤凰网发起，兼顾硬件/具身与路演/投融资，围绕「全球招募！2027第二届杭州国际具身机器」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:17.634Z",
+      "audienceHint": "具身机器人团队与场景方",
+      "recommendReason": "以真实场景应用为题的国际赛事，是机器人团队拿订单、对接场景方与资本的高效入口。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:23.941Z",
+      "altSources": []
+    },
+    {
+      "id": "news-af390746ad",
+      "title": "2026“杭州博士后科创沙龙” 让博士后上台，让项目打磨，让创业起步",
+      "summary": "来自「杭州网」的最新活动情报（发布于 2026-12-10），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": "2026-12-10",
+      "timeText": "",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "杭州网",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wRWVrdTYxWTI5dU1rUDQ0OEF6UG5maXltUmRjblBwcWJRZjBnOC0tcjludGRZaXZoOXROa0tTWlVvcFBXNW5kZTE5UFo2SjdWR3VuVEF1TzhlWVNHUXJFYUhFcFg5dVlEUVl3ZGVB?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · 杭州网",
+      "channel": "news",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "knowledgeScore": 72,
+      "knowledgeTags": [
+        "项目打磨",
+        "学术前沿"
+      ],
+      "collabScore": 74,
+      "collabTags": [
+        "创始人/决策者",
+        "生态合作"
+      ],
+      "overallScore": 73,
+      "primaryIntent": "both",
+      "qualityScore": 73,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "项目打磨",
+        "学术前沿",
+        "创始人/决策者"
+      ],
+      "audienceHint": "博士后与硬科技创业者",
+      "recommendReason": "博士台上真项目被公开打磨，比听演讲更有用的是看怎么被追问。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:26.099Z",
+      "altSources": []
+    },
+    {
+      "id": "lianpu-fcc8d7c738",
+      "title": "酷 AI 市集",
+      "summary": "杭州 12 月酷 AI 市集，免费摆摊、黑客松、主理人认证。",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "publishedAt": null,
+      "timeText": "12月11日 00:00 - 12月12日 23:59",
+      "startAt": "2026-12-10T09:00:00+08:00",
+      "city": "杭州",
+      "district": "滨江区",
+      "hubZone": "滨江高新",
+      "venue": "滨江区智造谷·国家人工智能应用中试基地",
+      "mode": "线下",
+      "category": "黑客松·Demo",
+      "feeText": "免费",
+      "feeType": "免费",
+      "registrationStatus": "报名开放",
+      "organizer": "浙江省向日葵爱心助学志愿者协会",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17961117418681726_md.webp",
+      "url": "https://lianpu.com/event/ku-ai-shi-ji",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": true,
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "杭州"
+      ],
+      "knowledgeScore": 52,
+      "knowledgeTags": [
+        "黑客松",
+        "动手实践"
+      ],
+      "collabScore": 72,
+      "collabTags": [
+        "生态合作",
+        "主理人闭门"
+      ],
+      "overallScore": 65,
+      "primaryIntent": "collab",
+      "qualityScore": 65,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "黑客松",
+        "动手实践",
+        "生态合作"
+      ],
+      "audienceHint": "AI爱好者与学生开发者",
+      "recommendReason": "中试基地里的开放市集加黑客松，门槛低、可摆摊，适合初次进入本地AI圈子。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.687Z",
       "altSources": []
     },
     {
@@ -5403,58 +5028,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「杭州创业shareplus」发布的最新杭州线下活动/约局线索（1小时前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.989Z",
-      "altSources": []
-    },
-    {
-      "id": "news-af390746ad",
-      "title": "2026“杭州博士后科创沙龙” 让博士后上台，让项目打磨，让创业起步",
-      "summary": "来自「杭州网」的最新活动情报（发布于 2026-12-10），点击原文核对具体时间与报名方式。",
-      "date": "2026-12-10",
-      "endDate": "2026-12-10",
-      "publishedAt": "2026-12-10",
-      "timeText": "",
-      "startAt": "2026-12-10T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见资讯原文）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "情报线索",
-      "organizer": "杭州网",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wRWVrdTYxWTI5dU1rUDQ0OEF6UG5maXltUmRjblBwcWJRZjBnOC0tcjludGRZaXZoOXROa0tTWlVvcFBXNW5kZTE5UFo2SjdWR3VuVEF1TzhlWVNHUXJFYUhFcFg5dVlEUVl3ZGVB?oc=5",
-      "sourceId": "news",
-      "sourceName": "全网情报 · 杭州网",
-      "channel": "news",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "情报线索",
-        "AI"
-      ],
-      "knowledgeScore": 65,
-      "knowledgeTags": [
-        "学术前沿"
-      ],
-      "collabScore": 48,
-      "collabTags": [],
-      "overallScore": 59,
-      "primaryIntent": "knowledge",
-      "qualityScore": 59,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "学术前沿"
-      ],
-      "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
-      "recommendReason": "由杭州网发起，聚焦「“杭州博士后科创沙龙” 让博士后上台，让」的学术前沿，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:25.930Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -5511,7 +5085,7 @@
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
       "recommendReason": "公众号/社群发布的杭州 AI 活动通知（来源：中华网，发布于 2026-12-09），查看报名入口。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:04.960Z",
+      "crawledAt": "2026-12-11T07:39:44.868Z",
       "altSources": []
     },
     {
@@ -5548,128 +5122,26 @@
       ],
       "knowledgeScore": 64,
       "knowledgeTags": [
-        "硬件/具身"
+        "硬件/具身",
+        "行业洞察"
       ],
       "collabScore": 48,
-      "collabTags": [],
+      "collabTags": [
+        "产业对接"
+      ],
       "overallScore": 58,
       "primaryIntent": "knowledge",
       "qualityScore": 58,
       "qualityTier": "常规",
       "qualityHighlights": [
-        "硬件/具身"
-      ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由杭州网发起，聚焦「破解具身智能“数据荒”，杭州启动具身智能」的硬件/具身，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:17.633Z",
-      "altSources": []
-    },
-    {
-      "id": "hdx-8890879719322",
-      "title": "AI大模型全流程实践，实现高效AI办公提效自动化｜限时免费学",
-      "summary": "",
-      "date": "2026-12-09",
-      "endDate": "2026-12-09",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2026-12-09T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "免费",
-      "feeType": "免费",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/8890879719322",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "大模型"
-      ],
-      "knowledgeScore": 63,
-      "knowledgeTags": [
-        "技术深度"
-      ],
-      "collabScore": 46,
-      "collabTags": [],
-      "overallScore": 57,
-      "primaryIntent": "knowledge",
-      "qualityScore": 57,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "技术深度"
-      ],
-      "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
-      "recommendReason": "杭州本地线下跨界与学术沙龙，免费开放报名，聚焦「AI大模型全流程实践，实现高效AI办公提」的技术深度，内容贴近一线实践。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.752Z",
-      "isCoffeeChat": false,
-      "altSources": []
-    },
-    {
-      "id": "news-bb34c97627",
-      "title": "AI筑基与AI破局：数智科技生态大会之后，华商创新论坛12月杭州聚焦企业创新",
-      "summary": "来自「www.rceo.cn」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
-      "date": "2026-12-08",
-      "endDate": "2026-12-08",
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": "2026-12-08T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见资讯原文）",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "情报线索",
-      "organizer": "www.rceo.cn",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1adXU5MDJLa1l3RUUwbWhXdXIzd1gyWkVLd0ZRLU1hcWduU29tWWZtcHk0WVV6VTJOWjZXOGVlazYtX0I0?oc=5",
-      "sourceId": "news",
-      "sourceName": "全网情报 · www.rceo.cn",
-      "channel": "news",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": true,
-      "trustLevel": "lead",
-      "tags": [
-        "情报线索",
-        "AI"
-      ],
-      "knowledgeScore": 61,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 100,
-      "collabTags": [
-        "创始人/决策者",
-        "产业对接",
-        "主理人闭门"
-      ],
-      "overallScore": 86,
-      "primaryIntent": "collab",
-      "qualityScore": 86,
-      "qualityTier": "精选",
-      "qualityHighlights": [
+        "硬件/具身",
         "行业洞察",
-        "创始人/决策者",
         "产业对接"
       ],
-      "audienceHint": "企业管理者、业务一号位与 AI 落地负责人",
-      "recommendReason": "由www.rceo.cn发起，围绕「AI筑基与AI破局」切入行业洞察与创始人/决策者，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:28.018Z",
+      "audienceHint": "具身智能数据从业者",
+      "recommendReason": "数据标注先行先试的政策解读，具身智能团队可提前判断资源与合规路径。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:23.941Z",
       "altSources": []
     },
     {
@@ -5704,29 +5176,95 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 80,
+      "knowledgeScore": 90,
       "knowledgeTags": [
         "硬件/具身",
-        "行业洞察"
+        "产业洞察",
+        "技术深度"
       ],
-      "collabScore": 71,
+      "collabScore": 90,
       "collabTags": [
-        "产业对接"
+        "产业对接",
+        "生态合作",
+        "供应链"
       ],
-      "overallScore": 77,
+      "overallScore": 90,
       "primaryIntent": "both",
-      "qualityScore": 77,
+      "qualityScore": 90,
       "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
-        "行业洞察",
-        "产业对接"
+        "产业洞察",
+        "技术深度"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "12 月 9—10 日在杭州举行，聚焦移动机器人及轮式人形机器人全产业链成果。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
+      "audienceHint": "机器人从业者与供应链",
+      "recommendReason": "轮式人形机器人全产业链年会，技术趋势与产业资源集中。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
+    },
+    {
+      "id": "news-fbfb48bd9e",
+      "title": "100+消费与科技独角兽同台 2026产业独角兽大会落地杭州临平",
+      "summary": "来自「杭州网」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": "2026-12-08T09:00:00+08:00",
+      "city": "杭州",
+      "district": "临平区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "杭州网",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBBRUltUVk5WnVjUW5NUFBtNURxZHlsb2VmTWwzUG1MMWhZcS1nWXVlS19mVmdjN3pMUnNxeUlHbTU4QUI5VE1FOXNBcDAtUlViRW45SllIb2pnTUtzMjJHRUVVX09JY1RIRF9ScGZrdzRzaUNSY25JWGJhWnpWQQ?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · 杭州网",
+      "channel": "news",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "knowledgeScore": 68,
+      "knowledgeTags": [
+        "行业洞察",
+        "产业趋势"
+      ],
+      "collabScore": 88,
+      "collabTags": [
+        "创始人/决策者",
+        "路演/投融资",
+        "生态合作"
+      ],
+      "overallScore": 81,
+      "primaryIntent": "collab",
+      "qualityScore": 81,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "行业洞察",
+        "产业趋势",
+        "创始人/决策者"
+      ],
+      "audienceHint": "消费科技创业者与投资人",
+      "recommendReason": "百余家消费与科技独角兽同场，是杭州少见的决策者密度场，适合集中约见与找合作。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:27.219Z",
+      "altSources": [
+        {
+          "sourceName": "全网情报 · Sohu",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdjR1VUp1MXl1WExhM3h4WnB3NENDNDc5Qmt4c2NCWlFYSm53LVRJN2JmVFY5RnJxZ203dUdsUnFBMk1uUDJyWER1REtPd0h2M1pBSDBXRzRkeE83SzgxNHJ0S0w1NURSSG1UQnYyV0hEbkI1OXBjOFVDRkZTYl9Nb1VUUUU0RlYySWF4dA?oc=5"
+        }
+      ]
     },
     {
       "id": "news-7375e0a996",
@@ -5764,195 +5302,31 @@
         "产业生态",
         "杭州园区"
       ],
-      "knowledgeScore": 74,
+      "knowledgeScore": 78,
       "knowledgeTags": [
         "行业洞察",
-        "硬件/具身"
+        "技术深度",
+        "学术前沿"
       ],
-      "collabScore": 66,
+      "collabScore": 75,
       "collabTags": [
-        "产业对接"
+        "产业对接",
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 71,
+      "overallScore": 77,
       "primaryIntent": "both",
-      "qualityScore": 71,
-      "qualityTier": "优质",
+      "qualityScore": 77,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "行业洞察",
-        "硬件/具身",
-        "产业对接"
+        "技术深度",
+        "学术前沿"
       ],
-      "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
-      "recommendReason": "由新华网浙江发起（滨江高新），兼顾硬件/具身与行业洞察，围绕「以数据要素赋能人工智能新发展 2026数」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:17.633Z",
-      "altSources": []
-    },
-    {
-      "id": "news-fbfb48bd9e",
-      "title": "100+消费与科技独角兽同台 2026产业独角兽大会落地杭州临平",
-      "summary": "来自「杭州网」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
-      "date": "2026-12-08",
-      "endDate": "2026-12-08",
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": "2026-12-08T09:00:00+08:00",
-      "city": "杭州",
-      "district": "临平区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见资讯原文）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "情报线索",
-      "organizer": "杭州网",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBBRUltUVk5WnVjUW5NUFBtNURxZHlsb2VmTWwzUG1MMWhZcS1nWXVlS19mVmdjN3pMUnNxeUlHbTU4QUI5VE1FOXNBcDAtUlViRW45SllIb2pnTUtzMjJHRUVVX09JY1RIRF9ScGZrdzRzaUNSY25JWGJhWnpWQQ?oc=5",
-      "sourceId": "news",
-      "sourceName": "全网情报 · 杭州网",
-      "channel": "news",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "情报线索",
-        "AI"
-      ],
-      "knowledgeScore": 61,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 66,
-      "collabTags": [
-        "产业对接"
-      ],
-      "overallScore": 64,
-      "primaryIntent": "both",
-      "qualityScore": 64,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "产业对接"
-      ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "由杭州网发起，兼顾行业洞察与产业对接，围绕「100+消费与科技独角兽同台 2026产」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:28.017Z",
-      "altSources": [
-        {
-          "sourceName": "全网情报 · Sohu",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdjR1VUp1MXl1WExhM3h4WnB3NENDNDc5Qmt4c2NCWlFYSm53LVRJN2JmVFY5RnJxZ203dUdsUnFBMk1uUDJyWER1REtPd0h2M1pBSDBXRzRkeE83SzgxNHJ0S0w1NURSSG1UQnYyV0hEbkI1OXBjOFVDRkZTYl9Nb1VUUUU0RlYySWF4dA?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news-976ac1eb8b",
-      "title": "首届潮生大会（浙港科创论坛）在杭州举办",
-      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
-      "date": "2026-12-08",
-      "endDate": "2026-12-08",
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": "2026-12-08T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见资讯原文）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "情报线索",
-      "organizer": "Sohu",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUEpORmFxbUZ3Zkl4UTFFQW13dEU0akhEeUczbFVZdGNIOVYzRWlSN1VRZ3BOYmJKUTJzSHVTaG16LWpveHF6clEyNkNVblVHOGhmb0xJRHdxQW1IcHZWUnZnckdMMzluUDJWdk80Ym95ZWVfRGxwSDBqYXREUDRsM0ZPRkFqZUZ4SkpCWQ?oc=5",
-      "sourceId": "news",
-      "sourceName": "全网情报 · Sohu",
-      "channel": "news",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "情报线索",
-        "AI"
-      ],
-      "knowledgeScore": 61,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 66,
-      "collabTags": [
-        "产业对接"
-      ],
-      "overallScore": 64,
-      "primaryIntent": "both",
-      "qualityScore": 64,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "产业对接"
-      ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "由Sohu发起，兼顾行业洞察与产业对接，围绕「首届潮生大会在杭州举办」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:28.018Z",
-      "altSources": []
-    },
-    {
-      "id": "news-7e15a88a1e",
-      "title": "浙港共潮生 科创竞浪高——首届潮生大会（浙港科创论坛）在杭州召开",
-      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
-      "date": "2026-12-08",
-      "endDate": "2026-12-08",
-      "publishedAt": "2026-12-08",
-      "timeText": "",
-      "startAt": "2026-12-08T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见资讯原文）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "情报线索",
-      "organizer": "Sohu",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yOWtMcnZjYl9HcHdSVnp1VHdwQUFBUzc0Rm4xQXMyWkpQd1h3UmF5UmdoRUttb1hFUjJJWndmbUFYNV9mdjc2MEZ2ZjBfWElVVU9VS3pzUVZ6amtjSzlVLUdYR3kwUWpsdVZF?oc=5",
-      "sourceId": "news",
-      "sourceName": "全网情报 · Sohu",
-      "channel": "news",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "情报线索",
-        "AI"
-      ],
-      "knowledgeScore": 61,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 66,
-      "collabTags": [
-        "产业对接"
-      ],
-      "overallScore": 64,
-      "primaryIntent": "both",
-      "qualityScore": 64,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "产业对接"
-      ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "由Sohu发起，兼顾行业洞察与产业对接，围绕「浙港共潮生 科创竞浪高」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:28.018Z",
+      "audienceHint": "数据要素与AI从业者",
+      "recommendReason": "数据要素如何真正喂给AI是当下最实的命题，政策与技术两侧视角同台，信息密度高。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:23.941Z",
       "altSources": []
     },
     {
@@ -5987,19 +5361,204 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 55,
-      "collabTags": [],
-      "overallScore": 56,
+      "knowledgeScore": 72,
+      "knowledgeTags": [
+        "行业洞察",
+        "合规",
+        "跨境电商"
+      ],
+      "collabScore": 78,
+      "collabTags": [
+        "产业对接",
+        "生态合作",
+        "创始人/决策者"
+      ],
+      "overallScore": 76,
       "primaryIntent": "both",
-      "qualityScore": 56,
+      "qualityScore": 76,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "行业洞察",
+        "合规",
+        "跨境电商"
+      ],
+      "audienceHint": "跨境电商与合规负责人",
+      "recommendReason": "Google Cloud与雨果跨境合办，聚焦数据合规与2027增长，适合跨境决策者。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
+      "altSources": []
+    },
+    {
+      "id": "news-976ac1eb8b",
+      "title": "首届潮生大会（浙港科创论坛）在杭州举办",
+      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": "2026-12-08T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "Sohu",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUEpORmFxbUZ3Zkl4UTFFQW13dEU0akhEeUczbFVZdGNIOVYzRWlSN1VRZ3BOYmJKUTJzSHVTaG16LWpveHF6clEyNkNVblVHOGhmb0xJRHdxQW1IcHZWUnZnckdMMzluUDJWdk80Ym95ZWVfRGxwSDBqYXREUDRsM0ZPRkFqZUZ4SkpCWQ?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · Sohu",
+      "channel": "news",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "knowledgeScore": 65,
+      "knowledgeTags": [
+        "行业洞察",
+        "跨境视野"
+      ],
+      "collabScore": 78,
+      "collabTags": [
+        "生态合作",
+        "产业对接",
+        "创始人/决策者"
+      ],
+      "overallScore": 73,
+      "primaryIntent": "collab",
+      "qualityScore": 73,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "行业洞察",
+        "跨境视野",
+        "生态合作"
+      ],
+      "audienceHint": "浙港科创合作相关创业者",
+      "recommendReason": "浙港科创双向资源对接场，适合想借香港通道出海或引入港资港校技术的团队。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:27.219Z",
+      "altSources": []
+    },
+    {
+      "id": "news-7e15a88a1e",
+      "title": "浙港共潮生 科创竞浪高——首届潮生大会（浙港科创论坛）在杭州召开",
+      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": "2026-12-08T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "Sohu",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yOWtMcnZjYl9HcHdSVnp1VHdwQUFBUzc0Rm4xQXMyWkpQd1h3UmF5UmdoRUttb1hFUjJJWndmbUFYNV9mdjc2MEZ2ZjBfWElVVU9VS3pzUVZ6amtjSzlVLUdYR3kwUWpsdVZF?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · Sohu",
+      "channel": "news",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "knowledgeScore": 62,
+      "knowledgeTags": [
+        "行业洞察",
+        "区域科创"
+      ],
+      "collabScore": 76,
+      "collabTags": [
+        "产业对接",
+        "生态合作"
+      ],
+      "overallScore": 71,
+      "primaryIntent": "collab",
+      "qualityScore": 71,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "行业洞察",
+        "区域科创",
+        "产业对接"
+      ],
+      "audienceHint": "浙港两地科创从业者",
+      "recommendReason": "浙港两地科创资源同台，适合看跨境技术落地与资本流向的窗口。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:27.219Z",
+      "altSources": []
+    },
+    {
+      "id": "news-bb34c97627",
+      "title": "AI筑基与AI破局：数智科技生态大会之后，华商创新论坛12月杭州聚焦企业创新",
+      "summary": "来自「www.rceo.cn」的最新活动情报（发布于 2026-12-08），点击原文核对具体时间与报名方式。",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "publishedAt": "2026-12-08",
+      "timeText": "",
+      "startAt": "2026-12-08T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见资讯原文）",
+      "mode": "线下",
+      "category": "创始人·主理人局",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "情报线索",
+      "organizer": "www.rceo.cn",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1adXU5MDJLa1l3RUUwbWhXdXIzd1gyWkVLd0ZRLU1hcWduU29tWWZtcHk0WVV6VTJOWjZXOGVlazYtX0I0?oc=5",
+      "sourceId": "news",
+      "sourceName": "全网情报 · www.rceo.cn",
+      "channel": "news",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": true,
+      "trustLevel": "lead",
+      "tags": [
+        "情报线索",
+        "AI"
+      ],
+      "knowledgeScore": 50,
+      "knowledgeTags": [
+        "行业洞察",
+        "企业创新",
+        "AI"
+      ],
+      "collabScore": 60,
+      "collabTags": [
+        "生态合作",
+        "创始人/决策者"
+      ],
+      "overallScore": 57,
+      "primaryIntent": "collab",
+      "qualityScore": 57,
       "qualityTier": "常规",
-      "qualityHighlights": [],
-      "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
-      "recommendReason": "谷歌 AI 与数据助力跨境电商合规增长，前瞻 2027 布局。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
+      "qualityHighlights": [
+        "行业洞察",
+        "企业创新",
+        "AI"
+      ],
+      "audienceHint": "企业创新与AI转型负责人",
+      "recommendReason": "聚焦企业如何用AI筑基破局，适合寻求数智化转型路径的管理者听案例、换资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:40:27.219Z",
       "altSources": []
     },
     {
@@ -6050,7 +5609,7 @@
       "audienceHint": "创始人、社群主理人与一线业务决策者",
       "recommendReason": "小红书主理人「联谱-活动推荐官」发布的最新杭州线下活动/约局线索（1天前），详情与报名。",
       "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:01.988Z",
+      "crawledAt": "2026-12-11T07:39:41.860Z",
       "altSources": []
     },
     {
@@ -6091,31 +5650,31 @@
         "AI",
         "开源"
       ],
-      "knowledgeScore": 100,
+      "knowledgeScore": 82,
       "knowledgeTags": [
-        "实操工作坊",
-        "技术深度",
-        "学术前沿"
+        "实操训练",
+        "AI游戏",
+        "黑客松"
       ],
-      "collabScore": 87,
+      "collabScore": 76,
       "collabTags": [
-        "路演/投融资",
+        "创作者社群",
         "生态合作",
-        "产业对接"
+        "Demo展示"
       ],
-      "overallScore": 95,
-      "primaryIntent": "knowledge",
-      "qualityScore": 95,
+      "overallScore": 80,
+      "primaryIntent": "both",
+      "qualityScore": 80,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "实操工作坊",
-        "技术深度",
-        "学术前沿"
+        "实操训练",
+        "AI游戏",
+        "黑客松"
       ],
-      "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
-      "recommendReason": "云谷中心、ModelScope 魔搭社区、涌现互动 杭州线下活动。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:02.339Z",
+      "audienceHint": "AI游戏创作者与学生团队",
+      "recommendReason": "魔搭社区带队的AI游戏训练营，适合创作者把Demo做成作品。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:43.388Z",
       "altSources": [
         {
           "sourceName": "WaytoAGI 活动日历",
@@ -6159,189 +5718,30 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 88,
+      "knowledgeScore": 80,
       "knowledgeTags": [
         "实操工作坊",
-        "行业洞察"
+        "技术深度",
+        "踩坑复盘"
       ],
-      "collabScore": 82,
+      "collabScore": 76,
       "collabTags": [
-        "主理人闭门",
+        "产业对接",
         "生态合作"
       ],
-      "overallScore": 86,
+      "overallScore": 79,
       "primaryIntent": "both",
-      "qualityScore": 86,
+      "qualityScore": 79,
       "qualityTier": "精选",
       "qualityHighlights": [
         "实操工作坊",
-        "行业洞察",
-        "主理人闭门"
+        "技术深度",
+        "踩坑复盘"
       ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "FDE 入企案例分享工作坊，拆解真实交付案例与踩坑经验，链接一线同路人。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
-      "altSources": []
-    },
-    {
-      "id": "lianpu-e1a868aceb",
-      "title": "coffeechat：AI + 私域社群运营",
-      "summary": "12 月 6 日杭州举办 AI 与私域社群运营咖啡聊天会，探讨一人如何搭建 500 人私域网络。",
-      "date": "2026-12-05",
-      "endDate": "2026-12-05",
-      "publishedAt": null,
-      "timeText": "12月6日 13:30 - 17:30",
-      "startAt": "2026-12-05T09:00:00+08:00",
-      "city": "杭州",
-      "district": "滨江区",
-      "hubZone": "滨江高新",
-      "venue": "滨江区丁香中心 T1 幢 7 楼",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "同频岛OPC圈子岛主方园",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17955157595547936_md.webp",
-      "url": "https://lianpu.com/event/coffeechat-ai-si-yu-she-qun-yun-ying",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": true,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州"
-      ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 84,
-      "collabTags": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 75,
-      "primaryIntent": "collab",
-      "qualityScore": 75,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
-      "recommendReason": "12 月 6 日杭州举办 AI 与私域社群运营咖啡聊天会，探讨一人如何搭建 500 人私域网络。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
-      "altSources": []
-    },
-    {
-      "id": "hdx-5884982927622",
-      "title": "2026 OPC 简单可操作可执行项目 · AI+宠物+创业+OPC+出海 AI赋能宠物行业-猫砂OPC创业宠物项目发布会",
-      "summary": "",
-      "date": "2026-12-05",
-      "endDate": "2026-12-05",
-      "publishedAt": null,
-      "timeText": "",
-      "startAt": "2026-12-05T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见活动行）",
-      "mode": "线下",
-      "category": "创始人·主理人局",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "活动行主办方",
-      "coverUrl": "",
-      "url": "https://www.huodongxing.com/event/5884982927622",
-      "sourceId": "huodongxing",
-      "sourceName": "活动行 · 杭州",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "创业"
-      ],
-      "knowledgeScore": 59,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 75,
-      "collabTags": [
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 69,
-      "primaryIntent": "collab",
-      "qualityScore": 69,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
-      "recommendReason": "杭州本地线下创始人·主理人局，围绕「OPC 简单可操作可执行项目」切入行业洞察与主理人闭门，适合带项目现场交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T06:00:23.751Z",
-      "isCoffeeChat": true,
-      "altSources": []
-    },
-    {
-      "id": "lianpu-501981b62a",
-      "title": "市场人 AI 带练课",
-      "summary": "12 月 5 日在杭州滨江猫客厅开展，市场人可现场动手练习用 AI 完成真实业务任务。",
-      "date": "2026-12-04",
-      "endDate": "2026-12-04",
-      "publishedAt": null,
-      "timeText": "12月5日 10:00 - 17:00",
-      "startAt": "2026-12-04T09:00:00+08:00",
-      "city": "杭州",
-      "district": "滨江区",
-      "hubZone": "滨江高新",
-      "venue": "杭州市滨江区江南大道 4346 号猫客厅",
-      "mode": "线下",
-      "category": "实操工作坊",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "报名开放",
-      "organizer": "猫客厅 Maoketing",
-      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17960331907411699_md.webp",
-      "url": "https://lianpu.com/event/shichang-ren-ai-dailian-ke",
-      "sourceId": "lianpu",
-      "sourceName": "联谱 · 杭州 AI",
-      "channel": "official",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "official",
-      "tags": [
-        "AI",
-        "杭州"
-      ],
-      "knowledgeScore": 79,
-      "knowledgeTags": [
-        "实操工作坊"
-      ],
-      "collabScore": 55,
-      "collabTags": [],
-      "overallScore": 71,
-      "primaryIntent": "knowledge",
-      "qualityScore": 71,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "实操工作坊"
-      ],
-      "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
-      "recommendReason": "12 月 5 日在杭州滨江猫客厅开展，市场人可现场动手练习用 AI 完成真实业务任务。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
+      "audienceHint": "做企业交付的FDE与解决方案工程师",
+      "recommendReason": "只讲入企交付踩过的坑，不讲PPT概念，做AI落地项目的人能省下大量试错成本。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     },
     {
@@ -6378,24 +5778,28 @@
       ],
       "knowledgeScore": 66,
       "knowledgeTags": [
-        "行业洞察"
+        "行业洞察",
+        "趋势判断"
       ],
-      "collabScore": 71,
+      "collabScore": 88,
       "collabTags": [
-        "产业对接"
+        "路演/投融资",
+        "产业对接",
+        "创始人/决策者"
       ],
-      "overallScore": 69,
-      "primaryIntent": "both",
-      "qualityScore": 69,
-      "qualityTier": "优质",
+      "overallScore": 80,
+      "primaryIntent": "collab",
+      "qualityScore": 80,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "行业洞察",
-        "产业对接"
+        "趋势判断",
+        "路演/投融资"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "蓝鲨消费主办的产业与 AI 大会，发布六大榜单及 2026 产业独角兽评选结果。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
+      "audienceHint": "消费与AI赛道创业者",
+      "recommendReason": "榜单与独角兽评选同期发布，是观察产业AI格局并接触投资人的窗口",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     },
     {
@@ -6430,26 +5834,88 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 66,
+      "knowledgeScore": 75,
       "knowledgeTags": [
-        "行业洞察"
+        "行业洞察",
+        "技术深度",
+        "落地案例"
       ],
-      "collabScore": 71,
+      "collabScore": 82,
       "collabTags": [
-        "产业对接"
+        "产业对接",
+        "生态合作"
       ],
-      "overallScore": 69,
+      "overallScore": 80,
       "primaryIntent": "both",
-      "qualityScore": 69,
-      "qualityTier": "优质",
+      "qualityScore": 80,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "行业洞察",
-        "产业对接"
+        "技术深度",
+        "落地案例"
       ],
-      "audienceHint": "产业负责人、生态合作方与业务决策者",
-      "recommendReason": "聚焦制造业 AI 落地与 FDE 人才生态的杭州萧山行业大会。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-11T07:27:08.600Z",
+      "audienceHint": "制造业数字化负责人",
+      "recommendReason": "聚焦制造场景AI落地与FDE人才生态，供需双方现场对接，务实不空谈",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
+      "altSources": []
+    },
+    {
+      "id": "lianpu-501981b62a",
+      "title": "市场人 AI 带练课",
+      "summary": "12 月 5 日在杭州滨江猫客厅开展，市场人可现场动手练习用 AI 完成真实业务任务。",
+      "date": "2026-12-04",
+      "endDate": "2026-12-04",
+      "publishedAt": null,
+      "timeText": "12月5日 10:00 - 17:00",
+      "startAt": "2026-12-04T09:00:00+08:00",
+      "city": "杭州",
+      "district": "滨江区",
+      "hubZone": "滨江高新",
+      "venue": "杭州市滨江区江南大道 4346 号猫客厅",
+      "mode": "线下",
+      "category": "实操工作坊",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "猫客厅 Maoketing",
+      "coverUrl": "https://assets.qundaosys.com/uploads/web-event-cover/0000/web-event-cover_admin8_17960331907411699_md.webp",
+      "url": "https://lianpu.com/event/shichang-ren-ai-dailian-ke",
+      "sourceId": "lianpu",
+      "sourceName": "联谱 · 杭州 AI",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "AI",
+        "杭州"
+      ],
+      "knowledgeScore": 86,
+      "knowledgeTags": [
+        "实操工作坊",
+        "AI营销",
+        "业务落地"
+      ],
+      "collabScore": 55,
+      "collabTags": [
+        "市场人脉",
+        "同城交流"
+      ],
+      "overallScore": 75,
+      "primaryIntent": "knowledge",
+      "qualityScore": 75,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "实操工作坊",
+        "AI营销",
+        "业务落地"
+      ],
+      "audienceHint": "市场人与运营",
+      "recommendReason": "用真实业务任务带练AI，市场人可即学即用。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-11T07:39:57.688Z",
       "altSources": []
     }
   ]
