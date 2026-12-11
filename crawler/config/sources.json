@@ -170,8 +170,8 @@
   },
   "extraPlatforms": {
     "enabled": true,
-    "note": "经实测 HTTP 200 无拦截的增量高价值平台：稀土掘金活动 API、Eventbrite 杭州国际科技/商业活动、钛媒体/创业邦直连 RSS、杭州国际会展与西湖大学/之江实验室、即刻杭州圈子、具身智能/AI硬件/开源垂直生态、杭州创投/产融对接",
-    "maxItems": 65,
+    "note": "经实测 HTTP 200 无拦截的增量高价值平台：稀土掘金活动 API、Eventbrite 杭州、钛媒体/创业邦 RSS、杭州国际会展与科研院所、即刻杭州圈子、具身智能/AI硬件/开源、杭州创投/产融对接、年轻创作者/独立开发社区（电鸭/V2EX/Bonjour/DoraHacks/天目里大屋顶/豆瓣同城）",
+    "maxItems": 80,
     "juejin": {
       "enabled": true,
       "apiUrl": "https://api.juejin.cn/event_api/v1/event/event_list",
@@ -235,6 +235,33 @@
       "rssQueries": [
         "杭州 创投 OR 投融资路演 OR 产融对接 OR 项目路演 线下 when:45d",
         "杭州 投中 OR 清科 OR 创投协会 OR 海创园 OR 浙商 峰会 OR 论坛 when:60d"
+      ]
+    },
+    "nicheCommunities": {
+      "enabled": true,
+      "eleduckApiUrl": "https://svc.eleduck.com/api/v1/posts?page=1",
+      "v2exApiUrl": "https://www.v2ex.com/api/topics/latest.json",
+      "rssQueries": [
+        {
+          "label": "Bonjour! 社区",
+          "tags": ["Bonjour", "年轻创作者", "共创"],
+          "q": "Bonjour 社区 杭州 活动 OR 良渚 OR 共创 OR AI when:60d"
+        },
+        {
+          "label": "DoraHacks · AdventureX",
+          "tags": ["黑客松", "AdventureX", "DoraHacks"],
+          "q": "AdventureX 杭州 OR DoraHacks 杭州 黑客松 OR Demo Day when:60d"
+        },
+        {
+          "label": "天目里·大屋顶·良渚",
+          "tags": ["天目里", "大屋顶", "良渚"],
+          "q": "杭州 (天目里 OR 大屋顶 OR 良渚) (沙龙 OR 工作坊 OR 分享会 OR 展览 OR 活动) when:45d"
+        },
+        {
+          "label": "豆瓣同城 · 杭州",
+          "tags": ["豆瓣同城", "青年沙龙", "杭州"],
+          "q": "site:douban.com/event 杭州 AI OR 科技 OR 创业 OR 设计 OR 沙龙 when:60d"
+        }
       ]
     }
   },

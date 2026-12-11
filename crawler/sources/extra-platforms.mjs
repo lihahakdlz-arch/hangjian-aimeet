@@ -524,6 +524,172 @@ async function fetchVcIndustry(cfg, errors) {
   );
 }
 
+const NICHE_CULTURE_NOISE_RE = /演唱会|音乐会|话剧|脱口秀|相声|儿童剧|交响乐|歌舞剧|巡回演出|专场演出/;
+
+async function fetchNicheCommunities(cfg, errors) {
+  if (cfg?.enabled === false) return [];
+  const out = [];
+  const seen = new Set();
+
+  // 1. Eleduck (电鸭社区) public posts JSON API
+  if (cfg?.eleduckApiUrl !== false) {
+    const eleUrl = cfg?.eleduckApiUrl || "https://svc.eleduck.com/api/v1/posts?page=1";
+    const res = await fetchJson(eleUrl, { timeoutMs: 12000, retries: 1 });
+    if (res.ok && Array.isArray(res.data?.posts)) {
+      for (const p of res.data.posts) {
+        const title = decodeHtml(p.title || "").trim();
+        const summary = stripTags(p.summary || p.content || "").slice(0, 240);
+        const hay = `${title} ${summary}`;
+        if (!title || seen.has(title) || PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(hay)) continue;
+        if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(title, summary)) continue;
+        seen.add(title);
+        const pubDate = toIsoDate(p.published_at || p.created_at);
+        const eventDate = extractEventDate(hay, pubDate);
+        const isLead = !eventDate;
+        const url = p.id ? `https://eleduck.com/posts/${p.id}` : "https://eleduck.com/";
+        const normalized = normalizeEvent({
+          id: p.id ? `eleduck-${p.id}` : undefined,
+          title: title.slice(0, 110),
+          summary: summary || `电鸭社区杭州远程与独立开发者线下交流线索（发布于 ${pubDate || "近期"}）。`,
+          date: eventDate,
+          dateConfirmed: Boolean(eventDate),
+          publishedAt: pubDate,
+          venue: "杭州（详见电鸭原帖）",
+          district: detectDistrict(hay),
+          feeText: /免费/.test(hay) ? "免费" : /AA|饮品/.test(hay) ? "AA/饮品" : "待确认",
+          organizer: p.user?.nickname || "电鸭社区 · 杭州",
+          url,
+          sourceId: "extra-platforms",
+          sourceName: "电鸭社区 · 杭州",
+          channel: "niche",
+          contentType: isLead ? "lead" : "event",
+          trustLevel: "lead",
+          registrationStatus: isLead ? "电鸭社区线索" : "电鸭线下活动",
+          tags: ["电鸭社区", "远程办公", "独立开发"]
+        });
+        out.push({ ...normalized, sourceChannel: "niche", isLead });
+      }
+    } else if (!res.ok) {
+      errors.push(`Eleduck: HTTP ${res.status}`);
+    }
+  }
+
+  // 2. V2EX public latest topics JSON API
+  if (cfg?.v2exApiUrl !== false) {
+    const v2Url = cfg?.v2exApiUrl || "https://www.v2ex.com/api/topics/latest.json";
+    const res = await fetchJson(v2Url, { timeoutMs: 12000, retries: 1 });
+    if (res.ok && Array.isArray(res.data)) {
+      for (const t of res.data) {
+        const title = decodeHtml(t.title || "").trim();
+        const content = stripTags(t.content || "").slice(0, 240);
+        const hay = `${title} ${content}`;
+        if (!title || seen.has(title) || PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(hay)) continue;
+        if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(title, content)) continue;
+        seen.add(title);
+        const pubDate = unixSecToIsoDate(t.created);
+        const eventDate = extractEventDate(hay, pubDate);
+        const isLead = !eventDate;
+        const normalized = normalizeEvent({
+          id: t.id ? `v2ex-${t.id}` : undefined,
+          title: title.slice(0, 110),
+          summary: content || `V2EX 杭州开发者/独立产品线下聚会线索（发布于 ${pubDate || "近期"}）。`,
+          date: eventDate,
+          dateConfirmed: Boolean(eventDate),
+          publishedAt: pubDate,
+          venue: "杭州（详见 V2EX 原帖）",
+          district: detectDistrict(hay),
+          feeText: /免费/.test(hay) ? "免费" : /AA|饮品/.test(hay) ? "AA/饮品" : "待确认",
+          organizer: t.member?.username ? `V2EX @${t.member.username}` : "V2EX · 杭州",
+          url: t.url || `https://www.v2ex.com/t/${t.id}`,
+          sourceId: "extra-platforms",
+          sourceName: "V2EX · 杭州",
+          channel: "niche",
+          contentType: isLead ? "lead" : "event",
+          trustLevel: "lead",
+          registrationStatus: isLead ? "V2EX 社区线索" : "V2EX 线下活动",
+          tags: ["V2EX", "独立开发", "极客"]
+        });
+        out.push({ ...normalized, sourceChannel: "niche", isLead });
+      }
+    } else if (!res.ok) {
+      errors.push(`V2EX: HTTP ${res.status}`);
+    }
+  }
+
+  // 3. Curated niche youth-creator / hackathon / art-tech salon RSS queries
+  const rssEntries = Array.isArray(cfg?.rssQueries) && cfg.rssQueries.length > 0
+    ? cfg.rssQueries
+    : [
+        {
+          label: "Bonjour! 社区",
+          tags: ["Bonjour", "年轻创作者", "共创"],
+          q: "Bonjour 社区 杭州 活动 OR 良渚 OR 共创 OR AI when:60d"
+        },
+        {
+          label: "DoraHacks · AdventureX",
+          tags: ["黑客松", "AdventureX", "DoraHacks"],
+          q: "AdventureX 杭州 OR DoraHacks 杭州 黑客松 OR Demo Day when:60d"
+        },
+        {
+          label: "天目里·大屋顶·良渚",
+          tags: ["天目里", "大屋顶", "良渚"],
+          q: "杭州 (天目里 OR 大屋顶 OR 良渚) (沙龙 OR 工作坊 OR 分享会 OR 展览 OR 活动) when:45d"
+        },
+        {
+          label: "豆瓣同城 · 杭州",
+          tags: ["豆瓣同城", "青年沙龙", "杭州"],
+          q: "site:douban.com/event 杭州 AI OR 科技 OR 创业 OR 设计 OR 沙龙 when:60d"
+        }
+      ];
+
+  for (const entry of rssEntries) {
+    const q = typeof entry === "string" ? entry : entry?.q;
+    const label = typeof entry === "string" ? "青年创作者社区" : entry?.label || "青年创作者社区";
+    const entryTags = typeof entry === "string" ? ["青年共创"] : entry?.tags || ["青年共创"];
+    if (!q) continue;
+
+    const res = await fetchGoogleNewsRss(q, 18000);
+    if (!res.ok) {
+      errors.push(`NicheRSS "${label}": HTTP ${res.status}`);
+      continue;
+    }
+    for (const it of parseRssXmlItems(res.text)) {
+      const key = it.title.toLowerCase().replace(/[\s\-_|｜·•:：,，.。!！?？()（）【】[\]「」]/g, "").slice(0, 30);
+      if (!key || seen.has(key) || /\uFFFD/.test(it.title)) continue;
+      const hay = `${it.title} ${it.desc}`;
+      if (PAST_RECAP_RE.test(it.title) || FETCH_NOISE_RE.test(hay) || NICHE_CULTURE_NOISE_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(it.title, it.desc)) continue;
+      if (!isRecentPubDate(it.pubDate, 45)) continue;
+
+      seen.add(key);
+      const eventDate = extractEventDate(hay, it.pubDate);
+      const isLead = !eventDate;
+      const normalized = normalizeEvent({
+        title: it.title.slice(0, 110),
+        summary: it.desc || `来自「${label}」的杭州青年创作者/独立开发者线下活动资讯（发布于 ${it.pubDate || "近期"}）。`,
+        date: eventDate,
+        dateConfirmed: Boolean(eventDate),
+        publishedAt: it.pubDate,
+        venue: "杭州（详见原文）",
+        district: detectDistrict(hay),
+        feeText: /免费|公益/.test(hay) ? "免费" : /AA|饮品/.test(hay) ? "AA/饮品" : "待确认",
+        organizer: it.media || label,
+        url: it.link,
+        sourceId: "extra-platforms",
+        sourceName: `${label} · ${it.media || "资讯"}`,
+        channel: "niche",
+        contentType: isLead ? "lead" : "event",
+        trustLevel: isLead ? "lead" : "official",
+        registrationStatus: isLead ? "青年社区线索" : "青年社区活动",
+        tags: [...new Set([...entryTags, "杭州"])]
+      });
+      out.push({ ...normalized, sourceChannel: "niche", isLead });
+    }
+  }
+
+  return out;
+}
+
 export async function fetchExtraPlatforms(config = {}) {
   if (config && config.enabled === false) {
     return {
@@ -543,7 +709,8 @@ export async function fetchExtraPlatforms(config = {}) {
     expoLabsItems,
     jikeItems,
     embodiedHardwareItems,
-    vcIndustryItems
+    vcIndustryItems,
+    nicheCommunitiesItems
   ] = await Promise.all([
     crawlJuejin(config.juejin, errors),
     crawlEventbrite(config.eventbrite, errors),
@@ -551,7 +718,8 @@ export async function fetchExtraPlatforms(config = {}) {
     crawlExpoAndLabs(config.expoAndLabs, errors),
     fetchJike(config.jike, errors),
     fetchEmbodiedHardware(config.embodiedHardware, errors),
-    fetchVcIndustry(config.vcIndustry, errors)
+    fetchVcIndustry(config.vcIndustry, errors),
+    fetchNicheCommunities(config.nicheCommunities, errors)
   ]);
 
   const byPlatform = {
@@ -561,7 +729,8 @@ export async function fetchExtraPlatforms(config = {}) {
     expoAndLabs: expoLabsItems.length,
     jike: jikeItems.length,
     embodiedHardware: embodiedHardwareItems.length,
-    vcIndustry: vcIndustryItems.length
+    vcIndustry: vcIndustryItems.length,
+    nicheCommunities: nicheCommunitiesItems.length
   };
 
   const combined = [
@@ -571,9 +740,10 @@ export async function fetchExtraPlatforms(config = {}) {
     ...expoLabsItems,
     ...jikeItems,
     ...embodiedHardwareItems,
-    ...vcIndustryItems
+    ...vcIndustryItems,
+    ...nicheCommunitiesItems
   ];
-  const maxItems = config?.maxItems ?? 65;
+  const maxItems = config?.maxItems ?? 80;
   const finalItems = combined.slice(0, maxItems);
 
   return {

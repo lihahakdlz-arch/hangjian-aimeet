@@ -8,6 +8,32 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_BASE_URL = "https://api.deepseek.com/v1";
 const DEFAULT_MODEL = "deepseek-chat";
 const DEFAULT_CACHE_PATH = path.resolve(__dirname, "../../data/llm-cache.json");
+const BATCH_SIZE = 6;
+const TIMEOUT_MS = 45000;
+const RETRY_BACKOFF_MS = 2000;
+const CN_WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+function getBeijingDateContext() {
+  const bjNow = new Date(Date.now() + 8 * 3600 * 1000);
+  const beijingDate = bjNow.toISOString().slice(0, 10);
+  const weekday = CN_WEEKDAYS[bjNow.getUTCDay()] || "";
+  return { beijingDate, weekday };
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableError(err, status) {
+  if (status === 429 || (status >= 500 && status < 600)) return true;
+  const name = String(err?.name || "");
+  const msg = String(err?.message || "");
+  return (
+    name === "AbortError" ||
+    name === "TimeoutError" ||
+    /timeout|aborted|ECONNRESET|ETIMEDOUT|fetch failed|HTTP 429|HTTP 5\d\d/i.test(msg)
+  );
+}
 
 function eventCacheHash(ev) {
   const payload = [
@@ -140,10 +166,12 @@ function applyEnrichment(ev, item) {
 
 async function callOpenAICompatibleBatch(batch, { baseUrl, apiKey, model, timeoutMs }) {
   const endpoint = `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
+  const { beijingDate, weekday } = getBeijingDateContext();
   const compactItems = batch.map((ev) => ({
     id: ev.id,
     title: ev.title,
     date: ev.date || null,
+    publishedAt: ev.publishedAt || null,
     venue: ev.venue || "",
     district: ev.district || "",
     hubZone: ev.hubZone || "",
@@ -154,13 +182,14 @@ async function callOpenAICompatibleBatch(batch, { baseUrl, apiKey, model, timeou
   }));
 
   const systemPrompt = [
-    "你是「杭见」——杭州科技、创业与产业活动策展编辑部的资深编辑。",
+    "你是「AIMEET / 杭见」——杭州科技、创业与产业活动策展编辑部的资深编辑。",
+    `当前北京时间：今天是 ${beijingDate}（${weekday}）。`,
     "请严格分析输入的杭州线下活动列表，输出纯 JSON 对象：{\"results\":[...]}，不要输出任何额外文字或注释。",
     "每个结果对象必须包含以下字段：",
     "- id: 原样返回输入中的 id",
     "- isSpam: boolean。若为招商加盟、代理分销、财税卖课、私域割韭菜、副业变现引流、纯线上直播/Webinar，则 true；正常创业/路演/主理人/产业对接/技术/学术线下活动一律 false",
     "- spamReason: string（非垃圾填空字符串）",
-    "- date: string 或 null。若原 date 为空但标题/摘要明确包含具体活动日期，补全为 YYYY-MM-DD，否则 null",
+    `- date: string 或 null。当原 date 为 null（未定日期的社媒线索）时，请结合今天 ${beijingDate}（${weekday}）与该条目的 publishedAt（若有），积极将标题/摘要中的相对日期或简写日期（如「今天」「明天」「后天」「本周六」「周日」「下周三」「12月18日」「12.19」）准确换算为精确的 YYYY-MM-DD（以便将真实近期活动升级到正式日程）；若完全无法推断则返回 null`,
     `- hubZone: 必须是以下 6 个之一：${HUB_ZONES.join("、")}`,
     "- organizer: string（若原主办方模糊且文本能看出真实主办方则补全，否则保持原值）",
     "- knowledgeScore: 0-100 整数（衡量「拓视野/学干货」：实操工作坊、技术深度、硬件/具身、学术前沿、行业洞察）",
@@ -181,41 +210,62 @@ async function callOpenAICompatibleBatch(batch, { baseUrl, apiKey, model, timeou
     ]
   };
 
-  let res = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(timeoutMs)
-  });
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let status = 0;
+    try {
+      let res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(timeoutMs)
+      });
 
-  // Fallback without response_format for providers/models that reject json_object
-  if (!res.ok && res.status === 400) {
-    const fallbackBody = { ...body };
-    delete fallbackBody.response_format;
-    res = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`
-      },
-      body: JSON.stringify(fallbackBody),
-      signal: AbortSignal.timeout(timeoutMs)
-    });
+      // Fallback without response_format for providers/models that reject json_object
+      if (!res.ok && res.status === 400) {
+        const fallbackBody = { ...body };
+        delete fallbackBody.response_format;
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`
+          },
+          body: JSON.stringify(fallbackBody),
+          signal: AbortSignal.timeout(timeoutMs)
+        });
+      }
+
+      status = res.status;
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        const err = new Error(`HTTP ${res.status}: ${errText.slice(0, 160)}`);
+        if (attempt === 0 && isRetryableError(err, status)) {
+          lastErr = err;
+          await sleep(RETRY_BACKOFF_MS);
+          continue;
+        }
+        throw err;
+      }
+
+      const data = await res.json();
+      const content = data?.choices?.[0]?.message?.content || "";
+      const parsed = extractJsonObject(content);
+      const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.results) ? parsed.results : [];
+      return new Map(list.filter((x) => x && x.id).map((x) => [x.id, x]));
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0 && isRetryableError(err, status)) {
+        await sleep(RETRY_BACKOFF_MS);
+        continue;
+      }
+      throw err;
+    }
   }
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`HTTP ${res.status}: ${errText.slice(0, 160)}`);
-  }
-
-  const data = await res.json();
-  const content = data?.choices?.[0]?.message?.content || "";
-  const parsed = extractJsonObject(content);
-  const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.results) ? parsed.results : [];
-  return new Map(list.filter((x) => x && x.id).map((x) => [x.id, x]));
+  throw lastErr || new Error("LLM batch request failed");
 }
 
 /**
@@ -228,8 +278,8 @@ export async function enrichEventsWithLLM(events = [], options = {}) {
   const baseUrl = String(options.baseUrl ?? process.env.LLM_BASE_URL ?? DEFAULT_BASE_URL).trim() || DEFAULT_BASE_URL;
   const model = String(options.model ?? process.env.LLM_MODEL ?? DEFAULT_MODEL).trim() || DEFAULT_MODEL;
   const cachePath = options.cachePath || DEFAULT_CACHE_PATH;
-  const batchSize = Math.max(1, Math.min(15, Number(options.batchSize || 8)));
-  const timeoutMs = Math.max(5000, Number(options.timeoutMs || 30000));
+  const batchSize = Math.max(1, Math.min(15, Number(options.batchSize || BATCH_SIZE)));
+  const timeoutMs = Math.max(5000, Number(options.timeoutMs || TIMEOUT_MS));
   const maxNewEvents = Math.max(1, Number(options.maxNewEvents || 80));
 
   if (!apiKey) {

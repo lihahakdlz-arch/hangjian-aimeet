@@ -42,6 +42,34 @@ jobs:
       - name: Build frontend data bundle
         run: node crawler/build-bundle.mjs
 
+      - name: Publish Source & LLM Health Summary
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+            if (!summaryFile || !fs.existsSync("data/crawl-report.json")) process.exit(0);
+            const r = JSON.parse(fs.readFileSync("data/crawl-report.json", "utf8"));
+            const t = r.totals || {};
+            const llm = r.llmStats || {};
+            const lines = [
+              `## AIMEET 杭见采集健康报告 (${r.beijingDate || "N/A"})`,
+              "",
+              `- **总计**：原始抓取 \`${t.rawFetched ?? 0}\` → 过滤噪声/线上 \`${t.filteredOnlineOrNoise ?? 0}\` → LLM 拦截垃圾 \`${t.filteredByLlmSpam ?? 0}\` → 去重入库 **${t.finalDeduped ?? 0}**（正式活动 **${t.events ?? 0}**，近期将办 **${t.upcoming ?? 0}**，社媒线索 **${t.leads ?? 0}**）`,
+              `- **LLM 精炼**：${r.llmEnabled ? `开启 (\`${llm.model || "default"}\`) — 新精炼 \`${llm.enriched ?? 0}\` / 缓存命中 \`${llm.cached ?? 0}\` / 拦截 \`${llm.filteredSpam ?? 0}\` / 报错 \`${(llm.errors || []).length}\`` : "规则模式 (未配置 LLM_API_KEY)"}`,
+              "",
+              "| 信源 | 抓取数 | 状态 | 错误数 |",
+              "| --- | ---: | --- | ---: |"
+            ];
+            for (const [name, st] of Object.entries(r.bySource || {})) {
+              const errs = Array.isArray(st?.errors) ? st.errors : [];
+              const status = st?.disabled ? "⚪ 已禁用" : st?.fromCache ? "🟡 缓存兜底" : errs.length > 0 ? "⚠️ 部分异常" : "✅ 正常";
+              lines.push(`| \`${name}\` | ${st?.fetched ?? 0} | ${status} | ${errs.length} |`);
+            }
+            lines.push("");
+            fs.appendFileSync(summaryFile, lines.join("\n"), "utf8");
+          '
+
       - name: Commit updated events if changed
         run: |
           git config user.name "hangjian-bot"

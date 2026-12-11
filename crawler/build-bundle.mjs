@@ -231,6 +231,46 @@ const circles = [
     tags: ["数字游民", "良渚", "共居共创"],
     keyword: "游民"
   },
+  {
+    id: "circle-bonjour-bio",
+    name: "Bonjour! 社区",
+    roleType: "peer",
+    platform: "数字名片 / 年轻创作者社区",
+    platformKey: "official",
+    district: "良渚 / 西湖区",
+    hubZone: "良渚",
+    type: "年轻创作者与独立产品圈",
+    crowd: "95/00后独立创作者 · AI Builder · 科技与手艺跨界青年",
+    vibe: "审美极佳、真诚开放，用一张数字名片直连同频共创伙伴",
+    coffeeSpots: "杭州良渚 · 天目里 · 线上数字名片直连",
+    collabAngle: "年轻创作者生态联动 · 独立产品与线下共创小聚互推",
+    howToConnect: "通过 Bonjour! 数字名片主页认识杭州创作者，或发起线下共创局联动",
+    icebreaker: "哈喽！在 AIMEET 看到 Bonjour! 社区的杭州创作者生态，我们也在连接杭州 95/00 后独立开发者与 AI Builder，很想约杯咖啡聊聊年轻创作者小聚与数字名片生态联动！",
+    desc: "深受年轻独立创作者与 AI Builder 喜爱的数字名片与兴趣连接社区，在杭州良渚与天目里拥有高密度同频青年用户。",
+    url: "https://bonjour.bio/",
+    tags: ["Bonjour", "年轻创作者", "AI Builder"],
+    keyword: "Bonjour"
+  },
+  {
+    id: "circle-eleduck",
+    name: "电鸭社区 · 远程与独立开发者",
+    roleType: "peer",
+    platform: "远程社区官网 / 线下小聚",
+    platformKey: "official",
+    district: "滨江区 / 西湖区 / 良渚",
+    hubZone: "滨江高新",
+    type: "远程与独立开发社区",
+    crowd: "远程工程师 · 独立产品作者 · 轻创业者",
+    vibe: "务实真诚、只聊真产品与真远程实践，极易找到靠谱合伙人",
+    coffeeSpots: "杭州滨江 · 西湖及良渚远程办公咖啡馆",
+    collabAngle: "独立产品合伙人对接 · 杭州远程开发者线下小聚",
+    howToConnect: "在电鸭社区杭州板块发帖或参与本地远程开发者线下 Coffee Chat",
+    icebreaker: "你好！在 AIMEET 看到电鸭社区的杭州远程与独立开发者圈子，我也在杭州关注独立产品和 AI 轻创业，周末常在滨江/西湖一带，方便约杯咖啡聊聊产品和合作机会吗？",
+    desc: "国内最具口碑的远程办公与独立开发者社区，聚集大量杭州全栈工程师、独立产品作者与轻创业合伙人。",
+    url: "https://eleduck.com/",
+    tags: ["远程开发", "独立产品", "找合伙人"],
+    keyword: "电鸭"
+  },
 
   // === 生态合作方 (ecosystem) ===
   {
@@ -332,6 +372,26 @@ const circles = [
     url: "https://www.datawhale.cn/",
     tags: ["开源", "共学", "技术合伙人"],
     keyword: "Datawhale"
+  },
+  {
+    id: "circle-dorahacks-advx",
+    name: "DoraHacks / AdventureX 杭州黑客松生态",
+    roleType: "ecosystem",
+    platform: "全球黑客松平台 / 青年创客生态",
+    platformKey: "official",
+    district: "余杭区 / 西湖区",
+    hubZone: "未来科技城",
+    type: "黑客松与青年极客生态",
+    crowd: "硬核青年黑客 · 开源极客 · 早期 AI 创始人",
+    vibe: "72小时极限创造、高能量青年极客现场，诞生无数早期硬核项目",
+    coffeeSpots: "杭州高校周边 · 未来科技城 · 年度黑客松现场",
+    collabAngle: "黑客松/Demo Day 赛事收录 · 早期技术团队对接",
+    howToConnect: "通过 DoraHacks 官网关注杭州黑客松与 Grant 赛事，或对接社区合作",
+    icebreaker: "你好！我们在杭州运营面向 AI 与科技创业者的活动平台 AIMEET，长期追踪黑客松和早期 Builder 现场，希望能持续收录 DoraHacks / AdventureX 在杭州的黑客松与 Demo Day 并做社区协推！",
+    desc: "全球极具影响力的极客黑客松与开源激励生态（AdventureX 长期落地杭州），聚集大批硬核青年黑客与早期 AI 团队。",
+    url: "https://dorahacks.io/",
+    tags: ["黑客松", "AdventureX", "青年极客"],
+    keyword: "黑客松"
   }
 ];
 
