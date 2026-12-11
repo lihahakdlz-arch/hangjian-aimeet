@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-10T13:37:58.195Z",
-  "beijingDate": "2026-12-10",
-  "durationMs": 44737,
+  "generatedAt": "2026-12-11T01:23:05.878Z",
+  "beijingDate": "2026-12-11",
+  "durationMs": 104756,
   "totals": {
-    "rawFetched": 236,
+    "rawFetched": 238,
     "inWindow": 116,
-    "filteredOnlineOrNoise": 5,
-    "finalDeduped": 112,
-    "upcoming": 54,
-    "recentPast": 19,
-    "socialLeads": 59,
-    "official": 67,
-    "leads": 45
+    "filteredOnlineOrNoise": 6,
+    "finalDeduped": 110,
+    "upcoming": 56,
+    "recentPast": 17,
+    "socialLeads": 56,
+    "official": 68,
+    "leads": 42
   },
   "bySource": {
     "lianpu": {
@@ -19,12 +19,12 @@
       "errors": []
     },
     "waytoagi": {
-      "fetched": 10,
+      "fetched": 11,
       "errors": []
     },
     "huodongxing": {
-      "fetched": 37,
-      "rawFound": 168,
+      "fetched": 43,
+      "rawFound": 166,
       "errors": []
     },
     "luma": {
@@ -32,12 +32,12 @@
       "errors": []
     },
     "official": {
-      "fetched": 21,
+      "fetched": 20,
       "errors": []
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 21,
+      "fetched": 19,
       "discoveredLumaSlugs": 0,
       "errors": []
     },
@@ -52,33 +52,35 @@
       "errors": []
     },
     "news": {
-      "fetched": 8,
-      "errors": []
+      "fetched": 6,
+      "errors": [
+        "DirectRSS \"极客公园\": HTTP 0"
+      ]
     }
   },
   "byChannel": {
-    "official": 53,
+    "official": 54,
     "xiaohongshu": 35,
-    "x": 19,
+    "x": 17,
     "wechat": 1,
-    "news": 4
+    "news": 3
   },
   "byCategory": {
     "技术沙龙·实操": 51,
-    "主理人小型局": 32,
-    "大厂·行业峰会": 20,
-    "黑客松·Demo": 9
+    "主理人小型局": 31,
+    "大厂·行业峰会": 18,
+    "黑客松·Demo": 10
   },
   "byDistrict": {
-    "杭州市区": 75,
+    "杭州市区": 76,
     "滨江区": 10,
-    "拱墅区": 4,
-    "萧山区": 3,
+    "萧山区": 2,
     "上城区": 4,
     "钱塘区": 1,
+    "拱墅区": 2,
     "余杭区": 4,
-    "西湖区": 5,
-    "良渚": 3,
+    "西湖区": 4,
+    "良渚": 4,
     "临平区": 3
   }
 }
