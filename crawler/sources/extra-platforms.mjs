@@ -525,11 +525,152 @@ async function fetchVcIndustry(cfg, errors) {
 }
 
 const NICHE_CULTURE_NOISE_RE = /演唱会|音乐会|话剧|脱口秀|相声|儿童剧|交响乐|歌舞剧|巡回演出|专场演出/;
+const BONJOUR_RECAP_OR_INTRO_RE = /今天参加了|昨天参加了|去参加了|整体体验下来|发个自我介绍|初二学生|初中学校|高中生|求职自荐/;
+
+function extractJsStringLiteral(src, startQuoteIdx) {
+  let i = startQuoteIdx + 1;
+  let out = "";
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === "\\") {
+      const next = src[i + 1];
+      if (next === "n") out += "\n";
+      else if (next === "r") out += "\r";
+      else if (next === "t") out += "\t";
+      else if (next === "x") {
+        out += String.fromCharCode(parseInt(src.slice(i + 2, i + 4), 16));
+        i += 2;
+      } else if (next === "u") {
+        out += String.fromCharCode(parseInt(src.slice(i + 2, i + 6), 16));
+        i += 4;
+      } else {
+        out += next || "";
+      }
+      i += 2;
+      continue;
+    }
+    if (ch === '"') break;
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+function parseBonjourCategoryHtml(html) {
+  const posts = [];
+  const re = /_id:"([a-f0-9]{24})",resource_type:"post"/g;
+  const seen = new Set();
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const id = m[1];
+    if (seen.has(id)) continue;
+    seen.add(id);
+    // Stop slice at next post boundary to avoid bleeding create_time/profile from next post
+    const rest = html.slice(m.index, m.index + 8000);
+    const nextPostIdx = rest.indexOf(',resource_type:"post"', 40);
+    const slice = nextPostIdx !== -1 ? rest.slice(0, nextPostIdx) : rest;
+
+    const contentIdx = slice.indexOf('content:"');
+    const content = contentIdx !== -1 ? extractJsStringLiteral(slice, contentIdx + 8) : "";
+    const imgM = slice.match(/images:\$R\[\d+\]=\["(https:\/\/cdn\.bonjour\.bio\/[^"]+)"/);
+    const createdM = slice.match(/create_time:"(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})?)"/);
+    const profileNameM = slice.match(/profile:\$R\[\d+\]=\{[^}]*name:"([^"]{1,60})"/);
+    posts.push({
+      id,
+      url: `https://bonjour.bio/posts/${id}`,
+      content: content.trim(),
+      coverUrl: imgM ? imgM[1] : "",
+      createdAt: createdM ? createdM[1] : null,
+      author: profileNameM ? profileNameM[1] : "Bonjour! 社区"
+    });
+  }
+  return posts;
+}
+
+export async function fetchBonjourDirect(cfg = {}, errors = []) {
+  if (cfg?.bonjourDirect === false) return [];
+  const categories = Array.isArray(cfg?.bonjourCategories) && cfg.bonjourCategories.length > 0
+    ? cfg.bonjourCategories
+    : ["event", "hackathon", "coffeeChat"];
+  const maxAgeDays = cfg?.bonjourMaxAgeDays ?? 60;
+
+  const catLabels = {
+    event: { name: "Bonjour! · 推荐好活动", tag: "活动推荐", status: "Bonjour 活动线索" },
+    hackathon: { name: "Bonjour! · Hackathon 组队", tag: "黑客松", status: "Bonjour 组队线索" },
+    coffeeChat: { name: "Bonjour! · Coffee Chat", tag: "Coffee Chat", status: "Bonjour 约聊线索" }
+  };
+
+  const out = [];
+  const seen = new Set();
+  for (const slug of categories) {
+    const pageUrl = `https://bonjour.bio/community/category/${encodeURIComponent(slug)}`;
+    const res = await fetchText(pageUrl, { timeoutMs: 14000, retries: 1 });
+    if (!res.ok) {
+      errors.push(`Bonjour (${slug}): HTTP ${res.status}`);
+      continue;
+    }
+    const posts = parseBonjourCategoryHtml(res.text);
+    const meta = catLabels[slug] || { name: `Bonjour! · ${slug}`, tag: slug, status: "Bonjour 社区线索" };
+
+    for (const p of posts) {
+      if (!p.content || p.content.length < 12 || seen.has(p.id)) continue;
+      if (PAST_RECAP_RE.test(p.content) || FETCH_NOISE_RE.test(p.content) || BONJOUR_RECAP_OR_INTRO_RE.test(p.content)) {
+        continue;
+      }
+      if (!isHangzhouRelated(p.content)) continue;
+      if (slug !== "coffeeChat" && slug !== "hackathon" && !isBroadTargetEvent(p.content)) continue;
+      const pubDate = toIsoDate(p.createdAt);
+      if (!isRecentPubDate(pubDate, maxAgeDays)) continue;
+
+      seen.add(p.id);
+      const firstLine = p.content
+        .split(/\n/)
+        .map((s) => s.replace(/https?:\/\/\S+/g, "").trim())
+        .find((s) => s.length >= 6) || p.content.replace(/\s+/g, " ").trim();
+      const title = firstLine.slice(0, 88);
+      const eventDate = extractEventDate(p.content, pubDate);
+      const isLead = !eventDate;
+      const district = detectDistrict(p.content);
+      const normalized = normalizeEvent({
+        id: `bonjour-${p.id}`,
+        title,
+        summary: p.content.replace(/\s+/g, " ").slice(0, 240),
+        date: eventDate,
+        dateConfirmed: Boolean(eventDate),
+        publishedAt: pubDate,
+        venue: district !== "杭州市区" ? `杭州 · ${district}（详见 Bonjour! 原帖）` : "杭州（详见 Bonjour! 原帖）",
+        district,
+        feeText: /免费|我请客|公益/.test(p.content) ? "免费" : /AA|饮品/.test(p.content) ? "AA/饮品" : "待确认",
+        organizer: p.author || "Bonjour! 社区",
+        coverUrl: p.coverUrl,
+        url: p.url,
+        sourceId: "extra-platforms",
+        sourceName: meta.name,
+        channel: "niche",
+        contentType: isLead ? "lead" : "event",
+        trustLevel: "lead",
+        registrationStatus: meta.status,
+        tags: ["Bonjour", meta.tag, slug === "coffeeChat" ? "CoffeeChat" : "青年共创"]
+      });
+      out.push({ ...normalized, sourceChannel: "niche", isLead });
+    }
+  }
+  return out;
+}
 
 async function fetchNicheCommunities(cfg, errors) {
   if (cfg?.enabled === false) return [];
   const out = [];
   const seen = new Set();
+
+  // 0. Bonjour! direct SSR category scraper (event / hackathon / coffeeChat)
+  const bonjourItems = await fetchBonjourDirect(cfg, errors);
+  for (const it of bonjourItems) {
+    if (!seen.has(it.title)) {
+      seen.add(it.title);
+      out.push(it);
+    }
+  }
 
   // 1. Eleduck (电鸭社区) public posts JSON API
   if (cfg?.eleduckApiUrl !== false) {

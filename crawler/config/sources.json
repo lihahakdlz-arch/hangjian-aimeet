@@ -239,6 +239,9 @@
     },
     "nicheCommunities": {
       "enabled": true,
+      "bonjourDirect": true,
+      "bonjourCategories": ["event", "hackathon", "coffeeChat"],
+      "bonjourMaxAgeDays": 60,
       "eleduckApiUrl": "https://svc.eleduck.com/api/v1/posts?page=1",
       "v2exApiUrl": "https://www.v2ex.com/api/topics/latest.json",
       "rssQueries": [
