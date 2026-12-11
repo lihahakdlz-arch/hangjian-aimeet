@@ -30,10 +30,13 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Run Hangjian multi-source crawler (0 Token)
+      - name: Run Hangjian multi-source crawler (with optional LLM enrichment)
         env:
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
           X_CT0: ${{ secrets.X_CT0 }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: node crawler/run.mjs
 
       - name: Build frontend data bundle
@@ -44,6 +47,7 @@ jobs:
           git config user.name "hangjian-bot"
           git config user.email "bot@hangjian.local"
           git add data/events-live.json data/crawl-report.json site/data-live.js
+          if [ -f data/llm-cache.json ]; then git add data/llm-cache.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): auto crawl hangzhou AI events"
             git push

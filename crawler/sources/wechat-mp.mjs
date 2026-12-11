@@ -4,10 +4,10 @@ import {
   stripTags,
   normalizeEvent,
   isHangzhouRelated,
-  isAiRelated,
   toIsoDate,
   extractEventDate
 } from "../lib/normalize.mjs";
+import { isBroadTargetEvent } from "./_filters.mjs";
 
 /**
  * 微信公众号 (WeChat MP) 信息源采集器（三层架构）
@@ -18,7 +18,7 @@ import {
  */
 
 const EVENT_SIGNAL_RE =
-  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|路演|峰会|大会|专场|招募|训练营|论坛|圆桌|见面会|夜话|咖啡/i;
+  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|路演|峰会|大会|专场|招募|训练营|论坛|圆桌|见面会|夜话|咖啡|对接会|闭门会|创投会|校友会|交流会/i;
 
 const NOISE_RE = /落幕|圆满|闭幕|回顾|收官|已结束|成功举办|完美收官|文旅|宋城|相亲|校招|招聘|财报|股价/;
 
@@ -109,7 +109,7 @@ async function parseWechatRssFeed(feed) {
     const pubDate = toIsoDate(m[4] || "");
     const hay = `${title} ${desc}`;
     if (!title || NOISE_RE.test(hay)) continue;
-    if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
+    if (!isHangzhouRelated(hay) || !isBroadTargetEvent(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
 
     const eventDate = extractEventDate(hay, pubDate);
     events.push(
@@ -161,7 +161,7 @@ async function discoverWechatViaRss(queries = []) {
       const pubDate = toIsoDate(m[4]);
       const hay = `${title} ${desc}`;
       if (!title || seen.has(title) || NOISE_RE.test(title)) continue;
-      if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !isBroadTargetEvent(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
         if (diffDays > 35 || diffDays < -2) continue;
@@ -233,10 +233,10 @@ export async function crawlWechatMp(cfg) {
 
   return {
     source: "wechat",
-    events: events.slice(0, 15),
+    events: events.slice(0, 25),
     stats: {
       mode: modes.join(" + "),
-      fetched: Math.min(events.length, 15),
+      fetched: Math.min(events.length, 25),
       errors
     }
   };

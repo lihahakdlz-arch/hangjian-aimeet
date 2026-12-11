@@ -1,8 +1,6 @@
 import { fetchText, fetchGoogleNewsRss } from "../lib/http.mjs";
-import { decodeHtml, stripTags, normalizeEvent, isHangzhouRelated, isAiRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
-
-const PAST_RECAP_RE = /落幕|圆满|闭幕|回顾|收官|已结束|成功举办|完美收官/;
-const EVENT_SIGNAL_RE = /报名|启动|沙龙|峰会|大会|Meetup|黑客松|工作坊|Demo\s*Day|共创|开放日|专场|训练营|活动|论坛|圆桌|嘉年华|见面会|夜话|咖啡|赛事/i;
+import { decodeHtml, stripTags, normalizeEvent, isHangzhouRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
+import { isBroadTargetEvent, PAST_RECAP_RE, BROAD_EVENT_SIGNAL_RE, FETCH_NOISE_RE } from "./_filters.mjs";
 
 export async function crawlNewsRss(cfg) {
   if (!cfg?.enabled) return { source: "news", events: [], stats: { skipped: true } };
@@ -29,8 +27,8 @@ export async function crawlNewsRss(cfg) {
       const pubDate = toIsoDate(m[4] || "");
       const hay = `${title} ${desc}`;
 
-      if (!title || seenTitles.has(title) || PAST_RECAP_RE.test(title)) continue;
-      if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
+      if (!title || seenTitles.has(title) || PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !isBroadTargetEvent(title, desc) || !BROAD_EVENT_SIGNAL_RE.test(hay)) continue;
 
       seenTitles.add(title);
       const eventDate = extractEventDate(hay, pubDate);
@@ -79,8 +77,8 @@ export async function crawlNewsRss(cfg) {
       const pubDate = toIsoDate(m[3]);
 
       if (!title || seenTitles.has(title)) continue;
-      if (PAST_RECAP_RE.test(title)) continue;
-      if (!isHangzhouRelated(title) || !isAiRelated(title) || !EVENT_SIGNAL_RE.test(title)) continue;
+      if (PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(title)) continue;
+      if (!isHangzhouRelated(title) || !isBroadTargetEvent(title) || !BROAD_EVENT_SIGNAL_RE.test(title)) continue;
 
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
@@ -114,7 +112,7 @@ export async function crawlNewsRss(cfg) {
 
   return {
     source: "news",
-    events: events.slice(0, 20),
-    stats: { fetched: Math.min(events.length, 20), errors }
+    events: events.slice(0, 30),
+    stats: { fetched: Math.min(events.length, 30), errors }
   };
 }

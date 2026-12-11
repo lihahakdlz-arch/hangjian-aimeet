@@ -15,94 +15,197 @@ export function decodeHtml(str = "") {
 }
 
 export function stripTags(html = "") {
-  return decodeHtml(String(html).replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "));
+  return decodeHtml(
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+  );
 }
 
-const DISTRICT_RULES = [
-  { name: "良渚", pattern: /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|良渚新城/ },
-  { name: "余杭区", pattern: /余杭|未来科技城|梦想小镇|亲橙里|阿里巴巴西溪|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇|云城|杭州西站|同花顺|字节跳动/ },
-  { name: "西湖区", pattern: /西湖区|云谷|紫金港|西溪谷|浙大|玉泉|文三|黄龙|转塘|云栖|艺创|西湖大学|灯彩街|天目里|古墩路|文一西路|学院路|教工路|西溪|蚂蚁|三墩|蒋村/ },
-  { name: "滨江区", pattern: /滨江|高新区|物联网街|物联网|智造谷|网易|海康|大华|长河|星光大道|宝龙城|江陵路|白马湖|网商路|信诚路|江南大道|滨康路|浦沿|火炬大道|阿里中心/ },
-  { name: "上城区", pattern: /上城|钱江新城|市民中心|近江|吴山|湖滨|来福士|新业路|UDC|望江|彭埠|丁兰|钱江世纪城北|南星|钱江路|庆春/ },
-  { name: "拱墅区", pattern: /拱墅|运河|杭钢|武林|申花|远洋乐堤港|新天地|智慧网谷|城北|大关|祥符|东新|湖墅|莫干山路|大悦城/ },
-  { name: "萧山区", pattern: /萧山|钱江世纪城|奥体|国际博览中心|信息港|图灵小镇|湘湖|博奥|宁围|亚运村|传化/ },
-  { name: "钱塘区", pattern: /钱塘|下沙|医药港|大江东/ },
-  { name: "临平区", pattern: /临平|艺尚小镇|算力小镇/ }
+export const HUB_ZONES = [
+  "良渚",
+  "未来科技城",
+  "云谷·西湖",
+  "滨江高新",
+  "钱江新城",
+  "其他片区"
 ];
 
-const ONLINE_ONLY_RE = /线上招商|官方线上|纯线上|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|腾讯会议|飞书会议|zoom会议|webinar|直播间观看/i;
-const OFFLINE_HINT_RE = /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层|云谷|良渚|未来科技城/;
-const NOISE_PROMO_RE = /官方线上招商会|招商加盟|代理招募|财税筹划|股权激励|企业出海财税|算力代理|中转分销|分销平台|加盟.*发布会|合伙人计划|产品免费试用|RFID|阅读器|全域获客|GEO.*获客|抢单与破局|企业AI转型诊断|算法备案|大模型备案|私域变现|裂变获客|流量密码|副业变现|引流获客|漫剧.*商业变现|技术伙伴招募|代理商招募|经销商大会|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场/i;
+export const CATEGORIES = [
+  "实操工作坊",
+  "黑客松·Demo",
+  "产业与商业峰会",
+  "创始人·主理人局",
+  "跨界与学术沙龙"
+];
 
-const QUALITY_HANDS_ON_RE = /workshop|工作坊|实操|动手|开发板|3d打印|硬件|黑客松|hackathon|build\s*night|共创|demo\s*day|coding|agent|claude|cursor|trae|dify|mcp|开源|原型|答疑|实战营|训练营|实验室|具身智能|机器人|build\s*with\s*ai/i;
-const QUALITY_TECH_DEPTH_RE = /大模型|开源模型|多模态|算法|架构|论文|vibe\s*coding|魔搭|datawhale|gdg|ccf|西湖大学|浙大|云谷|黑客松冠军|独立开发|builder|硬件原型|编程/i;
-const QUALITY_GENERIC_PENALTY_RE = /企业转型|商业变现|赋能百业|出海峰会|跨境出海|抢单|增长局|营销|引流|获客/i;
+const DISTRICT_RULES = [
+  {
+    name: "良渚",
+    pattern:
+      /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|良渚新城|良渚实验室|梦栖小镇|自由良渚|良渚数字文化|安溪|玉鸟流苏/
+  },
+  {
+    name: "余杭区",
+    pattern:
+      /余杭|未来科技城|梦想小镇|亲橙里|阿里巴巴西溪|阿里西溪|淘宝城|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇|云城|杭州西站|同花顺|字节跳动|绿汀路|余杭塘路|良睦路|海曙路|荆长大道|之江实验室|南湖科学中心|未来研创园|菜鸟总部|钉钉|浙大校友企业总部|恒生科技园|中电海康|启师傅|闲林/
+  },
+  {
+    name: "西湖区",
+    pattern:
+      /西湖区|云谷|云栖|云栖小镇|紫金港|西溪谷|浙大|浙江大学|玉泉|文三|文二|文一西路|文一|黄龙|转塘|艺创|西湖大学|灯彩街|天目里|古墩路|学院路|教工路|玉古路|西溪|蚂蚁|蚂蚁A空间|蚂蚁Z空间|三墩|蒋村|留下|小和山|浙工大|浙江工业大学|之江|龙坞|翠苑|北山|灵隐|紫霞街|魔搭|云谷小镇|云谷中心|浙大科技园|求是村|中国美院|象山|杭师大|WaytoAGI|观点跃迁/i
+  },
+  {
+    name: "滨江区",
+    pattern:
+      /滨江|高新区|杭州高新|物联网街|物联网|智造谷|网易|海康|大华|吉利|宇树|宇视|新华三|长河|星光大道|宝龙城|江陵路|白马湖|网商路|信诚路|江南大道|滨康路|浦沿|火炬大道|阿里中心|东信大道|伟业路|六和路|聚才路|江晖路|滨盛路|滨和路|西兴|智慧新天地|海创基地|零磁谷|北航杭州|大创小镇|丹枫路|江汉路|星耀城/
+  },
+  {
+    name: "上城区",
+    pattern:
+      /上城|钱江新城|市民中心|近江|吴山|湖滨|来福士|新业路|UDC|望江|彭埠|丁兰|南星|钱江路|庆春|解放路|延安路|凤起路|四季青|江干|城站|杭州东站|万象城|高德置地|平安金融中心|迪凯|宏程|钱江国际时代广场|新塘路|富春路|之江路|九堡|笕桥|培风社|UniHub|一人宇宙|南宋御街|河坊街|凯旋|采荷/i
+  },
+  {
+    name: "拱墅区",
+    pattern:
+      /拱墅|运河|杭钢|武林|申花|远洋乐堤港|新天地|智慧网谷|城北|大关|祥符|东新|湖墅|莫干山路|大悦城|拱宸桥|康桥|半山|石桥|朝晖|文晖|米市巷|小河|和睦|湖州街|萍水街|登云路|丽水路|浙大城市学院|远洋国际|英蓝中心|杭州中心|武林广场|嘉里中心|西湖文化广场/
+  },
+  {
+    name: "萧山区",
+    pattern:
+      /萧山|钱江世纪城|奥体|国际博览中心|国博|信息港|图灵小镇|湘湖|博奥|宁围|亚运村|传化|萧山科技城|钱湾智谷|机器人小镇|奔竞大道|市心路|金城路|鸿宁路|民和路|平澜路|杭州湾信息港|萧山机场|盈丰/
+  },
+  {
+    name: "钱塘区",
+    pattern:
+      /钱塘|下沙|医药港|大江东|杭电|杭州电子科技大学|浙江理工大学|中国计量大学|浙工商|浙江工商大学|白杨|金沙湖|和达|新加坡杭州科技园|下沙大学城/
+  },
+  {
+    name: "临平区",
+    pattern: /临平|艺尚小镇|算力小镇|临平新城|超山|塘栖|东湖|星桥|乔司|崇贤|南苑/ }
+];
 
-export function computeQualityScore(ev = {}) {
-  const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${ev.organizer || ""}`;
-  let score = 52;
-  const highlights = [];
+const HUB_ZONE_PATTERNS = [
+  {
+    zone: "良渚",
+    pattern:
+      /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|良渚新城|良渚实验室|梦栖小镇|自由良渚|良渚数字文化/
+  },
+  {
+    zone: "未来科技城",
+    pattern:
+      /未来科技城|梦想小镇|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇|云城|杭州西站|阿里巴巴西溪|阿里西溪|淘宝城|亲橙里|之江实验室|南湖科学中心|浙大校友企业总部|未来研创园|菜鸟总部|钉钉|恒生科技园|启师傅|余杭/
+  },
+  {
+    zone: "云谷·西湖",
+    pattern:
+      /云谷|云栖|西湖大学|浙大|浙江大学|紫金港|玉泉|西溪谷|西溪|文三|文二|黄龙|天目里|蚂蚁|魔搭|艺创|转塘|三墩|蒋村|西湖区|浙大科技园|求是村|浙工大|浙江工业大学|中国美院|WaytoAGI|观点跃迁|CCF\s*YOCSEF/i
+  },
+  {
+    zone: "滨江高新",
+    pattern:
+      /滨江|高新区|杭州高新|物联网街|物联网|智造谷|网易|海康|大华|吉利|宇树|宇视|新华三|白马湖|星光大道|宝龙城|长河|浦沿|西兴|网商路|江南大道|火炬大道|滨康路|江陵路|阿里中心|海创基地|零磁谷|北航杭州|大创小镇/
+  },
+  {
+    zone: "钱江新城",
+    pattern:
+      /钱江新城|市民中心|来福士|万象城|高德置地|平安金融中心|新业路|富春路|钱江路|UDC|望江|近江|湖滨|庆春|上城|钱江世纪城|奥体|国际博览中心|国博|UniHub|一人宇宙|培风社/i
+  }
+];
 
-  if (QUALITY_HANDS_ON_RE.test(hay)) {
-    score += 24;
-    highlights.push("实操向");
-  }
-  if (QUALITY_TECH_DEPTH_RE.test(hay)) {
-    score += 14;
-    highlights.push("技术深度");
-  }
-  if (/硬件|开发板|3d打印|机器人|具身智能/i.test(hay)) {
-    score += 8;
-    highlights.push("硬件/具身");
-  }
-  if (/黑客松|hackathon|demo\s*day|路演/i.test(hay)) {
-    highlights.push("作品展示");
-  }
-  if (ev.date) score += 6;
-  if (ev.timeText && /\d{1,2}:\d{2}/.test(ev.timeText)) score += 4;
-  if (ev.venue && !/详见|见报名页|见原文/.test(ev.venue)) score += 6;
-  if (ev.summary && ev.summary.length >= 36) score += 4;
-  if (QUALITY_GENERIC_PENALTY_RE.test(hay) && !QUALITY_HANDS_ON_RE.test(hay)) {
-    score -= 22;
-  }
+const ONLINE_ONLY_RE =
+  /线上招商|官方线上|纯线上|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|线上圆桌|线上训练营|线上课程|线上闭门(?:课|课程|会|分享|沙龙)?|线上微课|腾讯会议|飞书会议|zoom会议|webinar|直播间观看|在线直播课/i;
+const OFFLINE_HINT_RE =
+  /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层|云谷|云栖|良渚|未来科技城|梦想小镇|紫金港|玉泉|滨江|钱江新城|天目里|大屋顶|玉鸟集|国博|奥体|产业园|报告厅|礼堂|会展中心/;
 
-  score = Math.max(0, Math.min(100, score));
-  const tier = score >= 78 ? "精选" : score >= 62 ? "优质" : "普通";
-  return { qualityScore: score, qualityTier: tier, qualityHighlights: [...new Set(highlights)].slice(0, 3) };
-}
+// Ruthlessly block MLM/franchise/tax-course/cert-spam/traffic-hype/pure-sales noise while protecting legitimate startup, Demo Day, founder & industry collab events
+const NOISE_PROMO_RE =
+  /官方线上招商会|招商加盟|加盟招商|代理加盟|品牌加盟|项目加盟|行业加盟|加盟发布会|全国招商|代理招募|代理分销|渠道招募|算力代理|中转分销|分销平台|代理商招募|经销商大会|城市合伙人招募|财税筹划|税务筹划|避税|记账报税|财税合规课|财税沙龙|股权激励课|企业出海财税|法税|私域变现|私域割韭菜|裂变获客|流量密码|全域获客|GEO.*获客|抢单与破局|卖课|引流获客|副业变现|副业搞钱|AI变现|从小白到精通|小白到精通|小白月入|零基础变现|暴富|变现训练营|变现实操|直播带货培训|抖音起号|小红书起号|矩阵获客|漫剧.*商业变现|短剧投流|闲鱼副业|跨境铺货|全媒体运营师|训练师证书|证书学习|证书培训|职业资格证|考证班|拿证|技能等级认定|算法备案|大模型备案|产品免费试用|RFID|阅读器|技术伙伴招募|企业AI转型诊断|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场|专场招聘会|房产推介|理财讲座|保险说明会|医美|养生课/i;
 
-export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
-  const tv = `${title} ${venue}`;
-  if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
-  if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
-  return false;
-}
+// Target domain: AI + broader tech / startup / industry & business / hardware / VC / founder circles / academic frontier
+const TARGET_EVENT_RE =
+  /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|Claude|Cursor|OpenAI|Gemini|DeepSeek|Kimi|Qwen|TRAE|Dify|Vibe\s*Coding|OPC|SaaS|Web3|IoT|人工智能|大模型|智能体|具身智能|人形机器人|机器人|算力|深度学习|机器学习|多模态|算法|提示词|开源|魔搭|Datawhale|WaytoAGI|GDG|CCF|云计算|云原生|芯片|半导体|物联网|低空经济|无人机|智能制造|生物科技|新能源|量子|硬件|开发板|3D打印|独立开发|超级个体|开发者|架构|编程|黑客松|Hackathon|Demo\s*Day|路演|创业|创始人|联合创始人|Founder|CEO|CTO|投融资|创投|VC|天使投资|投资人|孵化器|加速器|产业对接|生态合作|商业化|出海|全球化|供应链|数字化|独角兽|专精特新|主理人|闭门|创新大会|科技|峰会|论坛|校友|创新院|实验室|研究院|学术|论文|产学研|工作坊|Workshop|沙龙/i;
+
+// Dual-dimension scoring regexes
+const KNOW_HANDS_ON_RE =
+  /workshop|工作坊|实操|动手|开发板|3d打印|build\s*night|coding|vibe\s*coding|claude|cursor|trae|dify|mcp|原型|答疑|实战营|训练营|共学|代码|手把手|体验营|上手|部署/i;
+const KNOW_TECH_DEPTH_RE =
+  /大模型|开源模型|开源|多模态|算法|架构|工程|系统设计|算力|推理|微调|agent|智能体|rag|魔搭|datawhale|gdg|技术深度|开发者|架构师|芯片|云原生|内核|底层/i;
+const KNOW_HARDWARE_RE =
+  /硬件|开发板|3d打印|机器人|具身智能|人形机器人|物联网|iot|低空|无人机|智能制造|芯片|半导体|传感器|嵌入式|宇树/i;
+const KNOW_ACADEMIC_RE =
+  /学术|论文|西湖大学|浙大|浙江大学|之江实验室|ccf|yocsef|研究院|实验室|前沿|思辨|教授|博士|院士|产学研|交叉学科|高校/i;
+const KNOW_INSIGHT_RE =
+  /趋势|洞察|报告|方法论|案例|复盘|商业化|出海|行业|峰会|论坛|分享会|拆解|白皮书|增长实战|产品经理|产品设计/i;
+
+const COLLAB_FOUNDER_RE =
+  /创始人|联合创始人|founder|ceo|cto|合伙人|创业者|创业局|企业负责人|高管|决策者|董事长|总经理|创业沙龙|创业营|创业大会/i;
+const COLLAB_PITCH_VC_RE =
+  /demo\s*day|路演|投融资|创投|投资人|vc|天使|融资|项目对接|资本|孵化|加速|黑客松|hackathon|比赛|大赛|创赛|组队|共创/i;
+const COLLAB_INDUSTRY_RE =
+  /产业对接|生态合作|供需对接|政企|园区|供应链|产业峰会|产业大会|生态大会|商业合作|出海对接|跨境合作|渠道合作|联创|合作交流|资源对接/i;
+const COLLAB_CURATED_RE =
+  /主理人|闭门|围炉|饭局|酒会|下午茶|coffee\s*chat|咖啡|茶话|夜话|破冰|小聚|同路人|面对面|圆桌|私董|链接/i;
+const COLLAB_COMMUNITY_RE =
+  /opc|独立开发|超级个体|校友|校友会|浙大校友|社群|社区|开放日|市集|builder|创作者|开发者大会|嘉年华/i;
+
+const GENERIC_FILLER_RE = /企业转型|赋能百业|营销推广|品牌曝光|通用讲座/i;
 
 export function detectDistrict(text = "") {
+  const s = String(text || "");
   for (const rule of DISTRICT_RULES) {
-    if (rule.pattern.test(text)) return rule.name;
+    if (rule.pattern.test(s)) return rule.name;
   }
-  if (/线上|腾讯会议|飞书|zoom|直播|online/i.test(text) && !/杭州|西湖|滨江|余杭|拱墅|上城|萧山/.test(text)) {
+  if (/线上|腾讯会议|飞书|zoom|直播|online/i.test(s) && !/杭州|西湖|滨江|余杭|拱墅|上城|萧山|良渚|云谷|钱塘|临平/.test(s)) {
     return "线上";
   }
   return "杭州市区";
 }
 
+export function detectHubZone(district = "", text = "") {
+  const hay = `${text || ""} ${district || ""}`;
+  for (const rule of HUB_ZONE_PATTERNS) {
+    if (rule.pattern.test(hay)) return rule.zone;
+  }
+  if (district === "良渚") return "良渚";
+  if (district === "余杭区") return "未来科技城";
+  if (district === "西湖区") return "云谷·西湖";
+  if (district === "滨江区") return "滨江高新";
+  if (district === "上城区") return "钱江新城";
+  return "其他片区";
+}
+
 export function detectCategory(title = "", summary = "", tags = []) {
-  const hay = `${title} ${summary} ${tags.join(" ")}`.toLowerCase();
-  if (/黑客松|hackathon|demo\s*day|路演|创客马拉松|比赛|大赛|挑战赛|共创营|72h|48h/.test(hay)) {
+  const hay = `${title} ${summary} ${(tags || []).join(" ")}`.toLowerCase();
+  if (/黑客松|hackathon|demo\s*day|路演|创客马拉松|比赛|大赛|挑战赛|创赛|共创营|72h|48h|作品展/.test(hay)) {
     return "黑客松·Demo";
   }
-  if (/workshop|工作坊|实操|动手|训练营|实战营|硬件|开发板|build\s*night|编程|沙龙|开源|课程|答疑|体验营/.test(hay)) {
+  if (/创始人|联合创始人|founder|ceo|cto|主理人|闭门|围炉|饭局|酒会|coffee\s*chat|咖啡|茶话|夜话|破冰|小聚|opc|独立开发者|超级个体|vibecaf|同路人|下午茶|创业局|投资人局|校友聚会/.test(hay)) {
+    return "创始人·主理人局";
+  }
+  if (/workshop|工作坊|实操|动手|训练营|实战营|开发板|3d打印|build\s*night|编程|答疑|体验营|共学|手把手|vibe\s*coding|实战日/.test(hay)) {
     return "实操工作坊";
   }
-  if (/coffee\s*chat|咖啡|茶话|夜话|酒会|饭局|破冰|小聚|闭门|围炉|主理人|opc|独立开发者|超级个体|vibe\s*coding|vibecaf|同路人|下午茶|开放日|市集/.test(hay)) {
-    return "主理人小聚";
+  if (/峰会|大会|summit|conf|年会|博览会|生态大会|开发者大会|产业大会|嘉年华|产业对接|供需对接|投融资峰会|出海峰会|商业峰会/.test(hay)) {
+    return "产业与商业峰会";
   }
-  if (/峰会|大会|summit|conf|年会|论坛|博览会|生态大会|开发者大会|产业大会|嘉年华/.test(hay)) {
-    return "技术峰会·论坛";
+  if (/学术|论文|思辨|ccf|yocsef|西湖大学|浙大|之江实验室|研究院|实验室|跨界|艺术|设计|圆桌|沙龙|论坛|讲座|开放日|市集|分享会/.test(hay)) {
+    return "跨界与学术沙龙";
   }
-  return "实操工作坊";
+  return "跨界与学术沙龙";
+}
+
+const COFFEE_CHAT_RE =
+  /coffee\s*chat|咖啡|小聚|闭门|主理人|围炉|夜话|同路人|下午茶|约聊|约咖啡|vibe\s*caf|opc|独立开发者|超级个体|破冰|饭局/i;
+const HUGE_SUMMIT_RE = /峰会|博览会|嘉年华|千人大会|世界.*大会|国际.*大会|开发者大会|产业大会|年会|summit|conference|\bexpo\b/i;
+const INTIMATE_OVERRIDE_RE = /coffee\s*chat|闭门|小聚|下午茶|围炉|夜话|约聊|饭局/i;
+
+export function detectCoffeeChat(title = "", summary = "", tags = [], category = "") {
+  const hay = `${title} ${summary} ${(tags || []).join(" ")}`;
+  if (!COFFEE_CHAT_RE.test(hay) && category !== "创始人·主理人局") return false;
+  if (HUGE_SUMMIT_RE.test(title) && !INTIMATE_OVERRIDE_RE.test(hay)) return false;
+  return true;
 }
 
 export function detectFeeType(feeText = "") {
@@ -114,15 +217,302 @@ export function detectFeeType(feeText = "") {
   return "待确认";
 }
 
+export function isTargetEvent(title = "", summary = "", tags = []) {
+  const hay = `${title} ${summary} ${(tags || []).join(" ")}`;
+  return TARGET_EVENT_RE.test(hay);
+}
+
+// Preserved export for backward compatibility with existing source crawlers
 export function isAiRelated(title = "", summary = "", tags = []) {
-  const hay = `${title} ${summary} ${tags.join(" ")}`;
-  return /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|Claude|Cursor|OpenAI|Gemini|DeepSeek|Kimi|Qwen|TRAE|Dify|Vibe\s*Coding|OPC|人工智能|大模型|智能体|具身智能|人形机器人|机器人|算力|深度学习|机器学习|多模态|算法|提示词|独立开发|开源|魔搭|黑客松|Demo\s*Day|科技|开发者/i.test(
-    hay
-  );
+  return isTargetEvent(title, summary, tags);
 }
 
 export function isHangzhouRelated(text = "") {
-  return /杭州|hangzhou|西湖|余杭|滨江|拱墅|上城|萧山|良渚|未来科技城|云谷|云栖|钱江新城|西溪|临平|钱塘|浙大/i.test(text);
+  return /杭州|hangzhou|西湖|余杭|滨江|拱墅|上城|萧山|良渚|未来科技城|云谷|云栖|钱江新城|西溪|临平|钱塘|浙大|紫金港|玉泉|梦想小镇|玉鸟集|大屋顶|物联网街|白马湖/i.test(
+    text
+  );
+}
+
+export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
+  const tv = `${title} ${venue}`;
+  if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
+  if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
+  return false;
+}
+
+function cleanVenueDisplay(venue = "") {
+  return decodeHtml(venue)
+    .replace(/^(?:中国)?(?:浙江省?)?杭州市?\s*[/·•\-]\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function cleanOrganizerDisplay(organizer = "") {
+  return decodeHtml(organizer)
+    .replace(/（小红书）|\(小红书\)|（公众号）|\(公众号\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isGenericVenue(venue = "") {
+  return !venue || /详见|见报名页|见原文|待定|未知|^杭州市?区?$|^杭州$/.test(venue.trim());
+}
+
+function isGenericOrganizer(org = "") {
+  return !org || /主办方见原文|活动行主办方|未知来源|详见原文|待确认/.test(org.trim());
+}
+
+function extractCleanSummaryHighlight(summary = "", title = "") {
+  const raw = decodeHtml(summary || "");
+  if (!raw || raw.length < 14) return "";
+  // Skip auto-generated crawler boilerplate summaries
+  if (/来自「.*」的.*(?:活动情报|活动资讯)|点击原文核对|点击直达.*官方页面报名/.test(raw)) {
+    return "";
+  }
+
+  let text = raw
+    .replace(/https?:\/\/\S+/gi, "")
+    .replace(/#[^\s#]{1,24}/g, "")
+    .replace(/（(?:状态|发布于)[:：][^）]{1,30}）/g, "")
+    .replace(/(?:点击|详见|扫码).*?(?:报名|原文|链接|查看)[。！!]?/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Remove redundant title prefix if summary repeats the title verbatim
+  const cleanTitle = decodeHtml(title || "").trim();
+  if (cleanTitle.length >= 6 && text.startsWith(cleanTitle)) {
+    text = text.slice(cleanTitle.length).replace(/^[\s:：\-—|｜·•，,。]+/, "").trim();
+  }
+
+  if (text.length < 14) return "";
+
+  // Take first 1-2 clean sentences up to ~64 chars
+  const sentences = text.split(/(?<=[。！？!])/).map((s) => s.trim()).filter(Boolean);
+  let picked = sentences[0] || text;
+  if (picked.length < 24 && sentences[1] && picked.length + sentences[1].length <= 66) {
+    picked = `${picked}${sentences[1]}`;
+  }
+
+  if (picked.length > 65) {
+    const cut = picked.slice(0, 63);
+    const lastBreak = Math.max(cut.lastIndexOf("，"), cut.lastIndexOf("、"), cut.lastIndexOf("；"), cut.lastIndexOf(" "));
+    picked = (lastBreak >= 32 ? cut.slice(0, lastBreak) : cut).replace(/[，、；：,\s]+$/, "") + "…";
+  } else if (!/[。！？!…]$/.test(picked)) {
+    picked = `${picked}。`;
+  }
+
+  return picked.length >= 14 ? picked : "";
+}
+
+function buildAudienceHint(ev, kTags, cTags, primaryIntent) {
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")}`;
+  if (/金融|fintech|量化|资管/i.test(hay)) return "金融科技从业者、AI 应用负责人与机构决策者";
+  if (/出海|跨境|shopify|全球化/i.test(hay)) return "计划拓展海外市场的创业者、品牌与出海团队";
+  if (/企业管理|高管|ceo|数字化转型|管理者/i.test(hay)) return "企业管理者、业务一号位与 AI 落地负责人";
+  if (KNOW_HARDWARE_RE.test(hay)) return "具身智能、机器人与 AI 硬件研发及产品实践者";
+  if (COLLAB_PITCH_VC_RE.test(hay) && /投融资|投资人|vc|融资|创投|投资意向/i.test(hay)) {
+    return "寻找融资与项目的 AI 创始人、早期投资人";
+  }
+  if (/黑客松|hackathon|共创|快闪营/i.test(hay)) {
+    return "热衷组队共创与现场出 Demo 的 AI Builder";
+  }
+  if (/demo\s*day|路演|大赛/i.test(hay)) {
+    return "一线 AI 创业者、独立开发者与早期投资人";
+  }
+  if (/校友|校友会|校友总会/i.test(hay)) return "高校校友、产学研专家与科创项目发起人";
+  if (KNOW_ACADEMIC_RE.test(hay)) return "高校研究者、产学研专家与前沿技术探索者";
+  if (COLLAB_INDUSTRY_RE.test(hay)) return "产业负责人、生态合作方与业务决策者";
+  if (/opc|一人公司|轻创业|超级个体/i.test(hay)) return "OPC 超级个体、独立开发者与轻创业实践者";
+  if (COLLAB_FOUNDER_RE.test(hay) || /主理人|闭门/i.test(hay)) {
+    return "创始人、社群主理人与一线业务决策者";
+  }
+  if (KNOW_HANDS_ON_RE.test(hay)) return "希望动手出原型的开发者与 AI 产品实践者";
+  if (primaryIntent === "collab") return "寻求项目合作与同城链接的创业者与决策者";
+  if (primaryIntent === "knowledge") return "关注前沿技术与一线落地的开发者与从业者";
+  return "兼顾技术视野与同城人脉的杭州科技从业者";
+}
+
+function buildRecommendReason(ev, kTags, cTags, primaryIntent, hubZone) {
+  // 1. Prefer a clean, specific highlight extracted directly from the event's own summary
+  const summaryHighlight = extractCleanSummaryHighlight(ev.summary, ev.title);
+  if (summaryHighlight) {
+    return summaryHighlight;
+  }
+
+  // 2. Otherwise synthesize a concrete, event-specific sentence from actual organizer, venue, fee, tags & title
+  const parts = [];
+  const org = cleanOrganizerDisplay(ev.organizer || "");
+  const venue = cleanVenueDisplay(ev.venue || "");
+  const fee = decodeHtml(ev.feeText || "");
+  const hasRealOrg = !isGenericOrganizer(org);
+  const hasRealVenue = !isGenericVenue(venue);
+  const shortVenue = hasRealVenue ? venue.slice(0, 22) : "";
+  const zoneLabel = hubZone && hubZone !== "其他片区" ? hubZone : ev.district && ev.district !== "杭州市区" ? ev.district : "杭州本地";
+
+  if (hasRealOrg && hasRealVenue) {
+    parts.push(`由${org}在${shortVenue}举办`);
+  } else if (hasRealOrg) {
+    parts.push(org.includes("杭州") || zoneLabel === "杭州本地" ? `由${org}发起` : `由${org}发起（${zoneLabel}）`);
+  } else if (hasRealVenue) {
+    parts.push(`落地${shortVenue}`);
+  } else {
+    parts.push(`${zoneLabel}线下${ev.category || "科技活动"}`);
+  }
+
+  if (fee && fee !== "待确认") {
+    if (/免费/.test(fee)) parts.push("免费开放报名");
+    else if (/AA|饮品/i.test(fee)) parts.push("AA 轻社交形式");
+    else if (/\d/.test(fee)) parts.push(`票价 ${fee}`);
+  }
+
+  const allTags = [...new Set([...kTags, ...cTags])].slice(0, 2);
+  const cleanedTitle = decodeHtml(ev.title || "")
+    .replace(/^202\d年?\s*/, "")
+    .replace(/[【\[（(].*?[】\]）)]/g, "")
+    .trim();
+  const firstSegment = cleanedTitle.split(/[｜|·•：—]|\s+-\s+/)[0].trim();
+  const titleCue = (firstSegment.length >= 4 ? firstSegment : cleanedTitle).slice(0, 20);
+
+  if (primaryIntent === "collab" && allTags.length > 0) {
+    parts.push(`围绕「${titleCue || ev.category}」切入${allTags.join("与")}，适合带项目现场交流`);
+  } else if (primaryIntent === "knowledge" && allTags.length > 0) {
+    parts.push(`聚焦「${titleCue || ev.category}」的${allTags.join("与")}，内容贴近一线实践`);
+  } else if (allTags.length > 0) {
+    parts.push(`兼顾${allTags.join("与")}，围绕「${titleCue || ev.category}」展开深度交流`);
+  } else {
+    parts.push(`聚焦「${titleCue || ev.category}」，可提前查看议程并核对报名席位`);
+  }
+
+  return `${parts.join("，")}。`;
+}
+
+export function computeDualScore(ev = {}) {
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${ev.organizer || ""} ${ev.venue || ""}`;
+  const category = ev.category || detectCategory(ev.title, ev.summary, ev.tags);
+  const hubZone = ev.hubZone || detectHubZone(ev.district, hay);
+
+  let knowledgeScore = 44;
+  let collabScore = 42;
+  const knowledgeTags = [];
+  const collabTags = [];
+
+  // Knowledge dimension
+  if (KNOW_HANDS_ON_RE.test(hay) || category === "实操工作坊") {
+    knowledgeScore += 22;
+    knowledgeTags.push("实操工作坊");
+  }
+  if (KNOW_TECH_DEPTH_RE.test(hay)) {
+    knowledgeScore += 15;
+    knowledgeTags.push("技术深度");
+  }
+  if (KNOW_HARDWARE_RE.test(hay)) {
+    knowledgeScore += 14;
+    knowledgeTags.push("硬件/具身");
+  }
+  if (KNOW_ACADEMIC_RE.test(hay)) {
+    knowledgeScore += 15;
+    knowledgeTags.push("学术前沿");
+  }
+  if (KNOW_INSIGHT_RE.test(hay) || category === "产业与商业峰会") {
+    knowledgeScore += 11;
+    knowledgeTags.push("行业洞察");
+  }
+  if (/开源|共学|datawhale|waytoagi|魔搭/i.test(hay)) {
+    knowledgeScore += 6;
+    knowledgeTags.push("开源共学");
+  }
+
+  // Collab dimension
+  if (COLLAB_FOUNDER_RE.test(hay)) {
+    collabScore += 22;
+    collabTags.push("创始人/决策者");
+  }
+  if (COLLAB_PITCH_VC_RE.test(hay) || category === "黑客松·Demo") {
+    collabScore += 20;
+    collabTags.push("路演/投融资");
+  }
+  if (COLLAB_INDUSTRY_RE.test(hay) || category === "产业与商业峰会") {
+    collabScore += 18;
+    collabTags.push("产业对接");
+  }
+  if (COLLAB_CURATED_RE.test(hay) || category === "创始人·主理人局") {
+    collabScore += 17;
+    collabTags.push("主理人闭门");
+  }
+  if (COLLAB_COMMUNITY_RE.test(hay)) {
+    collabScore += 12;
+    collabTags.push("生态合作");
+  }
+
+  // Information completeness & credibility bonus
+  const hasDate = Boolean(ev.date);
+  const hasTime = Boolean(ev.timeText && /\d{1,2}:\d{2}/.test(ev.timeText));
+  const hasSpecificVenue = Boolean(ev.venue && !/详见|见报名页|见原文|待定/.test(ev.venue));
+  const hasRichSummary = Boolean(ev.summary && ev.summary.length >= 30);
+  const hasKnownHub = hubZone !== "其他片区";
+
+  const infoBonus =
+    (hasDate ? 5 : 0) +
+    (hasTime ? 3 : 0) +
+    (hasSpecificVenue ? 4 : 0) +
+    (hasRichSummary ? 4 : 0) +
+    (hasKnownHub ? 3 : 0);
+
+  knowledgeScore += Math.round(infoBonus * 0.7);
+  collabScore += Math.round(infoBonus * 0.7);
+
+  // Penalize generic filler only if lacking real depth or real collab signals
+  if (
+    GENERIC_FILLER_RE.test(hay) &&
+    !KNOW_HANDS_ON_RE.test(hay) &&
+    !COLLAB_PITCH_VC_RE.test(hay) &&
+    !COLLAB_FOUNDER_RE.test(hay)
+  ) {
+    knowledgeScore -= 14;
+    collabScore -= 12;
+  }
+
+  knowledgeScore = Math.max(0, Math.min(100, Math.round(knowledgeScore)));
+  collabScore = Math.max(0, Math.min(100, Math.round(collabScore)));
+
+  const hi = Math.max(knowledgeScore, collabScore);
+  const lo = Math.min(knowledgeScore, collabScore);
+  const overallScore = Math.max(0, Math.min(100, Math.round(hi * 0.65 + lo * 0.35)));
+
+  let primaryIntent = "both";
+  if (knowledgeScore - collabScore >= 10) {
+    primaryIntent = "knowledge";
+  } else if (collabScore - knowledgeScore >= 10) {
+    primaryIntent = "collab";
+  } else {
+    primaryIntent = "both";
+  }
+
+  const qualityTier = overallScore >= 76 ? "精选" : overallScore >= 60 ? "优质" : "常规";
+  const uniqKTags = [...new Set(knowledgeTags)].slice(0, 3);
+  const uniqCTags = [...new Set(collabTags)].slice(0, 3);
+  const audienceHint = buildAudienceHint(ev, uniqKTags, uniqCTags, primaryIntent);
+  const recommendReason = buildRecommendReason({ ...ev, category }, uniqKTags, uniqCTags, primaryIntent, hubZone);
+
+  return {
+    knowledgeScore,
+    knowledgeTags: uniqKTags,
+    collabScore,
+    collabTags: uniqCTags,
+    overallScore,
+    primaryIntent,
+    qualityTier,
+    audienceHint,
+    recommendReason,
+    // Legacy aliases for backward compatibility
+    qualityScore: overallScore,
+    qualityHighlights: [...new Set([...uniqKTags, ...uniqCTags])].slice(0, 3)
+  };
+}
+
+// Legacy wrapper preserved for compatibility
+export function computeQualityScore(ev = {}) {
+  return computeDualScore(ev);
 }
 
 export function toIsoDate(input) {
@@ -188,6 +578,7 @@ export function detectChannel(sourceId = "", url = "") {
   if (sid === "xiaohongshu" || /xiaohongshu\.com|xhslink\.com/.test(u)) return "xiaohongshu";
   if (sid === "wechat" || /mp\.weixin\.qq\.com/.test(u)) return "wechat";
   if (sid === "news") return "news";
+  if (sid === "hangzhou-hubs") return "hubs";
   return "official";
 }
 
@@ -198,16 +589,30 @@ export function makeStableId(prefix, key) {
 
 export function normalizeEvent(raw) {
   const title = decodeHtml(raw.title || "").slice(0, 120);
-  const summary = decodeHtml(raw.summary || "").slice(0, 260);
-  const venue = decodeHtml(raw.venue || raw.location || "杭州（具体场地见报名页）").slice(0, 120);
-  const organizer = decodeHtml(raw.organizer || raw.sourceName || "主办方见原文").slice(0, 80);
+  const summary = decodeHtml(raw.summary || "").slice(0, 280);
+  const rawVenue = decodeHtml(raw.venue || raw.location || "杭州（具体场地见报名页）");
+  const venue = (cleanVenueDisplay(rawVenue) || rawVenue).slice(0, 100);
+  const rawOrg = decodeHtml(raw.organizer || raw.sourceName || "主办方见原文");
+  const organizer = (cleanOrganizerDisplay(rawOrg) || rawOrg).slice(0, 60);
   const publishedAt = toIsoDate(raw.publishedAt);
   const extractedDate = !raw.date && !raw.startAt ? extractEventDate(`${title} ${summary} ${raw.timeText || ""}`, publishedAt) : null;
   const date = toIsoDate(raw.date || raw.startAt) || extractedDate;
   const endDate = toIsoDate(raw.endDate || raw.endAt) || date;
   const tags = [...new Set((raw.tags || []).map((t) => decodeHtml(t)).filter(Boolean))].slice(0, 8);
-  const district = raw.district && raw.district !== "杭州市区" ? raw.district : detectDistrict(`${venue} ${title} ${summary}`);
-  const category = raw.category || detectCategory(title, summary, tags);
+  const locationContext = `${venue} ${title} ${summary} ${organizer} ${raw.sourceName || ""}`;
+  const district =
+    raw.district && raw.district !== "杭州市区"
+      ? raw.district
+      : detectDistrict(locationContext);
+  const hubZone =
+    raw.hubZone && HUB_ZONES.includes(raw.hubZone)
+      ? raw.hubZone
+      : detectHubZone(district, locationContext);
+  const category =
+    raw.category && CATEGORIES.includes(raw.category)
+      ? raw.category
+      : detectCategory(title, summary, tags);
+
   let feeText = decodeHtml(raw.feeText || "待确认").slice(0, 60);
   if (!feeText || feeText === "待确认") {
     const hay = `${title} ${summary}`;
@@ -220,19 +625,35 @@ export function normalizeEvent(raw) {
   }
   const feeType = raw.feeType && raw.feeType !== "待确认" ? raw.feeType : detectFeeType(feeText);
   const isOnline = isOnlineOrNoiseEvent(title, venue, summary) || district === "线上";
-  const mode = raw.mode && raw.mode !== "线下" ? raw.mode : (isOnline ? "线上" : "线下");
-  const trustLevel = raw.trustLevel || "official"; // "official" | "lead"
+  const mode = raw.mode && raw.mode !== "线下" ? raw.mode : isOnline ? "线上" : "线下";
+  const trustLevel = raw.trustLevel || (raw.isLead ? "lead" : "official");
   const sourceId = raw.sourceId || "unknown";
-  const channel = raw.channel || detectChannel(sourceId, raw.url || "");
+  const channel = raw.channel || raw.sourceChannel || detectChannel(sourceId, raw.url || "");
   const finalPublishedAt = publishedAt || (trustLevel === "lead" ? date : null);
-  const contentType = raw.contentType || (date && trustLevel === "official" ? "event" : date && (raw.dateConfirmed || extractedDate) ? "event" : "lead");
 
-  const quality = computeQualityScore({
+  // Clear separation: confirmed dated offline event -> "event", undated social/community lead -> "lead"
+  const recordType =
+    raw.recordType === "event" || raw.recordType === "lead"
+      ? raw.recordType
+      : date && !(raw.isLead && !extractedDate && !raw.date)
+      ? "event"
+      : "lead";
+  const contentType = recordType;
+
+  const isCoffeeChat =
+    typeof raw.isCoffeeChat === "boolean"
+      ? raw.isCoffeeChat
+      : detectCoffeeChat(title, summary, tags, category);
+
+  const dual = computeDualScore({
     title,
     summary,
     date,
     timeText: decodeHtml(raw.timeText || ""),
     venue,
+    district,
+    hubZone,
+    category,
     organizer,
     tags
   });
@@ -248,24 +669,36 @@ export function normalizeEvent(raw) {
     startAt: raw.startAt || (date ? `${date}T09:00:00+08:00` : null),
     city: raw.city || "杭州",
     district,
+    hubZone,
     venue,
     mode,
     category,
     feeText,
     feeType,
-    registrationStatus: raw.registrationStatus || (contentType === "lead" ? "社媒线索" : "报名开放"),
+    registrationStatus: raw.registrationStatus || (recordType === "lead" ? "社媒线索" : "报名开放"),
     organizer,
     coverUrl: raw.coverUrl || "",
     url: raw.url || "",
     sourceId,
     sourceName: raw.sourceName || "未知来源",
     channel,
+    recordType,
     contentType,
+    isCoffeeChat,
     trustLevel,
     tags,
-    qualityScore: raw.qualityScore ?? quality.qualityScore,
-    qualityTier: raw.qualityTier ?? quality.qualityTier,
-    qualityHighlights: raw.qualityHighlights ?? quality.qualityHighlights,
+    knowledgeScore: raw.knowledgeScore ?? dual.knowledgeScore,
+    knowledgeTags: raw.knowledgeTags ?? dual.knowledgeTags,
+    collabScore: raw.collabScore ?? dual.collabScore,
+    collabTags: raw.collabTags ?? dual.collabTags,
+    overallScore: raw.overallScore ?? dual.overallScore,
+    primaryIntent: raw.primaryIntent ?? dual.primaryIntent,
+    qualityScore: raw.qualityScore ?? dual.overallScore,
+    qualityTier: raw.qualityTier ?? dual.qualityTier,
+    qualityHighlights: raw.qualityHighlights ?? dual.qualityHighlights,
+    audienceHint: raw.audienceHint ?? dual.audienceHint,
+    recommendReason: raw.recommendReason ?? dual.recommendReason,
+    enrichedBy: raw.enrichedBy || "rules",
     crawledAt: new Date().toISOString()
   };
 }
@@ -294,13 +727,14 @@ const SOURCE_PRIORITY = {
   luma: 100,
   manual: 95,
   waytoagi: 90,
+  "hangzhou-hubs": 88,
   huodongxing: 85,
   official: 85,
   wechat: 82,
   lianpu: 80,
   xiaohongshu: 78,
   x: 75,
-  news: 50
+  news: 55
 };
 
 export function deduplicateEvents(events) {
@@ -308,6 +742,7 @@ export function deduplicateEvents(events) {
     const pa = SOURCE_PRIORITY[a.sourceId] || 60;
     const pb = SOURCE_PRIORITY[b.sourceId] || 60;
     if (pb !== pa) return pb - pa;
+    if ((b.date ? 1 : 0) !== (a.date ? 1 : 0)) return (b.date ? 1 : 0) - (a.date ? 1 : 0);
     return (b.coverUrl ? 1 : 0) - (a.coverUrl ? 1 : 0);
   });
 
@@ -322,12 +757,15 @@ export function deduplicateEvents(events) {
       if (fp === kfp && fp.length >= 4) return true;
       if (k.date && ev.date && k.date === ev.date) {
         if (fp.length >= 6 && kfp.length >= 6 && (fp.includes(kfp) || kfp.includes(fp))) return true;
-        // Same day + shared distinctive English/Chinese phrase (e.g. From Hangzhou to Silicon Valley)
         const enA = (ev.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase());
         const enB = new Set((k.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase()));
         if (enA.length >= 2 && enA.filter((w) => enB.has(w)).length >= 2) return true;
-        // Same day + same venue keyword + same topic keyword (e.g. 云谷 + AI硬件)
-        if (/云谷/.test(`${k.venue} ${k.title}`) && /云谷/.test(`${ev.venue} ${ev.title}`) && /硬件/.test(k.title) && /硬件/.test(ev.title)) {
+        if (
+          /云谷/.test(`${k.venue} ${k.title}`) &&
+          /云谷/.test(`${ev.venue} ${ev.title}`) &&
+          /硬件/.test(k.title) &&
+          /硬件/.test(ev.title)
+        ) {
           return true;
         }
       }
@@ -335,11 +773,16 @@ export function deduplicateEvents(events) {
     });
 
     if (!dup) {
-      kept.push({ ...ev, altSources: [] });
+      kept.push({ ...ev, altSources: ev.altSources || [] });
     } else {
-      // Merge richer fields into kept event
       if (!dup.coverUrl && ev.coverUrl) dup.coverUrl = ev.coverUrl;
       if ((!dup.summary || dup.summary.length < 15) && ev.summary) dup.summary = ev.summary;
+      if (!dup.date && ev.date) {
+        dup.date = ev.date;
+        dup.endDate = ev.endDate || ev.date;
+        dup.recordType = "event";
+        dup.contentType = "event";
+      }
       if ((dup.feeType === "待确认" || !dup.feeText) && ev.feeType !== "待确认") {
         dup.feeText = ev.feeText;
         dup.feeType = ev.feeType;
@@ -347,6 +790,12 @@ export function deduplicateEvents(events) {
       if (dup.venue.includes("见报名页") && !ev.venue.includes("见报名页")) {
         dup.venue = ev.venue;
         dup.district = ev.district;
+        dup.hubZone = ev.hubZone;
+      } else if (dup.hubZone === "其他片区" && ev.hubZone && ev.hubZone !== "其他片区") {
+        dup.hubZone = ev.hubZone;
+        if (dup.district === "杭州市区" && ev.district !== "杭州市区") {
+          dup.district = ev.district;
+        }
       }
       if (ev.url && ev.url !== dup.url) {
         dup.altSources.push({ sourceName: ev.sourceName, url: ev.url });

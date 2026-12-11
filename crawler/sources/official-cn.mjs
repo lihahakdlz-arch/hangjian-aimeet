@@ -1,5 +1,6 @@
 import { fetchJson, fetchText } from "../lib/http.mjs";
-import { decodeHtml, normalizeEvent, stripTags, isHangzhouRelated, isAiRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
+import { decodeHtml, normalizeEvent, stripTags, isHangzhouRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
+import { isBroadTargetEvent, PAST_RECAP_RE, FETCH_NOISE_RE } from "./_filters.mjs";
 
 export async function crawlOfficialCn(cfg) {
   if (!cfg?.enabled) return { source: "official", events: [], stats: { skipped: true } };
@@ -47,7 +48,7 @@ export async function crawlOfficialCn(cfg) {
         const url = `https://segmentfault.com${m[1]}`;
         if (seen.has(url)) continue;
         const txt = stripTags(m[2]);
-        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        if (!isHangzhouRelated(txt) || !isBroadTargetEvent(txt) || FETCH_NOISE_RE.test(txt)) continue;
         seen.add(url);
         const dm = txt.match(/(202\d[-/.年]\d{1,2}[-/.月]\d{1,2})/);
         events.push(
@@ -61,7 +62,7 @@ export async function crawlOfficialCn(cfg) {
             sourceId: "official",
             sourceName: "SegmentFault 思否",
             trustLevel: "official",
-            tags: ["开发者", "AI"]
+            tags: ["开发者", "科技"]
           })
         );
       }
@@ -108,7 +109,7 @@ export async function crawlOfficialCn(cfg) {
       const seenMs = new Set();
       for (const m of hzHits) {
         const snippet = m[0].replace(/\\n|\\t|"/g, " ").trim();
-        if (!isAiRelated(snippet) && !/大会|生态|沙龙|黑客松|开源|训练营|活动/.test(snippet)) continue;
+        if (!isBroadTargetEvent(snippet) && !/大会|生态|沙龙|黑客松|开源|训练营|活动/.test(snippet)) continue;
         const eventDate = extractEventDate(snippet);
         if (!eventDate) continue;
         const cleanTitle = snippet.replace(/[（(][^）)]*[）)]/g, "").trim();
@@ -159,7 +160,7 @@ export async function crawlOfficialCn(cfg) {
         const city = infos[1] || "";
         const status = stripTags(block.match(/mark-cnt">([\s\S]*?)<\/span>/i)?.[1] || "") || "报名开放";
         if (city && !/杭州/.test(city) && !isHangzhouRelated(title)) continue;
-        if (!isAiRelated(title) && !/WorkBuddy|FDE|架构师|开发者|智能|模型|Agent/i.test(title)) continue;
+        if (!isBroadTargetEvent(title) && !/WorkBuddy|FDE|架构师|开发者|智能|模型|Agent|云原生|出海|安全|架构/i.test(title)) continue;
         const cover = block.match(/background-image:url\(([^)]+)\)/i)?.[1]?.replace(/["']/g, "") || "";
         seenTc.add(url);
         events.push(
@@ -201,7 +202,8 @@ export async function crawlOfficialCn(cfg) {
         if (!title || title.length < 6) continue;
         const url = rawHref.startsWith("http") ? rawHref : `https://www.ccf.org.cn${rawHref}`;
         if (seenCcf.has(url)) continue;
-        if (!isAiRelated(title) && !/OPC|智能|大模型|算法|算力|机器人|AI/i.test(title)) continue;
+        if (PAST_RECAP_RE.test(title)) continue;
+        if (!isBroadTargetEvent(title) && !/OPC|智能|大模型|算法|算力|机器人|AI|学术|论坛|科技|产业/i.test(title)) continue;
         const dm = rawHref.match(/(\d{4}-\d{2}-\d{2})/);
         const pubDate = dm ? dm[1] : null;
         const eventDate = extractEventDate(title, pubDate) || pubDate;
@@ -249,7 +251,7 @@ export async function crawlOfficialCn(cfg) {
             const venueObj = val.venue?.__ref ? apollo[val.venue.__ref] : val.venue;
             const venueStr = [venueObj?.name, venueObj?.city, venueObj?.address].filter(Boolean).join(" · ");
             const hay = `${val.title} ${venueStr}`;
-            if (!isAiRelated(hay)) continue;
+            if (!isBroadTargetEvent(hay)) continue;
             if (val.isOnline || !isHangzhouRelated(hay)) continue;
             seenMu.add(val.eventUrl);
             const date = val.dateTime ? toIsoDate(val.dateTime) : null;
@@ -295,7 +297,7 @@ export async function crawlOfficialCn(cfg) {
         if (seenW.has(url)) continue;
         const txt = stripTags(m[2]);
         if (!txt || txt.length < 6) continue;
-        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        if (!isHangzhouRelated(txt) || !isBroadTargetEvent(txt) || FETCH_NOISE_RE.test(txt)) continue;
         seenW.add(url);
         const eventDate = extractEventDate(txt);
         events.push(
@@ -332,7 +334,7 @@ export async function crawlOfficialCn(cfg) {
       for (const m of blocks) {
         const txt = stripTags(m[2]);
         if (!txt || txt.length < 8) continue;
-        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        if (!isHangzhouRelated(txt) || !isBroadTargetEvent(txt) || FETCH_NOISE_RE.test(txt)) continue;
         const url = m[1].startsWith("http") ? m[1] : `https://meet.agicamp.com${m[1].startsWith("/") ? "" : "/"}${m[1]}`;
         if (seenA.has(url)) continue;
         seenA.add(url);
@@ -361,18 +363,26 @@ export async function crawlOfficialCn(cfg) {
     }
   }
 
-  // 10. 阿里云开发者社区线下活动
-  if (cfg.aliyunActivityUrl) {
-    const res = await fetchText(cfg.aliyunActivityUrl, { timeoutMs: 12000 });
+  // 10. 阿里云开发者社区实战营/线下活动（/activity 已 404，自动迁移至 /trainingcamp）
+  if (cfg.aliyunActivityUrl || cfg.aliyunTrainingCampUrl) {
+    const rawAliUrl = cfg.aliyunTrainingCampUrl || cfg.aliyunActivityUrl;
+    const aliUrl = /\/activity\/?$/.test(rawAliUrl)
+      ? "https://developer.aliyun.com/trainingcamp"
+      : rawAliUrl;
+    const res = await fetchText(aliUrl, { timeoutMs: 12000, retries: 1 });
     if (res.ok) {
-      const links = [...res.text.matchAll(/<a[^>]+href="(https:\/\/developer\.aliyun\.com\/(?:activity|trainingcamp)\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const links = [
+        ...res.text.matchAll(
+          /<a[^>]+href="(https:\/\/developer\.aliyun\.com\/(?:activity|trainingcamp|live)\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi
+        )
+      ];
       const seenAli = new Set();
       for (const m of links) {
         const url = m[1].split("?")[0];
         if (seenAli.has(url)) continue;
         const txt = stripTags(m[2]);
         if (!txt || txt.length < 8) continue;
-        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        if (!isHangzhouRelated(txt) || !isBroadTargetEvent(txt) || FETCH_NOISE_RE.test(txt)) continue;
         seenAli.add(url);
         const eventDate = extractEventDate(txt);
         events.push(
@@ -381,7 +391,7 @@ export async function crawlOfficialCn(cfg) {
             summary: `阿里云开发者社区杭州线下技术活动：${txt.slice(0, 180)}`,
             date: eventDate,
             dateConfirmed: Boolean(eventDate),
-            venue: "杭州（详见阿里云开发者社区）",
+            venue: "杭州 · 云谷/云栖（详见阿里云开发者社区）",
             organizer: "阿里云开发者社区",
             feeText: "免费",
             url,
@@ -390,12 +400,12 @@ export async function crawlOfficialCn(cfg) {
             channel: "official",
             contentType: "event",
             trustLevel: "official",
-            tags: ["阿里云", "开发者", "实操"]
+            tags: ["阿里云", "开发者", "云谷"]
           })
         );
       }
-    } else {
-      errors.push(`AliyunActivity: HTTP ${res.status}`);
+    } else if (res.status !== 404) {
+      errors.push(`AliyunTrainingCamp: HTTP ${res.status}`);
     }
   }
 
@@ -410,7 +420,7 @@ export async function crawlOfficialCn(cfg) {
         if (seenOsc.has(url)) continue;
         const txt = stripTags(m[2]);
         if (!txt || txt.length < 6) continue;
-        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        if (!isHangzhouRelated(txt) || !isBroadTargetEvent(txt) || FETCH_NOISE_RE.test(txt)) continue;
         seenOsc.add(url);
         const eventDate = extractEventDate(txt);
         events.push(

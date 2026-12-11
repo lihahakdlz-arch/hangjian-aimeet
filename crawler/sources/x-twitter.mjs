@@ -6,10 +6,10 @@ import {
   decodeHtml,
   normalizeEvent,
   isHangzhouRelated,
-  isAiRelated,
   toIsoDate,
   extractEventDate
 } from "../lib/normalize.mjs";
+import { isBroadTargetEvent } from "./_filters.mjs";
 
 /**
  * X (Twitter) 信息源采集器（三层架构）
@@ -22,10 +22,10 @@ const X_PUBLIC_BEARER =
   "Bearer AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
 
 const EVENT_SIGNAL_RE =
-  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|workshop|build\s*night|coffee\s*chat|路演|峰会|大会|专场|招募|lu\.ma|luma\.com|主理人|小聚|夜话|见面会/i;
+  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|workshop|build\s*night|coffee\s*chat|路演|峰会|大会|专场|招募|lu\.ma|luma\.com|主理人|小聚|夜话|见面会|对接会|闭门会|圆桌|论坛|创投/i;
 
 const CHATTER_NOISE_RE =
-  /很好奇问一下|感觉有一点怪怪|牛逼，杭州氛围|直接把马斯克|堆了多少屎山|吓晕了|时间线全部都交给了|看着.*一步步走过来|入职|离职|裁员|股价|财报|融资|估值|校招|内推|招聘/;
+  /很好奇问一下|感觉有一点怪怪|牛逼，杭州氛围|直接把马斯克|堆了多少屎山|吓晕了|时间线全部都交给了|看着.*一步步走过来|入职|离职|裁员|股价|财报|校招|内推|招聘/;
 
 export function extractLumaSlugs(text = "") {
   const matches = [...String(text).matchAll(/https?:\/\/(?:lu\.ma|luma\.com)\/([a-zA-Z0-9_-]{4,40})/gi)];
@@ -73,7 +73,7 @@ async function searchXViaGoogleRss(queries = []) {
       const pubDate = toIsoDate(m[3]);
       if (!text || text.length < 14) continue;
       if (CHATTER_NOISE_RE.test(text)) continue;
-      if (!isHangzhouRelated(text) || !isAiRelated(text) || !EVENT_SIGNAL_RE.test(text)) continue;
+      if (!isHangzhouRelated(text) || !isBroadTargetEvent(text) || !EVENT_SIGNAL_RE.test(text)) continue;
 
       // Only keep posts published within recent 35 days
       if (pubDate) {
@@ -190,7 +190,7 @@ async function fetchSyndicationTimeline(handle) {
       if (!tw || !tw.full_text) continue;
       const text = tw.full_text;
       if (CHATTER_NOISE_RE.test(text)) continue;
-      if (!isHangzhouRelated(text) || !isAiRelated(text) || !EVENT_SIGNAL_RE.test(text)) continue;
+      if (!isHangzhouRelated(text) || !isBroadTargetEvent(text) || !EVENT_SIGNAL_RE.test(text)) continue;
       const expandedUrls = (tw.entities?.urls || []).map((u) => u.expanded_url || u.url).join(" ");
       out.push({
         id: `x-${tw.id_str}`,
@@ -295,7 +295,7 @@ export async function crawlXTwitter(cfg) {
     if (seenKey.has(dedupKey)) continue;
     seenKey.add(dedupKey);
 
-    if (!t.fromSeed && (!isHangzhouRelated(t.text) || !isAiRelated(t.text))) continue;
+    if (!t.fromSeed && (!isHangzhouRelated(t.text) || !isBroadTargetEvent(t.text))) continue;
     const firstLine = t.text.split(/\n/)[0].replace(/https?:\/\/\S+/g, "").trim();
     const publishedAt = toIsoDate(t.createdAt);
     const eventDate = extractEventDate(t.text, publishedAt);

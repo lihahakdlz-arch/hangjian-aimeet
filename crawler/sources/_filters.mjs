@@ -1,0 +1,24 @@
+import { isAiRelated } from "../lib/normalize.mjs";
+
+/**
+ * Broadened target-topic matcher for 「杭见」:
+ * Covers AI + 泛科技 / 创业 / 产业商业 / 投融资 / 硬件 / 出海 / 高校科研 / 园区创新.
+ * Used at fetch time so non-pure-AI tech, startup, and business-collab events are NOT dropped
+ * before downstream dual-dimension scoring.
+ */
+export const BROAD_TARGET_RE =
+  /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|SaaS|Web3|IoT|OPC|VC|PE|IPO|ESG|硬件|智能硬件|具身智能|机器人|大模型|智能体|人工智能|算力|芯片|半导体|云计算|云原生|物联网|数字经济|低空经济|新能源|生物医药|硬科技|前沿科技|黑科技|开源|开发者|程序员|架构师|极客|独立开发|黑客松|hackathon|demo\s*day|workshop|工作坊|创业|创投|投融资|投资|路演|孵化|加速营|创始人|联合创始人|CEO|CTO|主理人|超级个体|出海|全球化|跨境|产业|生态|对接|合作|供需|供应链|专精特新|独角兽|科创|创新创业|创客|校友|产学研|成果转化|研究院|创新院|实验室|科技论坛|产业峰会|商业峰会|闭门会|圆桌|沙龙|Meetup|创投会|项目对接/i;
+
+export const PAST_RECAP_RE = /落幕|圆满|闭幕|回顾|收官|已结束|成功举办|完美收官|总结大会|复盘/;
+
+export const BROAD_EVENT_SIGNAL_RE =
+  /报名|启动|沙龙|峰会|大会|Meetup|黑客松|hackathon|工作坊|workshop|Demo\s*Day|共创|开放日|专场|训练营|加速营|活动|论坛|圆桌|嘉年华|见面会|夜话|咖啡|赛事|大赛|挑战赛|路演|对接会|交流会|分享会|闭门会|创投会|招募|宣讲会|校友会|年会|展览|展会|发布会|讲座|小聚/i;
+
+export const FETCH_NOISE_RE =
+  /校招|内推|招聘会|相亲|情感|心理测试|文旅|旅游攻略|探店|美食节|穿搭|护肤|美妆|股价|财报|涨停|跌停|招商加盟|代理商招募|经销商大会|副业变现|私域变现|流量密码|财税筹划/;
+
+export function isBroadTargetEvent(title = "", summary = "", tags = []) {
+  if (isAiRelated(title, summary, tags)) return true;
+  const hay = `${title} ${summary} ${(tags || []).join(" ")}`;
+  return BROAD_TARGET_RE.test(hay);
+}

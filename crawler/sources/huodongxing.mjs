@@ -1,5 +1,6 @@
 import { fetchText, mapPool } from "../lib/http.mjs";
-import { decodeHtml, stripTags, normalizeEvent, isAiRelated, toIsoDate } from "../lib/normalize.mjs";
+import { decodeHtml, stripTags, normalizeEvent, toIsoDate } from "../lib/normalize.mjs";
+import { isBroadTargetEvent, FETCH_NOISE_RE, PAST_RECAP_RE } from "./_filters.mjs";
 
 function parseListPage(html) {
   const items = [];
@@ -127,15 +128,15 @@ export async function crawlHuodongxing(cfg) {
     }
   });
 
-  // Pre-filter AI-related & non-online & non-outdated-year before detail fetch
+  // Pre-filter broad tech/startup/business & non-online & non-outdated-year before detail fetch
   const candidates = [...rawMap.values()]
     .filter((it) => {
       if (/线上路演|线上活动|在线直播|线上分享|在线分享|线上公开课|网络研讨会|直播课|线上训练营/.test(it.title)) return false;
       if (/202[0-5]/.test(it.title)) return false;
-      if (/心里有没有你|情感|心理测试|相亲/.test(it.title)) return false;
-      return isAiRelated(it.title, "", it.tags || []);
+      if (FETCH_NOISE_RE.test(it.title) || PAST_RECAP_RE.test(it.title)) return false;
+      return isBroadTargetEvent(it.title, "", it.tags || []);
     })
-    .slice(0, 45);
+    .slice(0, 65);
   const enriched = await mapPool(candidates, 2, async (it) => {
     await new Promise((r) => setTimeout(r, 250));
     return enrichHdxDetail(it);
@@ -145,7 +146,8 @@ export async function crawlHuodongxing(cfg) {
     .filter((it) => {
       const isOnlineOnly = /^线上活动?$/.test((it.venue || "").trim()) || /线上路演|线上活动|在线分享|网络研讨会/.test(it.title);
       if (isOnlineOnly) return false;
-      return isAiRelated(it.title, it.summary || "", it.tags || []);
+      if (FETCH_NOISE_RE.test(`${it.title} ${it.summary || ""}`)) return false;
+      return isBroadTargetEvent(it.title, it.summary || "", it.tags || []);
     })
     .map((it) =>
       normalizeEvent({

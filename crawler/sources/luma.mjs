@@ -1,5 +1,6 @@
 import { fetchJson, mapPool } from "../lib/http.mjs";
-import { normalizeEvent, isHangzhouRelated, isAiRelated } from "../lib/normalize.mjs";
+import { normalizeEvent, isHangzhouRelated } from "../lib/normalize.mjs";
+import { isBroadTargetEvent } from "./_filters.mjs";
 
 function mapLumaEntry(entry, sourceName = "Luma · 杭州") {
   const ev = entry.event || entry;
@@ -111,7 +112,7 @@ export async function crawlLuma(cfg, extraSlugs = []) {
   const allSlugs = [...new Set([...(cfg.knownEventSlugs || []), ...extraSlugs])];
   await mapPool(allSlugs, 4, async (slug) => {
     const mapped = await fetchLumaBySlug(slug, "Luma · 定向直达");
-    if (mapped && isAiRelated(mapped.title, mapped.summary, mapped.tags)) {
+    if (mapped && isBroadTargetEvent(mapped.title, mapped.summary, mapped.tags)) {
       events.push(mapped);
     }
   });

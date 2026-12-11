@@ -7,10 +7,10 @@ import {
   stripTags,
   normalizeEvent,
   isHangzhouRelated,
-  isAiRelated,
   toIsoDate,
   extractEventDate
 } from "../lib/normalize.mjs";
+import { isBroadTargetEvent } from "./_filters.mjs";
 
 /**
  * 小红书 (Xiaohongshu) 信息源采集器（三层架构）
@@ -21,7 +21,7 @@ import {
  */
 
 const EVENT_SIGNAL_RE =
-  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|路演|峰会|大会|专场|小聚|夜话|咖啡|主理人|市集|训练营/i;
+  /报名|活动|沙龙|聚会|线下|黑客松|hackathon|meetup|demo\s*day|共创|开放日|工作坊|路演|峰会|大会|专场|小聚|夜话|咖啡|主理人|市集|训练营|闭门会|圆桌|对接会|交流会|论坛|分享会/i;
 
 const NOISE_RE = /校招|内推|招聘|相亲|文旅|旅游攻略|探店|美食|穿搭|护肤|美妆|股价|财报|落幕|圆满|收官|已结束/;
 
@@ -92,7 +92,7 @@ async function parseRssFeed(feed) {
     const pubDate = toIsoDate(m[4] || "");
     const hay = `${title} ${desc}`;
     if (!title || NOISE_RE.test(hay)) continue;
-    if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
+    if (!isHangzhouRelated(hay) || !isBroadTargetEvent(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
 
     const eventDate = extractEventDate(hay, pubDate);
     events.push(
@@ -144,7 +144,7 @@ async function discoverXhsViaRss(queries = []) {
       const pubDate = toIsoDate(m[4]);
       const hay = `${title} ${desc}`;
       if (!title || seen.has(title) || NOISE_RE.test(title)) continue;
-      if (!isHangzhouRelated(hay) || !isAiRelated(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !isBroadTargetEvent(hay) || !EVENT_SIGNAL_RE.test(hay)) continue;
       if (pubDate) {
         const diffDays = (Date.now() - new Date(pubDate).getTime()) / 86400000;
         if (diffDays > 35 || diffDays < -2) continue;

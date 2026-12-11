@@ -1,1763 +1,283 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>杭见 AIMEET · 杭州高质量 AI 线下活动</title>
-<meta name="description" content="杭州高质量 AI 线下活动聚合：实操工作坊、AI 硬件、黑客松、Demo Day 与主理人小聚，按日期与活动类型精准筛选。" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="杭见 AIMEET · 杭州高质量 AI 线下活动" />
-<meta property="og:description" content="过滤营销水会，专注杭州真正能学到东西的 AI 工作坊、黑客松与开发者聚会。" />
-<meta property="og:url" content="https://lihahakdlz-arch.github.io/hangjian-aimeet/" />
-<style>
-  :root {
-    /* DeepSeek × Kimi Midnight Cobalt Palette */
-    --bg: #090B12;
-    --bg-elev: #0F1320;
-    --surface: rgba(18, 22, 35, 0.78);
-    --surface-solid: #121623;
-    --surface-hover: #171D30;
-    --surface-active: #1D2540;
-    --ink: #F3F6FF;
-    --ink-2: #B0BBD4;
-    --ink-3: #8895B3;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --accent: #3652E8;
-    --accent-2: #8CA2FF;
-    --accent-cyan: #38BDF8;
-    --accent-soft: rgba(54, 82, 232, 0.18);
-    --accent-glow: rgba(54, 82, 232, 0.36);
-    --emerald: #34D399;
-    --emerald-soft: rgba(52, 211, 153, 0.13);
-    --amber: #FBBF24;
-    --amber-soft: rgba(251, 191, 36, 0.13);
-    --violet: #A78BFA;
-    --violet-soft: rgba(167, 139, 250, 0.14);
-    --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.28);
-    --shadow-float: 0 20px 56px rgba(0, 0, 0, 0.52);
-    --radius-sm: 10px;
-    --radius: 16px;
-    --radius-lg: 22px;
-    --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
-    --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-
-  [data-theme="light"] {
-    --bg: #F6F8FC;
-    --bg-elev: #FFFFFF;
-    --surface: rgba(255, 255, 255, 0.86);
-    --surface-solid: #FFFFFF;
-    --surface-hover: #F9FAFF;
-    --surface-active: #EEF2FF;
-    --ink: #0F172A;
-    --ink-2: #475569;
-    --ink-3: #5B687D;
-    --border: rgba(15, 23, 42, 0.08);
-    --border-strong: rgba(15, 23, 42, 0.16);
-    --accent: #314CE0;
-    --accent-2: #2B45D6;
-    --accent-cyan: #0284C7;
-    --accent-soft: rgba(49, 76, 224, 0.10);
-    --accent-glow: rgba(49, 76, 224, 0.22);
-    --emerald: #059669;
-    --emerald-soft: rgba(5, 150, 105, 0.10);
-    --amber: #D97706;
-    --amber-soft: rgba(217, 119, 6, 0.10);
-    --violet: #7C3AED;
-    --violet-soft: rgba(124, 58, 237, 0.10);
-    --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05);
-    --shadow-float: 0 24px 60px rgba(15, 23, 42, 0.16);
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    transition: background-color 0.28s var(--ease-snap), color 0.28s var(--ease-snap);
-  }
-
-  /* Ambient DeepSeek/Kimi Aurora Background */
-  .aurora-bg {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-  .aurora-orb {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(96px);
-    opacity: 0.42;
-    will-change: transform;
-  }
-  [data-theme="light"] .aurora-orb { opacity: 0.22; }
-  .orb-1 {
-    width: 520px; height: 340px;
-    top: -140px; left: 12%;
-    background: radial-gradient(circle, rgba(77, 107, 254, 0.52), transparent 70%);
-    animation: orbFloat1 16s ease-in-out infinite alternate;
-  }
-  .orb-2 {
-    width: 460px; height: 320px;
-    top: -110px; right: 8%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.34), transparent 70%);
-    animation: orbFloat2 20s ease-in-out infinite alternate;
-  }
-  @keyframes orbFloat1 {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(48px, 26px, 0) scale(1.08); }
-  }
-  @keyframes orbFloat2 {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(-40px, 30px, 0) scale(1.06); }
-  }
-
-  /* Top Compact Navbar */
-  header.nav {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(9, 11, 18, 0.74);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border-bottom: 1px solid var(--border);
-  }
-  [data-theme="light"] header.nav {
-    background: rgba(246, 248, 252, 0.80);
-  }
-  .nav-in {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    cursor: pointer;
-    user-select: none;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .brand-mark {
-    width: 34px; height: 34px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, var(--accent) 0%, #7C3AED 55%, var(--accent-cyan) 100%);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 18px var(--accent-glow);
-    position: relative;
-    flex-shrink: 0;
-    transition: transform 0.22s var(--ease-spring);
-  }
-  .brand:hover .brand-mark { transform: scale(1.06) rotate(-4deg); }
-  .brand-mark svg { width: 19px; height: 19px; }
-  .brand-name {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .brand-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--accent-2);
-    background: var(--accent-soft);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  /* Nav Mode Switcher with Sliding Pill */
-  .nav-tabs {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 3px;
-    gap: 2px;
-  }
-  .nav-slider {
-    position: absolute;
-    top: 3px;
-    bottom: 3px;
-    left: 3px;
-    border-radius: 999px;
-    background: var(--accent);
-    box-shadow: 0 2px 12px var(--accent-glow);
-    transition: transform 0.28s var(--ease-snap), width 0.28s var(--ease-snap);
-    z-index: 0;
-  }
-  .nav-tab {
-    position: relative;
-    z-index: 1;
-    border: none;
-    background: transparent;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.18s;
-    white-space: nowrap;
-  }
-  .nav-tab:hover { color: var(--ink); }
-  .nav-tab.active { color: #FFFFFF; font-weight: 600; }
-  .nav-tab .tab-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-2);
-  }
-  .nav-tab.active .tab-num { color: #FFFFFF; }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .icon-btn {
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 12.5px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.16s var(--ease-snap);
-    white-space: nowrap;
-  }
-  .icon-btn:hover {
-    color: var(--ink);
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
-    transform: translateY(-1px);
-  }
-  .icon-btn:active { transform: scale(0.96); }
-  .icon-btn.primary {
-    background: var(--accent);
-    border-color: transparent;
-    color: #FFFFFF;
-    font-weight: 600;
-    box-shadow: 0 4px 16px var(--accent-glow);
-  }
-  .icon-btn.primary:hover {
-    background: var(--accent-2);
-    color: #FFFFFF;
-  }
-
-  /* Main Two-Column Layout: Left Filter Sidebar + Right Event Grid */
-  main.shell {
-    position: relative;
-    z-index: 1;
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 20px 24px 72px;
-  }
-  .workspace {
-    display: grid;
-    grid-template-columns: 272px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-  .workspace.no-sidebar {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Left Sticky Filter Sidebar */
-  aside.filter-sidebar {
-    position: sticky;
-    top: 76px;
-    background: var(--surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-height: calc(100vh - 96px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-  .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .filter-group + .filter-group {
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .filter-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink-3);
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  /* Category Vertical List in Left Sidebar */
-  .cat-track {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .cat-pill {
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 500;
-    padding: 8px 11px;
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    transition: color 0.16s, background 0.18s var(--ease-snap), transform 0.14s;
-    text-align: left;
-  }
-  .cat-pill:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-  [data-theme="light"] .cat-pill:hover { background: rgba(15, 23, 42, 0.04); }
-  .cat-pill:active { transform: scale(0.98); }
-  .cat-pill.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    font-weight: 600;
-    box-shadow: 0 3px 14px var(--accent-glow);
-  }
-  .cat-cnt {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-2);
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-  }
-  [data-theme="light"] .cat-cnt { background: rgba(15, 23, 42, 0.06); }
-  .cat-pill.active .cat-cnt { color: #FFFFFF; background: rgba(255, 255, 255, 0.22); }
-
-  /* Search Input inside Left Sidebar */
-  .search-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 0 11px;
-    height: 38px;
-    width: 100%;
-    transition: border-color 0.18s, box-shadow 0.18s;
-  }
-  .search-box:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  .search-box svg { width: 15px; height: 15px; color: var(--ink-3); flex-shrink: 0; }
-  .search-box input {
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 13.5px;
-    width: 100%;
-  }
-  .search-box input::placeholder { color: var(--ink-3); }
-  .search-clear {
-    border: none;
-    background: transparent;
-    color: var(--ink-3);
-    cursor: pointer;
-    padding: 2px 4px;
-    font-size: 14px;
-    display: none;
-  }
-  .search-clear.show { display: inline-block; }
-
-  /* Date Filters inside Left Sidebar */
-  .date-ranges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .range-chip {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.16s var(--ease-snap);
-    white-space: nowrap;
-  }
-  .range-chip:hover { border-color: var(--accent); color: var(--ink); }
-  .range-chip:active { transform: scale(0.95); }
-  .range-chip.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent-2);
-    font-weight: 600;
-  }
-  [data-theme="light"] .range-chip.active { color: var(--accent); }
-
-  .date-ribbon {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .day-chip {
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--ink-2);
-    border-radius: 9px;
-    padding: 5px 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: all 0.16s var(--ease-snap);
-  }
-  .day-chip:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-  .day-chip:active { transform: scale(0.96); }
-  .day-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-    font-weight: 600;
-    box-shadow: 0 3px 12px var(--accent-glow);
-  }
-  .day-chip .day-date { font-family: var(--mono); font-weight: 600; }
-  .day-chip .day-dot {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    padding: 0 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  [data-theme="light"] .day-chip .day-dot { background: rgba(15, 23, 42, 0.07); }
-  .day-chip.active .day-dot { background: rgba(255, 255, 255, 0.24); color: #fff; }
-
-  .date-input {
-    width: 100%;
-    height: 34px;
-    padding: 0 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-size: 12.5px;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.16s;
-  }
-  .date-input:focus { border-color: var(--accent); color: var(--ink); }
-  [data-theme="dark"] .date-input::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
-
-  .content-col { min-width: 0; }
-
-  /* Status Meta Bar */
-  .meta-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-    padding: 0 4px;
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-  .meta-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .meta-count strong { color: var(--ink); font-family: var(--mono); font-weight: 700; }
-  .quality-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.16s;
-  }
-  .quality-toggle:hover { border-color: var(--amber); color: var(--ink); }
-  .quality-toggle.active {
-    background: var(--amber-soft);
-    border-color: rgba(251, 191, 36, 0.45);
-    color: var(--amber);
-    font-weight: 600;
-  }
-  .reset-btn {
-    border: none;
-    background: transparent;
-    color: var(--accent-2);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 6px;
-  }
-  .reset-btn:hover { background: var(--accent-soft); }
-
-  /* 2x4 Event Card Grid (Max 8 per page) */
-  .event-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .event-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 19px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    cursor: pointer;
-    overflow: hidden;
-    transition: transform 0.22s var(--ease-snap), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
-    animation: cardIn 0.36s var(--ease-snap) both;
-    animation-delay: calc(var(--i, 0) * 38ms);
-  }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(10px) scale(0.99); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  /* Spotlight radial glow following cursor */
-  .event-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(77, 107, 254, 0.14), transparent 62%);
-    opacity: 0;
-    transition: opacity 0.28s;
-    pointer-events: none;
-  }
-  .event-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(77, 107, 254, 0.45);
-    background: var(--surface-hover);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(77, 107, 254, 0.16);
-  }
-  .event-card:hover::before { opacity: 1; }
-  .event-card:active { transform: translateY(-1px) scale(0.992); }
-
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    position: relative;
-    z-index: 1;
-  }
-  .date-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .date-pill .dp-day {
-    background: var(--accent-soft);
-    color: var(--accent-2);
-    padding: 3px 9px;
-    border-radius: 8px;
-    white-space: nowrap;
-  }
-  [data-theme="light"] .date-pill .dp-day { color: var(--accent); }
-  .date-pill .dp-time {
-    color: var(--ink-3);
-    font-weight: 500;
-    font-size: 11.5px;
-    white-space: nowrap;
-  }
-
-  .card-badges {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .pill {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .pill-cat { background: var(--violet-soft); color: var(--violet); }
-  .pill-pick { background: var(--amber-soft); color: var(--amber); }
-  .pill-free { background: var(--emerald-soft); color: var(--emerald); }
-  .pill-paid { background: rgba(255, 255, 255, 0.06); color: var(--ink-2); }
-  [data-theme="light"] .pill-paid { background: rgba(15, 23, 42, 0.06); }
-
-  .card-title {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.16s;
-  }
-  .event-card:hover .card-title { color: var(--accent-2); }
-  [data-theme="light"] .event-card:hover .card-title { color: var(--accent); }
-
-  .card-desc {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.58;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    flex: 1;
-  }
-
-  .card-foot {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-  .card-loc {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .card-loc svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.8; }
-
-  .card-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .mini-btn {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.15s var(--ease-snap);
-  }
-  .mini-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent-2);
-    background: var(--accent-soft);
-  }
-  .mini-btn:active { transform: scale(0.94); }
-  .mini-btn.saved {
-    background: var(--amber-soft);
-    border-color: rgba(251, 191, 36, 0.45);
-    color: var(--amber);
-    animation: starPop 0.28s var(--ease-spring);
-  }
-  @keyframes starPop {
-    0% { transform: scale(0.85); }
-    60% { transform: scale(1.12); }
-    100% { transform: scale(1); }
-  }
-
-  /* Pagination */
-  .pagination {
-    margin-top: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .pg-btn {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 11px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.16s var(--ease-snap);
-  }
-  .pg-btn:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--ink);
-    transform: translateY(-1px);
-  }
-  .pg-btn:active:not(:disabled) { transform: scale(0.95); }
-  .pg-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-    box-shadow: 0 4px 14px var(--accent-glow);
-  }
-  .pg-btn:disabled { opacity: 0.36; cursor: not-allowed; }
-  .pg-info {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-left: 8px;
-  }
-
-  /* Circles View */
-  .circle-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .circle-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: transform 0.2s var(--ease-snap), border-color 0.2s;
-    animation: cardIn 0.35s var(--ease-snap) both;
-    animation-delay: calc(var(--i, 0) * 32ms);
-  }
-  .circle-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(77, 107, 254, 0.42);
-  }
-
-  /* Empty State */
-  .empty-box {
-    background: var(--surface);
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius-lg);
-    padding: 52px 24px;
-    text-align: center;
-    color: var(--ink-2);
-  }
-  .empty-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
-  .empty-box p { margin: 0 0 18px; font-size: 13.5px; color: var(--ink-3); }
-
-  /* Drawer & Modal */
-  .mask {
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 7, 13, 0.62);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.24s var(--ease-snap);
-    z-index: 60;
-  }
-  .mask.open { opacity: 1; pointer-events: auto; }
-
-  .drawer {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    bottom: 14px;
-    width: min(500px, calc(100vw - 28px));
-    background: var(--bg-elev);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-float);
-    z-index: 70;
-    transform: translateX(calc(100% + 28px));
-    transition: transform 0.32s var(--ease-snap);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .drawer.open { transform: translateX(0); }
-  .drawer-head {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .drawer-body {
-    padding: 20px;
-    overflow-y: auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .drawer-cover {
-    width: 100%;
-    max-height: 210px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  .drawer-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.46; color: var(--ink); }
-  .detail-grid {
-    display: grid;
-    grid-template-columns: 78px 1fr;
-    gap: 9px 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    font-size: 13px;
-  }
-  .detail-grid dt { color: var(--ink-3); font-weight: 500; }
-  .detail-grid dd { margin: 0; color: var(--ink); font-weight: 500; word-break: break-word; }
-  .drawer-summary {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.72;
-    color: var(--ink-2);
-    white-space: pre-wrap;
-  }
-  .drawer-foot {
-    padding: 14px 20px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    gap: 10px;
-  }
-  .cta-btn {
-    flex: 1;
-    height: 40px;
-    border-radius: 11px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.16s var(--ease-snap);
-  }
-  .cta-btn:hover { border-color: var(--accent); color: var(--accent-2); }
-  .cta-btn.primary {
-    background: var(--accent);
-    border-color: transparent;
-    color: #FFFFFF;
-    box-shadow: 0 4px 16px var(--accent-glow);
-  }
-  .cta-btn.primary:hover { background: var(--accent-2); color: #FFFFFF; }
-
-  /* Ingest Modal */
-  .modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -46%) scale(0.96);
-    width: min(460px, calc(100vw - 28px));
-    background: var(--bg-elev);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-float);
-    padding: 22px;
-    z-index: 80;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.24s var(--ease-snap);
-  }
-  .modal.open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .modal h3 { margin: 0 0 6px; font-size: 17px; }
-  .modal-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--ink-3); }
-  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
-  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-  .field input {
-    height: 38px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 13.5px;
-    outline: none;
-  }
-  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 26px;
-    left: 50%;
-    transform: translateX(-50%) translateY(18px);
-    background: var(--bg-elev);
-    color: var(--ink);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-float);
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 90;
-    transition: opacity 0.2s, transform 0.26s var(--ease-spring);
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  footer.foot {
-    max-width: 1120px;
-    margin: 28px auto 0;
-    padding: 18px 24px 0;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-
-  /* Responsive */
-  @media (max-width: 920px) {
-    .nav-in { padding: 10px 14px; flex-wrap: wrap; }
-    .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
-    .nav-tab { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12.5px; }
-    main.shell { padding: 14px 14px 64px; }
-    .workspace { grid-template-columns: 1fr; gap: 14px; }
-    aside.filter-sidebar { position: static; max-height: none; padding: 14px; }
-    .cat-track { flex-direction: row; flex-wrap: wrap; }
-    .cat-pill { width: auto; padding: 6px 11px; font-size: 13px; }
-    .search-box input, .date-input, .field input { font-size: 16px; }
-    .event-grid, .circle-grid { grid-template-columns: 1fr; }
-    .drawer { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIMEET · 看见杭州正在发生的事</title>
+  <meta name="description" content="AIMEET 杭州：每日定点同步高质量科技、创业与产业线下活动，直连杭州生态合作方、同频共创人与年轻主理人。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIMEET · 看见杭州正在发生的事" />
+  <meta property="og:description" content="AIMEET 杭州高质量科技、创业与产业线下现场策展与生态名录。" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-  </div>
-
-  <header class="nav">
-    <div class="nav-in">
-      <a class="brand" href="#top" onclick="event.preventDefault(); resetAll(); setView('events');">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" fill="rgba(255,255,255,0.22)"/>
-            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" stroke="none"/>
+  <div class="app-shell">
+    <!-- Minimal Floating Glass Navbar -->
+    <header class="navbar" role="banner">
+      <div class="container navbar-inner">
+        <a href="#top" class="nav-brand" aria-label="AIMEET 首页">
+          <!-- Disciplined Monochrome + Qiantang Blue AIMEET Emblem -->
+          <svg class="brand-mark" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="9.5" fill="var(--logo-bg)" stroke="var(--logo-stroke)" stroke-width="1" />
+            <path d="M10.5 25.5L18 9.2L25.5 25.5" stroke="var(--logo-fg)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13.2 21.2C14.7 19.1 16.3 18.2 18 18.2C19.7 18.2 21.3 19.1 22.8 21.2" stroke="var(--logo-fg)" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M7.5 22.4C11.8 17.6 18.8 14.3 28.2 14.4" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="28.2" cy="14.4" r="2" fill="var(--accent)" />
           </svg>
-        </div>
-        <div class="brand-name">
-          杭见 <span class="brand-badge">AIMEET</span>
-        </div>
-      </a>
+          <span class="brand-wordmark">AI<span class="brand-wordmark-accent">MEET</span></span>
+          <span class="brand-city">HANGZHOU</span>
+        </a>
 
-      <nav class="nav-tabs" id="navTabs" aria-label="主视图切换">
-        <div class="nav-slider" id="navSlider"></div>
-        <button class="nav-tab active" data-view="events" onclick="setView('events')">
-          活动探索 <span class="tab-num" id="cntEvents">0</span>
-        </button>
-        <button class="nav-tab" data-view="circles" onclick="setView('circles')">
-          优质社区 <span class="tab-num" id="cntCircles">0</span>
-        </button>
-        <button class="nav-tab" data-view="saved" onclick="setView('saved')">
-          我的收藏 <span class="tab-num" id="cntSaved">0</span>
-        </button>
-      </nav>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#picks-section" class="nav-link" data-nav="picks">精选</a>
+          <a href="#directory-section" class="nav-link" data-nav="schedule">日程</a>
+          <a href="#directory-section" class="nav-link" data-nav="ecosystem">生态名录</a>
+        </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换明暗主题">
-          <span id="themeIcon">☀️</span>
-        </button>
-        <button class="icon-btn primary" onclick="openIngestModal()">+ 投喂好活动</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="shell" id="top">
-    <div class="workspace" id="workspace">
-      <aside class="filter-sidebar" id="commandDock" aria-label="左侧活动筛选栏">
-        <div class="filter-group">
-          <div class="filter-label">关键词搜索</div>
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7.5"/>
-              <path d="M20 20L16.65 16.65"/>
+        <div class="nav-actions">
+          <span class="nav-meta" id="nav-meta">更新于 --</span>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换浅色或深色外观" title="切换外观">
+            <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L6 6M14 14L15.3 15.3M15.3 4.7L14 6M6 14L4.7 15.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
-            <input id="q" type="search" placeholder="搜硬件、Workshop、云谷..." oninput="onSearchInput()" />
-            <button class="search-clear" id="qClear" onclick="clearSearch()" aria-label="清空搜索">×</button>
+            <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M15.8 12.6A6.4 6.4 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main">
+      <!-- Monumental Spacious Hero Stage (Pure Monochrome + Qiantang Blue Wave Canvas) -->
+      <section class="hero" aria-label="AIMEET 概览">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-inner">
+          <div class="hero-live-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-live-text">AIMEET 杭州 · 同步中</span>
+          </div>
+
+          <h1 class="hero-title">看见杭州正在发生的事。</h1>
+          <p class="hero-subtitle">每日定点同步杭州科技、创业与产业线下现场 · 过滤营销水会，兼顾视野与合作</p>
+
+          <!-- Centered Command Search Pill -->
+          <div class="command-bar">
+            <svg class="command-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.6 13.6L17.4 17.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              class="command-input"
+              placeholder="搜索主题、主办方、生态伙伴或关键词…"
+              aria-label="搜索活动或生态伙伴"
+              autocomplete="off"
+            />
+            <button type="button" id="search-clear" class="command-clear" aria-label="清除搜索" hidden>×</button>
+            <kbd class="command-kbd" id="command-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <!-- Apple-Style Smooth Sliding Segmented Control -->
+          <div class="intent-control-wrap">
+            <div class="segmented" id="intent-segmented" role="tablist" aria-label="参会意图切换" data-index="0">
+              <span class="segmented-thumb" id="segmented-thumb" aria-hidden="true"></span>
+              <button type="button" role="tab" class="segmented-btn is-active" data-intent="all" aria-selected="true">全部</button>
+              <button type="button" role="tab" class="segmented-btn" data-intent="knowledge" aria-selected="false">拓视野</button>
+              <button type="button" role="tab" class="segmented-btn" data-intent="collab" aria-selected="false">找合作</button>
+            </div>
+            <p class="intent-caption" id="intent-desc">按综合编辑推荐与时间先后编排</p>
           </div>
         </div>
-
-        <div class="filter-group" id="dateBar">
-          <div class="filter-label">按日期筛选</div>
-          <div class="date-ranges" id="dateRanges"></div>
-          <input class="date-input" id="exactDateInput" type="date" aria-label="选择指定日期" onchange="onPickExactDate(this.value)" />
-          <div class="date-ribbon" id="dateRibbon" aria-label="按具体日期筛选"></div>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-label">按活动类型</div>
-          <div class="cat-track" id="catTrack" role="tablist" aria-label="按活动类型筛选"></div>
-        </div>
-      </aside>
-
-      <section class="content-col">
-        <div class="meta-bar" id="metaBar"></div>
-        <div id="contentRoot"></div>
-        <div class="pagination" id="pagination"></div>
       </section>
-    </div>
 
-    <footer class="foot">
-      <span>杭见 AIMEET · 专注杭州真正能学到东西的 AI 线下活动（已过滤营销/获客水会）</span>
-      <span id="syncMeta">数据同步中...</span>
+      <!-- Apple-Style Bento Showcase: Top 3 Weekly Picks -->
+      <section class="section picks-section" id="picks-section" aria-labelledby="picks-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="picks-heading" class="section-title">本周精选</h2>
+            <span class="section-meta" id="picks-note">近期最值得亲临的三场杭州现场</span>
+          </div>
+
+          <div class="bento-grid" id="picks-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Ultra-Clean Unified Directory (正式日程 / 社媒线索池 / 近期回顾 / 生态名录, 8 items/page) -->
+      <section class="section directory-section" id="directory-section" aria-label="活动日程与生态名录">
+        <div class="container">
+          <div class="directory-top">
+            <div class="view-tabs" role="tablist" aria-label="内容视图">
+              <button type="button" role="tab" class="view-tab is-active" data-view="schedule" aria-selected="true">
+                正式日程 <span class="tab-num" id="count-schedule">0</span>
+              </button>
+              <button type="button" role="tab" class="view-tab" data-view="leads" aria-selected="false">
+                社媒线索池 <span class="tab-num" id="count-leads">0</span>
+              </button>
+              <button type="button" role="tab" class="view-tab" data-view="past" aria-selected="false">
+                近期回顾 <span class="tab-num" id="count-past">0</span>
+              </button>
+              <button type="button" role="tab" class="view-tab" data-view="ecosystem" aria-selected="false">
+                生态名录 <span class="tab-num" id="count-ecosystem">0</span>
+              </button>
+            </div>
+
+            <!-- 100% Custom Apple/Linear Popover Controls (Zero native <select>) -->
+            <div class="directory-controls" id="directory-controls">
+              <button type="button" id="reset-filters" class="pill-reset" hidden>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>重置</span>
+              </button>
+
+              <!-- Fee Custom Popover (event views only) -->
+              <div class="popover-wrap" id="fee-popover-wrap" data-popover="fee">
+                <button
+                  type="button"
+                  class="popover-trigger"
+                  id="fee-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="fee-menu"
+                >
+                  <span class="popover-trigger-label" id="fee-trigger-label">全部费用</span>
+                  <svg class="popover-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="popover-menu" id="fee-menu" role="listbox" aria-label="按费用筛选" hidden>
+                  <button type="button" class="popover-option is-selected" role="option" aria-selected="true" data-value="all">
+                    <span>全部费用</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="免费">
+                    <span>免费</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="收费">
+                    <span>收费</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="待确认">
+                    <span>待确认</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sort Custom Popover (event views only) -->
+              <div class="popover-wrap" id="sort-popover-wrap" data-popover="sort">
+                <button
+                  type="button"
+                  class="popover-trigger"
+                  id="sort-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="sort-menu"
+                >
+                  <span class="popover-trigger-label" id="sort-trigger-label">智能排序</span>
+                  <svg class="popover-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="popover-menu" id="sort-menu" role="listbox" aria-label="排序方式" hidden>
+                  <button type="button" class="popover-option is-selected" role="option" aria-selected="true" data-value="smart">
+                    <span>智能排序</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="date">
+                    <span>按日期先后</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="knowledge">
+                    <span>按知识密度</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="collab">
+                    <span>按合作机会</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="popover-option" role="option" aria-selected="false" data-value="overall">
+                    <span>按综合评分</span>
+                    <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Context-Aware Pill Filter Bar: Category Pills (event views) OR Role Pills (ecosystem view) -->
+          <div class="category-bar">
+            <div class="category-pills" id="category-pills" role="group" aria-label="按活动类型筛选">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="role-pills" id="role-pills" role="group" aria-label="按生态角色筛选" hidden>
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="results-meta" id="results-meta" aria-live="polite"></div>
+
+          <div id="timeline-root" class="timeline-root">
+            <!-- Populated by app.js (strictly <= 8 items per page) -->
+          </div>
+
+          <!-- Apple-Style Pagination Bar -->
+          <nav class="pagination-bar" id="pagination-bar" aria-label="分页导航" hidden>
+            <!-- Populated by app.js -->
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container footer-inner">
+        <span class="footer-brand">AIMEET · 杭州高质量科技与商业线下活动策展</span>
+        <span class="footer-meta" id="footer-meta">支持一键导出 .ics 日历 · 每日自动同步</span>
+      </div>
     </footer>
-  </main>
+  </div>
 
-  <div class="mask" id="mask" onclick="closeOverlays()"></div>
-
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head">
-      <div style="display:flex;align-items:center;gap:8px;" id="drawerTags"></div>
-      <button class="icon-btn" onclick="closeOverlays()" aria-label="关闭详情">关闭 ✕</button>
+  <!-- Apple-Style Frosted Floating Detail Sheet -->
+  <div class="sheet-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="detail-sheet"
+    id="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="sheet-header">
+      <div class="sheet-eyebrow" id="drawer-badges"></div>
+      <button type="button" class="sheet-close" id="drawer-close" aria-label="关闭详情">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
-    <div class="drawer-body" id="drawerBody"></div>
-    <div class="drawer-foot" id="drawerFoot"></div>
+
+    <div class="sheet-body" id="drawer-body">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div class="sheet-footer" id="drawer-footer">
+      <!-- Populated by app.js -->
+    </div>
   </aside>
 
-  <div class="modal" id="ingestModal" role="dialog" aria-modal="true" aria-labelledby="ingestTitle">
-    <h3 id="ingestTitle">投喂优质杭州 AI 活动</h3>
-    <p class="modal-sub">看到像《一起玩硬件》这样有干货的工作坊、黑客松或技术局？贴上链接或信息即可快速收录。</p>
-    <div class="field">
-      <label for="ingTitle">活动标题 *</label>
-      <input id="ingTitle" type="text" placeholder="例如：一起玩硬件 · 杭州 AI 硬件 Workshop" />
-    </div>
-    <div class="field">
-      <label for="ingDate">活动日期</label>
-      <input id="ingDate" type="date" />
-    </div>
-    <div class="field">
-      <label for="ingVenue">地点 / 城区</label>
-      <input id="ingVenue" type="text" placeholder="例如：西湖区 · 杭州云谷中心" />
-    </div>
-    <div class="field">
-      <label for="ingFee">费用说明（收费优质课也欢迎）</label>
-      <input id="ingFee" type="text" placeholder="例如：收费 / 免费 / AA" />
-    </div>
-    <div class="field">
-      <label for="ingUrl">报名链接或微信号</label>
-      <input id="ingUrl" type="text" placeholder="https://... 或 报名微信" />
-    </div>
-    <div style="display:flex;gap:10px;margin-top:16px;">
-      <button class="cta-btn" onclick="closeOverlays()">取消</button>
-      <button class="cta-btn primary" onclick="submitIngest()">提交收录 ↗</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="./data-live.js"></script>
-<script>
-(() => {
-  const PAGE_SIZE = 8;
-  const CATEGORIES = ["ALL", "实操工作坊", "黑客松·Demo", "主理人小聚", "技术峰会·论坛"];
-  const RAW = window.HANGJIAN_DATA || { meta: {}, events: [] };
-  const CIRCLES = window.HANGJIAN_CIRCLES || [];
-
-  // Beijing Date (UTC+8)
-  const TODAY = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-  const addDays = (base, n) => new Date(new Date(base + "T00:00:00+08:00").getTime() + n * 86400000).toISOString().slice(0, 10);
-  const WEEK_END = addDays(TODAY, 7);
-  const MONTH_END = addDays(TODAY, 30);
-
-  // Normalize any legacy category names seamlessly
-  function mapCat(c) {
-    if (c === "技术沙龙·实操") return "实操工作坊";
-    if (c === "主理人小型局") return "主理人小聚";
-    if (c === "大厂·行业峰会") return "技术峰会·论坛";
-    return CATEGORIES.includes(c) ? c : "实操工作坊";
-  }
-
-  const EVENTS = (RAW.events || [])
-    .filter((e) => !/跨境付款/.test(e.title || ""))
-    .map((e) => ({
-      ...e,
-      category: mapCat(e.category),
-      qualityScore: e.qualityScore ?? 65,
-      qualityTier: e.qualityTier || (e.qualityScore >= 78 ? "精选" : "优质"),
-      qualityHighlights: Array.isArray(e.qualityHighlights) ? e.qualityHighlights : []
-    }))
-    .sort((a, b) => {
-      const aRank = a.date ? (a.date >= TODAY ? 0 : 2) : 1;
-      const bRank = b.date ? (b.date >= TODAY ? 0 : 2) : 1;
-      if (aRank !== bRank) return aRank - bRank;
-      if (aRank === 0) {
-        const dc = a.date.localeCompare(b.date);
-        if (dc !== 0) return dc;
-        return (b.qualityScore || 0) - (a.qualityScore || 0);
-      }
-      if (aRank === 1) return (b.qualityScore || 0) - (a.qualityScore || 0);
-      return b.date.localeCompare(a.date);
-    });
-
-  const state = {
-    view: "events",        // events | circles | saved
-    category: "ALL",       // ALL | 实操工作坊 | 黑客松·Demo | 主理人小聚 | 技术峰会·论坛
-    dateRange: "upcoming", // upcoming | today | week | month | past | exact
-    exactDate: "",         // YYYY-MM-DD when user picks a specific date
-    onlyHighQuality: false,
-    query: "",
-    page: 1
-  };
-
-  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
-  let toastTimer = null;
-
-  // Theme init
-  const savedTheme = localStorage.getItem("hangjian_theme") || "dark";
-  document.documentElement.setAttribute("data-theme", savedTheme);
-  document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
-
-  window.toggleTheme = () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("hangjian_theme", next);
-    document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-    showToast(next === "dark" ? "已切换至暗夜星云主题" : "已切换至纯净瓷白主题");
-  };
-
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
-  }
-
-  function esc(str = "") {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function wk(d) {
-    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "";
-    return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][new Date(d + "T00:00:00+08:00").getDay()];
-  }
-
-  function mdShort(d) {
-    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "近期";
-    const [, m, day] = d.split("-");
-    return `${Number(m)}/${Number(day)}`;
-  }
-
-  function mdFull(d) {
-    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "日期待定";
-    const [, m, day] = d.split("-");
-    if (d === TODAY) return `今天 · ${Number(m)}月${Number(day)}日`;
-    if (d === addDays(TODAY, 1)) return `明天 · ${Number(m)}月${Number(day)}日`;
-    return `${Number(m)}月${Number(day)}日 ${wk(d)}`;
-  }
-
-  function shortTime(ev) {
-    const raw = (ev.timeText || "").trim();
-    const hm = [...raw.matchAll(/(\d{1,2}:\d{2})/g)].map((m) => m[1]).filter((t) => t !== "00:00" && t !== "23:59");
-    if (hm.length >= 2) return `${hm[0]}-${hm[1]}`;
-    if (hm.length === 1) return hm[0];
-    return ev.district || "杭州";
-  }
-
-  function formatBjTime(iso) {
-    if (!iso) return TODAY;
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso.slice(0, 16);
-    const bj = new Date(d.getTime() + 8 * 3600 * 1000);
-    return bj.toISOString().replace("T", " ").slice(0, 16);
-  }
-
-  // Sliding pill positioning for top nav tabs
-  function updateNavSlider() {
-    const tabs = document.getElementById("navTabs");
-    const slider = document.getElementById("navSlider");
-    const activeBtn = tabs.querySelector(".nav-tab.active");
-    if (!activeBtn || !slider) return;
-    slider.style.width = `${activeBtn.offsetWidth}px`;
-    slider.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
-  }
-
-  window.setView = (v) => {
-    state.view = v;
-    state.page = 1;
-    document.querySelectorAll(".nav-tab").forEach((b) => {
-      b.classList.toggle("active", b.dataset.view === v);
-    });
-    updateNavSlider();
-    render();
-  };
-
-  window.setCategory = (c) => {
-    state.category = c;
-    state.page = 1;
-    render();
-  };
-
-  window.setDateRange = (r) => {
-    state.dateRange = r;
-    state.exactDate = "";
-    document.getElementById("exactDateInput").value = "";
-    state.page = 1;
-    render();
-  };
-
-  window.pickDayChip = (d) => {
-    if (state.dateRange === "exact" && state.exactDate === d) {
-      state.dateRange = "upcoming";
-      state.exactDate = "";
-      document.getElementById("exactDateInput").value = "";
-    } else {
-      state.dateRange = "exact";
-      state.exactDate = d;
-      document.getElementById("exactDateInput").value = d;
-    }
-    state.page = 1;
-    render();
-  };
-
-  window.onPickExactDate = (val) => {
-    if (!val) {
-      state.dateRange = "upcoming";
-      state.exactDate = "";
-    } else {
-      state.dateRange = "exact";
-      state.exactDate = val;
-    }
-    state.page = 1;
-    render();
-  };
-
-  window.toggleHighQuality = () => {
-    state.onlyHighQuality = !state.onlyHighQuality;
-    state.page = 1;
-    render();
-  };
-
-  window.onSearchInput = () => {
-    const inp = document.getElementById("q");
-    state.query = (inp.value || "").trim().toLowerCase();
-    document.getElementById("qClear").classList.toggle("show", state.query.length > 0);
-    state.page = 1;
-    render();
-  };
-
-  window.clearSearch = () => {
-    document.getElementById("q").value = "";
-    state.query = "";
-    document.getElementById("qClear").classList.remove("show");
-    state.page = 1;
-    render();
-  };
-
-  window.resetAll = () => {
-    state.category = "ALL";
-    state.dateRange = "upcoming";
-    state.exactDate = "";
-    state.onlyHighQuality = false;
-    state.query = "";
-    state.page = 1;
-    document.getElementById("q").value = "";
-    document.getElementById("qClear").classList.remove("show");
-    document.getElementById("exactDateInput").value = "";
-    render();
-  };
-
-  window.goPage = (p) => {
-    state.page = p;
-    render();
-    const dock = document.getElementById("commandDock");
-    if (dock) {
-      const top = dock.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
-  };
-
-  window.toggleSave = (id, evObj) => {
-    if (evObj) evObj.stopPropagation();
-    const adding = !saved.has(id);
-    if (adding) saved.add(id);
-    else saved.delete(id);
-    localStorage.setItem("hangjian_saved_v3", JSON.stringify([...saved]));
-    showToast(adding ? "已加入收藏 ★" : "已取消收藏");
-    render();
-    // Refresh drawer footer if open
-    const drawer = document.getElementById("drawer");
-    if (drawer.classList.contains("open") && drawer.dataset.eventId === id) {
-      openDrawer(id);
-    }
-  };
-
-  function filterByDate(list) {
-    return list.filter((e) => {
-      if (state.dateRange === "exact" && state.exactDate) {
-        return e.date === state.exactDate;
-      }
-      if (state.dateRange === "today") {
-        return e.date === TODAY;
-      }
-      if (state.dateRange === "week") {
-        return e.date && e.date >= TODAY && e.date <= WEEK_END;
-      }
-      if (state.dateRange === "month") {
-        return e.date && e.date >= TODAY && e.date <= MONTH_END;
-      }
-      if (state.dateRange === "past") {
-        return e.date && e.date < TODAY;
-      }
-      // "upcoming": dated upcoming events + undated high-quality recent leads
-      return !e.date || e.date >= TODAY;
-    });
-  }
-
-  function getFilteredEvents() {
-    let list = state.view === "saved" ? EVENTS.filter((e) => saved.has(e.id)) : EVENTS;
-    if (state.view === "events") {
-      list = filterByDate(list);
-    }
-    if (state.category !== "ALL") {
-      list = list.filter((e) => e.category === state.category);
-    }
-    if (state.onlyHighQuality) {
-      list = list.filter((e) => (e.qualityScore || 0) >= 72);
-    }
-    if (state.query) {
-      const q = state.query;
-      list = list.filter((e) =>
-        `${e.title} ${e.summary} ${e.venue} ${e.district} ${e.organizer} ${e.category} ${(e.tags || []).join(" ")}`
-          .toLowerCase()
-          .includes(q)
-      );
-    }
-    return list;
-  }
-
-  function renderDock() {
-    const dock = document.getElementById("commandDock");
-    const ws = document.getElementById("workspace");
-    const dateBar = document.getElementById("dateBar");
-    const hideSidebar = state.view === "circles";
-    dock.style.display = hideSidebar ? "none" : "flex";
-    ws.classList.toggle("no-sidebar", hideSidebar);
-    dateBar.style.display = state.view === "events" ? "flex" : "none";
-
-    // Category counts under current date scope
-    const baseScope = state.view === "saved"
-      ? EVENTS.filter((e) => saved.has(e.id))
-      : filterByDate(EVENTS);
-
-    const catCounts = { ALL: baseScope.length };
-    for (const e of baseScope) {
-      catCounts[e.category] = (catCounts[e.category] || 0) + 1;
-    }
-
-    document.getElementById("catTrack").innerHTML = CATEGORIES.map((c) => {
-      const label = c === "ALL" ? "全部类型" : c;
-      const cnt = catCounts[c] || 0;
-      return `<button class="cat-pill ${state.category === c ? "active" : ""}" role="tab" aria-selected="${state.category === c}" onclick="setCategory('${c}')">
-        <span>${label}</span><span class="cat-cnt">${cnt}</span>
-      </button>`;
-    }).join("");
-
-    // Date range chips
-    const ranges = [
-      ["upcoming", "全部近期"],
-      ["today", "今天"],
-      ["week", "7天内"],
-      ["month", "30天内"],
-      ["past", "往期"]
-    ];
-    document.getElementById("dateRanges").innerHTML = ranges.map(([k, lbl]) =>
-      `<button class="range-chip ${state.dateRange === k ? "active" : ""}" onclick="setDateRange('${k}')">${lbl}</button>`
-    ).join("");
-
-    // Available upcoming dates ribbon (sorted ascending)
-    const dayMap = new Map();
-    for (const e of EVENTS) {
-      if (e.date && e.date >= TODAY) {
-        dayMap.set(e.date, (dayMap.get(e.date) || 0) + 1);
-      }
-    }
-    const upcomingDays = [...dayMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 14);
-    document.getElementById("dateRibbon").innerHTML = upcomingDays.map(([d, n]) => {
-      const isActive = state.dateRange === "exact" && state.exactDate === d;
-      const dayLbl = d === TODAY ? "今天" : d === addDays(TODAY, 1) ? "明天" : wk(d);
-      return `<button class="day-chip ${isActive ? "active" : ""}" onclick="pickDayChip('${d}')">
-        <span class="day-date">${mdShort(d)}</span>
-        <span>${dayLbl}</span>
-        <span class="day-dot">${n}</span>
-      </button>`;
-    }).join("");
-  }
-
-  function compactFee(ev) {
-    if (ev.feeType === "免费") return "免费";
-    const t = (ev.feeText || "").trim();
-    if (!t || t === "待确认") return "详见报名";
-    if (t.length <= 8) return t;
-    return ev.feeType === "收费" ? "收费" : ev.feeType === "AA/押金" ? "AA/押金" : "详见报名";
-  }
-
-  function renderEventCard(ev, idx) {
-    const isSaved = saved.has(ev.id);
-    const isPick = (ev.qualityScore || 0) >= 78;
-    const feeCls = ev.feeType === "免费" ? "pill-free" : "pill-paid";
-    const feeLabel = compactFee(ev);
-
-    return `
-      <article class="event-card" style="--i:${idx}" onclick="openDrawer('${ev.id}')" onmousemove="cardGlow(event, this)">
-        <div class="card-top">
-          <div class="date-pill">
-            <span class="dp-day">${mdFull(ev.date)}</span>
-            <span class="dp-time">${esc(shortTime(ev))}</span>
-          </div>
-          <div class="card-badges">
-            ${isPick ? `<span class="pill pill-pick">★ 精选实操</span>` : ""}
-            <span class="pill pill-cat">${esc(ev.category)}</span>
-            <span class="pill ${feeCls}">${esc(feeLabel.slice(0, 14))}</span>
-          </div>
-        </div>
-
-        <h3 class="card-title">${esc(ev.title)}</h3>
-        <p class="card-desc">${esc(ev.summary || "点击查看活动流程、嘉宾与报名方式。")}</p>
-
-        <div class="card-foot">
-          <span class="card-loc" title="${esc(ev.venue)}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/>
-              <circle cx="12" cy="10" r="2.5"/>
-            </svg>
-            ${esc(ev.district)} · ${esc(ev.venue)}
-          </span>
-          <div class="card-actions">
-            <button class="mini-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${ev.id}', event)" aria-label="收藏活动">
-              ${isSaved ? "★ 已藏" : "☆ 收藏"}
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-
-  window.cardGlow = (e, card) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-
-  function renderPagination(totalItems) {
-    const el = document.getElementById("pagination");
-    const totalPages = Math.ceil(totalItems / PAGE_SIZE);
-    if (totalPages <= 1) {
-      el.innerHTML = "";
-      return;
-    }
-    if (state.page > totalPages) state.page = totalPages;
-
-    const btns = [];
-    btns.push(`<button class="pg-btn" ${state.page <= 1 ? "disabled" : ""} onclick="goPage(${state.page - 1})">← 上一页</button>`);
-    for (let i = 1; i <= totalPages; i++) {
-      if (totalPages > 7 && Math.abs(i - state.page) > 2 && i !== 1 && i !== totalPages) {
-        if (i === state.page - 3 || i === state.page + 3) {
-          btns.push(`<span class="pg-info" style="margin:0 2px;">…</span>`);
-        }
-        continue;
-      }
-      btns.push(`<button class="pg-btn ${i === state.page ? "active" : ""}" onclick="goPage(${i})">${i}</button>`);
-    }
-    btns.push(`<button class="pg-btn" ${state.page >= totalPages ? "disabled" : ""} onclick="goPage(${state.page + 1})">下一页 →</button>`);
-    btns.push(`<span class="pg-info">第 ${state.page} / ${totalPages} 页 · 每页最多 8 场</span>`);
-    el.innerHTML = btns.join("");
-  }
-
-  function render() {
-    // Update top nav counts
-    const upcomingCount = EVENTS.filter((e) => !e.date || e.date >= TODAY).length;
-    document.getElementById("cntEvents").textContent = upcomingCount;
-    document.getElementById("cntCircles").textContent = CIRCLES.length;
-    document.getElementById("cntSaved").textContent = saved.size;
-    document.getElementById("syncMeta").textContent = `最近同步：${formatBjTime(RAW.meta?.generatedAt)} 北京时间`;
-
-    renderDock();
-
-    const root = document.getElementById("contentRoot");
-    const metaBar = document.getElementById("metaBar");
-
-    if (state.view === "circles") {
-      metaBar.innerHTML = `
-        <div class="meta-left">
-          <span class="meta-count">精选 <strong>${CIRCLES.length}</strong> 个杭州高质量 AI 社区与主理人</span>
-        </div>
-      `;
-      root.innerHTML = `<div class="circle-grid">${CIRCLES.map((c, idx) => `
-        <article class="circle-card" style="--i:${idx}">
-          <div class="card-top">
-            <span class="pill pill-cat">${esc(c.type)}</span>
-            <span class="pill pill-paid">${esc(c.district)}</span>
-          </div>
-          <h3 class="card-title">${esc(c.name)}</h3>
-          <p class="card-desc">${esc(c.desc)}</p>
-          <div class="card-foot">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${(c.tags || []).map((t) => `<span class="pill pill-paid">#${esc(t)}</span>`).join("")}
-            </div>
-            <a class="mini-btn" href="${esc(c.url)}" target="_blank" rel="noopener">直达主页 ↗</a>
-          </div>
-        </article>
-      `).join("")}</div>`;
-      document.getElementById("pagination").innerHTML = "";
-      return;
-    }
-
-    const filtered = getFilteredEvents();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    if (state.page > totalPages) state.page = 1;
-    const startIdx = (state.page - 1) * PAGE_SIZE;
-    const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
-
-    const hasActiveFilter =
-      state.category !== "ALL" ||
-      state.dateRange !== "upcoming" ||
-      state.onlyHighQuality ||
-      state.query.length > 0;
-
-    const dateDesc = state.dateRange === "exact"
-      ? `日期：${mdFull(state.exactDate)}`
-      : state.dateRange === "today" ? "今天"
-      : state.dateRange === "week" ? "未来 7 天"
-      : state.dateRange === "month" ? "未来 30 天"
-      : state.dateRange === "past" ? "往期回顾"
-      : "近期活动";
-
-    metaBar.innerHTML = `
-      <div class="meta-left">
-        <span class="meta-count">共 <strong>${filtered.length}</strong> 场 · 当前显示第 ${filtered.length ? startIdx + 1 : 0}–${startIdx + pageItems.length} 场（${dateDesc}）</span>
-        ${hasActiveFilter ? `<button class="reset-btn" onclick="resetAll()">重置筛选</button>` : ""}
-      </div>
-      <button class="quality-toggle ${state.onlyHighQuality ? "active" : ""}" onclick="toggleHighQuality()">
-        <span>★</span> 只看高分实操精选
-      </button>
-    `;
-
-    if (pageItems.length === 0) {
-      root.innerHTML = `
-        <div class="empty-box">
-          <h3>当前筛选条件下暂无活动</h3>
-          <p>可以切换其他日期、放宽活动类型，或点右上角“投喂好活动”把你发现的优质工作坊加进来。</p>
-          <button class="icon-btn primary" onclick="resetAll()">查看全部近期活动</button>
-        </div>
-      `;
-      document.getElementById("pagination").innerHTML = "";
-      return;
-    }
-
-    root.innerHTML = `<div class="event-grid">${pageItems.map((ev, i) => renderEventCard(ev, i)).join("")}</div>`;
-    renderPagination(filtered.length);
-  }
-
-  window.openDrawer = (id) => {
-    const ev = EVENTS.find((e) => e.id === id);
-    if (!ev) return;
-    const drawer = document.getElementById("drawer");
-    drawer.dataset.eventId = id;
-    const isSaved = saved.has(id);
-    const hasCover = ev.coverUrl && /^https?:\/\//i.test(ev.coverUrl);
-
-    document.getElementById("drawerTags").innerHTML = `
-      <span class="pill pill-cat">${esc(ev.category)}</span>
-      ${(ev.qualityScore || 0) >= 78 ? `<span class="pill pill-pick">★ 精选实操</span>` : ""}
-      <span class="pill ${ev.feeType === "免费" ? "pill-free" : "pill-paid"}">${esc(ev.feeText || ev.feeType)}</span>
-    `;
-
-    document.getElementById("drawerBody").innerHTML = `
-      ${hasCover ? `<img class="drawer-cover" src="${esc(ev.coverUrl)}" referrerpolicy="no-referrer" onerror="this.remove()" alt="" />` : ""}
-      <h2 class="drawer-title">${esc(ev.title)}</h2>
-      <dl class="detail-grid">
-        <dt>活动日期</dt><dd>${esc(ev.date ? `${ev.date}（${wk(ev.date)}）` : "近期 / 见报名页")}</dd>
-        <dt>具体时间</dt><dd>${esc(ev.timeText || "详见活动原页")}</dd>
-        <dt>活动地点</dt><dd>${esc(ev.district)} · ${esc(ev.venue)}</dd>
-        <dt>主办方</dt><dd>${esc(ev.organizer)}</dd>
-        <dt>费用说明</dt><dd>${esc(ev.feeText || "待确认")}</dd>
-        <dt>报名状态</dt><dd>${esc(ev.registrationStatus || "报名开放")}</dd>
-      </dl>
-      <div>
-        <div style="font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:6px;">活动亮点与简介</div>
-        <p class="drawer-summary">${esc(ev.summary || "点击下方按钮前往活动原页查看完整议程与报名方式。")}</p>
-      </div>
-      ${(ev.tags && ev.tags.length) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">${ev.tags.map((t) => `<span class="pill pill-paid">#${esc(t)}</span>`).join("")}</div>` : ""}
-    `;
-
-    document.getElementById("drawerFoot").innerHTML = `
-      <button class="cta-btn" onclick="toggleSave('${ev.id}')">${isSaved ? "★ 已收藏" : "☆ 收藏活动"}</button>
-      ${ev.url ? `<a class="cta-btn primary" href="${esc(ev.url)}" target="_blank" rel="noopener">前往报名 / 查看原页 ↗</a>` : ""}
-    `;
-
-    document.getElementById("mask").classList.add("open");
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-  };
-
-  window.openIngestModal = () => {
-    closeOverlays();
-    document.getElementById("mask").classList.add("open");
-    document.getElementById("ingestModal").classList.add("open");
-    setTimeout(() => document.getElementById("ingTitle").focus(), 60);
-  };
-
-  window.submitIngest = () => {
-    const title = document.getElementById("ingTitle").value.trim();
-    const date = document.getElementById("ingDate").value.trim();
-    const venue = document.getElementById("ingVenue").value.trim();
-    const fee = document.getElementById("ingFee").value.trim();
-    const url = document.getElementById("ingUrl").value.trim();
-    if (!title && !url) {
-      showToast("请至少填写活动标题或链接");
-      return;
-    }
-    const issueTitle = title ? `[投喂] ${title}` : "[投喂] 杭州优质 AI 活动";
-    const lines = [
-      title ? `标题: ${title}` : "",
-      date ? `日期: ${date}` : "",
-      venue ? `地点: ${venue}` : "",
-      fee ? `费用: ${fee}` : "",
-      url ? `链接/报名: ${url}` : ""
-    ].filter(Boolean).join("\n");
-    window.open(
-      `https://github.com/lihahakdlz-arch/hangjian-aimeet/issues/new?labels=ingest-event&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(lines)}`,
-      "_blank",
-      "noopener"
-    );
-    closeOverlays();
-    showToast("已打开提交页，感谢推荐好活动");
-  };
-
-  window.closeOverlays = () => {
-    document.getElementById("mask").classList.remove("open");
-    document.getElementById("drawer").classList.remove("open");
-    document.getElementById("drawer").setAttribute("aria-hidden", "true");
-    document.getElementById("ingestModal").classList.remove("open");
-  };
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeOverlays();
-  });
-  window.addEventListener("resize", updateNavSlider);
-
-  // Initial render
-  render();
-  requestAnimationFrame(updateNavSlider);
-})();
-</script>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Zero-build live data bundle (works on http://, GitHub Pages, and file://) -->
+  <script src="./data-live.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
