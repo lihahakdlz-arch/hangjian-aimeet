@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-11T01:53:57.471Z",
+  "generatedAt": "2026-12-11T06:34:37.744Z",
   "beijingDate": "2026-12-11",
-  "durationMs": 25709,
+  "durationMs": 41563,
   "totals": {
-    "rawFetched": 222,
-    "inWindow": 88,
+    "rawFetched": 240,
+    "inWindow": 97,
     "filteredOnlineOrNoise": 19,
-    "finalDeduped": 83,
-    "upcoming": 30,
-    "recentPast": 17,
-    "socialLeads": 47,
-    "official": 43,
-    "leads": 40
+    "finalDeduped": 94,
+    "upcoming": 44,
+    "recentPast": 16,
+    "socialLeads": 46,
+    "official": 55,
+    "leads": 39
   },
   "bySource": {
     "lianpu": {
@@ -23,8 +23,8 @@
       "errors": []
     },
     "huodongxing": {
-      "fetched": 27,
-      "rawFound": 257,
+      "fetched": 45,
+      "rawFound": 211,
       "errors": []
     },
     "luma": {
@@ -39,7 +39,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 20,
+      "fetched": 17,
       "discoveredLumaSlugs": 0,
       "errors": []
     },
@@ -50,31 +50,32 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 2,
+      "fetched": 3,
       "errors": []
     },
     "news": {
-      "fetched": 4,
+      "fetched": 6,
       "errors": []
     }
   },
   "byChannel": {
-    "official": 36,
-    "news": 3,
+    "official": 48,
+    "news": 4,
     "xiaohongshu": 26,
-    "x": 17,
+    "x": 15,
     "wechat": 1
   },
   "byCategory": {
-    "实操工作坊": 45,
-    "黑客松·Demo": 11,
-    "技术峰会·论坛": 12,
-    "主理人小聚": 15
+    "实操工作坊": 53,
+    "黑客松·Demo": 12,
+    "技术峰会·论坛": 13,
+    "主理人小聚": 16
   },
   "byDistrict": {
-    "杭州市区": 57,
     "滨江区": 6,
-    "萧山区": 3,
+    "萧山区": 2,
+    "杭州市区": 68,
+    "拱墅区": 1,
     "上城区": 4,
     "余杭区": 3,
     "西湖区": 4,
