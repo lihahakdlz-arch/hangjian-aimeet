@@ -156,6 +156,7 @@
   };
 
   let toastTimer = null;
+  let squirrelTipIndex = 0;
 
   /* ------------------------------------------------------------------------
      Utilities
@@ -1427,6 +1428,223 @@
   }
 
   /* ------------------------------------------------------------------------
+     Movable Monochrome + Qiantang Blue West Lake Squirrel 「小觅」 & Back-to-Top
+     ------------------------------------------------------------------------ */
+  function getSquirrelTips() {
+    return [
+      `杭州近期有 ${dataset.upcoming.length} 场线下现场，按 / 可随时搜索。`,
+      `已过滤 ${dataset.filteredNoise} 场营销水会，点击活动可一键导出 .ics 日历。`,
+      "拖动我可自由移动位置；点击下方「停靠」可让我安静待在原地。",
+      `切换到「生态名录」标签，可直接对接 ${dataset.circles.length} 家杭州生态伙伴与同频圈子。`
+    ];
+  }
+
+  function initSquirrel() {
+    const actor = document.getElementById("squirrel-actor");
+    const pod = document.getElementById("squirrel-pod");
+    const pupilL = document.getElementById("sq-pupil-left");
+    const pupilR = document.getElementById("sq-pupil-right");
+    const bubble = document.getElementById("squirrel-bubble");
+    const speechEl = document.getElementById("squirrel-speech");
+    const modeBtn = document.getElementById("squirrel-mode-btn");
+    const closeBtn = document.getElementById("squirrel-close-btn");
+    if (!actor || !pod) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pad = 16;
+    const getDims = () => (window.innerWidth <= 640 ? { w: 68, h: 60 } : { w: 88, h: 76 });
+
+    const clampPos = (nx, ny) => {
+      const { w, h } = getDims();
+      const maxX = Math.max(pad, window.innerWidth - w - pad);
+      // Keep clear of top navbar (68px) and bottom-right back-to-top button (74px)
+      const maxY = Math.max(72, window.innerHeight - h - 76);
+      return {
+        x: Math.max(pad, Math.min(maxX, nx)),
+        y: Math.max(72, Math.min(maxY, ny))
+      };
+    };
+
+    const initDims = getDims();
+    let pos = clampPos(window.innerWidth - initDims.w - 28, Math.min(168, window.innerHeight - initDims.h - 90));
+    let target = { ...pos };
+    let vx = 0;
+    let roaming = !reducedMotion;
+    let dragging = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let nextWaypointAt = performance.now() + 2600;
+
+    const pickNextWaypoint = () => {
+      const { w, h } = getDims();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      if (vw < 720) {
+        return clampPos(vw - w - 16, Math.max(82, vh - h - 90 - Math.random() * 80));
+      }
+      const railX = vw - w - (22 + Math.random() * 44);
+      const railY = 92 + Math.random() * Math.max(120, vh - h - 200);
+      return clampPos(railX, railY);
+    };
+
+    const updateBubbleSide = () => {
+      const onLeftHalf = pos.x < window.innerWidth * 0.44;
+      actor.classList.toggle("bubble-right", onLeftHalf);
+    };
+
+    const renderTransform = (tiltDeg = 0) => {
+      actor.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
+      pod.style.transform = `rotate(${tiltDeg.toFixed(2)}deg)`;
+      updateBubbleSide();
+    };
+
+    const tick = (now) => {
+      if (!dragging && roaming) {
+        if (now >= nextWaypointAt) {
+          target = pickNextWaypoint();
+          nextWaypointAt = now + 4800 + Math.random() * 3200;
+        }
+        const dx = target.x - pos.x;
+        const dy = target.y - pos.y;
+        vx = dx * 0.018;
+        pos.x += vx;
+        pos.y += dy * 0.018;
+        const tilt = Math.max(-6, Math.min(6, vx * 1.4));
+        renderTransform(tilt);
+      }
+      requestAnimationFrame(tick);
+    };
+
+    renderTransform(0);
+    if (!reducedMotion) {
+      requestAnimationFrame(tick);
+    }
+
+    if (!reducedMotion && pupilL && pupilR) {
+      window.addEventListener("mousemove", (e) => {
+        const { w, h } = getDims();
+        const cx = pos.x + w / 2;
+        const cy = pos.y + h / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 280));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 240));
+        const tx = (dx * 3.2).toFixed(2);
+        const ty = (dy * 2.2).toFixed(2);
+        pupilL.style.transform = `translate(${tx}px, ${ty}px)`;
+        pupilR.style.transform = `translate(${tx}px, ${ty}px)`;
+      }, { passive: true });
+    }
+
+    pod.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragOffsetX = e.clientX - pos.x;
+      dragOffsetY = e.clientY - pos.y;
+      actor.classList.add("is-dragging");
+      try { pod.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    pod.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 5) dragMoved = true;
+      const next = clampPos(e.clientX - dragOffsetX, e.clientY - dragOffsetY);
+      const tilt = Math.max(-8, Math.min(8, (next.x - pos.x) * 0.55));
+      pos = next;
+      target = { ...pos };
+      renderTransform(tilt);
+    });
+
+    const finishDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      actor.classList.remove("is-dragging");
+      try { pod.releasePointerCapture(e.pointerId); } catch {}
+      renderTransform(0);
+
+      if (!dragMoved) {
+        if (bubble) {
+          const tips = getSquirrelTips();
+          if (speechEl) speechEl.textContent = tips[squirrelTipIndex % tips.length];
+          squirrelTipIndex++;
+          bubble.hidden = false;
+        }
+      } else {
+        nextWaypointAt = performance.now() + 3600;
+      }
+    };
+
+    pod.addEventListener("pointerup", finishDrag);
+    pod.addEventListener("pointercancel", finishDrag);
+
+    pod.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (bubble) {
+          bubble.hidden = !bubble.hidden;
+          if (!bubble.hidden && speechEl) {
+            const tips = getSquirrelTips();
+            speechEl.textContent = tips[squirrelTipIndex % tips.length];
+            squirrelTipIndex++;
+          }
+        }
+      }
+    });
+
+    if (modeBtn) {
+      modeBtn.textContent = roaming ? "停靠" : "漫游";
+      modeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        roaming = !roaming;
+        modeBtn.textContent = roaming ? "停靠" : "漫游";
+        if (roaming) {
+          nextWaypointAt = performance.now() + 400;
+          showToast("小觅已开启自由漫游");
+        } else {
+          target = { ...pos };
+          renderTransform(0);
+          showToast("小觅已停靠在当前位置");
+        }
+      });
+    }
+
+    if (closeBtn && bubble) {
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        bubble.hidden = true;
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      pos = clampPos(pos.x, pos.y);
+      target = clampPos(target.x, target.y);
+      renderTransform(0);
+    });
+  }
+
+  function initBackToTop() {
+    const floatBtn = document.getElementById("back-to-top");
+    const footerBtn = document.getElementById("footer-top-btn");
+    const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (floatBtn) {
+      const onScroll = () => {
+        floatBtn.classList.toggle("is-visible", window.scrollY > 320);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      floatBtn.addEventListener("click", scrollTop);
+    }
+
+    if (footerBtn) {
+      footerBtn.addEventListener("click", scrollTop);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Theme & State Transitions
      ------------------------------------------------------------------------ */
   function applyTheme(theme) {
@@ -1740,6 +1958,8 @@
     syncPopoverUI("sort", state.sort);
     bindEvents();
     setIntent("all");
+    initSquirrel();
+    initBackToTop();
     initHeroCanvas();
   }
 

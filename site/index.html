@@ -239,10 +239,153 @@
     <footer class="footer" role="contentinfo">
       <div class="container footer-inner">
         <span class="footer-brand">AIMEET · 杭州高质量科技与商业线下活动策展</span>
-        <span class="footer-meta" id="footer-meta">支持一键导出 .ics 日历 · 每日自动同步</span>
+        <div class="footer-right">
+          <span class="footer-meta" id="footer-meta">支持一键导出 .ics 日历 · 每日自动同步</span>
+          <button type="button" class="footer-top-btn" id="footer-top-btn" aria-label="回到页面顶部">回到顶部 ↑</button>
+        </div>
       </div>
     </footer>
   </div>
+
+  <!-- Movable Monochrome + Qiantang Blue West Lake Squirrel 「小觅」 -->
+  <div class="squirrel-actor" id="squirrel-actor" aria-label="AIMEET 西湖灵鼠小觅">
+    <div
+      class="squirrel-pod"
+      id="squirrel-pod"
+      role="button"
+      tabindex="0"
+      aria-label="点击与小觅互动，或拖动自由移动"
+      title="拖动可自由移动，点击查看提示"
+    >
+      <svg class="squirrel-svg" viewBox="0 0 180 156" width="88" height="76" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sqTailGrad" x1="112" y1="126" x2="162" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#181C24" />
+            <stop offset="56%" stop-color="#1E3A8A" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+          <linearGradient id="sqTailStripe" x1="124" y1="110" x2="154" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.95" />
+          </linearGradient>
+          <linearGradient id="sqBodyGrad" x1="54" y1="36" x2="118" y2="134" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#272C38" />
+            <stop offset="100%" stop-color="#111315" />
+          </linearGradient>
+          <linearGradient id="sqOrbGrad" x1="78" y1="98" x2="96" y2="118" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#93C5FD" />
+            <stop offset="55%" stop-color="#2563EB" />
+            <stop offset="100%" stop-color="#1D4ED8" />
+          </linearGradient>
+          <filter id="sqBlueGlow" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="2.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Breathing Ground Shadow -->
+        <ellipse class="sq-shadow" cx="88" cy="144" rx="40" ry="6.5" fill="var(--sq-shadow)" />
+
+        <g class="sq-float">
+          <!-- Fluffy Curled Squirrel Tail (Monochrome Ink -> Qiantang Blue Tip) -->
+          <g class="sq-tail">
+            <path
+              d="M112 118C136 120 158 102 162 76C166 50 152 26 132 24C116 22 108 36 114 48C120 60 135 58 138 69C141 80 128 95 110 98Z"
+              fill="url(#sqTailGrad)"
+            />
+            <path
+              d="M126 105C142 100 151 84 152 67C153 50 144 37 134 36"
+              stroke="url(#sqTailStripe)"
+              stroke-width="4.2"
+              stroke-linecap="round"
+            />
+            <circle cx="131" cy="29" r="3" fill="#60A5FA" filter="url(#sqBlueGlow)" />
+          </g>
+
+          <!-- Cute Upright Squirrel Ears (Monochrome + Soft Ice-Blue Inner) -->
+          <g class="sq-ear-left">
+            <path d="M58 46C51 28 57 16 68 20C76 23 79 34 77 45Z" fill="#181C24" stroke="var(--sq-rim)" stroke-width="1" />
+            <path d="M61 42C57 31 60 24 67 26C71 28 73 34 72 41Z" fill="#DBEAFE" />
+          </g>
+          <g class="sq-ear-right">
+            <path d="M114 46C121 28 115 16 104 20C96 23 93 34 95 45Z" fill="#181C24" stroke="var(--sq-rim)" stroke-width="1" />
+            <path d="M111 42C115 31 112 24 105 26C101 28 99 34 100 41Z" fill="#DBEAFE" />
+          </g>
+
+          <!-- Chubby Body + Porcelain-White Belly -->
+          <ellipse cx="86" cy="108" rx="34" ry="28" fill="url(#sqBodyGrad)" stroke="var(--sq-rim)" stroke-width="1" />
+          <ellipse cx="86" cy="112" rx="22" ry="20" fill="#F8FAFC" />
+
+          <!-- Rounded Head + Porcelain Face Mask -->
+          <ellipse cx="86" cy="66" rx="36" ry="31" fill="url(#sqBodyGrad)" stroke="var(--sq-rim)" stroke-width="1" />
+          <path
+            d="M55 72C55 58 69 52 86 52C103 52 117 58 117 72C117 86 103 94 86 94C69 94 55 86 55 72Z"
+            fill="#FFFFFF"
+          />
+
+          <!-- Sleek Obsidian Cyber-Visor with Qiantang Blue Glint -->
+          <g class="sq-visor">
+            <rect x="52" y="37" width="68" height="17" rx="8.5" fill="#0B0F19" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
+            <rect x="58" y="43.5" width="56" height="4" rx="2" fill="var(--accent)" filter="url(#sqBlueGlow)" />
+            <path d="M60 40.5H84" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Expressive Eyes with Cursor-Tracking Pupils & Natural Blink -->
+          <g class="sq-eyes">
+            <circle cx="71" cy="70" r="8.2" fill="#0B0F19" />
+            <g class="sq-pupil" id="sq-pupil-left">
+              <circle cx="72" cy="70" r="4.4" fill="#1E293B" />
+              <circle cx="73.5" cy="67.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="69.5" cy="72.5" r="1.1" fill="#93C5FD" />
+            </g>
+
+            <circle cx="101" cy="70" r="8.2" fill="#0B0F19" />
+            <g class="sq-pupil" id="sq-pupil-right">
+              <circle cx="102" cy="70" r="4.4" fill="#1E293B" />
+              <circle cx="103.5" cy="67.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="99.5" cy="72.5" r="1.1" fill="#93C5FD" />
+            </g>
+          </g>
+
+          <!-- Clean Minimal Nose & Smile (Zero Pink Cheeks) -->
+          <ellipse cx="86" cy="76.5" rx="3" ry="2" fill="#111315" />
+          <path d="M80.5 81.5C82.5 84.2 89.5 84.2 91.5 81.5" stroke="#111315" stroke-width="1.9" stroke-linecap="round" />
+
+          <!-- Glowing Qiantang Blue Spark Orb Held by Paws -->
+          <g class="sq-orb">
+            <circle cx="86" cy="108" r="9.5" fill="url(#sqOrbGrad)" filter="url(#sqBlueGlow)" />
+            <circle cx="83" cy="104.5" r="2.4" fill="#FFFFFF" fill-opacity="0.88" />
+          </g>
+          <ellipse cx="73" cy="109" rx="7.5" ry="5.2" transform="rotate(18 73 109)" fill="#181C24" />
+          <ellipse cx="99" cy="109" rx="7.5" ry="5.2" transform="rotate(-18 99 109)" fill="#181C24" />
+
+          <!-- Little Feet -->
+          <ellipse cx="72" cy="133" rx="8.2" ry="4.4" fill="#111315" />
+          <ellipse cx="100" cy="133" rx="8.2" ry="4.4" fill="#111315" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Ultra-Minimal Frosted Tip Bubble -->
+    <div class="squirrel-bubble" id="squirrel-bubble" role="status" aria-live="polite" hidden>
+      <p class="squirrel-bubble-text" id="squirrel-speech">我是小觅，拖动我可自由移动位置。</p>
+      <div class="squirrel-bubble-foot">
+        <button type="button" class="squirrel-mode-btn" id="squirrel-mode-btn">停靠</button>
+        <button type="button" class="squirrel-close-btn" id="squirrel-close-btn" aria-label="收起提示">收起</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Frosted Back-to-Top Floating Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="回到顶部">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <path d="M8 12.5V3.5M4 7.5L8 3.5L12 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>回到顶部</span>
+  </button>
 
   <!-- Apple-Style Frosted Floating Detail Sheet -->
   <div class="sheet-backdrop" id="drawer-backdrop" hidden></div>
