@@ -239,12 +239,16 @@
     const laterStart = addDaysIso(today, daysToSun + 15);
 
     const w1Range = w1Start === w1End ? formatSlashDate(w1Start) : `${formatSlashDate(w1Start)}–${formatSlashDate(w1End)}`;
+    const w2Range = `${formatSlashDate(w2Start)}–${formatSlashDate(w2End)}`;
+    const w3Range = `${formatSlashDate(w3Start)}–${formatSlashDate(w3End)}`;
+    const laterRange = `${formatSlashDate(laterStart)}起`;
+
     return [
-      { key: "all", label: "全部时间", start: null, end: null },
-      { key: "this-week", label: `本周 (${w1Range})`, start: w1Start, end: w1End },
-      { key: "next-week", label: `下周 (${formatSlashDate(w2Start)}–${formatSlashDate(w2End)})`, start: w2Start, end: w2End },
-      { key: "week-3", label: `下下周 (${formatSlashDate(w3Start)}–${formatSlashDate(w3End)})`, start: w3Start, end: w3End },
-      { key: "later", label: `更远日程 (${formatSlashDate(laterStart)}起)`, start: laterStart, end: null }
+      { key: "all", title: "全部时间", range: "", label: "全部时间", start: null, end: null },
+      { key: "this-week", title: "本周", range: w1Range, label: `本周 (${w1Range})`, start: w1Start, end: w1End },
+      { key: "next-week", title: "下周", range: w2Range, label: `下周 (${w2Range})`, start: w2Start, end: w2End },
+      { key: "week-3", title: "下下周", range: w3Range, label: `下下周 (${w3Range})`, start: w3Start, end: w3End },
+      { key: "later", title: "更远日程", range: laterRange, label: `更远日程 (${laterRange})`, start: laterStart, end: null }
     ];
   }
 
@@ -647,26 +651,19 @@
   }
 
   function groupChronologically(events) {
-    const today = dataset.beijingDate;
-    const todayDate = parseIsoDate(today) || new Date();
-    const dayOfWeek = todayDate.getDay();
-    const daysLeftInWeek = dayOfWeek === 0 ? 1 : (7 - dayOfWeek);
-    const endOfThisWeek = Math.max(daysLeftInWeek, 2);
-    const endOfNextWeek = endOfThisWeek + 7;
-
-    const groups = [
-      { key: "soon", title: "今明", items: [] },
-      { key: "thisWeek", title: "本周", items: [] },
-      { key: "nextWeek", title: "下周", items: [] },
-      { key: "later", title: "本月及以后", items: [] }
-    ];
+    // Unified with #week-dropdown natural calendar-week buckets (no separate 今明 group)
+    const weekDefs = getWeekBuckets().filter((b) => b.key !== "all");
+    const groups = weekDefs.map((b) => ({
+      key: b.key,
+      title: b.title,
+      range: b.range,
+      items: []
+    }));
 
     for (const ev of events) {
-      const d = diffDays(ev.date, today);
-      if (d <= 1) groups[0].items.push(ev);
-      else if (d <= endOfThisWeek) groups[1].items.push(ev);
-      else if (d <= endOfNextWeek) groups[2].items.push(ev);
-      else groups[3].items.push(ev);
+      const target = weekDefs.find((b) => matchesWeekBucket(ev, b.key));
+      const group = groups.find((g) => g.key === (target ? target.key : "later"));
+      if (group) group.items.push(ev);
     }
 
     for (const g of groups) {
@@ -1080,6 +1077,13 @@
     const dateSub = `${getWeekdayCn(ev.date)}${timeRange ? " · " + timeRange : ""}`;
     const tag = getIntentTagMeta(ev, false);
 
+    const dDiff = diffDays(ev.date, dataset.beijingDate);
+    const dayBadge = dDiff === 0
+      ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
+      : dDiff === 1
+        ? `<span class="date-micro-badge">明天</span>`
+        : "";
+
     const placePart = ev.venue && !ev.venue.includes("详见") && ev.venue !== ev.hubZone
       ? ev.venue
       : ev.organizer;
@@ -1095,7 +1099,7 @@
         aria-label="查看活动详情：${escapeHtml(ev.title)}"
       >
         <div class="event-date-col">
-          <span class="event-date-num">${escapeHtml(formatDotDate(ev.date))}</span>
+          <span class="event-date-num"><span>${escapeHtml(formatDotDate(ev.date))}</span>${dayBadge}</span>
           <span class="event-date-sub">${escapeHtml(dateSub)}</span>
         </div>
 
@@ -1383,11 +1387,14 @@
     root.innerHTML = pageGroups.map((g) => `
       <section class="time-group">
         <div class="time-group-head">
-          <h3 class="time-group-title">${escapeHtml(g.title)}</h3>
+          <h3 class="time-group-title">
+            <span>${escapeHtml(g.title)}</span>
+            ${g.range ? `<span class="time-group-range">${escapeHtml(g.range)}</span>` : ""}
+          </h3>
           <span class="time-group-count">${g.items.length} 场</span>
         </div>
         <div class="event-list">
-          ${g.items.map(renderEventRow).join("")}
+          ${g.items.map((ev, i) => renderEventRow(ev, i)).join("")}
         </div>
       </section>
     `).join("");

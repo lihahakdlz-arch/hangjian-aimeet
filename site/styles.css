@@ -1011,6 +1011,16 @@ button {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.time-group-range {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .time-group-count {
@@ -1055,6 +1065,27 @@ button {
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-micro-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  background: var(--bento);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+}
+
+.date-micro-badge--today {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
 }
 
 .event-date-sub {
