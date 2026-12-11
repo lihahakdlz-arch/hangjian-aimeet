@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>杭见 AIMEET · 方案 A（精密时刻表）</title>
+<style>
+  :root {
+    --canvas: #F9FAFB;
+    --panel: #F2F3F5;
+    --surface: #FFFFFF;
+    --ink: #18181B;
+    --ink-2: #52525B;
+    --ink-3: #71717A;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --accent: #0F766E;       /* West Lake Pine Teal — single calibrated accent */
+    --accent-hover: #115E59;
+    --accent-soft: #E6F4F1;
+    --accent-line: #99D5CA;
+    --sans: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Minimal Architectural Top Bar */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(249, 250, 251, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+  }
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    opacity: 0;
+    animation: radarPulse 2.6s var(--ease-spring) infinite;
+  }
+  @keyframes radarPulse {
+    0% { transform: scale(0.6); opacity: 0.7; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand-city {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-left: 10px;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s;
+  }
+  .tnav-btn:hover { background: var(--panel); color: var(--ink); }
+  .tnav-btn.active { background: var(--ink); color: #FFFFFF; font-weight: 600; }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .live-clock {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .submit-btn {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.14s var(--ease-spring), background 0.16s;
+  }
+  .submit-btn:hover { background: var(--accent-hover); }
+  .submit-btn:active { transform: translateY(1px) scale(0.98); }
+
+  /* Two-Column Studio Shell */
+  .shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 28px 80px;
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Left Fixed Filter Studio */
+  aside.sidebar {
+    position: sticky;
+    top: 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .side-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .side-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Search */
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  /* Mini Interactive Calendar Matrix */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cal-month {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cal-nav {
+    display: flex;
+    gap: 4px;
+  }
+  .cal-nav button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink-2);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.14s;
+  }
+  .cal-nav button:hover { border-color: var(--ink); color: var(--ink); }
+
+  .cal-weekdays, .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+  }
+  .cal-weekdays span {
+    font-size: 11px;
+    color: var(--ink-3);
+    padding-bottom: 4px;
+  }
+  .cal-cell {
+    height: 32px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    cursor: pointer;
+    position: relative;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s var(--ease-spring);
+  }
+  .cal-cell.empty { pointer-events: none; }
+  .cal-cell.has-ev {
+    color: var(--ink);
+    font-weight: 700;
+    background: var(--accent-soft);
+  }
+  .cal-cell.has-ev::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .cal-cell:hover { border-color: var(--accent); color: var(--accent); }
+  .cal-cell.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  .cal-cell.active::after { background: #FFFFFF; }
+
+  .quick-ranges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .q-chip {
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .q-chip:hover { border-color: var(--ink); color: var(--ink); }
+  .q-chip.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  /* Category List */
+  .cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cat-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.16s var(--ease-spring);
+  }
+  .cat-btn:hover { background: var(--panel); color: var(--ink); padding-left: 14px; }
+  .cat-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cat-num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .cat-btn.active .cat-num { color: var(--accent); }
+
+  /* Main Kinetic Timetable Ledger */
+  .main-col { min-width: 0; }
+  .ledger-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 4px;
+  }
+  .ledger-title {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .ledger-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toggle-pick {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s;
+    white-space: nowrap;
+  }
+  .toggle-pick.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Precision Timetable Row (No Card Bloat) */
+  .ledger-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .ledger-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr) 128px;
+    gap: 20px;
+    padding: 20px 14px 20px 18px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    align-items: start;
+    transition: background 0.18s var(--ease-spring);
+    animation: rowSlideIn 0.42s var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  @keyframes rowSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Magnetic Left Caliper Bar */
+  .ledger-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.24s var(--ease-spring);
+  }
+  .ledger-row:hover { background: var(--surface); }
+  .ledger-row:hover::before { transform: scaleY(1); }
+
+  .row-date-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .row-date-big {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .row-date-sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  .row-mid {
+    min-width: 0;
+    transition: transform 0.22s var(--ease-spring);
+  }
+  .ledger-row:hover .row-mid { transform: translateX(5px); }
+
+  .row-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .badge-type {
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .badge-pick {
+    font-weight: 700;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+  }
+  .badge-fee {
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  .row-title {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .row-summary {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    max-width: 62ch;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .row-loc {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .row-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .row-action {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-spring);
+  }
+  .row-action:hover { border-color: var(--accent); color: var(--accent); }
+  .row-action.saved {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .row-enter-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.2s var(--ease-spring);
+  }
+  .ledger-row:hover .row-enter-hint {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Pagination */
+  .pagination {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pg-controls { display: flex; gap: 6px; }
+  .pg-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pg-btn:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+  .pg-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pg-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+  /* Drawer */
+  .mask {
+    position: fixed; inset: 0; background: rgba(24, 24, 27, 0.45);
+    backdrop-filter: blur(4px); opacity: 0; pointer-events: none;
+    transition: opacity 0.22s; z-index: 60;
+  }
+  .mask.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100vw);
+    background: var(--surface); border-left: 1px solid var(--line);
+    z-index: 70; transform: translateX(100%);
+    transition: transform 0.34s var(--ease-spring);
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 18px 22px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-body { padding: 22px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .drawer-body h2 { margin: 0; font-size: 20px; line-height: 1.4; }
+  .d-table {
+    display: grid; grid-template-columns: 76px 1fr; gap: 10px 14px;
+    padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .d-table dt { color: var(--ink-3); }
+  .d-table dd { margin: 0; font-weight: 500; }
+  .drawer-foot { padding: 16px 22px; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .cta {
+    flex: 1; height: 42px; border-radius: 9px; border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); font-weight: 600; font-size: 13.5px;
+    text-decoration: none; display: grid; place-items: center; cursor: pointer;
+  }
+  .cta.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+  @media (max-width: 920px) {
+    .shell { grid-template-columns: 1fr; padding: 16px 14px 60px; gap: 20px; }
+    aside.sidebar { position: static; }
+    .ledger-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 8px; }
+    .row-right { flex-direction: row; align-items: center; justify-content: space-between; }
+    .search-input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand" onclick="resetAll()">
+        <span class="pulse-dot"></span>
+        <span class="brand-title">杭见 AIMEET</span>
+        <span class="brand-city">HANGZHOU · 方案 A 精密时刻表</span>
+      </div>
+      <div class="top-nav">
+        <button class="tnav-btn active" id="navEvents" onclick="setView('events')">活动时刻表</button>
+        <button class="tnav-btn" id="navSaved" onclick="setView('saved')">已收藏 (<span id="savedCnt">0</span>)</button>
+      </div>
+      <div class="top-right">
+        <span class="live-clock" id="liveClock"></span>
+        <button class="submit-btn" onclick="alert('正式版将直连投喂表单')">投喂好活动</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="side-block">
+        <div class="side-title"><span>关键词检索</span></div>
+        <input class="search-input" id="q" type="search" placeholder="搜索硬件、工作坊、黑客松、云谷..." oninput="onQuery()" />
+      </div>
+
+      <div class="side-block">
+        <div class="cal-head">
+          <span class="cal-month" id="calMonth">2026 年 12 月</span>
+          <div class="cal-nav">
+            <button onclick="shiftMonth(-1)" aria-label="上月">&lt;</button>
+            <button onclick="shiftMonth(1)" aria-label="下月">&gt;</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="quick-ranges" id="quickRanges"></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title"><span>活动类型</span></div>
+        <div class="cat-list" id="catList"></div>
+      </div>
+    </aside>
+
+    <section class="main-col">
+      <div class="ledger-head">
+        <div>
+          <h1 class="ledger-title" id="ledgerTitle">近期杭州 AI 线下活动</h1>
+          <div class="ledger-sub" id="ledgerSub"></div>
+        </div>
+        <button class="toggle-pick" id="pickToggle" onclick="togglePick()">仅看高分实操精选</button>
+      </div>
+      <div class="ledger-list" id="ledgerList"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <div class="mask" id="mask" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span style="font-weight:700;font-size:14px;">活动详情</span>
+      <button class="row-action" onclick="closeDrawer()">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+<script src="./data-live.js"></script>
+<script>
+(() => {
+  const PAGE_SIZE = 8;
+  const CATS = ["ALL", "实操工作坊", "黑客松·Demo", "主理人小聚", "技术峰会·论坛"];
+  const RAW = window.HANGJIAN_DATA || { events: [] };
+  const TODAY = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const addDays = (b, n) => new Date(new Date(b + "T00:00:00+08:00").getTime() + n * 86400000).toISOString().slice(0, 10);
+
+  const EVENTS = (RAW.events || [])
+    .filter(e => !/跨境付款/.test(e.title || ""))
+    .map(e => ({
+      ...e,
+      category: e.category === "技术沙龙·实操" ? "实操工作坊" : e.category === "主理人小型局" ? "主理人小聚" : e.category === "大厂·行业峰会" ? "技术峰会·论坛" : (CATS.includes(e.category) ? e.category : "实操工作坊"),
+      qualityScore: e.qualityScore ?? 65
+    }))
+    .sort((a, b) => {
+      const ar = a.date ? (a.date >= TODAY ? 0 : 2) : 1;
+      const br = b.date ? (b.date >= TODAY ? 0 : 2) : 1;
+      if (ar !== br) return ar - br;
+      if (ar === 0) return a.date.localeCompare(b.date) || (b.qualityScore - a.qualityScore);
+      return (b.qualityScore - a.qualityScore);
+    });
+
+  const st = {
+    view: "events",
+    range: "upcoming",
+    exactDate: "",
+    category: "ALL",
+    onlyPick: false,
+    query: "",
+    page: 1,
+    calYear: Number(TODAY.slice(0, 4)),
+    calMonth: Number(TODAY.slice(5, 7))
+  };
+  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
+
+  function tickClock() {
+    const d = new Date(Date.now() + 8 * 3600 * 1000);
+    document.getElementById("liveClock").textContent = "HZ " + d.toISOString().slice(11, 19);
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  const wk = d => d ? ["SUN","MON","TUE","WED","THU","FRI","SAT"][new Date(d + "T00:00:00+08:00").getDay()] : "TBD";
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  window.setView = v => {
+    st.view = v; st.page = 1;
+    document.getElementById("navEvents").classList.toggle("active", v === "events");
+    document.getElementById("navSaved").classList.toggle("active", v === "saved");
+    render();
+  };
+  window.shiftMonth = delta => {
+    st.calMonth += delta;
+    if (st.calMonth > 12) { st.calMonth = 1; st.calYear++; }
+    if (st.calMonth < 1) { st.calMonth = 12; st.calYear--; }
+    renderCalendar();
+  };
+  window.pickDate = d => {
+    if (st.range === "exact" && st.exactDate === d) { st.range = "upcoming"; st.exactDate = ""; }
+    else { st.range = "exact"; st.exactDate = d; }
+    st.page = 1; render();
+  };
+  window.setRange = r => { st.range = r; st.exactDate = ""; st.page = 1; render(); };
+  window.setCat = c => { st.category = c; st.page = 1; render(); };
+  window.togglePick = () => { st.onlyPick = !st.onlyPick; st.page = 1; render(); };
+  window.onQuery = () => { st.query = document.getElementById("q").value.trim().toLowerCase(); st.page = 1; render(); };
+  window.resetAll = () => { st.range = "upcoming"; st.exactDate = ""; st.category = "ALL"; st.onlyPick = false; st.query = ""; st.page = 1; document.getElementById("q").value = ""; render(); };
+  window.goPage = p => { st.page = p; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  window.toggleSave = (id, ev) => {
+    if (ev) ev.stopPropagation();
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    localStorage.setItem("hangjian_saved_v3", JSON.stringify([...saved]));
+    render();
+  };
+
+  function filterDate(list) {
+    return list.filter(e => {
+      if (st.range === "exact" && st.exactDate) return e.date === st.exactDate;
+      if (st.range === "today") return e.date === TODAY;
+      if (st.range === "week") return e.date && e.date >= TODAY && e.date <= addDays(TODAY, 7);
+      if (st.range === "month") return e.date && e.date >= TODAY && e.date <= addDays(TODAY, 30);
+      if (st.range === "past") return e.date && e.date < TODAY;
+      return !e.date || e.date >= TODAY;
+    });
+  }
+
+  function renderCalendar() {
+    document.getElementById("calMonth").textContent = `${st.calYear} 年 ${String(st.calMonth).padStart(2, "0")} 月`;
+    const evDates = new Set(EVENTS.map(e => e.date).filter(Boolean));
+    const firstDay = new Date(st.calYear, st.calMonth - 1, 1).getDay();
+    const totalDays = new Date(st.calYear, st.calMonth, 0).getDate();
+    let html = "";
+    for (let i = 0; i < firstDay; i++) html += `<span class="cal-cell empty"></span>`;
+    for (let d = 1; d <= totalDays; d++) {
+      const iso = `${st.calYear}-${String(st.calMonth).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const cls = [
+        "cal-cell",
+        evDates.has(iso) ? "has-ev" : "",
+        st.range === "exact" && st.exactDate === iso ? "active" : ""
+      ].join(" ");
+      html += `<button class="${cls}" onclick="pickDate('${iso}')">${d}</button>`;
+    }
+    document.getElementById("calGrid").innerHTML = html;
+
+    const ranges = [["upcoming","全部近期"],["today","今天"],["week","7天内"],["month","30天内"],["past","往期"]];
+    document.getElementById("quickRanges").innerHTML = ranges.map(([k, l]) =>
+      `<button class="q-chip ${st.range===k?'active':''}" onclick="setRange('${k}')">${l}</button>`
+    ).join("");
+  }
+
+  function render() {
+    document.getElementById("savedCnt").textContent = saved.size;
+    renderCalendar();
+
+    const dateScoped = st.view === "saved" ? EVENTS.filter(e => saved.has(e.id)) : filterDate(EVENTS);
+    const catMap = { ALL: dateScoped.length };
+    dateScoped.forEach(e => catMap[e.category] = (catMap[e.category] || 0) + 1);
+    document.getElementById("catList").innerHTML = CATS.map(c => `
+      <button class="cat-btn ${st.category===c?'active':''}" onclick="setCat('${c}')">
+        <span>${c==='ALL'?'全部活动类型':c}</span>
+        <span class="cat-num">${catMap[c] || 0}</span>
+      </button>
+    `).join("");
+
+    let list = dateScoped;
+    if (st.category !== "ALL") list = list.filter(e => e.category === st.category);
+    if (st.onlyPick) list = list.filter(e => e.qualityScore >= 72);
+    if (st.query) list = list.filter(e => `${e.title} ${e.summary} ${e.venue} ${e.district} ${e.organizer}`.toLowerCase().includes(st.query));
+
+    document.getElementById("pickToggle").classList.toggle("active", st.onlyPick);
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (st.page > totalPages) st.page = 1;
+    const start = (st.page - 1) * PAGE_SIZE;
+    const pageItems = list.slice(start, start + PAGE_SIZE);
+
+    document.getElementById("ledgerTitle").textContent = st.range === "exact" ? `${st.exactDate} 杭州活动时刻表` : (st.category === "ALL" ? "近期杭州 AI 线下活动" : st.category);
+    document.getElementById("ledgerSub").innerHTML = `<span>共 ${list.length} 场匹配活动 · 当前第 ${st.page}/${totalPages} 页（每页最多 8 场）</span>` +
+      (st.range !== "upcoming" || st.category !== "ALL" || st.onlyPick || st.query ? `<button style="border:none;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;" onclick="resetAll()">重置筛选</button>` : "");
+
+    document.getElementById("ledgerList").innerHTML = pageItems.length ? pageItems.map((ev, i) => `
+      <article class="ledger-row" style="--i:${i}" onclick="openDrawer('${ev.id}')">
+        <div class="row-date-col">
+          <span class="row-date-big">${ev.date ? ev.date.slice(5).replace("-",".") : "近期"}</span>
+          <span class="row-date-sub">${wk(ev.date)} · ${esc(ev.district)}</span>
+        </div>
+        <div class="row-mid">
+          <div class="row-meta">
+            <span class="badge-type">${esc(ev.category)}</span>
+            ${ev.qualityScore >= 78 ? `<span class="badge-pick">精选实操</span>` : ""}
+            <span class="badge-fee">${esc(ev.feeType === "免费" ? "免费" : (ev.feeText && ev.feeText.length <= 8 ? ev.feeText : ev.feeType))}</span>
+          </div>
+          <h3 class="row-title">${esc(ev.title)}</h3>
+          <p class="row-summary">${esc(ev.summary || "点击查看详细流程、主讲嘉宾与报名入口。")}</p>
+          <div class="row-loc">${esc(ev.venue)}</div>
+        </div>
+        <div class="row-right">
+          <button class="row-action ${saved.has(ev.id)?'saved':''}" onclick="toggleSave('${ev.id}', event)">${saved.has(ev.id)?'已收藏':'收藏'}</button>
+          <span class="row-enter-hint">查看详情 &rarr;</span>
+        </div>
+      </article>
+    `).join("") : `<div style="padding:48px 0;color:var(--ink-3);">当前筛选条件下暂无活动，点击左侧日历带绿点的日期即可查看。</div>`;
+
+    document.getElementById("pagination").innerHTML = totalPages > 1 ? `
+      <div class="pg-controls">
+        <button class="pg-btn" ${st.page<=1?'disabled':''} onclick="goPage(${st.page-1})">上一页</button>
+        ${Array.from({length: totalPages}, (_, idx) => idx + 1).map(p => `<button class="pg-btn ${p===st.page?'active':''}" onclick="goPage(${p})">${p}</button>`).join("")}
+        <button class="pg-btn" ${st.page>=totalPages?'disabled':''} onclick="goPage(${st.page+1})">下一页</button>
+      </div>
+      <span class="pg-meta">SHOWING ${start + 1}-${start + pageItems.length} OF ${list.length}</span>
+    ` : "";
+  }
+
+  window.openDrawer = id => {
+    const ev = EVENTS.find(e => e.id === id); if (!ev) return;
+    document.getElementById("drawerBody").innerHTML = `
+      <div style="display:flex;gap:8px;"><span class="badge-type">${esc(ev.category)}</span>${ev.qualityScore>=78?'<span class="badge-pick">精选实操</span>':''}</div>
+      <h2>${esc(ev.title)}</h2>
+      <dl class="d-table">
+        <dt>日期</dt><dd>${esc(ev.date || "近期")}</dd>
+        <dt>时间</dt><dd>${esc(ev.timeText || "详见报名页")}</dd>
+        <dt>地点</dt><dd>${esc(ev.district)} · ${esc(ev.venue)}</dd>
+        <dt>主办方</dt><dd>${esc(ev.organizer)}</dd>
+        <dt>费用</dt><dd>${esc(ev.feeText || ev.feeType)}</dd>
+      </dl>
+      <p style="margin:0;color:var(--ink-2);line-height:1.7;">${esc(ev.summary)}</p>
+    `;
+    document.getElementById("drawerFoot").innerHTML = `
+      <button class="cta" onclick="toggleSave('${ev.id}')">${saved.has(ev.id)?'取消收藏':'加入收藏'}</button>
+      ${ev.url ? `<a class="cta primary" href="${esc(ev.url)}" target="_blank" rel="noopener">前往报名页</a>` : ""}
+    `;
+    document.getElementById("mask").classList.add("open");
+    document.getElementById("drawer").classList.add("open");
+  };
+  window.closeDrawer = () => {
+    document.getElementById("mask").classList.remove("open");
+    document.getElementById("drawer").classList.remove("open");
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

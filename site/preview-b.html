@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>杭见 AIMEET · 方案 B（实体票根动态风）</title>
+<style>
+  :root {
+    --bg: #111214;          /* Warm Charcoal — never pure black, zero AI purple/blue neon */
+    --panel: #181A1E;
+    --ticket: #1E2127;
+    --ticket-hover: #252932;
+    --ink: #F4F3EF;
+    --ink-2: #A8ADB8;
+    --ink-3: #767C89;
+    --line: rgba(244, 243, 239, 0.09);
+    --line-strong: rgba(244, 243, 239, 0.18);
+    --accent: #E85D2A;      /* Signal Vermilion — bold physical ticket stamp accent */
+    --accent-soft: rgba(232, 93, 42, 0.16);
+    --sans: "Satoshi", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Live Kinetic Ticker Strip */
+  .ticker-wrap {
+    background: var(--accent);
+    color: #111214;
+    height: 30px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 44px;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: tickerMove 34s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Header */
+  header.bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(17, 18, 20, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .logo-box {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 900;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    transition: transform 0.25s var(--ease-spring), background 0.2s;
+  }
+  .logo:hover .logo-box {
+    transform: rotate(-8deg) scale(1.06);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .logo-text { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .logo-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .bar-tabs { display: flex; gap: 6px; }
+  .btab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .btab:hover { color: var(--ink); background: var(--panel); }
+  .btab.active {
+    background: var(--ticket);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .post-btn {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease-spring), opacity 0.15s;
+  }
+  .post-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .post-btn:active { transform: scale(0.97); }
+
+  /* Two-Column Workspace: Left Filter Dock + Right Ticket Wall */
+  .shell {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 24px 28px 80px;
+    display: grid;
+    grid-template-columns: 276px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Left Control Deck */
+  aside.deck {
+    position: sticky;
+    top: 86px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .deck-sec + .deck-sec {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .deck-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .deck-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.16s;
+  }
+  .deck-input:focus { border-color: var(--accent); }
+  .deck-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; }
+
+  .range-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .r-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .r-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .r-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .day-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .d-chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d-chip:hover { border-color: var(--accent); color: var(--ink); }
+  .d-chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+
+  .type-list { display: flex; flex-direction: column; gap: 5px; }
+  .type-btn {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.16s var(--ease-spring);
+  }
+  .type-btn:hover { background: var(--ticket); color: var(--ink); }
+  .type-btn.active {
+    background: var(--accent-soft);
+    border-color: rgba(232, 93, 42, 0.45);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .type-cnt { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+  .type-btn.active .type-cnt { color: var(--accent); }
+
+  /* Right Ticket Wall */
+  .wall-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .wall-meta { font-size: 13.5px; color: var(--ink-2); }
+  .wall-meta strong { color: var(--ink); font-family: var(--mono); }
+  .pick-switch {
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .pick-switch.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Tactile Physical Event Tickets (2x4 = max 8 per page) */
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    perspective: 1200px;
+  }
+  .ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    background: var(--ticket);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.24s var(--ease-spring), border-color 0.22s, background 0.22s;
+    animation: ticketDrop 0.44s var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 48ms);
+  }
+  @keyframes ticketDrop {
+    from { opacity: 0; transform: translateY(16px) rotateX(6deg); }
+    to { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+  .ticket:hover {
+    border-color: rgba(232, 93, 42, 0.55);
+    background: var(--ticket-hover);
+  }
+
+  /* Metallic Sheen Sweep */
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.65s var(--ease-spring);
+    pointer-events: none;
+  }
+  .ticket:hover::after { transform: translateX(120%); }
+
+  /* Left Ticket Stub with Perforation Notches */
+  .t-stub {
+    position: relative;
+    background: rgba(0, 0, 0, 0.24);
+    border-right: 1.5px dashed var(--line-strong);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+  }
+  .t-stub::before, .t-stub::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .t-stub::before { top: -7px; }
+  .t-stub::after { bottom: -7px; }
+
+  .t-month {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .t-day {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 4px 0;
+  }
+  .t-wk {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .t-dist {
+    font-size: 11px;
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  /* Right Ticket Body */
+  .t-body {
+    padding: 15px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    position: relative;
+  }
+  .t-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .t-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .t-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ink-2);
+  }
+  .t-pill.pick { background: var(--accent-soft); color: var(--accent); }
+
+  .t-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .t-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+  .t-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .t-venue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Physical Stamp Button */
+  .stamp-btn {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.16s var(--ease-spring);
+  }
+  .stamp-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .stamp-btn.saved {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    transform: rotate(-3deg);
+    animation: stampHit 0.28s var(--ease-spring);
+  }
+  @keyframes stampHit {
+    0% { transform: scale(1.3) rotate(4deg); }
+    100% { transform: scale(1) rotate(-3deg); }
+  }
+
+  /* Pagination */
+  .pagination {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pg-btn {
+    min-width: 36px; height: 36px; padding: 0 11px;
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink-2);
+    font-family: var(--mono); font-size: 12.5px; font-weight: 700; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .pg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--ink); }
+  .pg-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Drawer */
+  .mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(5px);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 60;
+  }
+  .mask.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 14px; right: 14px; bottom: 14px; width: min(490px, calc(100vw - 28px));
+    background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px;
+    z-index: 70; transform: translateX(calc(100% + 28px)); transition: transform 0.32s var(--ease-spring);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .drawer-body { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 15px; }
+  .drawer-body h2 { margin: 0; font-size: 19px; line-height: 1.44; }
+  .d-box { display: grid; grid-template-columns: 74px 1fr; gap: 9px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+  .d-box dt { color: var(--ink-3); }
+  .d-box dd { margin: 0; color: var(--ink); }
+  .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .cta { flex: 1; height: 40px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-weight: 700; text-decoration: none; display: grid; place-items: center; cursor: pointer; }
+  .cta.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; padding: 16px 14px 60px; }
+    aside.deck { position: static; }
+    .ticket-grid { grid-template-columns: 1fr; }
+    .deck-input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <header class="bar">
+    <div class="bar-in">
+      <div class="logo" onclick="resetAll()">
+        <div class="logo-box">杭</div>
+        <span class="logo-text">杭见 AIMEET</span>
+        <span class="logo-tag">方案 B · 实体票根动态风</span>
+      </div>
+      <div class="bar-tabs">
+        <button class="btab active" id="tabEvents" onclick="setView('events')">活动票夹</button>
+        <button class="btab" id="tabSaved" onclick="setView('saved')">已预留 (<span id="savedCnt">0</span>)</button>
+      </div>
+      <button class="post-btn" onclick="alert('正式版将直连投喂表单')">+ 投喂好活动</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="deck">
+      <div class="deck-sec">
+        <div class="deck-label"><span>关键词搜索</span></div>
+        <input class="deck-input" id="q" type="search" placeholder="搜硬件、Workshop、云谷..." oninput="onQuery()" />
+      </div>
+
+      <div class="deck-sec">
+        <div class="deck-label"><span>按日期筛选</span></div>
+        <div class="range-grid" id="rangeGrid"></div>
+        <input class="deck-input" id="exactDate" type="date" onchange="onPickDate(this.value)" />
+        <div class="day-strip" id="dayStrip"></div>
+      </div>
+
+      <div class="deck-sec">
+        <div class="deck-label"><span>按活动类型</span></div>
+        <div class="type-list" id="typeList"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="wall-head">
+        <div class="wall-meta" id="wallMeta"></div>
+        <button class="pick-switch" id="pickSwitch" onclick="togglePick()">只看高分实操精选</button>
+      </div>
+      <div class="ticket-grid" id="ticketGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <div class="mask" id="mask" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span style="font-weight:700;">入场票根详情</span>
+      <button class="stamp-btn" onclick="closeDrawer()">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+<script src="./data-live.js"></script>
+<script>
+(() => {
+  const PAGE_SIZE = 8;
+  const CATS = ["ALL", "实操工作坊", "黑客松·Demo", "主理人小聚", "技术峰会·论坛"];
+  const RAW = window.HANGJIAN_DATA || { events: [] };
+  const TODAY = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const addDays = (b, n) => new Date(new Date(b + "T00:00:00+08:00").getTime() + n * 86400000).toISOString().slice(0, 10);
+
+  const EVENTS = (RAW.events || [])
+    .filter(e => !/跨境付款/.test(e.title || ""))
+    .map(e => ({
+      ...e,
+      category: e.category === "技术沙龙·实操" ? "实操工作坊" : e.category === "主理人小型局" ? "主理人小聚" : e.category === "大厂·行业峰会" ? "技术峰会·论坛" : (CATS.includes(e.category) ? e.category : "实操工作坊"),
+      qualityScore: e.qualityScore ?? 65
+    }))
+    .sort((a, b) => {
+      const ar = a.date ? (a.date >= TODAY ? 0 : 2) : 1;
+      const br = b.date ? (b.date >= TODAY ? 0 : 2) : 1;
+      if (ar !== br) return ar - br;
+      if (ar === 0) return a.date.localeCompare(b.date) || (b.qualityScore - a.qualityScore);
+      return b.qualityScore - a.qualityScore;
+    });
+
+  // Populate live ticker with top upcoming events
+  const tickerItems = EVENTS.filter(e => e.date && e.date >= TODAY).slice(0, 8)
+    .map(e => `<span>[${e.date.slice(5)}] ${e.title} · ${e.district}</span>`).join("");
+  document.getElementById("tickerTrack").innerHTML = tickerItems + tickerItems;
+
+  const st = { view: "events", range: "upcoming", exactDate: "", category: "ALL", onlyPick: false, query: "", page: 1 };
+  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
+
+  const wk = d => d ? ["周日","周一","周二","周三","周四","周五","周六"][new Date(d + "T00:00:00+08:00").getDay()] : "近期";
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  window.setView = v => {
+    st.view = v; st.page = 1;
+    document.getElementById("tabEvents").classList.toggle("active", v === "events");
+    document.getElementById("tabSaved").classList.toggle("active", v === "saved");
+    render();
+  };
+  window.setRange = r => { st.range = r; st.exactDate = ""; document.getElementById("exactDate").value = ""; st.page = 1; render(); };
+  window.onPickDate = v => { st.range = v ? "exact" : "upcoming"; st.exactDate = v; st.page = 1; render(); };
+  window.pickChip = d => {
+    if (st.range === "exact" && st.exactDate === d) { st.range = "upcoming"; st.exactDate = ""; document.getElementById("exactDate").value = ""; }
+    else { st.range = "exact"; st.exactDate = d; document.getElementById("exactDate").value = d; }
+    st.page = 1; render();
+  };
+  window.setCat = c => { st.category = c; st.page = 1; render(); };
+  window.togglePick = () => { st.onlyPick = !st.onlyPick; st.page = 1; render(); };
+  window.onQuery = () => { st.query = document.getElementById("q").value.trim().toLowerCase(); st.page = 1; render(); };
+  window.resetAll = () => { st.range = "upcoming"; st.exactDate = ""; st.category = "ALL"; st.onlyPick = false; st.query = ""; st.page = 1; document.getElementById("q").value = ""; document.getElementById("exactDate").value = ""; render(); };
+  window.goPage = p => { st.page = p; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  window.toggleSave = (id, ev) => {
+    if (ev) ev.stopPropagation();
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    localStorage.setItem("hangjian_saved_v3", JSON.stringify([...saved]));
+    render();
+  };
+
+  window.tiltCard = (e, el) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `translateY(-3px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+  };
+  window.resetTilt = el => { el.style.transform = ""; };
+
+  function filterDate(list) {
+    return list.filter(e => {
+      if (st.range === "exact" && st.exactDate) return e.date === st.exactDate;
+      if (st.range === "today") return e.date === TODAY;
+      if (st.range === "week") return e.date && e.date >= TODAY && e.date <= addDays(TODAY, 7);
+      if (st.range === "month") return e.date && e.date >= TODAY && e.date <= addDays(TODAY, 30);
+      if (st.range === "past") return e.date && e.date < TODAY;
+      return !e.date || e.date >= TODAY;
+    });
+  }
+
+  function render() {
+    document.getElementById("savedCnt").textContent = saved.size;
+    const ranges = [["upcoming","全部近期"],["today","今天"],["week","7天内"],["month","30天内"]];
+    document.getElementById("rangeGrid").innerHTML = ranges.map(([k, l]) =>
+      `<button class="r-btn ${st.range===k?'active':''}" onclick="setRange('${k}')">${l}</button>`
+    ).join("");
+
+    const dayMap = new Map();
+    EVENTS.forEach(e => { if (e.date && e.date >= TODAY) dayMap.set(e.date, (dayMap.get(e.date) || 0) + 1); });
+    document.getElementById("dayStrip").innerHTML = [...dayMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(0, 10)
+      .map(([d, n]) => `<button class="d-chip ${st.range==='exact'&&st.exactDate===d?'active':''}" onclick="pickChip('${d}')">${d.slice(5)} (${n})</button>`).join("");
+
+    const dateScoped = st.view === "saved" ? EVENTS.filter(e => saved.has(e.id)) : filterDate(EVENTS);
+    const catMap = { ALL: dateScoped.length };
+    dateScoped.forEach(e => catMap[e.category] = (catMap[e.category] || 0) + 1);
+    document.getElementById("typeList").innerHTML = CATS.map(c => `
+      <button class="type-btn ${st.category===c?'active':''}" onclick="setCat('${c}')">
+        <span>${c==='ALL'?'全部类型':c}</span><span class="type-cnt">${catMap[c] || 0}</span>
+      </button>
+    `).join("");
+
+    let list = dateScoped;
+    if (st.category !== "ALL") list = list.filter(e => e.category === st.category);
+    if (st.onlyPick) list = list.filter(e => e.qualityScore >= 72);
+    if (st.query) list = list.filter(e => `${e.title} ${e.summary} ${e.venue} ${e.district} ${e.organizer}`.toLowerCase().includes(st.query));
+
+    document.getElementById("pickSwitch").classList.toggle("active", st.onlyPick);
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (st.page > totalPages) st.page = 1;
+    const start = (st.page - 1) * PAGE_SIZE;
+    const pageItems = list.slice(start, start + PAGE_SIZE);
+
+    document.getElementById("wallMeta").innerHTML = `共 <strong>${list.length}</strong> 张入场券 · 第 <strong>${st.page}/${totalPages}</strong> 页（每页最多 8 场）` +
+      (st.range !== "upcoming" || st.category !== "ALL" || st.onlyPick || st.query ? ` <button style="border:none;background:none;color:var(--accent);font-weight:700;cursor:pointer;" onclick="resetAll()">重置</button>` : "");
+
+    document.getElementById("ticketGrid").innerHTML = pageItems.length ? pageItems.map((ev, i) => {
+      const m = ev.date ? `${Number(ev.date.slice(5,7))}月` : "近期";
+      const day = ev.date ? ev.date.slice(8,10) : "--";
+      const isSaved = saved.has(ev.id);
+      return `
+        <article class="ticket" style="--i:${i}" onclick="openDrawer('${ev.id}')" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
+          <div class="t-stub">
+            <div>
+              <div class="t-month">${m}</div>
+              <div class="t-day">${day}</div>
+              <div class="t-wk">${wk(ev.date)}</div>
+            </div>
+            <span class="t-dist">${esc(ev.district)}</span>
+          </div>
+          <div class="t-body">
+            <div class="t-top">
+              <div class="t-tags">
+                ${ev.qualityScore >= 78 ? `<span class="t-pill pick">精选实操</span>` : ""}
+                <span class="t-pill">${esc(ev.category)}</span>
+                <span class="t-pill">${esc(ev.feeType === "免费" ? "免费" : (ev.feeText && ev.feeText.length <= 8 ? ev.feeText : ev.feeType))}</span>
+              </div>
+            </div>
+            <h3 class="t-title">${esc(ev.title)}</h3>
+            <p class="t-desc">${esc(ev.summary || "点击查看完整议程、嘉宾与报名方式。")}</p>
+            <div class="t-foot">
+              <span class="t-venue">${esc(ev.venue)}</span>
+              <button class="stamp-btn ${isSaved?'saved':''}" onclick="toggleSave('${ev.id}', event)">${isSaved?'SAVED':'预留'}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("") : `<div style="grid-column:1/-1;padding:48px;text-align:center;color:var(--ink-3);border:1px dashed var(--line-strong);border-radius:14px;">当前筛选条件下暂无活动，试试切换其他日期或类型。</div>`;
+
+    document.getElementById("pagination").innerHTML = totalPages > 1 ? `
+      <button class="pg-btn" ${st.page<=1?'disabled':''} onclick="goPage(${st.page-1})">上一页</button>
+      ${Array.from({length: totalPages}, (_, idx) => idx + 1).map(p => `<button class="pg-btn ${p===st.page?'active':''}" onclick="goPage(${p})">${p}</button>`).join("")}
+      <button class="pg-btn" ${st.page>=totalPages?'disabled':''} onclick="goPage(${st.page+1})">下一页</button>
+    ` : "";
+  }
+
+  window.openDrawer = id => {
+    const ev = EVENTS.find(e => e.id === id); if (!ev) return;
+    document.getElementById("drawerBody").innerHTML = `
+      <div style="display:flex;gap:6px;"><span class="t-pill pick">${esc(ev.category)}</span><span class="t-pill">${esc(ev.feeText || ev.feeType)}</span></div>
+      <h2>${esc(ev.title)}</h2>
+      <dl class="d-box">
+        <dt>日期</dt><dd>${esc(ev.date || "近期")}</dd>
+        <dt>时间</dt><dd>${esc(ev.timeText || "详见原页")}</dd>
+        <dt>地点</dt><dd>${esc(ev.district)} · ${esc(ev.venue)}</dd>
+        <dt>主办方</dt><dd>${esc(ev.organizer)}</dd>
+      </dl>
+      <p style="margin:0;color:var(--ink-2);line-height:1.7;">${esc(ev.summary)}</p>
+    `;
+    document.getElementById("drawerFoot").innerHTML = `
+      <button class="cta" onclick="toggleSave('${ev.id}')">${saved.has(ev.id)?'取消预留':'盖章预留'}</button>
+      ${ev.url ? `<a class="cta primary" href="${esc(ev.url)}" target="_blank" rel="noopener">前往报名</a>` : ""}
+    `;
+    document.getElementById("mask").classList.add("open");
+    document.getElementById("drawer").classList.add("open");
+  };
+  window.closeDrawer = () => {
+    document.getElementById("mask").classList.remove("open");
+    document.getElementById("drawer").classList.remove("open");
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
