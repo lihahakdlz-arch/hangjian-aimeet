@@ -135,6 +135,26 @@
                 <span>重置</span>
               </button>
 
+              <!-- Week-by-Week Date Filter Custom Popover (正式日程 only) -->
+              <div class="popover-wrap" id="week-dropdown" data-popover="week">
+                <button
+                  type="button"
+                  class="popover-trigger"
+                  id="week-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="week-menu"
+                >
+                  <span class="popover-trigger-label" id="week-trigger-label">全部时间</span>
+                  <svg class="popover-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="popover-menu popover-menu--wide" id="week-menu" role="listbox" aria-label="按周筛选" hidden>
+                  <!-- Dynamically populated by app.js with live calendar week ranges & counts -->
+                </div>
+              </div>
+
               <!-- Fee Custom Popover (event views only) -->
               <div class="popover-wrap" id="fee-popover-wrap" data-popover="fee">
                 <button

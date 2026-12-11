@@ -706,43 +706,84 @@ export function normalizeEvent(raw) {
 function titleFingerprint(title = "") {
   return title
     .toLowerCase()
-    .replace(/[\s\-_|｜·•:：,，.。!！?？()（）【】[\]「」『』《》""''/\\]+/g, "")
-    .replace(/202\d|杭州站|杭州|hangzhou/g, "");
+    .replace(/[\s\-—_|｜·•:：,，.。!！?？()（）【】[\]「」『』《》""''/\\]+/g, "")
+    .replace(/202\d|杭州站|杭州场|杭州路演|杭州|hangzhou/g, "");
 }
 
-function diceSimilarity(a, b) {
+function coreTitleFingerprint(title = "") {
+  return decodeHtml(title)
+    .toLowerCase()
+    .replace(/workbuddy\s*开发者沙龙[·•\-—\s]*杭州?/gi, "")
+    .replace(/(?:开发者)?沙龙[·•\-—\s]*杭州?/g, "")
+    .replace(/首届|第[一二三四五六七八九十\d]+届/g, "")
+    .replace(/[（(][^）)]{1,12}[）)]/g, "")
+    .replace(/[\s\-—_|｜·•:：,，.。!！?？()（）【】[\]「」『』《》""''/\\]+/g, "")
+    .replace(/202\d|杭州站|杭州场|杭州路演|杭州|hangzhou/g, "");
+}
+
+function bigramJaccard(a, b) {
   if (!a || !b) return 0;
   if (a === b) return 1;
   if (a.length < 2 || b.length < 2) return 0;
   const setA = new Set();
   for (let i = 0; i < a.length - 1; i++) setA.add(a.slice(i, i + 2));
-  let hit = 0;
-  for (let i = 0; i < b.length - 1; i++) {
-    if (setA.has(b.slice(i, i + 2))) hit++;
+  const setB = new Set();
+  for (let i = 0; i < b.length - 1; i++) setB.add(b.slice(i, i + 2));
+  let inter = 0;
+  for (const bg of setA) {
+    if (setB.has(bg)) inter++;
   }
-  return (2 * hit) / (a.length - 1 + (b.length - 1));
+  const union = setA.size + setB.size - inter;
+  return union === 0 ? 0 : inter / union;
 }
 
-const SOURCE_PRIORITY = {
+function dateDiffDays(d1, d2) {
+  if (!d1 || !d2) return null;
+  const t1 = Date.parse(`${d1}T00:00:00Z`);
+  const t2 = Date.parse(`${d2}T00:00:00Z`);
+  if (Number.isNaN(t1) || Number.isNaN(t2)) return null;
+  return Math.abs(t1 - t2) / 86400000;
+}
+
+const OFFICIAL_HOST_NAME_RE = /腾讯云|阿里云|魔搭|CCF|TRAE|Luma|Eventbrite|掘金/i;
+
+export const SOURCE_PRIORITY = {
+  official: 100,
   luma: 100,
-  manual: 95,
-  waytoagi: 90,
-  "hangzhou-hubs": 88,
-  huodongxing: 85,
-  official: 85,
-  wechat: 82,
-  lianpu: 80,
-  xiaohongshu: 78,
-  x: 75,
-  news: 55
+  manual: 100,
+  waytoagi: 80,
+  extraPlatforms: 80,
+  "extra-platforms": 80,
+  lianpu: 60,
+  huodongxing: 60,
+  news: 45,
+  "hangzhou-hubs": 45,
+  x: 25,
+  xiaohongshu: 25,
+  wechat: 25
 };
+
+export function getSourcePriority(ev = {}) {
+  const sid = String(ev.sourceId || "");
+  const sname = String(ev.sourceName || "");
+  if (sid === "official" || sid === "luma" || sid === "manual" || OFFICIAL_HOST_NAME_RE.test(sname)) {
+    return 100;
+  }
+  return SOURCE_PRIORITY[sid] ?? 50;
+}
+
+function isBoilerplateSummary(summary = "") {
+  const s = decodeHtml(summary || "");
+  return !s || s.length < 15 || /来自「.*」的.*(?:活动情报|活动资讯)|点击原文核对|点击直达.*官方页面报名/.test(s);
+}
 
 export function deduplicateEvents(events) {
   const sorted = [...events].sort((a, b) => {
-    const pa = SOURCE_PRIORITY[a.sourceId] || 60;
-    const pb = SOURCE_PRIORITY[b.sourceId] || 60;
+    const pa = getSourcePriority(a);
+    const pb = getSourcePriority(b);
     if (pb !== pa) return pb - pa;
     if ((b.date ? 1 : 0) !== (a.date ? 1 : 0)) return (b.date ? 1 : 0) - (a.date ? 1 : 0);
+    if ((b.overallScore || 0) !== (a.overallScore || 0)) return (b.overallScore || 0) - (a.overallScore || 0);
     return (b.coverUrl ? 1 : 0) - (a.coverUrl ? 1 : 0);
   });
 
@@ -750,13 +791,24 @@ export function deduplicateEvents(events) {
   for (const ev of sorted) {
     if (!ev.title || ev.title.length < 4) continue;
     const fp = titleFingerprint(ev.title);
+    const core = coreTitleFingerprint(ev.title);
+
     const dup = kept.find((k) => {
       if (k.url && ev.url && k.url.split("?")[0] === ev.url.split("?")[0]) return true;
-      if (k.date && ev.date && k.date !== ev.date) return false;
+      const diff = dateDiffDays(k.date, ev.date);
+      if (diff !== null && diff > 2) return false;
+
       const kfp = titleFingerprint(k.title);
+      const kcore = coreTitleFingerprint(k.title);
+
       if (fp === kfp && fp.length >= 4) return true;
-      if (k.date && ev.date && k.date === ev.date) {
-        if (fp.length >= 6 && kfp.length >= 6 && (fp.includes(kfp) || kfp.includes(fp))) return true;
+      if (core === kcore && core.length >= 4) return true;
+
+      const minCoreLen = Math.min(core.length, kcore.length);
+      if (minCoreLen >= 8 && (core.includes(kcore) || kcore.includes(core))) return true;
+      if (minCoreLen >= 6 && bigramJaccard(core, kcore) >= 0.55) return true;
+
+      if (diff === 0) {
         const enA = (ev.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase());
         const enB = new Set((k.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase()));
         if (enA.length >= 2 && enA.filter((w) => enB.has(w)).length >= 2) return true;
@@ -769,35 +821,76 @@ export function deduplicateEvents(events) {
           return true;
         }
       }
-      return diceSimilarity(fp, kfp) >= 0.72;
+      return false;
     });
 
     if (!dup) {
-      kept.push({ ...ev, altSources: ev.altSources || [] });
+      kept.push({ ...ev, altSources: ev.altSources ? [...ev.altSources] : [] });
     } else {
-      if (!dup.coverUrl && ev.coverUrl) dup.coverUrl = ev.coverUrl;
-      if ((!dup.summary || dup.summary.length < 15) && ev.summary) dup.summary = ev.summary;
+      // Higher-priority `dup` keeps canonical date, timeText, url, sourceId, sourceName
       if (!dup.date && ev.date) {
         dup.date = ev.date;
         dup.endDate = ev.endDate || ev.date;
+        dup.startAt = ev.startAt || `${ev.date}T09:00:00+08:00`;
         dup.recordType = "event";
         dup.contentType = "event";
       }
-      if ((dup.feeType === "待确认" || !dup.feeText) && ev.feeType !== "待确认") {
+      if (!dup.timeText && ev.timeText) {
+        dup.timeText = ev.timeText;
+      }
+      if (!dup.coverUrl && ev.coverUrl) {
+        dup.coverUrl = ev.coverUrl;
+      }
+      if (isBoilerplateSummary(dup.summary) && !isBoilerplateSummary(ev.summary)) {
+        dup.summary = ev.summary;
+        if (ev.recommendReason) dup.recommendReason = ev.recommendReason;
+        if (ev.audienceHint) dup.audienceHint = ev.audienceHint;
+      } else if ((!dup.summary || dup.summary.length < 20) && ev.summary && ev.summary.length > (dup.summary || "").length) {
+        dup.summary = ev.summary;
+      }
+      if ((dup.feeType === "待确认" || !dup.feeText) && ev.feeType && ev.feeType !== "待确认") {
         dup.feeText = ev.feeText;
         dup.feeType = ev.feeType;
       }
-      if (dup.venue.includes("见报名页") && !ev.venue.includes("见报名页")) {
+      if (isGenericVenue(dup.venue) && !isGenericVenue(ev.venue)) {
         dup.venue = ev.venue;
-        dup.district = ev.district;
-        dup.hubZone = ev.hubZone;
+        if (ev.district && ev.district !== "杭州市区") dup.district = ev.district;
+        if (ev.hubZone && ev.hubZone !== "其他片区") dup.hubZone = ev.hubZone;
       } else if (dup.hubZone === "其他片区" && ev.hubZone && ev.hubZone !== "其他片区") {
         dup.hubZone = ev.hubZone;
-        if (dup.district === "杭州市区" && ev.district !== "杭州市区") {
+        if (dup.district === "杭州市区" && ev.district && ev.district !== "杭州市区") {
           dup.district = ev.district;
         }
       }
-      if (ev.url && ev.url !== dup.url) {
+      if (isGenericOrganizer(dup.organizer) && !isGenericOrganizer(ev.organizer)) {
+        dup.organizer = ev.organizer;
+      }
+
+      // Union tags & take max dual scores
+      dup.tags = [...new Set([...(dup.tags || []), ...(ev.tags || [])])].slice(0, 8);
+      dup.knowledgeTags = [...new Set([...(dup.knowledgeTags || []), ...(ev.knowledgeTags || [])])].slice(0, 3);
+      dup.collabTags = [...new Set([...(dup.collabTags || []), ...(ev.collabTags || [])])].slice(0, 3);
+      dup.knowledgeScore = Math.max(dup.knowledgeScore ?? 0, ev.knowledgeScore ?? 0);
+      dup.collabScore = Math.max(dup.collabScore ?? 0, ev.collabScore ?? 0);
+      const hi = Math.max(dup.knowledgeScore, dup.collabScore);
+      const lo = Math.min(dup.knowledgeScore, dup.collabScore);
+      dup.overallScore = Math.max(
+        dup.overallScore ?? 0,
+        ev.overallScore ?? 0,
+        Math.min(100, Math.round(hi * 0.65 + lo * 0.35))
+      );
+      dup.qualityScore = dup.overallScore;
+      dup.primaryIntent =
+        dup.knowledgeScore - dup.collabScore >= 10
+          ? "knowledge"
+          : dup.collabScore - dup.knowledgeScore >= 10
+          ? "collab"
+          : "both";
+      dup.qualityTier = dup.overallScore >= 76 ? "精选" : dup.overallScore >= 60 ? "优质" : "常规";
+      dup.qualityHighlights = [...new Set([...dup.knowledgeTags, ...dup.collabTags])].slice(0, 3);
+      dup.isCoffeeChat = Boolean(dup.isCoffeeChat || ev.isCoffeeChat);
+
+      if (ev.url && ev.url !== dup.url && !dup.altSources.some((a) => a.url === ev.url)) {
         dup.altSources.push({ sourceName: ev.sourceName, url: ev.url });
       }
     }

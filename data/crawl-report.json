@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T06:29:12.830Z",
+  "generatedAt": "2026-12-11T07:27:30.135Z",
   "beijingDate": "2026-12-11",
-  "durationMs": 41511,
+  "durationMs": 38958,
   "llmEnabled": false,
   "llmStats": {
     "enabled": false,
@@ -14,16 +14,16 @@
   },
   "totals": {
     "rawFetched": 318,
-    "inWindow": 125,
+    "inWindow": 126,
     "filteredOnlineOrNoise": 26,
     "filteredByLlmSpam": 0,
-    "finalDeduped": 120,
-    "events": 65,
-    "leads": 55,
-    "upcoming": 41,
-    "recentPast": 24,
+    "finalDeduped": 116,
+    "events": 60,
+    "leads": 56,
+    "upcoming": 37,
+    "recentPast": 23,
     "socialLeads": 74,
-    "official": 53
+    "official": 49
   },
   "bySource": {
     "lianpu": {
@@ -51,7 +51,7 @@
     },
     "hangzhou-hubs": {
       "fetched": 12,
-      "rawScanned": 68,
+      "rawScanned": 67,
       "errors": []
     },
     "extraPlatforms": {
@@ -86,42 +86,42 @@
     }
   },
   "byChannel": {
-    "official": 43,
+    "official": 40,
     "news": 10,
-    "xiaohongshu": 28,
-    "hubs": 9,
-    "x": 29,
+    "xiaohongshu": 27,
+    "hubs": 8,
+    "x": 30,
     "wechat": 1
   },
   "byCategory": {
     "创始人·主理人局": 28,
     "黑客松·Demo": 12,
     "跨界与学术沙龙": 48,
-    "实操工作坊": 10,
-    "产业与商业峰会": 22
+    "实操工作坊": 8,
+    "产业与商业峰会": 20
   },
   "byHub": {
     "良渚": 5,
     "未来科技城": 3,
-    "云谷·西湖": 7,
+    "云谷·西湖": 6,
     "滨江高新": 8,
-    "钱江新城": 8,
-    "其他片区": 89
+    "钱江新城": 7,
+    "其他片区": 87
   },
   "byIntent": {
-    "knowledge": 34,
-    "collab": 58,
-    "both": 28
+    "knowledge": 32,
+    "collab": 59,
+    "both": 25
   },
   "byDistrict": {
     "滨江区": 8,
     "萧山区": 4,
-    "上城区": 5,
+    "上城区": 4,
     "拱墅区": 3,
-    "杭州市区": 81,
+    "杭州市区": 80,
     "余杭区": 3,
-    "西湖区": 7,
+    "西湖区": 6,
     "良渚": 5,
-    "临平区": 4
+    "临平区": 3
   }
 }

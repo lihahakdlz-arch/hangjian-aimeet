@@ -810,6 +810,23 @@ button {
   display: none;
 }
 
+.popover-menu--wide {
+  min-width: 224px;
+}
+
+.popover-option-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.popover-option-count {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
 .popover-option {
   width: 100%;
   padding: 8px 12px;

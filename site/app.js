@@ -133,6 +133,7 @@
   const state = {
     intent: "all",       // all | knowledge | collab
     view: "schedule",    // schedule | leads | past | ecosystem
+    week: "all",         // all | this-week | next-week | week-3 | later
     category: "all",
     fee: "all",
     sort: "smart",       // smart | date | knowledge | collab | overall
@@ -206,6 +207,55 @@
     const b = parseIsoDate(dateB);
     if (!a || !b) return 999;
     return Math.round((a.getTime() - b.getTime()) / 86400000);
+  }
+
+  function addDaysIso(dateStr, days) {
+    const d = parseIsoDate(dateStr);
+    if (!d) return dateStr;
+    d.setDate(d.getDate() + days);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatSlashDate(dateStr) {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${m[2]}/${m[3]}` : dateStr;
+  }
+
+  function getWeekBuckets() {
+    const today = dataset.beijingDate || getTodayBeijing();
+    const todayDate = parseIsoDate(today) || new Date();
+    const dow = todayDate.getDay(); // 0=Sun, 1=Mon..6=Sat
+    const daysToSun = dow === 0 ? 0 : 7 - dow;
+
+    const w1Start = today;
+    const w1End = addDaysIso(today, daysToSun);
+    const w2Start = addDaysIso(today, daysToSun + 1);
+    const w2End = addDaysIso(today, daysToSun + 7);
+    const w3Start = addDaysIso(today, daysToSun + 8);
+    const w3End = addDaysIso(today, daysToSun + 14);
+    const laterStart = addDaysIso(today, daysToSun + 15);
+
+    const w1Range = w1Start === w1End ? formatSlashDate(w1Start) : `${formatSlashDate(w1Start)}–${formatSlashDate(w1End)}`;
+    return [
+      { key: "all", label: "全部时间", start: null, end: null },
+      { key: "this-week", label: `本周 (${w1Range})`, start: w1Start, end: w1End },
+      { key: "next-week", label: `下周 (${formatSlashDate(w2Start)}–${formatSlashDate(w2End)})`, start: w2Start, end: w2End },
+      { key: "week-3", label: `下下周 (${formatSlashDate(w3Start)}–${formatSlashDate(w3End)})`, start: w3Start, end: w3End },
+      { key: "later", label: `更远日程 (${formatSlashDate(laterStart)}起)`, start: laterStart, end: null }
+    ];
+  }
+
+  function matchesWeekBucket(ev, weekKey) {
+    if (!weekKey || weekKey === "all") return true;
+    if (!ev.date) return false;
+    const bucket = getWeekBuckets().find((b) => b.key === weekKey);
+    if (!bucket) return true;
+    if (bucket.start && ev.date < bucket.start) return false;
+    if (bucket.end && ev.date > bucket.end) return false;
+    return true;
   }
 
   function formatDotDate(dateStr) {
@@ -540,7 +590,8 @@
     return ev.overallScore;
   }
 
-  function matchesFilters(ev, { ignoreCategory = false, ignoreIntentThreshold = false } = {}) {
+  function matchesFilters(ev, { ignoreCategory = false, ignoreWeek = false, ignoreIntentThreshold = false } = {}) {
+    if (!ignoreWeek && state.view === "schedule" && state.week !== "all" && !matchesWeekBucket(ev, state.week)) return false;
     if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
     if (state.fee !== "all" && ev.feeType !== state.fee) return false;
 
@@ -909,7 +960,52 @@
     `).join("");
   }
 
+  function renderWeekPopover() {
+    const wrap = document.getElementById("week-dropdown");
+    const menu = document.getElementById("week-menu");
+    const trigger = document.getElementById("week-trigger");
+    const triggerLabel = document.getElementById("week-trigger-label");
+    if (!wrap || !menu) return;
+
+    const showWeek = state.view === "schedule";
+    wrap.hidden = !showWeek;
+    if (!showWeek) return;
+
+    const buckets = getWeekBuckets();
+    const baseWithoutWeek = dataset.upcoming.filter((ev) => matchesFilters(ev, { ignoreWeek: true }));
+    const activeBucket = buckets.find((b) => b.key === state.week) || buckets[0];
+
+    if (triggerLabel) triggerLabel.textContent = activeBucket.label;
+    if (trigger) trigger.classList.toggle("is-filtered", state.week !== "all");
+
+    menu.innerHTML = buckets.map((b) => {
+      const count = b.key === "all"
+        ? baseWithoutWeek.length
+        : baseWithoutWeek.filter((ev) => matchesWeekBucket(ev, b.key)).length;
+      const selected = state.week === b.key;
+      return `
+        <button
+          type="button"
+          class="popover-option ${selected ? "is-selected" : ""}"
+          role="option"
+          aria-selected="${selected ? "true" : "false"}"
+          data-value="${escapeHtml(b.key)}"
+        >
+          <span>${escapeHtml(b.label)}</span>
+          <span class="popover-option-right">
+            <span class="popover-option-count">${count}</span>
+            <svg class="option-check" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      `;
+    }).join("");
+  }
+
   function syncPopoverUI(name, value) {
+    if (name === "week") {
+      renderWeekPopover();
+      return;
+    }
     const labels = name === "fee" ? FEE_LABELS : SORT_LABELS;
     const trigger = document.getElementById(`${name}-trigger`);
     const triggerLabel = document.getElementById(`${name}-trigger-label`);
@@ -1112,6 +1208,7 @@
     if (rolePillsEl) rolePillsEl.hidden = !isEcosystem;
     if (feeWrap) feeWrap.hidden = isEcosystem;
     if (sortWrap) sortWrap.hidden = isEcosystem;
+    renderWeekPopover();
 
     const scheduleEl = document.getElementById("count-schedule");
     const leadsEl = document.getElementById("count-leads");
@@ -1177,6 +1274,7 @@
     }
 
     const hasActiveFilter =
+      (state.view === "schedule" && state.week !== "all") ||
       state.category !== "all" ||
       state.fee !== "all" ||
       state.sort !== "smart" ||
@@ -1706,6 +1804,7 @@
   }
 
   function resetAllFilters() {
+    state.week = "all";
     state.category = "all";
     state.fee = "all";
     state.query = "";
@@ -1721,6 +1820,7 @@
     if (searchClear) searchClear.hidden = true;
     if (kbd) kbd.hidden = false;
 
+    syncPopoverUI("week", "all");
     syncPopoverUI("fee", "all");
     syncPopoverUI("sort", "smart");
     closeAllPopovers();
@@ -1792,7 +1892,8 @@
         const opt = e.target.closest(".popover-option");
         if (!opt) return;
         const val = opt.dataset.value;
-        if (name === "fee") state.fee = val;
+        if (name === "week") state.week = val;
+        else if (name === "fee") state.fee = val;
         else if (name === "sort") state.sort = val;
         state.page = 1;
         syncPopoverUI(name, val);
