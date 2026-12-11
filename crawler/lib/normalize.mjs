@@ -31,8 +31,45 @@ const DISTRICT_RULES = [
 ];
 
 const ONLINE_ONLY_RE = /线上招商|官方线上|纯线上|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|腾讯会议|飞书会议|zoom会议|webinar|直播间观看/i;
-const OFFLINE_HINT_RE = /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层/;
-const NOISE_PROMO_RE = /官方线上招商会|招商加盟|代理招募|财税筹划|股权激励|企业出海财税|算力代理|中转分销|分销平台|加盟.*发布会|合伙人计划|产品免费试用|RFID|阅读器/;
+const OFFLINE_HINT_RE = /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层|云谷|良渚|未来科技城/;
+const NOISE_PROMO_RE = /官方线上招商会|招商加盟|代理招募|财税筹划|股权激励|企业出海财税|算力代理|中转分销|分销平台|加盟.*发布会|合伙人计划|产品免费试用|RFID|阅读器|全域获客|GEO.*获客|抢单与破局|企业AI转型诊断|算法备案|大模型备案|私域变现|裂变获客|流量密码|副业变现|引流获客|漫剧.*商业变现|技术伙伴招募|代理商招募|经销商大会|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场/i;
+
+const QUALITY_HANDS_ON_RE = /workshop|工作坊|实操|动手|开发板|3d打印|硬件|黑客松|hackathon|build\s*night|共创|demo\s*day|coding|agent|claude|cursor|trae|dify|mcp|开源|原型|答疑|实战营|训练营|实验室|具身智能|机器人|build\s*with\s*ai/i;
+const QUALITY_TECH_DEPTH_RE = /大模型|开源模型|多模态|算法|架构|论文|vibe\s*coding|魔搭|datawhale|gdg|ccf|西湖大学|浙大|云谷|黑客松冠军|独立开发|builder|硬件原型|编程/i;
+const QUALITY_GENERIC_PENALTY_RE = /企业转型|商业变现|赋能百业|出海峰会|跨境出海|抢单|增长局|营销|引流|获客/i;
+
+export function computeQualityScore(ev = {}) {
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${ev.organizer || ""}`;
+  let score = 52;
+  const highlights = [];
+
+  if (QUALITY_HANDS_ON_RE.test(hay)) {
+    score += 24;
+    highlights.push("实操向");
+  }
+  if (QUALITY_TECH_DEPTH_RE.test(hay)) {
+    score += 14;
+    highlights.push("技术深度");
+  }
+  if (/硬件|开发板|3d打印|机器人|具身智能/i.test(hay)) {
+    score += 8;
+    highlights.push("硬件/具身");
+  }
+  if (/黑客松|hackathon|demo\s*day|路演/i.test(hay)) {
+    highlights.push("作品展示");
+  }
+  if (ev.date) score += 6;
+  if (ev.timeText && /\d{1,2}:\d{2}/.test(ev.timeText)) score += 4;
+  if (ev.venue && !/详见|见报名页|见原文/.test(ev.venue)) score += 6;
+  if (ev.summary && ev.summary.length >= 36) score += 4;
+  if (QUALITY_GENERIC_PENALTY_RE.test(hay) && !QUALITY_HANDS_ON_RE.test(hay)) {
+    score -= 22;
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const tier = score >= 78 ? "精选" : score >= 62 ? "优质" : "普通";
+  return { qualityScore: score, qualityTier: tier, qualityHighlights: [...new Set(highlights)].slice(0, 3) };
+}
 
 export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
   const tv = `${title} ${venue}`;
@@ -56,13 +93,16 @@ export function detectCategory(title = "", summary = "", tags = []) {
   if (/黑客松|hackathon|demo\s*day|路演|创客马拉松|比赛|大赛|挑战赛|共创营|72h|48h/.test(hay)) {
     return "黑客松·Demo";
   }
-  if (/coffee\s*chat|咖啡|茶话|夜话|酒会|饭局|破冰|小聚|闭门|围炉|主理人|opc|独立开发者|超级个体|vibe\s*coding|vibecaf|同路人|下午茶|开放日/.test(hay)) {
-    return "主理人小型局";
+  if (/workshop|工作坊|实操|动手|训练营|实战营|硬件|开发板|build\s*night|编程|沙龙|开源|课程|答疑|体验营/.test(hay)) {
+    return "实操工作坊";
   }
-  if (/峰会|大会|summit|conf|年会|论坛|博览会|生态大会|开发者大会|产业大会/.test(hay)) {
-    return "大厂·行业峰会";
+  if (/coffee\s*chat|咖啡|茶话|夜话|酒会|饭局|破冰|小聚|闭门|围炉|主理人|opc|独立开发者|超级个体|vibe\s*coding|vibecaf|同路人|下午茶|开放日|市集/.test(hay)) {
+    return "主理人小聚";
   }
-  return "技术沙龙·实操";
+  if (/峰会|大会|summit|conf|年会|论坛|博览会|生态大会|开发者大会|产业大会|嘉年华/.test(hay)) {
+    return "技术峰会·论坛";
+  }
+  return "实操工作坊";
 }
 
 export function detectFeeType(feeText = "") {
@@ -187,6 +227,16 @@ export function normalizeEvent(raw) {
   const finalPublishedAt = publishedAt || (trustLevel === "lead" ? date : null);
   const contentType = raw.contentType || (date && trustLevel === "official" ? "event" : date && (raw.dateConfirmed || extractedDate) ? "event" : "lead");
 
+  const quality = computeQualityScore({
+    title,
+    summary,
+    date,
+    timeText: decodeHtml(raw.timeText || ""),
+    venue,
+    organizer,
+    tags
+  });
+
   return {
     id: raw.id || makeStableId(sourceId || "evt", raw.url || `${date || publishedAt || "na"}-${title}`),
     title,
@@ -213,6 +263,9 @@ export function normalizeEvent(raw) {
     contentType,
     trustLevel,
     tags,
+    qualityScore: raw.qualityScore ?? quality.qualityScore,
+    qualityTier: raw.qualityTier ?? quality.qualityTier,
+    qualityHighlights: raw.qualityHighlights ?? quality.qualityHighlights,
     crawledAt: new Date().toISOString()
   };
 }
@@ -273,6 +326,10 @@ export function deduplicateEvents(events) {
         const enA = (ev.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase());
         const enB = new Set((k.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase()));
         if (enA.length >= 2 && enA.filter((w) => enB.has(w)).length >= 2) return true;
+        // Same day + same venue keyword + same topic keyword (e.g. 云谷 + AI硬件)
+        if (/云谷/.test(`${k.venue} ${k.title}`) && /云谷/.test(`${ev.venue} ${ev.title}`) && /硬件/.test(k.title) && /硬件/.test(ev.title)) {
+          return true;
+        }
       }
       return diceSimilarity(fp, kfp) >= 0.72;
     });

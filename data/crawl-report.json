@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-10T05:59:50.211Z",
-  "beijingDate": "2026-12-10",
-  "durationMs": 21284,
+  "generatedAt": "2026-12-11T01:53:57.471Z",
+  "beijingDate": "2026-12-11",
+  "durationMs": 25709,
   "totals": {
-    "rawFetched": 218,
-    "inWindow": 101,
-    "filteredOnlineOrNoise": 4,
-    "finalDeduped": 97,
-    "upcoming": 44,
+    "rawFetched": 222,
+    "inWindow": 88,
+    "filteredOnlineOrNoise": 19,
+    "finalDeduped": 83,
+    "upcoming": 30,
     "recentPast": 17,
-    "socialLeads": 55,
-    "official": 56,
-    "leads": 41
+    "socialLeads": 47,
+    "official": 43,
+    "leads": 40
   },
   "bySource": {
     "lianpu": {
@@ -19,27 +19,27 @@
       "errors": []
     },
     "waytoagi": {
-      "fetched": 9,
+      "fetched": 11,
       "errors": []
     },
     "huodongxing": {
-      "fetched": 23,
-      "rawFound": 0,
-      "errors": [],
-      "fromCache": true,
-      "cacheSavedAt": "2026-12-10T05:57:36.167Z"
+      "fetched": 27,
+      "rawFound": 257,
+      "errors": []
     },
     "luma": {
       "fetched": 3,
       "errors": []
     },
     "official": {
-      "fetched": 21,
-      "errors": []
+      "fetched": 20,
+      "errors": [
+        "AliyunActivity: HTTP 404"
+      ]
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 18,
+      "fetched": 20,
       "discoveredLumaSlugs": 0,
       "errors": []
     },
@@ -50,37 +50,35 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 3,
+      "fetched": 2,
       "errors": []
     },
     "news": {
-      "fetched": 7,
+      "fetched": 4,
       "errors": []
     }
   },
   "byChannel": {
-    "official": 42,
-    "xiaohongshu": 35,
-    "x": 16,
-    "wechat": 2,
-    "news": 2
+    "official": 36,
+    "news": 3,
+    "xiaohongshu": 26,
+    "x": 17,
+    "wechat": 1
   },
   "byCategory": {
-    "技术沙龙·实操": 40,
-    "黑客松·Demo": 10,
-    "大厂·行业峰会": 19,
-    "主理人小型局": 28
+    "实操工作坊": 45,
+    "黑客松·Demo": 11,
+    "技术峰会·论坛": 12,
+    "主理人小聚": 15
   },
   "byDistrict": {
-    "杭州市区": 62,
-    "滨江区": 10,
-    "拱墅区": 4,
+    "杭州市区": 57,
+    "滨江区": 6,
     "萧山区": 3,
     "上城区": 4,
-    "钱塘区": 1,
-    "余杭区": 4,
-    "西湖区": 5,
-    "良渚": 2,
+    "余杭区": 3,
+    "西湖区": 4,
+    "良渚": 4,
     "临平区": 2
   }
 }

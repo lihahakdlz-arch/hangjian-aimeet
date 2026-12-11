@@ -8,6 +8,30 @@ const live = JSON.parse(fs.readFileSync(eventsPath, "utf8"));
 
 const circles = [
   {
+    id: "circle-stack-anyway",
+    name: "观点跃迁 · STACK ANYWAY",
+    platform: "小红书 / 微信工作坊",
+    platformKey: "xiaohongshu",
+    district: "西湖区 · 云谷",
+    type: "AI 硬件与实操工作坊",
+    desc: "佳一 × 美式等一线 AI Builder 主理的硬核线下工作坊（如《一起玩硬件》），1小时讲解 + 2小时实操答疑，真动手出原型。",
+    url: "https://www.xiaohongshu.com/search_result?keyword=Jiayi1AI",
+    tags: ["AI硬件", "Workshop", "实操答疑"],
+    keyword: "硬件"
+  },
+  {
+    id: "circle-datawhale",
+    name: "Datawhale · 杭州开源共学",
+    platform: "开源社区 / 公众号",
+    platformKey: "wechat",
+    district: "西湖区 / 余杭区",
+    type: "开源 AI 实战营",
+    desc: "国内最具影响力的 AI 开源学习组织之一，在杭州高频举办 Agent、大模型应用与硬件共学工作坊。",
+    url: "https://www.datawhale.cn/",
+    tags: ["开源", "共学", "实战"],
+    keyword: "Datawhale"
+  },
+  {
     id: "circle-waytoagi",
     name: "WaytoAGI · 杭州同路人",
     platform: "X / 社区官网",

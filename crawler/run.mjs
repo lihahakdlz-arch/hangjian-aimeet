@@ -10,7 +10,7 @@ import { crawlNewsRss } from "./sources/news-rss.mjs";
 import { crawlXTwitter } from "./sources/x-twitter.mjs";
 import { crawlXiaohongshu } from "./sources/xiaohongshu.mjs";
 import { crawlWechatMp } from "./sources/wechat-mp.mjs";
-import { deduplicateEvents, normalizeEvent, isOnlineOrNoiseEvent } from "./lib/normalize.mjs";
+import { deduplicateEvents, normalizeEvent, isOnlineOrNoiseEvent, computeQualityScore, detectCategory } from "./lib/normalize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -75,7 +75,12 @@ const allResults = rawResults.map((r) => {
   return r;
 });
 
-const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [])];
+// Re-apply latest category & quality scoring to all items (including cached ones)
+const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [])].map((ev) => {
+  const category = ev.sourceId === "manual" && ev.category ? ev.category : detectCategory(ev.title, ev.summary, ev.tags);
+  const quality = computeQualityScore({ ...ev, category });
+  return { ...ev, category, ...quality };
+});
 
 // Filter by date window (keep upcoming + recent past for dated events; keep recent 25 days for undated leads)
 const todayStr = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -101,19 +106,29 @@ const inWindowAll = rawCombined.filter((ev) => {
 const inWindow = inWindowAll.filter((ev) => {
   if (ev.mode === "线上") return false;
   if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) return false;
+  // Filter out low-quality marketing/filler items (keep score >= 50)
+  if ((ev.qualityScore ?? 60) < 50) return false;
   return true;
 });
 const filteredOnlineOrNoise = inWindowAll.length - inWindow.length;
 
 const deduped = deduplicateEvents(inWindow);
 
-// Sort: dated upcoming ascending -> undated fresh leads by publishedAt desc -> recent past desc
+// Sort: dated upcoming ascending (same day sorted by qualityScore desc) -> undated fresh leads by qualityScore desc -> recent past desc
 deduped.sort((a, b) => {
   const aRank = a.date ? (a.date >= todayStr ? 0 : 2) : 1;
   const bRank = b.date ? (b.date >= todayStr ? 0 : 2) : 1;
   if (aRank !== bRank) return aRank - bRank;
-  if (aRank === 0) return a.date.localeCompare(b.date);
-  if (aRank === 1) return (b.publishedAt || "0000-00-00").localeCompare(a.publishedAt || "0000-00-00");
+  if (aRank === 0) {
+    const dc = a.date.localeCompare(b.date);
+    if (dc !== 0) return dc;
+    return (b.qualityScore || 0) - (a.qualityScore || 0);
+  }
+  if (aRank === 1) {
+    const qc = (b.qualityScore || 0) - (a.qualityScore || 0);
+    if (qc !== 0) return qc;
+    return (b.publishedAt || "0000-00-00").localeCompare(a.publishedAt || "0000-00-00");
+  }
   return b.date.localeCompare(a.date);
 });
 

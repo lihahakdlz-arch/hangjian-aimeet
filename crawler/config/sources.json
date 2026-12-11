@@ -14,7 +14,7 @@
   "huodongxing": {
     "enabled": true,
     "city": "杭州",
-    "keywords": ["AI", "人工智能", "大模型", "Agent", "智能体", "黑客松", "具身智能", "AIGC", "OPC", "独立开发者"],
+    "keywords": ["AI", "人工智能", "大模型", "Agent", "智能体", "黑客松", "具身智能", "工作坊", "Workshop", "AI硬件", "开源", "独立开发者", "VibeCoding", "Claude"],
     "maxPagesPerKeyword": 2
   },
   "waytoagi": {
@@ -37,7 +37,12 @@
       "ai-builders",
       "cursor",
       "trae",
-      "vibecoding"
+      "vibecoding",
+      "stack-anyway",
+      "ai-hardware",
+      "datawhale",
+      "modelscope",
+      "hangzhou-builders"
     ],
     "knownEventSlugs": [
       "aichristmas2026"
@@ -52,7 +57,11 @@
     "modelscopeUrl": "https://modelscope.cn/events",
     "maoketingUrl": "https://maoketing.com/events",
     "ccfYocsefUrl": "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/",
-    "meetupUrl": "https://www.meetup.com/find/?keywords=AI&location=cn--Hangzhou&source=EVENTS"
+    "meetupUrl": "https://www.meetup.com/find/?keywords=AI&location=cn--Hangzhou&source=EVENTS",
+    "watchaUrl": "https://watcha.cn/activities",
+    "agicampUrl": "https://meet.agicamp.com/",
+    "aliyunActivityUrl": "https://developer.aliyun.com/activity",
+    "oschinaEventUrl": "https://www.oschina.net/event"
   },
   "newsRss": {
     "enabled": true,
@@ -62,9 +71,9 @@
       { "name": "极客公园", "url": "https://www.geekpark.net/rss" }
     ],
     "queries": [
-      "杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 when:30d",
-      "杭州 大模型 OR Agent OR 智能体 线下活动 OR 开发者 when:30d",
-      "杭州 VibeCoding OR OPC OR 独立开发者 聚会 OR Demo Day when:30d"
+      "杭州 AI 工作坊 OR Workshop OR 黑客松 OR Demo Day when:30d",
+      "杭州 AI硬件 OR 具身智能 OR 机器人 OR Agent 实操 OR 开发者 when:30d",
+      "杭州 VibeCoding OR 独立开发者 OR Datawhale OR 魔搭 OR 开源 线下 when:30d"
     ]
   },
   "xTwitter": {
@@ -97,9 +106,9 @@
     "enabled": true,
     "note": "三层采集：1) seedNoteUrls 支持小红书笔记/分享短链直采；2) rssFeeds 支持接入 RSSHub 小红书博主/关键词订阅；3) 免登录公开线索发现（主理人/OPC/Demo/VibeCoding/小红书活动）",
     "rssQueries": [
-      "杭州 AI 主理人 OR 独立开发者 OR VibeCoding OR OPC 聚会 OR 活动 OR 沙龙 when:45d",
-      "杭州 AI Demo Day OR 黑客松 OR 共创 OR 市集 OR 开源 线下 when:45d",
-      "小红书 杭州 AI 活动 OR 沙龙 OR 聚会 OR 黑客松 when:60d"
+      "杭州 AI 工作坊 OR Workshop OR AI硬件 OR 实操 OR 动手 线下 when:45d",
+      "杭州 AI Demo Day OR 黑客松 OR 共创 OR Build Night OR 开源 线下 when:45d",
+      "小红书 杭州 AI 硬件 OR 独立开发者 OR 主理人 工作坊 OR 沙龙 when:60d"
     ],
     "rssFeeds": [],
     "seedNoteUrls": []

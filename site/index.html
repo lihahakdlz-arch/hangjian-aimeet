@@ -1,43 +1,79 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>杭见 AIMEET · 杭州 AI 活动日历与社媒情报</title>
-<meta name="description" content="杭州 AI 线下活动、技术沙龙、黑客松、Demo Day 与主理人小型局实时聚合雷达。" />
+<title>杭见 AIMEET · 杭州高质量 AI 线下活动</title>
+<meta name="description" content="杭州高质量 AI 线下活动聚合：实操工作坊、AI 硬件、黑客松、Demo Day 与主理人小聚，按日期与活动类型精准筛选。" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="杭见 AIMEET · 杭州 AI 活动日历与社媒情报" />
-<meta property="og:description" content="聚合联谱、活动行、Luma、WaytoAGI、小红书与 X 的杭州 AI 线下活动实时雷达。" />
+<meta property="og:title" content="杭见 AIMEET · 杭州高质量 AI 线下活动" />
+<meta property="og:description" content="过滤营销水会，专注杭州真正能学到东西的 AI 工作坊、黑客松与开发者聚会。" />
 <meta property="og:url" content="https://lihahakdlz-arch.github.io/hangjian-aimeet/" />
 <style>
   :root {
-    --bg: #F7F8FA;
-    --surface: #FFFFFF;
-    --surface-hover: #F9FAFB;
-    --ink: #111827;
-    --ink-2: #4B5563;
-    --ink-3: #9CA3AF;
-    --border: #EAECF0;
-    --border-strong: #D1D5DB;
-    --teal: #0D9488;
-    --teal-dark: #0F766E;
-    --teal-soft: #F0FDFA;
-    --teal-border: #CCFBF1;
-    --orange: #C2410C;
-    --orange-soft: #FFF7ED;
-    --blue: #1D4ED8;
-    --blue-soft: #EFF6FF;
-    --x-bg: #111827;
-    --x-fg: #FFFFFF;
-    --xhs-bg: #FFF1F2;
-    --xhs-fg: #E11D48;
-    --wx-bg: #ECFDF5;
-    --wx-fg: #059669;
-    --sidebar-w: 220px;
-    --radius: 10px;
-    --sans: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* DeepSeek × Kimi Midnight Cobalt Palette */
+    --bg: #090B12;
+    --bg-elev: #0F1320;
+    --surface: rgba(18, 22, 35, 0.78);
+    --surface-solid: #121623;
+    --surface-hover: #171D30;
+    --surface-active: #1D2540;
+    --ink: #F3F6FF;
+    --ink-2: #B0BBD4;
+    --ink-3: #8895B3;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #3652E8;
+    --accent-2: #8CA2FF;
+    --accent-cyan: #38BDF8;
+    --accent-soft: rgba(54, 82, 232, 0.18);
+    --accent-glow: rgba(54, 82, 232, 0.36);
+    --emerald: #34D399;
+    --emerald-soft: rgba(52, 211, 153, 0.13);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.13);
+    --violet: #A78BFA;
+    --violet-soft: rgba(167, 139, 250, 0.14);
+    --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.28);
+    --shadow-float: 0 20px 56px rgba(0, 0, 0, 0.52);
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 22px;
+    --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   }
+
+  [data-theme="light"] {
+    --bg: #F6F8FC;
+    --bg-elev: #FFFFFF;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #FFFFFF;
+    --surface-hover: #F9FAFF;
+    --surface-active: #EEF2FF;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #5B687D;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --accent: #314CE0;
+    --accent-2: #2B45D6;
+    --accent-cyan: #0284C7;
+    --accent-soft: rgba(49, 76, 224, 0.10);
+    --accent-glow: rgba(49, 76, 224, 0.22);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --amber: #D97706;
+    --amber-soft: rgba(217, 119, 6, 0.10);
+    --violet: #7C3AED;
+    --violet-soft: rgba(124, 58, 237, 0.10);
+    --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05);
+    --shadow-float: 0 24px 60px rgba(15, 23, 42, 0.16);
+  }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body {
     margin: 0;
     padding: 0;
@@ -45,491 +81,1193 @@
     color: var(--ink);
     font-family: var(--sans);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.28s var(--ease-snap), color 0.28s var(--ease-snap);
   }
 
-  .app { display: flex; min-height: 100vh; }
-
-  /* Left Fixed Sidebar */
-  aside.sidebar {
+  /* Ambient DeepSeek/Kimi Aurora Background */
+  .aurora-bg {
     position: fixed;
-    top: 0; left: 0; bottom: 0;
-    width: var(--sidebar-w);
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .aurora-orb {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(96px);
+    opacity: 0.42;
+    will-change: transform;
+  }
+  [data-theme="light"] .aurora-orb { opacity: 0.22; }
+  .orb-1 {
+    width: 520px; height: 340px;
+    top: -140px; left: 12%;
+    background: radial-gradient(circle, rgba(77, 107, 254, 0.52), transparent 70%);
+    animation: orbFloat1 16s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 460px; height: 320px;
+    top: -110px; right: 8%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.34), transparent 70%);
+    animation: orbFloat2 20s ease-in-out infinite alternate;
+  }
+  @keyframes orbFloat1 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(48px, 26px, 0) scale(1.08); }
+  }
+  @keyframes orbFloat2 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-40px, 30px, 0) scale(1.06); }
+  }
+
+  /* Top Compact Navbar */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(9, 11, 18, 0.74);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] header.nav {
+    background: rgba(246, 248, 252, 0.80);
+  }
+  .nav-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent) 0%, #7C3AED 55%, var(--accent-cyan) 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 18px var(--accent-glow);
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ease-spring);
+  }
+  .brand:hover .brand-mark { transform: scale(1.06) rotate(-4deg); }
+  .brand-mark svg { width: 19px; height: 19px; }
+  .brand-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .brand-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Nav Mode Switcher with Sliding Pill */
+  .nav-tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .nav-slider {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 2px 12px var(--accent-glow);
+    transition: transform 0.28s var(--ease-snap), width 0.28s var(--ease-snap);
+    z-index: 0;
+  }
+  .nav-tab {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.18s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: #FFFFFF; font-weight: 600; }
+  .nav-tab .tab-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .nav-tab.active .tab-num { color: #FFFFFF; }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-snap);
+    white-space: nowrap;
+  }
+  .icon-btn:hover {
+    color: var(--ink);
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+  .icon-btn:active { transform: scale(0.96); }
+  .icon-btn.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 4px 16px var(--accent-glow);
+  }
+  .icon-btn.primary:hover {
+    background: var(--accent-2);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  main.shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 72px;
+  }
+
+  /* Command Filter Console (Date + Type + Search) */
+  .command-dock {
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    z-index: 40;
-    overflow-y: auto;
+    gap: 13px;
+    animation: dockEnter 0.45s var(--ease-snap) both;
   }
-  .sb-brand {
-    padding: 18px 16px 14px;
-    border-bottom: 1px solid var(--border);
+  @keyframes dockEnter {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Category Sliding Segment */
+  .cat-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 4px;
+    flex-wrap: wrap;
+  }
+  [data-theme="light"] .cat-track {
+    background: rgba(15, 23, 42, 0.03);
+  }
+  .cat-pill {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.16s, background 0.18s var(--ease-snap), transform 0.14s;
+    white-space: nowrap;
+  }
+  .cat-pill:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+  [data-theme="light"] .cat-pill:hover { background: rgba(15, 23, 42, 0.04); }
+  .cat-pill:active { transform: scale(0.96); }
+  .cat-pill.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 3px 14px var(--accent-glow);
+  }
+  .cat-cnt {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .cat-pill.active .cat-cnt { color: #FFFFFF; }
+
+  /* Search Input (DeepSeek Pill Style) */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 38px;
+    min-width: 240px;
+    flex: 0 1 290px;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-box svg { width: 15px; height: 15px; color: var(--ink-3); flex-shrink: 0; }
+  .search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--ink-3); }
+  .search-clear {
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    padding: 2px 4px;
+    font-size: 14px;
+    display: none;
+  }
+  .search-clear.show { display: inline-block; }
+
+  /* Date Filter Row: Range Chips + Scrollable Day Ribbon + Native Picker */
+  .date-bar {
     display: flex;
     align-items: center;
     gap: 10px;
-    cursor: pointer;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
-  .sb-logo {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    background: var(--teal);
-    color: #fff;
-    font-weight: 800;
-    font-size: 14px;
-    display: grid;
-    place-items: center;
+  .date-ranges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     flex-shrink: 0;
   }
-  .sb-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-  .sb-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .range-chip {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-snap);
+    white-space: nowrap;
+  }
+  .range-chip:hover { border-color: var(--accent); color: var(--ink); }
+  .range-chip:active { transform: scale(0.95); }
+  .range-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+  [data-theme="light"] .range-chip.active { color: var(--accent); }
 
-  .sb-section { padding: 12px 10px 6px; }
-  .sb-label {
-    font-size: 11px; font-weight: 600; color: var(--ink-3);
-    padding: 0 8px 6px; letter-spacing: 0.04em;
+  .date-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 180px;
+    padding: 2px 0;
+    scrollbar-width: none;
   }
-  .sb-item {
-    width: 100%; border: none; background: transparent; color: var(--ink-2);
-    font-size: 13px; font-weight: 500; padding: 7px 10px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    cursor: pointer; text-align: left; transition: background 0.14s, color 0.14s;
-  }
-  .sb-item:hover { background: var(--bg); color: var(--ink); }
-  .sb-item.active { background: var(--teal-soft); color: var(--teal-dark); font-weight: 600; }
-  .sb-count {
-    font-size: 11px; color: var(--ink-3); background: var(--bg);
-    padding: 1px 6px; border-radius: 99px; font-variant-numeric: tabular-nums;
-  }
-  .sb-item.active .sb-count { background: var(--teal-border); color: var(--teal-dark); }
-  .sb-foot {
-    margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--border);
-    font-size: 11.5px; color: var(--ink-3); line-height: 1.55;
-  }
+  .date-ribbon::-webkit-scrollbar { display: none; }
 
-  /* Main Area */
-  .main-wrap { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+  .day-chip {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    border-radius: 11px;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.16s var(--ease-snap);
+  }
+  .day-chip:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .day-chip:active { transform: scale(0.96); }
+  .day-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 3px 12px var(--accent-glow);
+  }
+  .day-chip .day-date { font-family: var(--mono); font-weight: 600; }
+  .day-chip .day-dot {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  [data-theme="light"] .day-chip .day-dot { background: rgba(15, 23, 42, 0.07); }
+  .day-chip.active .day-dot { background: rgba(255, 255, 255, 0.24); color: #fff; }
 
-  header.topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(247, 248, 250, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+  .date-picker-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
-  .topbar-in {
-    max-width: 960px; margin: 0 auto; padding: 10px 24px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap;
+  .date-input {
+    height: 31px;
+    padding: 0 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.16s;
   }
-  .mobile-menu-btn {
-    display: none; border: 1px solid var(--border-strong); background: var(--surface);
-    color: var(--ink); border-radius: 8px; padding: 5px 10px; font-size: 13px; cursor: pointer;
-  }
-  .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .fpill {
-    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-    font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
-    cursor: pointer; transition: all 0.14s; white-space: nowrap;
-  }
-  .fpill:hover { border-color: var(--teal); color: var(--teal-dark); }
-  .fpill.active { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
-  .fsep { color: var(--border-strong); margin: 0 2px; font-size: 12px; }
-  .search-wrap {
-    display: flex; align-items: center; gap: 6px; background: var(--surface);
-    border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 10px;
-    width: 228px; transition: border-color 0.15s;
-  }
-  .search-wrap:focus-within { border-color: var(--teal); }
-  .search-wrap input {
-    border: none; outline: none; background: transparent;
-    font-size: 13px; color: var(--ink); width: 100%;
-  }
+  .date-input:focus { border-color: var(--accent); color: var(--ink); }
+  [data-theme="dark"] .date-input::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
 
-  .container { max-width: 960px; margin: 0 auto; padding: 18px 24px 80px; }
+  /* Status Meta Bar */
+  .meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .meta-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .meta-count strong { color: var(--ink); font-family: var(--mono); font-weight: 700; }
+  .quality-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .quality-toggle:hover { border-color: var(--amber); color: var(--ink); }
+  .quality-toggle.active {
+    background: var(--amber-soft);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: var(--amber);
+    font-weight: 600;
+  }
+  .reset-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .reset-btn:hover { background: var(--accent-soft); }
 
-  /* Top Digest Box */
-  .digest-box {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px 20px; margin-bottom: 18px;
-  }
-  .digest-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
-  }
-  .digest-title {
-    font-size: 14px; font-weight: 700; color: var(--ink);
-    display: flex; align-items: center; gap: 8px;
-  }
-  .digest-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--teal); }
-  .digest-meta { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .digest-link {
-    border: none; background: var(--teal-soft); color: var(--teal-dark);
-    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; cursor: pointer;
-  }
-  .digest-link:hover { background: var(--teal-border); }
-  .digest-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-  .digest-item {
-    display: flex; align-items: center; gap: 10px; padding: 6px 8px;
-    border-radius: 7px; cursor: pointer; font-size: 13px; transition: background 0.12s;
-  }
-  .digest-item:hover { background: var(--bg); }
-  .digest-idx {
-    font-size: 11px; font-weight: 700; color: var(--teal-dark); background: var(--teal-soft);
-    width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
-  }
-  .digest-text {
-    flex: 1; min-width: 0; white-space: nowrap; overflow: hidden;
-    text-overflow: ellipsis; font-weight: 500;
-  }
-  .digest-sub { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-
-  /* Quick Social Radar Banner */
-  .radar-bar {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 16px; margin-bottom: 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
-  .radar-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .radar-btn {
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
-    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 7px;
-    text-decoration: none; transition: all 0.14s;
-  }
-  .radar-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
-
-  /* Active Filter Strip */
-  .active-strip {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 14px; font-size: 13px; color: var(--ink-2);
-  }
-  .reset-link {
-    border: none; background: transparent; color: var(--teal-dark);
-    font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0;
-  }
-  .reset-link:hover { text-decoration: underline; }
-
-  /* Date Group & Event Row */
-  .date-group, .panel-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
-  }
-  .date-head {
-    padding: 10px 18px; background: #FCFCFD; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
-  }
-  .date-label { font-weight: 700; color: var(--ink); }
-  .date-label span { font-weight: 500; color: var(--ink-3); margin-left: 8px; }
-  .date-num { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-
-  .event-row {
-    display: grid; grid-template-columns: 76px 1fr 94px;
-    gap: 16px; padding: 15px 18px; border-bottom: 1px solid var(--border);
-    cursor: pointer; transition: background 0.14s; align-items: start;
-  }
-  .event-row:last-child { border-bottom: none; }
-  .event-row:hover { background: var(--surface-hover); }
-
-  .row-time {
-    padding-top: 2px; font-size: 13px; font-weight: 700; color: var(--ink);
-    font-variant-numeric: tabular-nums; line-height: 1.3;
-  }
-  .row-time small {
-    display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); margin-top: 4px;
-  }
-  .row-time .span-badge {
-    display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 600;
-    color: var(--teal-dark); background: var(--teal-soft); padding: 1px 6px; border-radius: 4px;
+  /* 2x4 Event Card Grid (Max 8 per page) */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .row-body { min-width: 0; }
-  .row-tags {
-    display: flex; flex-wrap: wrap; align-items: center;
-    gap: 6px; margin-bottom: 5px; font-size: 11.5px;
+  .event-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 19px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.22s var(--ease-snap), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
+    animation: cardIn 0.36s var(--ease-snap) both;
+    animation-delay: calc(var(--i, 0) * 38ms);
   }
-  .tag {
-    padding: 1px 7px; border-radius: 5px; font-weight: 600;
-    background: var(--bg); color: var(--ink-2);
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .tag-cat { background: var(--teal-soft); color: var(--teal-dark); }
-  .tag-free { background: #ECFDF5; color: #047857; }
-  .tag-paid { background: var(--orange-soft); color: var(--orange); }
-  .tag-ch-x { background: var(--x-bg); color: var(--x-fg); }
-  .tag-ch-xhs { background: var(--xhs-bg); color: var(--xhs-fg); }
-  .tag-ch-wx { background: var(--wx-bg); color: var(--wx-fg); }
-  .tag-ch-news { background: var(--blue-soft); color: var(--blue); }
-  .tag-ch-official { background: #F3F4F6; color: #374151; }
-  .row-org {
-    color: var(--ink-3); font-size: 12px; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+  /* Spotlight radial glow following cursor */
+  .event-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(77, 107, 254, 0.14), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.28s;
+    pointer-events: none;
+  }
+  .event-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(77, 107, 254, 0.45);
+    background: var(--surface-hover);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(77, 107, 254, 0.16);
+  }
+  .event-card:hover::before { opacity: 1; }
+  .event-card:active { transform: translateY(-1px) scale(0.992); }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .date-pill .dp-day {
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    padding: 3px 9px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  [data-theme="light"] .date-pill .dp-day { color: var(--accent); }
+  .date-pill .dp-time {
+    color: var(--ink-3);
+    font-weight: 500;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
 
-  .row-title {
-    margin: 0 0 5px; font-size: 15.5px; font-weight: 700; line-height: 1.4; color: var(--ink);
+  .card-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
-  .event-row:hover .row-title { color: var(--teal-dark); }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-cat { background: var(--violet-soft); color: var(--violet); }
+  .pill-pick { background: var(--amber-soft); color: var(--amber); }
+  .pill-free { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-paid { background: rgba(255, 255, 255, 0.06); color: var(--ink-2); }
+  [data-theme="light"] .pill-paid { background: rgba(15, 23, 42, 0.06); }
 
-  .row-desc {
-    margin: 0 0 7px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  .card-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.16s;
   }
-  .row-foot {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    font-size: 12px; color: var(--ink-3);
-  }
-  .src-link {
-    color: var(--teal-dark); text-decoration: none; font-weight: 500;
-  }
-  .src-link:hover { text-decoration: underline; }
-  .src-name-link {
-    color: var(--ink); text-decoration: none;
-  }
-  .src-name-link:hover { color: var(--teal-dark); text-decoration: underline; }
-  .src-sublinks {
-    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
-  }
-  .src-sublink {
-    font-size: 11px; color: var(--teal-dark); background: var(--teal-soft);
-    border: 1px solid var(--teal-border); padding: 1px 7px; border-radius: 99px;
-    text-decoration: none; font-weight: 500;
-  }
-  .src-sublink:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .event-card:hover .card-title { color: var(--accent-2); }
+  [data-theme="light"] .event-card:hover .card-title { color: var(--accent); }
 
-  .row-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
-  .row-thumb {
-    width: 88px; height: 62px; border-radius: 7px; object-fit: cover;
-    background: var(--bg); border: 1px solid var(--border); display: block;
-  }
-  .row-badge {
-    width: 88px; height: 62px; border-radius: 7px; border: 1px solid var(--border);
-    background: linear-gradient(135deg, #F0FDFA 0%, #F8FAFC 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4px 6px; text-align: center; gap: 2px;
-  }
-  .row-badge-date { font-size: 12px; font-weight: 700; color: var(--teal-dark); line-height: 1.2; }
-  .row-badge-sub { font-size: 10.5px; color: var(--ink-2); line-height: 1.2; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .save-mini {
-    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-    font-size: 11.5px; padding: 3px 9px; border-radius: 6px; cursor: pointer;
-    width: 88px; text-align: center; text-decoration: none; display: inline-block;
-  }
-  .save-mini:hover { border-color: var(--teal); color: var(--teal-dark); }
-  .save-mini.open-mini { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-dark); font-weight: 600; }
-  .save-mini.open-mini:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .save-mini.saved { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); font-weight: 600; }
-
-  /* Circles & Source Tables */
-  .circle-row {
-    padding: 15px 18px; border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-  }
-  .circle-row:last-child { border-bottom: none; }
-  .circle-btn {
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
-    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 7px;
-    text-decoration: none; white-space: nowrap; cursor: pointer; text-align: center;
-  }
-  .circle-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
-
-  table.src-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.src-table th, table.src-table td {
-    padding: 11px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
-  }
-  table.src-table th { background: #FCFCFD; color: var(--ink-3); font-weight: 600; font-size: 12px; }
-  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; }
-  .st-ok { background: #10B981; }
-  .st-cache { background: #F59E0B; }
-  .st-idle { background: #9CA3AF; }
-
-  .code-tip {
-    background: #F9FAFB; border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; color: var(--ink-2); overflow-x: auto; line-height: 1.65;
+  .card-desc {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.58;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
   }
 
-  /* Right Detail Drawer */
+  .card-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .card-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-loc svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.8; }
+
+  .card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s var(--ease-snap);
+  }
+  .mini-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-2);
+    background: var(--accent-soft);
+  }
+  .mini-btn:active { transform: scale(0.94); }
+  .mini-btn.saved {
+    background: var(--amber-soft);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: var(--amber);
+    animation: starPop 0.28s var(--ease-spring);
+  }
+  @keyframes starPop {
+    0% { transform: scale(0.85); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  /* Pagination */
+  .pagination {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pg-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.16s var(--ease-snap);
+  }
+  .pg-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .pg-btn:active:not(:disabled) { transform: scale(0.95); }
+  .pg-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  .pg-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+  .pg-info {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-left: 8px;
+  }
+
+  /* Circles View */
+  .circle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .circle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s var(--ease-snap), border-color 0.2s;
+    animation: cardIn 0.35s var(--ease-snap) both;
+    animation-delay: calc(var(--i, 0) * 32ms);
+  }
+  .circle-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(77, 107, 254, 0.42);
+  }
+
+  /* Empty State */
+  .empty-box {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 52px 24px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .empty-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+  .empty-box p { margin: 0 0 18px; font-size: 13.5px; color: var(--ink-3); }
+
+  /* Drawer & Modal */
   .mask {
-    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.38);
-    backdrop-filter: blur(2px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 13, 0.62);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease-snap);
+    z-index: 60;
   }
   .mask.open { opacity: 1; pointer-events: auto; }
+
   .drawer {
-    position: fixed; top: 0; right: 0; width: min(500px, 95vw); height: 100vh;
-    background: var(--surface); z-index: 61; transform: translateX(100%);
-    transition: transform 0.24s cubic-bezier(.22,1,.36,1);
-    display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: min(500px, calc(100vw - 28px));
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+    z-index: 70;
+    transform: translateX(calc(100% + 28px));
+    transition: transform 0.32s var(--ease-snap);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .drawer.open { transform: translateX(0); }
   .drawer-head {
-    padding: 14px 20px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
-  .drawer-img {
-    width: 100%; height: 185px; object-fit: cover; border-radius: 9px;
-    margin-bottom: 14px; border: 1px solid var(--border);
+  .drawer-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
-  .meta-box {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
-    padding: 12px 14px; display: grid; gap: 8px; font-size: 13px; margin: 14px 0 16px;
+  .drawer-cover {
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
   }
-  .meta-box div { display: flex; gap: 8px; }
-  .meta-k { color: var(--ink-3); width: 70px; flex-shrink: 0; }
-  .meta-v { color: var(--ink); font-weight: 500; word-break: break-word; }
-  .alt-box {
-    margin-top: 14px; padding: 10px 12px; background: var(--teal-soft);
-    border: 1px solid var(--teal-border); border-radius: 8px; font-size: 12.5px;
+  .drawer-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.46; color: var(--ink); }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
   }
-  .alt-box a { color: var(--teal-dark); font-weight: 600; text-decoration: none; margin-right: 10px; }
-  .alt-box a:hover { text-decoration: underline; }
-  .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
-  .btn-primary {
-    flex: 1; text-align: center; text-decoration: none; background: var(--teal);
-    color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 16px; border-radius: 8px;
+  .detail-grid dt { color: var(--ink-3); font-weight: 500; }
+  .detail-grid dd { margin: 0; color: var(--ink); font-weight: 500; word-break: break-word; }
+  .drawer-summary {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--ink-2);
+    white-space: pre-wrap;
   }
-  .btn-primary:hover { background: var(--teal-dark); }
-  .btn-ghost {
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
-    font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; cursor: pointer;
+  .drawer-foot {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
   }
-  .btn-ingest {
-    background: var(--teal); color: #fff; border: none; border-radius: 8px;
-    padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  .cta-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-snap);
   }
-  .btn-ingest:hover { background: var(--teal-dark); }
-  .ingest-modal {
-    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 440px; max-width: calc(100vw - 24px); background: var(--surface);
-    border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(0,0,0,0.16);
-    z-index: 95; display: none; flex-direction: column; overflow: hidden;
+  .cta-btn:hover { border-color: var(--accent); color: var(--accent-2); }
+  .cta-btn.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 4px 16px var(--accent-glow);
   }
-  .ingest-modal.open { display: flex; }
-  .ingest-body { padding: 16px 20px; display: grid; gap: 12px; }
-  .ingest-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
-  .ingest-field input, .ingest-field textarea {
-    width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px;
-    font-family: inherit; font-size: 13px; outline: none; color: var(--ink);
-  }
-  .ingest-field input:focus, .ingest-field textarea:focus { border-color: var(--teal); }
+  .cta-btn.primary:hover { background: var(--accent-2); color: #FFFFFF; }
 
+  /* Ingest Modal */
+  .modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%) scale(0.96);
+    width: min(460px, calc(100vw - 28px));
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+    padding: 22px;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.24s var(--ease-snap);
+  }
+  .modal.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .modal h3 { margin: 0 0 6px; font-size: 17px; }
+  .modal-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--ink-3); }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .field input {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(18px);
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-float);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 90;
+    transition: opacity 0.2s, transform 0.26s var(--ease-spring);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer.foot {
+    max-width: 1120px;
+    margin: 28px auto 0;
+    padding: 18px 24px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Responsive */
   @media (max-width: 860px) {
-    aside.sidebar { transform: translateX(-100%); transition: transform 0.22s ease; }
-    aside.sidebar.mobile-open { transform: translateX(0); }
-    .main-wrap { margin-left: 0; }
-    .mobile-menu-btn { display: inline-flex; align-items: center; }
-    .topbar-in { padding: 10px 14px; }
-    .container { padding: 14px 14px 72px; }
-    .search-wrap { width: 100%; order: 3; }
-    .event-row { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
-    .row-time { display: flex; gap: 8px; align-items: center; }
-    .row-time small, .row-time .span-badge { margin-top: 0; }
-    .row-right { flex-direction: row; align-items: center; justify-content: space-between; }
-    .row-thumb { width: 72px; height: 50px; }
+    .nav-in { padding: 10px 14px; flex-wrap: wrap; }
+    .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+    .nav-tab { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12.5px; }
+    main.shell { padding: 14px 14px 64px; }
+    .command-dock { padding: 13px; border-radius: 16px; }
+    .search-box { flex: 1 1 100%; min-width: 0; }
+    .search-box input, .date-input, .field input { font-size: 16px; }
+    .event-grid, .circle-grid { grid-template-columns: 1fr; }
+    .drawer { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside id="sidebar" class="sidebar"></aside>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+  </div>
 
-  <div class="main-wrap">
-    <header class="topbar">
-      <div class="topbar-in">
-        <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰ 菜单</button>
-        <div class="filter-pills" id="topFilters"></div>
-        <div class="search-wrap">
-          <span style="color:var(--ink-3)">⌕</span>
-          <input id="q" type="search" placeholder="搜索活动、主办方、地点... (/)" oninput="render()" />
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top" onclick="event.preventDefault(); resetAll(); setView('events');">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" fill="rgba(255,255,255,0.22)"/>
+            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" stroke="none"/>
+          </svg>
         </div>
-        <button class="btn-ingest" onclick="openIngestModal()">+ 投喂活动</button>
-      </div>
-    </header>
+        <div class="brand-name">
+          杭见 <span class="brand-badge">AIMEET</span>
+        </div>
+      </a>
 
-    <main class="container" id="mainContainer"></main>
-  </div>
-</div>
+      <nav class="nav-tabs" id="navTabs" aria-label="主视图切换">
+        <div class="nav-slider" id="navSlider"></div>
+        <button class="nav-tab active" data-view="events" onclick="setView('events')">
+          活动探索 <span class="tab-num" id="cntEvents">0</span>
+        </button>
+        <button class="nav-tab" data-view="circles" onclick="setView('circles')">
+          优质社区 <span class="tab-num" id="cntCircles">0</span>
+        </button>
+        <button class="nav-tab" data-view="saved" onclick="setView('saved')">
+          我的收藏 <span class="tab-num" id="cntSaved">0</span>
+        </button>
+      </nav>
 
-<div id="mask" class="mask" onclick="closeAll()"></div>
-<aside id="drawer" class="drawer"></aside>
-<div id="ingestModal" class="ingest-modal" role="dialog" aria-label="投喂活动链接">
-  <div class="drawer-head">
-    <strong>+ 投喂杭州 AI 活动（小红书 / Luma / X / 公众号）</strong>
-    <button onclick="closeAll()" style="border:none;background:transparent;font-size:20px;color:var(--ink-2);cursor:pointer;">×</button>
-  </div>
-  <div class="ingest-body">
-    <div style="font-size:12px;color:var(--ink-2);line-height:1.5;">
-      在手机或电脑刷到活动后复制链接贴进来，点击提交会跳转到 GitHub 确认页，点一次 Submit 即可自动解析并更新到线上雷达（零账号风控）。
-    </div>
-    <div class="ingest-field">
-      <label>活动链接（必填）</label>
-      <input id="ingUrl" type="url" placeholder="https://xhslink.com/... 或 https://lu.ma/..." />
-    </div>
-    <div class="ingest-field">
-      <label>活动标题（选填，留空自动解析）</label>
-      <input id="ingTitle" type="text" placeholder="例如：12.15 良渚 AI Builder 夜话" />
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <div class="ingest-field">
-        <label>活动日期（选填）</label>
-        <input id="ingDate" type="date" />
-      </div>
-      <div class="ingest-field">
-        <label>费用（选填）</label>
-        <input id="ingFee" type="text" placeholder="免费 / AA / 68元" />
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换明暗主题">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="icon-btn primary" onclick="openIngestModal()">+ 投喂好活动</button>
       </div>
     </div>
-    <div class="ingest-field">
-      <label>地点/城区（选填）</label>
-      <input id="ingVenue" type="text" placeholder="例如：余杭区良渚文化村" />
+  </header>
+
+  <main class="shell" id="top">
+    <section class="command-dock" id="commandDock" aria-label="活动筛选控制台">
+      <div class="dock-row">
+        <div class="cat-track" id="catTrack" role="tablist" aria-label="按活动类型筛选"></div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20 20L16.65 16.65"/>
+          </svg>
+          <input id="q" type="search" placeholder="搜硬件、Workshop、黑客松、云谷..." oninput="onSearchInput()" />
+          <button class="search-clear" id="qClear" onclick="clearSearch()" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+
+      <div class="date-bar" id="dateBar">
+        <div class="date-ranges" id="dateRanges"></div>
+        <div class="date-ribbon" id="dateRibbon" aria-label="按具体日期筛选"></div>
+        <div class="date-picker-wrap">
+          <input class="date-input" id="exactDateInput" type="date" aria-label="选择指定日期" onchange="onPickExactDate(this.value)" />
+        </div>
+      </div>
+    </section>
+
+    <div class="meta-bar" id="metaBar"></div>
+    <div id="contentRoot"></div>
+    <div class="pagination" id="pagination"></div>
+
+    <footer class="foot">
+      <span>杭见 AIMEET · 专注杭州真正能学到东西的 AI 线下活动（已过滤营销/获客水会）</span>
+      <span id="syncMeta">数据同步中...</span>
+    </footer>
+  </main>
+
+  <div class="mask" id="mask" onclick="closeOverlays()"></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div style="display:flex;align-items:center;gap:8px;" id="drawerTags"></div>
+      <button class="icon-btn" onclick="closeOverlays()" aria-label="关闭详情">关闭 ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="modal" id="ingestModal" role="dialog" aria-modal="true" aria-labelledby="ingestTitle">
+    <h3 id="ingestTitle">投喂优质杭州 AI 活动</h3>
+    <p class="modal-sub">看到像《一起玩硬件》这样有干货的工作坊、黑客松或技术局？贴上链接或信息即可快速收录。</p>
+    <div class="field">
+      <label for="ingTitle">活动标题 *</label>
+      <input id="ingTitle" type="text" placeholder="例如：一起玩硬件 · 杭州 AI 硬件 Workshop" />
+    </div>
+    <div class="field">
+      <label for="ingDate">活动日期</label>
+      <input id="ingDate" type="date" />
+    </div>
+    <div class="field">
+      <label for="ingVenue">地点 / 城区</label>
+      <input id="ingVenue" type="text" placeholder="例如：西湖区 · 杭州云谷中心" />
+    </div>
+    <div class="field">
+      <label for="ingFee">费用说明（收费优质课也欢迎）</label>
+      <input id="ingFee" type="text" placeholder="例如：收费 / 免费 / AA" />
+    </div>
+    <div class="field">
+      <label for="ingUrl">报名链接或微信号</label>
+      <input id="ingUrl" type="text" placeholder="https://... 或 报名微信" />
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="cta-btn" onclick="closeOverlays()">取消</button>
+      <button class="cta-btn primary" onclick="submitIngest()">提交收录 ↗</button>
     </div>
   </div>
-  <div class="drawer-foot">
-    <button class="btn-ghost" onclick="closeAll()">取消</button>
-    <button class="btn-primary" style="border:none;cursor:pointer;" onclick="submitIngest()">生成提交并自动入库 ↗</button>
-  </div>
-</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./data-live.js"></script>
 <script>
-  const RAW = window.HANGJIAN_DATA || { meta: { beijingDate: "", bySource: {} }, events: [] };
+(() => {
+  const PAGE_SIZE = 8;
+  const CATEGORIES = ["ALL", "实操工作坊", "黑客松·Demo", "主理人小聚", "技术峰会·论坛"];
+  const RAW = window.HANGJIAN_DATA || { meta: {}, events: [] };
   const CIRCLES = window.HANGJIAN_CIRCLES || [];
-  const EVENTS = (RAW.events || []).map(e => ({
-    ...e,
-    channel: e.channel || (e.sourceId === "x" ? "x" : e.sourceId === "xiaohongshu" ? "xiaohongshu" : e.sourceId === "wechat" ? "wechat" : e.sourceId === "news" ? "news" : "official"),
-    contentType: e.contentType || (e.date && e.trustLevel === "official" ? "event" : "lead")
-  }));
 
-  // Dynamic Beijing Date (UTC+8)
+  // Beijing Date (UTC+8)
   const TODAY = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
   const addDays = (base, n) => new Date(new Date(base + "T00:00:00+08:00").getTime() + n * 86400000).toISOString().slice(0, 10);
   const WEEK_END = addDays(TODAY, 7);
   const MONTH_END = addDays(TODAY, 30);
 
-  let st = {
-    view: "calendar",     // calendar | social | circles | saved | sources
-    timeRange: "upcoming", // upcoming | week | month | past
-    channel: "ALL",        // ALL | official | wechat | xiaohongshu | x | news
-    socialTab: "ALL",      // ALL | x | xiaohongshu | wechat | news
-    circlePlatform: "ALL", // ALL | xiaohongshu | wechat | x
-    category: "ALL",
-    district: "ALL",
-    fee: "ALL"
-  };
-  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
-
-  const CHANNEL_META = {
-    official: { label: "官方平台", cls: "tag-ch-official" },
-    wechat: { label: "公众号", cls: "tag-ch-wx" },
-    xiaohongshu: { label: "小红书", cls: "tag-ch-xhs" },
-    x: { label: "X", cls: "tag-ch-x" },
-    news: { label: "资讯", cls: "tag-ch-news" }
-  };
-
-  function isSocialItem(e) {
-    return e.channel === "x" || e.channel === "xiaohongshu" || e.channel === "wechat" || e.channel === "news" || e.contentType === "lead";
+  // Normalize any legacy category names seamlessly
+  function mapCat(c) {
+    if (c === "技术沙龙·实操") return "实操工作坊";
+    if (c === "主理人小型局") return "主理人小聚";
+    if (c === "大厂·行业峰会") return "技术峰会·论坛";
+    return CATEGORIES.includes(c) ? c : "实操工作坊";
   }
-  function isCalendarItem(e) {
-    return Boolean(e.date);
+
+  const EVENTS = (RAW.events || [])
+    .filter((e) => !/跨境付款/.test(e.title || ""))
+    .map((e) => ({
+      ...e,
+      category: mapCat(e.category),
+      qualityScore: e.qualityScore ?? 65,
+      qualityTier: e.qualityTier || (e.qualityScore >= 78 ? "精选" : "优质"),
+      qualityHighlights: Array.isArray(e.qualityHighlights) ? e.qualityHighlights : []
+    }))
+    .sort((a, b) => {
+      const aRank = a.date ? (a.date >= TODAY ? 0 : 2) : 1;
+      const bRank = b.date ? (b.date >= TODAY ? 0 : 2) : 1;
+      if (aRank !== bRank) return aRank - bRank;
+      if (aRank === 0) {
+        const dc = a.date.localeCompare(b.date);
+        if (dc !== 0) return dc;
+        return (b.qualityScore || 0) - (a.qualityScore || 0);
+      }
+      if (aRank === 1) return (b.qualityScore || 0) - (a.qualityScore || 0);
+      return b.date.localeCompare(a.date);
+    });
+
+  const state = {
+    view: "events",        // events | circles | saved
+    category: "ALL",       // ALL | 实操工作坊 | 黑客松·Demo | 主理人小聚 | 技术峰会·论坛
+    dateRange: "upcoming", // upcoming | today | week | month | past | exact
+    exactDate: "",         // YYYY-MM-DD when user picks a specific date
+    onlyHighQuality: false,
+    query: "",
+    page: 1
+  };
+
+  let saved = new Set(JSON.parse(localStorage.getItem("hangjian_saved_v3") || "[]"));
+  let toastTimer = null;
+
+  // Theme init
+  const savedTheme = localStorage.getItem("hangjian_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+  window.toggleTheme = () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("hangjian_theme", next);
+    document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+    showToast(next === "dark" ? "已切换至暗夜星云主题" : "已切换至纯净瓷白主题");
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function esc(str = "") {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function wk(d) {
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "";
+    return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][new Date(d + "T00:00:00+08:00").getDay()];
+  }
+
+  function mdShort(d) {
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "近期";
+    const [, m, day] = d.split("-");
+    return `${Number(m)}/${Number(day)}`;
+  }
+
+  function mdFull(d) {
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "日期待定";
+    const [, m, day] = d.split("-");
+    if (d === TODAY) return `今天 · ${Number(m)}月${Number(day)}日`;
+    if (d === addDays(TODAY, 1)) return `明天 · ${Number(m)}月${Number(day)}日`;
+    return `${Number(m)}月${Number(day)}日 ${wk(d)}`;
+  }
+
+  function shortTime(ev) {
+    const raw = (ev.timeText || "").trim();
+    const hm = [...raw.matchAll(/(\d{1,2}:\d{2})/g)].map((m) => m[1]).filter((t) => t !== "00:00" && t !== "23:59");
+    if (hm.length >= 2) return `${hm[0]}-${hm[1]}`;
+    if (hm.length === 1) return hm[0];
+    return ev.district || "杭州";
   }
 
   function formatBjTime(iso) {
@@ -537,676 +1275,485 @@
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso.slice(0, 16);
     const bj = new Date(d.getTime() + 8 * 3600 * 1000);
-    return bj.toISOString().replace("T", " ").slice(0, 16) + " 北京时间";
+    return bj.toISOString().replace("T", " ").slice(0, 16);
   }
 
-  function formatCompactTime(ev) {
-    const raw = (ev.timeText || "").trim();
-    let main = "全天";
-    let span = "";
-
-    // Detect multi-day span from timeText (e.g. "12月9日 00:00 - 12月10日 23:59")
-    const rangeM = raw.match(/(\d{1,2})月(\d{1,2})日[^-–~]*[-–~]\s*(\d{1,2})月(\d{1,2})日/);
-    if (rangeM && (rangeM[1] !== rangeM[3] || rangeM[2] !== rangeM[4])) {
-      const d1 = Number(rangeM[2]), d2 = Number(rangeM[4]);
-      const days = d2 >= d1 ? (d2 - d1 + 1) : 2;
-      span = `跨${days}天`;
-    }
-
-    // Extract first meaningful HH:MM (ignoring 00:00 placeholder)
-    const hm = [...raw.matchAll(/(\d{1,2}:\d{2})/g)].map(m => m[1]).filter(t => t !== "00:00" && t !== "23:59");
-    if (hm.length > 0) {
-      main = hm[0];
-    } else if (!ev.date && ev.publishedAt) {
-      main = md(ev.publishedAt);
-      span = "发布";
-    }
-    return { main, span };
+  // Sliding pill positioning for top nav tabs
+  function updateNavSlider() {
+    const tabs = document.getElementById("navTabs");
+    const slider = document.getElementById("navSlider");
+    const activeBtn = tabs.querySelector(".nav-tab.active");
+    if (!activeBtn || !slider) return;
+    slider.style.width = `${activeBtn.offsetWidth}px`;
+    slider.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
   }
 
-  function fallbackThumb(ev) {
-    const c = {
-      "主理人小型局": "#0D9488",
-      "技术沙龙·实操": "#0284C7",
-      "大厂·行业峰会": "#334155",
-      "黑客松·Demo": "#7C3AED"
-    }[ev.category] || "#0D9488";
-    const badge = CHANNEL_META[ev.channel]?.label || ev.district;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="176" height="124"><rect width="176" height="124" fill="${c}"/><text x="14" y="34" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="12" font-weight="600">${badge}</text><text x="14" y="102" fill="rgba(255,255,255,0.94)" font-family="sans-serif" font-size="14" font-weight="700">${ev.district}</text></svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-  function wk(d) { return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? ["周日","周一","周二","周三","周四","周五","周六"][new Date(d + "T00:00:00+08:00").getDay()] : ""; }
-  function md(d) { if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "日期待定"; const [,m,day] = d.split("-"); return `${Number(m)}月${Number(day)}日`; }
-  function relDayLabel(d) {
-    if (d === TODAY) return "今天";
-    if (d === addDays(TODAY, 1)) return "明天";
-    if (d === addDays(TODAY, 2)) return "后天";
-    return wk(d);
-  }
-
-  function toggleMobileNav() {
-    document.getElementById("sidebar").classList.toggle("mobile-open");
-    document.getElementById("mask").classList.toggle("open");
-  }
-  function closeAll() {
-    document.getElementById("sidebar").classList.remove("mobile-open");
-    document.getElementById("drawer").classList.remove("open");
-    document.getElementById("mask").classList.remove("open");
-    document.getElementById("ingestModal").classList.remove("open");
-    if (location.hash.startsWith("#event/")) history.replaceState(null, "", location.pathname);
-  }
-
-  function openIngestModal() {
-    closeAll();
-    document.getElementById("mask").classList.add("open");
-    document.getElementById("ingestModal").classList.add("open");
-    setTimeout(() => document.getElementById("ingUrl").focus(), 50);
-  }
-
-  function submitIngest() {
-    const url = document.getElementById("ingUrl").value.trim();
-    const title = document.getElementById("ingTitle").value.trim();
-    const date = document.getElementById("ingDate").value.trim();
-    const fee = document.getElementById("ingFee").value.trim();
-    const venue = document.getElementById("ingVenue").value.trim();
-    if (!url && !title) {
-      alert("请至少填写活动链接或活动标题");
-      return;
-    }
-    const issueTitle = title ? `[投喂] ${title}` : "[投喂] 自助投喂活动";
-    const lines = [
-      url ? `链接: ${url}` : "",
-      title ? `标题: ${title}` : "",
-      date ? `日期: ${date}` : "",
-      venue ? `地点: ${venue}` : "",
-      fee ? `费用: ${fee}` : ""
-    ].filter(Boolean).join("\n");
-    const target = `https://github.com/lihahakdlz-arch/hangjian-aimeet/issues/new?labels=ingest-event&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(lines)}`;
-    window.open(target, "_blank", "noopener");
-    closeAll();
-  }
-
-  function setView(v) {
-    st.view = v;
-    if (v === "circles" || v === "sources") {
-      st.category = "ALL";
-      st.district = "ALL";
-    }
-    document.getElementById("sidebar").classList.remove("mobile-open");
-    document.getElementById("mask").classList.remove("open");
+  window.setView = (v) => {
+    state.view = v;
+    state.page = 1;
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === v);
+    });
+    updateNavSlider();
     render();
-  }
-  function setCategory(c) {
-    st.category = st.category === c ? "ALL" : c;
-    if (st.view === "circles" || st.view === "sources") st.view = "calendar";
+  };
+
+  window.setCategory = (c) => {
+    state.category = c;
+    state.page = 1;
     render();
-  }
-  function setDistrict(d) {
-    st.district = st.district === d ? "ALL" : d;
-    if (st.view === "circles" || st.view === "sources") st.view = "calendar";
+  };
+
+  window.setDateRange = (r) => {
+    state.dateRange = r;
+    state.exactDate = "";
+    document.getElementById("exactDateInput").value = "";
+    state.page = 1;
     render();
-  }
-  function resetFilters() {
-    st.category = "ALL";
-    st.district = "ALL";
-    st.fee = "ALL";
-    st.channel = "ALL";
-    st.socialTab = "ALL";
-    if (st.timeRange === "past") st.timeRange = "upcoming";
+  };
+
+  window.pickDayChip = (d) => {
+    if (state.dateRange === "exact" && state.exactDate === d) {
+      state.dateRange = "upcoming";
+      state.exactDate = "";
+      document.getElementById("exactDateInput").value = "";
+    } else {
+      state.dateRange = "exact";
+      state.exactDate = d;
+      document.getElementById("exactDateInput").value = d;
+    }
+    state.page = 1;
+    render();
+  };
+
+  window.onPickExactDate = (val) => {
+    if (!val) {
+      state.dateRange = "upcoming";
+      state.exactDate = "";
+    } else {
+      state.dateRange = "exact";
+      state.exactDate = val;
+    }
+    state.page = 1;
+    render();
+  };
+
+  window.toggleHighQuality = () => {
+    state.onlyHighQuality = !state.onlyHighQuality;
+    state.page = 1;
+    render();
+  };
+
+  window.onSearchInput = () => {
+    const inp = document.getElementById("q");
+    state.query = (inp.value || "").trim().toLowerCase();
+    document.getElementById("qClear").classList.toggle("show", state.query.length > 0);
+    state.page = 1;
+    render();
+  };
+
+  window.clearSearch = () => {
     document.getElementById("q").value = "";
+    state.query = "";
+    document.getElementById("qClear").classList.remove("show");
+    state.page = 1;
     render();
-  }
-  function toggleSave(id, e) {
-    if (e) e.stopPropagation();
-    saved.has(id) ? saved.delete(id) : saved.add(id);
+  };
+
+  window.resetAll = () => {
+    state.category = "ALL";
+    state.dateRange = "upcoming";
+    state.exactDate = "";
+    state.onlyHighQuality = false;
+    state.query = "";
+    state.page = 1;
+    document.getElementById("q").value = "";
+    document.getElementById("qClear").classList.remove("show");
+    document.getElementById("exactDateInput").value = "";
+    render();
+  };
+
+  window.goPage = (p) => {
+    state.page = p;
+    render();
+    const dock = document.getElementById("commandDock");
+    if (dock) {
+      const top = dock.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
+  window.toggleSave = (id, evObj) => {
+    if (evObj) evObj.stopPropagation();
+    const adding = !saved.has(id);
+    if (adding) saved.add(id);
+    else saved.delete(id);
     localStorage.setItem("hangjian_saved_v3", JSON.stringify([...saved]));
+    showToast(adding ? "已加入收藏 ★" : "已取消收藏");
     render();
+    // Refresh drawer footer if open
+    const drawer = document.getElementById("drawer");
+    if (drawer.classList.contains("open") && drawer.dataset.eventId === id) {
+      openDrawer(id);
+    }
+  };
+
+  function filterByDate(list) {
+    return list.filter((e) => {
+      if (state.dateRange === "exact" && state.exactDate) {
+        return e.date === state.exactDate;
+      }
+      if (state.dateRange === "today") {
+        return e.date === TODAY;
+      }
+      if (state.dateRange === "week") {
+        return e.date && e.date >= TODAY && e.date <= WEEK_END;
+      }
+      if (state.dateRange === "month") {
+        return e.date && e.date >= TODAY && e.date <= MONTH_END;
+      }
+      if (state.dateRange === "past") {
+        return e.date && e.date < TODAY;
+      }
+      // "upcoming": dated upcoming events + undated high-quality recent leads
+      return !e.date || e.date >= TODAY;
+    });
   }
 
-  function renderSidebar() {
-    const upcomingCalN = EVENTS.filter(e => isCalendarItem(e) && e.date >= TODAY).length;
-    const socialN = EVENTS.filter(isSocialItem).length;
-    const srcCount = Object.keys(RAW.meta?.bySource || {}).length || 9;
-
-    const scope = st.view === "social"
-      ? EVENTS.filter(isSocialItem)
-      : st.view === "calendar" && st.timeRange === "past"
-      ? EVENTS.filter(e => isCalendarItem(e) && e.date < TODAY)
-      : EVENTS.filter(e => isCalendarItem(e) && e.date >= TODAY);
-
-    const catMap = {};
-    const distMap = {};
-    for (const e of scope) {
-      catMap[e.category] = (catMap[e.category] || 0) + 1;
-      distMap[e.district] = (distMap[e.district] || 0) + 1;
+  function getFilteredEvents() {
+    let list = state.view === "saved" ? EVENTS.filter((e) => saved.has(e.id)) : EVENTS;
+    if (state.view === "events") {
+      list = filterByDate(list);
     }
-    const cats = ["主理人小型局", "技术沙龙·实操", "大厂·行业峰会", "黑客松·Demo"];
-    const dists = Object.entries(distMap).sort((a,b) => b[1] - a[1]);
-
-    document.getElementById("sidebar").innerHTML = `
-      <div class="sb-brand" onclick="resetFilters();setView('calendar')">
-        <div class="sb-logo">杭</div>
-        <div>
-          <div class="sb-title">杭见 AIMEET</div>
-          <div class="sb-sub">杭州 AI 活动与社媒情报</div>
-        </div>
-      </div>
-
-      <div class="sb-section">
-        <div class="sb-label">核心视图</div>
-        <button class="sb-item ${st.view==='calendar'?'active':''}" onclick="setView('calendar')">
-          <span>活动日历</span><span class="sb-count">${upcomingCalN}</span>
-        </button>
-        <button class="sb-item ${st.view==='social'?'active':''}" onclick="setView('social')">
-          <span>社媒情报 · X/小红书/公众号</span><span class="sb-count">${socialN}</span>
-        </button>
-        <button class="sb-item ${st.view==='circles'?'active':''}" onclick="setView('circles')">
-          <span>杭州圈子 & 主理人</span><span class="sb-count">${CIRCLES.length}</span>
-        </button>
-        <button class="sb-item ${st.view==='saved'?'active':''}" onclick="setView('saved')">
-          <span>我的收藏</span><span class="sb-count">${saved.size}</span>
-        </button>
-        <button class="sb-item ${st.view==='sources'?'active':''}" onclick="setView('sources')">
-          <span>信息源与同步</span><span class="sb-count">${srcCount} 源</span>
-        </button>
-      </div>
-
-      <div class="sb-section">
-        <div class="sb-label">活动类型</div>
-        ${cats.map(c => `
-          <button class="sb-item ${st.category===c?'active':''}" onclick="setCategory('${c}')">
-            <span>${c}</span>
-            <span class="sb-count">${catMap[c] || 0}</span>
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="sb-section">
-        <div class="sb-label">杭州城区</div>
-        ${dists.map(([d, n]) => `
-          <button class="sb-item ${st.district===d?'active':''}" onclick="setDistrict('${d}')">
-            <span>${d}</span>
-            <span class="sb-count">${n}</span>
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="sb-foot">
-        9 源采集引擎 · 0 Token 自动化<br/>
-        同步：${formatBjTime(RAW.meta?.generatedAt)}
-      </div>
-    `;
+    if (state.category !== "ALL") {
+      list = list.filter((e) => e.category === state.category);
+    }
+    if (state.onlyHighQuality) {
+      list = list.filter((e) => (e.qualityScore || 0) >= 72);
+    }
+    if (state.query) {
+      const q = state.query;
+      list = list.filter((e) =>
+        `${e.title} ${e.summary} ${e.venue} ${e.district} ${e.organizer} ${e.category} ${(e.tags || []).join(" ")}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+    return list;
   }
 
-  function renderTopFilters() {
-    const el = document.getElementById("topFilters");
-    if (st.view === "sources") {
-      el.innerHTML = `<span style="font-weight:700;font-size:14px;">多源采集引擎（官方平台 + X + 小红书 + 公众号）</span>`;
-      return;
+  function renderDock() {
+    const dock = document.getElementById("commandDock");
+    const dateBar = document.getElementById("dateBar");
+    dock.style.display = state.view === "circles" ? "none" : "flex";
+    dateBar.style.display = state.view === "events" ? "flex" : "none";
+
+    // Category counts under current date scope
+    const baseScope = state.view === "saved"
+      ? EVENTS.filter((e) => saved.has(e.id))
+      : filterByDate(EVENTS);
+
+    const catCounts = { ALL: baseScope.length };
+    for (const e of baseScope) {
+      catCounts[e.category] = (catCounts[e.category] || 0) + 1;
     }
-    if (st.view === "circles") {
-      el.innerHTML = `
-        ${[["ALL","全部圈子"],["xiaohongshu","小红书"],["wechat","公众号"],["x","X / Luma"]].map(([k, lbl]) =>
-          `<button class="fpill ${st.circlePlatform===k?'active':''}" onclick="st.circlePlatform='${k}';render()">${lbl}</button>`
-        ).join("")}
-      `;
-      return;
+
+    document.getElementById("catTrack").innerHTML = CATEGORIES.map((c) => {
+      const label = c === "ALL" ? "全部类型" : c;
+      const cnt = catCounts[c] || 0;
+      return `<button class="cat-pill ${state.category === c ? "active" : ""}" role="tab" aria-selected="${state.category === c}" onclick="setCategory('${c}')">
+        <span>${label}</span><span class="cat-cnt">${cnt}</span>
+      </button>`;
+    }).join("");
+
+    // Date range chips
+    const ranges = [
+      ["upcoming", "全部近期"],
+      ["today", "今天"],
+      ["week", "7天内"],
+      ["month", "30天内"],
+      ["past", "往期"]
+    ];
+    document.getElementById("dateRanges").innerHTML = ranges.map(([k, lbl]) =>
+      `<button class="range-chip ${state.dateRange === k ? "active" : ""}" onclick="setDateRange('${k}')">${lbl}</button>`
+    ).join("");
+
+    // Available upcoming dates ribbon (sorted ascending)
+    const dayMap = new Map();
+    for (const e of EVENTS) {
+      if (e.date && e.date >= TODAY) {
+        dayMap.set(e.date, (dayMap.get(e.date) || 0) + 1);
+      }
     }
-    if (st.view === "social") {
-      const socialAll = EVENTS.filter(isSocialItem);
-      const cnt = (ch) => ch === "ALL" ? socialAll.length : socialAll.filter(e => e.channel === ch).length;
-      el.innerHTML = `
-        ${[["ALL","全部社媒"],["x","X (Twitter)"],["xiaohongshu","小红书"],["wechat","公众号"],["news","全网资讯"]].map(([k, lbl]) =>
-          `<button class="fpill ${st.socialTab===k?'active':''}" onclick="st.socialTab='${k}';render()">${lbl} (${cnt(k)})</button>`
-        ).join("")}
-      `;
-      return;
-    }
-    // Calendar / Saved view
-    el.innerHTML = `
-      ${[["upcoming","全部近期"],["week","本周"],["month","30天内"],["past","往期回顾"]].map(([k, lbl]) =>
-        `<button class="fpill ${st.timeRange===k?'active':''}" onclick="st.timeRange='${k}';render()">${lbl}</button>`
-      ).join("")}
-      <span class="fsep">|</span>
-      ${[["ALL","全部渠道"],["official","官方平台"],["wechat","公众号"],["xiaohongshu","小红书"],["x","X"]].map(([k, lbl]) =>
-        `<button class="fpill ${st.channel===k?'active':''}" onclick="st.channel='${k}';render()">${lbl}</button>`
-      ).join("")}
-      <span class="fsep">|</span>
-      ${["ALL","免费","收费"].map(f =>
-        `<button class="fpill ${st.fee===f?'active':''}" onclick="st.fee='${f}';render()">${f==='ALL'?'全部费用':f}</button>`
-      ).join("")}
-    `;
+    const upcomingDays = [...dayMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 14);
+    document.getElementById("dateRibbon").innerHTML = upcomingDays.map(([d, n]) => {
+      const isActive = state.dateRange === "exact" && state.exactDate === d;
+      const dayLbl = d === TODAY ? "今天" : d === addDays(TODAY, 1) ? "明天" : wk(d);
+      return `<button class="day-chip ${isActive ? "active" : ""}" onclick="pickDayChip('${d}')">
+        <span class="day-date">${mdShort(d)}</span>
+        <span>${dayLbl}</span>
+        <span class="day-dot">${n}</span>
+      </button>`;
+    }).join("");
   }
 
-  function hasRealCover(ev) {
-    return Boolean(ev && typeof ev.coverUrl === "string" && /^https?:\/\//i.test(ev.coverUrl.trim()));
+  function compactFee(ev) {
+    if (ev.feeType === "免费") return "免费";
+    const t = (ev.feeText || "").trim();
+    if (!t || t === "待确认") return "详见报名";
+    if (t.length <= 8) return t;
+    return ev.feeType === "收费" ? "收费" : ev.feeType === "AA/押金" ? "AA/押金" : "详见报名";
   }
 
-  function renderEventRow(ev, isSocialMode = false) {
-    const ch = CHANNEL_META[ev.channel] || CHANNEL_META.official;
-    const ct = formatCompactTime(ev);
-    const timeCol = isSocialMode
-      ? `<div class="row-time">${ev.date ? md(ev.date) : (ev.publishedAt ? md(ev.publishedAt) : "近期")}<small>${ev.date ? "活动日" : "发帖日"}</small></div>`
-      : `<div class="row-time">${ct.main}${ct.span ? `<span class="span-badge">${ct.span}</span>` : `<small>${ev.district}</small>`}</div>`;
-    const badgeTitle = ev.date ? md(ev.date) : (ev.publishedAt ? md(ev.publishedAt) : "AI 线索");
-    const badgeSub = ch.label.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "");
-    const noCoverBadge = `<div class="row-badge"><span class="row-badge-date">${badgeTitle}</span><span class="row-badge-sub">${badgeSub}</span></div>`;
-    const thumbHtml = hasRealCover(ev)
-      ? `<img class="row-thumb" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'row-badge\\'><span class=\\'row-badge-date\\'>${badgeTitle}</span><span class=\\'row-badge-sub\\'>${badgeSub}</span></div>'" loading="lazy" alt="" />`
-      : noCoverBadge;
+  function renderEventCard(ev, idx) {
+    const isSaved = saved.has(ev.id);
+    const isPick = (ev.qualityScore || 0) >= 78;
+    const feeCls = ev.feeType === "免费" ? "pill-free" : "pill-paid";
+    const feeLabel = compactFee(ev);
 
     return `
-      <article class="event-row" onclick="openDrawer('${ev.id}')">
-        ${timeCol}
-        <div class="row-body">
-          <div class="row-tags">
-            <span class="tag ${ch.cls}">${ch.label}</span>
-            <span class="tag tag-cat">${ev.category}</span>
-            <span class="tag ${ev.feeType==='免费'?'tag-free':ev.feeType==='收费'?'tag-paid':''}">${ev.feeText}</span>
-            ${ev.altSources?.length ? `<span class="tag tag-free">多源验证(${ev.altSources.length + 1})</span>` : ''}
-            <span class="row-org">${ev.organizer}</span>
+      <article class="event-card" style="--i:${idx}" onclick="openDrawer('${ev.id}')" onmousemove="cardGlow(event, this)">
+        <div class="card-top">
+          <div class="date-pill">
+            <span class="dp-day">${mdFull(ev.date)}</span>
+            <span class="dp-time">${esc(shortTime(ev))}</span>
           </div>
-          <h3 class="row-title">${ev.title}</h3>
-          <p class="row-desc">${ev.summary || "点击查看详细时间、地址与原帖报名方式。"}</p>
-          <div class="row-foot">
-            <span>📍 ${ev.venue}</span>
-            <a class="src-link" href="${ev.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">来源：${ev.sourceName} ↗</a>
-            ${isSocialMode && ev.publishedAt ? `<span>发帖：${ev.publishedAt}</span>` : ''}
+          <div class="card-badges">
+            ${isPick ? `<span class="pill pill-pick">★ 精选实操</span>` : ""}
+            <span class="pill pill-cat">${esc(ev.category)}</span>
+            <span class="pill ${feeCls}">${esc(feeLabel.slice(0, 14))}</span>
           </div>
         </div>
-        <div class="row-right">
-          ${thumbHtml}
-          <a class="save-mini open-mini" href="${ev.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">直达原文 ↗</a>
-          <button class="save-mini ${saved.has(ev.id)?'saved':''}" onclick="toggleSave('${ev.id}', event)">${saved.has(ev.id)?'已收藏 ★':'收藏 ☆'}</button>
+
+        <h3 class="card-title">${esc(ev.title)}</h3>
+        <p class="card-desc">${esc(ev.summary || "点击查看活动流程、嘉宾与报名方式。")}</p>
+
+        <div class="card-foot">
+          <span class="card-loc" title="${esc(ev.venue)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            ${esc(ev.district)} · ${esc(ev.venue)}
+          </span>
+          <div class="card-actions">
+            <button class="mini-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${ev.id}', event)" aria-label="收藏活动">
+              ${isSaved ? "★ 已藏" : "☆ 收藏"}
+            </button>
+          </div>
         </div>
       </article>
     `;
   }
 
+  window.cardGlow = (e, card) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  function renderPagination(totalItems) {
+    const el = document.getElementById("pagination");
+    const totalPages = Math.ceil(totalItems / PAGE_SIZE);
+    if (totalPages <= 1) {
+      el.innerHTML = "";
+      return;
+    }
+    if (state.page > totalPages) state.page = totalPages;
+
+    const btns = [];
+    btns.push(`<button class="pg-btn" ${state.page <= 1 ? "disabled" : ""} onclick="goPage(${state.page - 1})">← 上一页</button>`);
+    for (let i = 1; i <= totalPages; i++) {
+      if (totalPages > 7 && Math.abs(i - state.page) > 2 && i !== 1 && i !== totalPages) {
+        if (i === state.page - 3 || i === state.page + 3) {
+          btns.push(`<span class="pg-info" style="margin:0 2px;">…</span>`);
+        }
+        continue;
+      }
+      btns.push(`<button class="pg-btn ${i === state.page ? "active" : ""}" onclick="goPage(${i})">${i}</button>`);
+    }
+    btns.push(`<button class="pg-btn" ${state.page >= totalPages ? "disabled" : ""} onclick="goPage(${state.page + 1})">下一页 →</button>`);
+    btns.push(`<span class="pg-info">第 ${state.page} / ${totalPages} 页 · 每页最多 8 场</span>`);
+    el.innerHTML = btns.join("");
+  }
+
   function render() {
-    renderSidebar();
-    renderTopFilters();
-    const main = document.getElementById("mainContainer");
-    const q = (document.getElementById("q").value || "").trim().toLowerCase();
+    // Update top nav counts
+    const upcomingCount = EVENTS.filter((e) => !e.date || e.date >= TODAY).length;
+    document.getElementById("cntEvents").textContent = upcomingCount;
+    document.getElementById("cntCircles").textContent = CIRCLES.length;
+    document.getElementById("cntSaved").textContent = saved.size;
+    document.getElementById("syncMeta").textContent = `最近同步：${formatBjTime(RAW.meta?.generatedAt)} 北京时间`;
 
-    // 1. Circles View
-    if (st.view === "circles") {
-      const list = CIRCLES.filter(c => {
-        if (st.circlePlatform !== "ALL" && c.platformKey !== st.circlePlatform) return false;
-        if (q && !`${c.name} ${c.desc} ${c.district} ${c.platform} ${c.tags.join(" ")}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      main.innerHTML = `
-        <div class="radar-bar">
-          <div>
-            <b style="font-size:13.5px;">三平台实时直搜 · 杭州 AI 线下活动</b>
-            <div style="font-size:12px;color:var(--ink-3);">一键跳转查看 X / 小红书 / 公众号最新主理人发帖</div>
-          </div>
-          <div class="radar-links">
-            <a class="radar-btn" href="https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup%20OR%20lu.ma)&f=live" target="_blank" rel="noopener">X 最新贴 ↗</a>
-            <a class="radar-btn" href="https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8%20%E6%B2%99%E9%BE%99" target="_blank" rel="noopener">小红书搜索 ↗</a>
-            <a class="radar-btn" href="https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D" target="_blank" rel="noopener">公众号搜索 ↗</a>
-          </div>
+    renderDock();
+
+    const root = document.getElementById("contentRoot");
+    const metaBar = document.getElementById("metaBar");
+
+    if (state.view === "circles") {
+      metaBar.innerHTML = `
+        <div class="meta-left">
+          <span class="meta-count">精选 <strong>${CIRCLES.length}</strong> 个杭州高质量 AI 社区与主理人</span>
         </div>
-        <div class="panel-card">
-          <div class="date-head">
-            <span class="date-label">杭州本地 AI 主理人 & 常驻空间<span>小红书 / 公众号 / X / 线下实体空间</span></span>
-            <span class="date-num">${list.length} 个入口</span>
+      `;
+      root.innerHTML = `<div class="circle-grid">${CIRCLES.map((c, idx) => `
+        <article class="circle-card" style="--i:${idx}">
+          <div class="card-top">
+            <span class="pill pill-cat">${esc(c.type)}</span>
+            <span class="pill pill-paid">${esc(c.district)}</span>
           </div>
-          ${list.map(c => `
-            <div class="circle-row">
-              <div style="min-width:0;flex:1;">
-                <div class="row-tags">
-                  <span class="tag ${CHANNEL_META[c.platformKey]?.cls || 'tag-cat'}">${c.platform}</span>
-                  <span class="tag">${c.district}</span>
-                  <span class="tag">${c.type}</span>
-                </div>
-                <div class="row-title" style="margin-top:4px;">${c.name}</div>
-                <div class="row-desc" style="margin-bottom:6px;">${c.desc}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">${c.tags.map(t => `<span class="tag">#${t}</span>`).join("")}</div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <a class="circle-btn" href="${c.url}" target="_blank" rel="noopener">直达主页 ↗</a>
-                <button class="circle-btn" onclick="document.getElementById('q').value='${c.keyword}';setView('calendar')">相关活动</button>
-              </div>
+          <h3 class="card-title">${esc(c.name)}</h3>
+          <p class="card-desc">${esc(c.desc)}</p>
+          <div class="card-foot">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${(c.tags || []).map((t) => `<span class="pill pill-paid">#${esc(t)}</span>`).join("")}
             </div>
-          `).join("")}
-        </div>
-      `;
+            <a class="mini-btn" href="${esc(c.url)}" target="_blank" rel="noopener">直达主页 ↗</a>
+          </div>
+        </article>
+      `).join("")}</div>`;
+      document.getElementById("pagination").innerHTML = "";
       return;
     }
 
-    // 2. Sources View
-    if (st.view === "sources") {
-      const bs = RAW.meta?.bySource || {};
-      const mkRow = (name, key, defaultMode, desc, primaryUrl, sublinks = []) => {
-        const s = bs[key] || {};
-        const count = s.fetched ?? 0;
-        const dot = s.fromCache ? "st-cache" : count > 0 ? "st-ok" : "st-idle";
-        const mode = s.fromCache ? "源级缓存保底" : (s.mode || defaultMode);
-        const nameHtml = primaryUrl
-          ? `<a class="src-name-link" href="${primaryUrl}" target="_blank" rel="noopener"><b>${name}</b> ↗</a>`
-          : `<b>${name}</b>`;
-        const pillsHtml = sublinks.length
-          ? `<div class="src-sublinks">${sublinks.map(([lbl, u]) => `<a class="src-sublink" href="${u}" target="_blank" rel="noopener">${lbl} ↗</a>`).join("")}</div>`
-          : "";
-        return `<tr>
-          <td><span class="status-dot ${dot}"></span>${nameHtml}</td>
-          <td style="font-variant-numeric:tabular-nums;font-weight:600;">${count}</td>
-          <td><span class="tag tag-cat">${mode}</span></td>
-          <td style="color:var(--ink-2)">${desc}${pillsHtml}</td>
-        </tr>`;
-      };
-      main.innerHTML = `
-        <div class="panel-card">
-          <div class="date-head">
-            <span class="date-label">官方活动平台（日历主源）<span>0 Token 自动化 · 点击任意数据源直达原站</span></span>
-            <span class="date-num">原始 ${RAW.meta?.totals?.rawFetched || 0} → 去重 ${EVENTS.length} 条</span>
-          </div>
-          <table class="src-table">
-            <thead><tr><th>数据源（可点击直达）</th><th>本轮抓取</th><th>运行模式</th><th>覆盖说明与直达入口</th></tr></thead>
-            <tbody>
-              ${mkRow("联谱 · 杭州 AI / OPC", "lianpu", "公开直连", "高频覆盖杭州本地沙龙、黑客松、主理人 OPC 创业局", "https://lianpu.com/topics/hangzhou-ai", [["杭州 AI", "https://lianpu.com/topics/hangzhou-ai"], ["杭州 OPC", "https://lianpu.com/topics/hangzhou-opc"]])}
-              ${mkRow("WaytoAGI 活动日历", "waytoagi", "公开直连", "全国最大 AI 共学社区杭州线下专场与共创营", "https://events.waytoagi.com/", [["WaytoAGI 官网", "https://events.waytoagi.com/"]])}
-              ${mkRow("Luma 杭州发现 & 社区日历", "luma", "公开 API", "出海/AI Builders/独立开发者/VibeCoding 主阵地", "https://lu.ma/discover", [["Luma 发现", "https://lu.ma/discover"], ["Dify", "https://lu.ma/dify-event"], ["Cursor", "https://lu.ma/cursor-hangzhou"]])}
-              ${mkRow("国内官方社区 & 学会 & Meetup", "official", "公开直连", "覆盖腾讯云沙龙、魔搭云谷、TRAE、思否、启师傅、CCF YOCSEF 杭州与 Meetup 杭州", "https://cloud.tencent.com/developer/salon/activities?city=1098", [["腾讯云杭州", "https://cloud.tencent.com/developer/salon/activities?city=1098"], ["魔搭社区", "https://modelscope.cn/events"], ["TRAE 论坛", "https://forum.trae.cn/c/6-category/6"], ["启师傅", "https://qishifu.ai/demoday/"], ["思否活动", "https://segmentfault.com/events"], ["CCF YOCSEF 杭州", "https://www.ccf.org.cn/YOCSEF/Branches/Hangzhou/News/"], ["Meetup 杭州", "https://www.meetup.com/find/?keywords=AI&location=cn--Hangzhou&source=EVENTS"]])}
-              ${mkRow("活动行 · 杭州 AI 多词", "huodongxing", "公开直连（防限流）", "按 10 组 AI/OPC/独立开发者关键词扫杭州线下活动，自动过滤纯线上", "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E&keyword=AI", [["活动行杭州 AI", "https://www.huodongxing.com/eventlist?city=%E6%9D%AD%E5%B7%9E&keyword=AI"], ["杭州 GDG", "https://hangzhougdg.huodongxing.com/"]])}
-            </tbody>
-          </table>
-        </div>
+    const filtered = getFilteredEvents();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = 1;
+    const startIdx = (state.page - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
-        <div class="panel-card">
-          <div class="date-head">
-            <span class="date-label">社媒情报源（X / 小红书 / 公众号 / 媒体直连 RSS）<span>独立分流 · 队列防限流 · 智能提取活动日期</span></span>
-            <span class="date-num">社媒线索 ${EVENTS.filter(isSocialItem).length} 条</span>
-          </div>
-          <table class="src-table">
-            <thead><tr><th>平台源（可点击直达）</th><th>本轮抓取</th><th>运行模式</th><th>能力与直达检索</th></tr></thead>
-            <tbody>
-              ${mkRow("X (Twitter) 杭州 AI 情报", "x", "公开检索 + FxTwitter", "免登录检索 site:x.com 近期活动贴 + 自动提取内嵌 lu.ma 报名链；配置 X_AUTH_TOKEN 可升级实时搜索", "https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup%20OR%20lu.ma)&f=live", [["X 实时搜杭州 AI", "https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup%20OR%20lu.ma)&f=live"]])}
-              ${mkRow("小红书 · 杭州主理人线索", "xiaohongshu", "笔记直采 + 公开检索", "自动发现杭州主理人/OPC/Demo/VibeCoding 线下活动线索，支持 seedNoteUrls 笔记直采与 RSSHub 订阅", "https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8%20%E6%B2%99%E9%BE%99", [["小红书搜杭州 AI 活动", "https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8%20%E6%B2%99%E9%BE%99"], ["WaytoAGI 小红书", "https://www.xiaohongshu.com/user/profile/6457d2e4000000001f030dbe"]])}
-              ${mkRow("微信公众号 · 活动通知", "wechat", "文章直采 + 公开检索", "自动抓取杭州 AI 活动/沙龙/工作坊报名线索，支持 mp.weixin.qq.com 原文直采与 WeWe-RSS/WeChat2RSS 订阅", "https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D", [["搜狗微信搜杭州 AI", "https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D"]])}
-              ${mkRow("科技媒体直连 RSS & 全网情报", "news", "直连 RSS + 队列检索", "直连 InfoQ / 量子位 / 极客公园官方 RSS，结合全网新闻检索补充杭州 AI 峰会与行业大会", "https://www.infoq.cn/", [["InfoQ", "https://www.infoq.cn/"], ["量子位", "https://www.qbitai.com/"], ["极客公园", "https://www.geekpark.net/"]])}
-            </tbody>
-          </table>
-        </div>
+    const hasActiveFilter =
+      state.category !== "ALL" ||
+      state.dateRange !== "upcoming" ||
+      state.onlyHighQuality ||
+      state.query.length > 0;
 
-        <div class="panel-card" style="padding:16px 18px;">
-          <div style="font-weight:700;margin-bottom:8px;">全平台一键投喂（看到好活动直接收录）</div>
-          <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:10px;">
-            在本地运行以下命令，自动解析公众号、小红书、X 或 Luma 链接并写入 <code>data/manual-events.json</code>：
-          </div>
-          <div class="code-tip">
-            node --use-env-proxy crawler/ingest-link.mjs https://mp.weixin.qq.com/s/xxxx<br/>
-            node --use-env-proxy crawler/ingest-link.mjs https://www.xiaohongshu.com/explore/xxxx<br/>
-            node --use-env-proxy crawler/ingest-link.mjs https://x.com/user/status/123456<br/>
-            node --use-env-proxy crawler/ingest-link.mjs https://lu.ma/xxxx
-          </div>
-        </div>
-      `;
-      return;
-    }
+    const dateDesc = state.dateRange === "exact"
+      ? `日期：${mdFull(state.exactDate)}`
+      : state.dateRange === "today" ? "今天"
+      : state.dateRange === "week" ? "未来 7 天"
+      : state.dateRange === "month" ? "未来 30 天"
+      : state.dateRange === "past" ? "往期回顾"
+      : "近期活动";
 
-    // 3. Social Intelligence Stream View (X / 小红书 / 公众号 / 资讯)
-    if (st.view === "social") {
-      const list = EVENTS.filter(e => {
-        if (!isSocialItem(e)) return false;
-        if (st.socialTab !== "ALL" && e.channel !== st.socialTab) return false;
-        if (st.category !== "ALL" && e.category !== st.category) return false;
-        if (st.district !== "ALL" && e.district !== st.district) return false;
-        if (q && !`${e.title} ${e.summary} ${e.venue} ${e.organizer} ${e.sourceName}`.toLowerCase().includes(q)) return false;
-        return true;
-      }).sort((a, b) => {
-        const ta = a.publishedAt || a.date || "0000-00-00";
-        const tb = b.publishedAt || b.date || "0000-00-00";
-        return tb.localeCompare(ta);
-      });
-
-      let html = `
-        <div class="radar-bar">
-          <div>
-            <b style="font-size:13.5px;">社媒情报流（X / 小红书 / 公众号）</b>
-            <div style="font-size:12px;color:var(--ink-3);">与正式活动日历分离展示，自动提取帖子中的活动日期；若已识别日期则同步出现在日历中</div>
-          </div>
-          <div class="radar-links">
-            <a class="radar-btn" href="https://x.com/search?q=%E6%9D%AD%E5%B7%9E%20AI%20(%E6%B4%BB%E5%8A%A8%20OR%20%E6%B2%99%E9%BE%99%20OR%20Meetup)&f=live" target="_blank" rel="noopener">X 直搜 ↗</a>
-            <a class="radar-btn" href="https://www.xiaohongshu.com/search_result?keyword=%E6%9D%AD%E5%B7%9E%20AI%20%E6%B4%BB%E5%8A%A8" target="_blank" rel="noopener">小红书直搜 ↗</a>
-            <a class="radar-btn" href="https://weixin.sogou.com/weixin?type=2&query=%E6%9D%AD%E5%B7%9E+AI+%E6%B4%BB%E5%8A%A8+%E6%8A%A5%E5%90%8D" target="_blank" rel="noopener">公众号直搜 ↗</a>
-          </div>
-        </div>
-      `;
-
-      if (!list.length) {
-        html += `<div class="panel-card" style="padding:48px 20px;text-align:center;color:var(--ink-3);">当前平台筛选下暂无近期情报线索。<br/><button class="reset-link" style="margin-top:10px;" onclick="st.socialTab='ALL';resetFilters()">查看全部社媒情报</button></div>`;
-        main.innerHTML = html;
-        return;
-      }
-
-      html += `
-        <section class="panel-card">
-          <div class="date-head">
-            <div class="date-label">最新社媒动态与报名线索<span>按发帖时间倒序</span></div>
-            <div class="date-num">共 ${list.length} 条</div>
-          </div>
-          ${list.map(ev => renderEventRow(ev, true)).join("")}
-        </section>
-      `;
-      main.innerHTML = html;
-      return;
-    }
-
-    // 4. Calendar & Saved Views
-    const hasFilter = st.category !== "ALL" || st.district !== "ALL" || st.fee !== "ALL" || st.channel !== "ALL" || !!q;
-
-    const list = EVENTS.filter(e => {
-      if (st.view === "saved") {
-        if (!saved.has(e.id)) return false;
-      } else {
-        if (!isCalendarItem(e)) return false;
-        if (st.timeRange === "upcoming" && e.date < TODAY) return false;
-        if (st.timeRange === "week" && (e.date < TODAY || e.date > WEEK_END)) return false;
-        if (st.timeRange === "month" && (e.date < TODAY || e.date > MONTH_END)) return false;
-        if (st.timeRange === "past" && e.date >= TODAY) return false;
-      }
-      if (st.channel !== "ALL" && e.channel !== st.channel) return false;
-      if (st.category !== "ALL" && e.category !== st.category) return false;
-      if (st.district !== "ALL" && e.district !== st.district) return false;
-      if (st.fee !== "ALL" && e.feeType !== st.fee) return false;
-      if (q && !`${e.title} ${e.summary} ${e.venue} ${e.organizer} ${e.district} ${e.sourceName}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    if (st.timeRange === "past" && st.view === "calendar") {
-      list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    }
-
-    let html = "";
-
-    // Smart Top Digest Box (only on default upcoming calendar without filters)
-    if (st.view === "calendar" && st.timeRange === "upcoming" && !hasFilter && list.length > 0) {
-      // Pick up to 5 diverse high-trust upcoming events (prefer official, spread across dates)
-      const picked = [];
-      const seenDate = new Map();
-      const sortedForDigest = [...list].sort((a, b) => {
-        const ta = a.trustLevel === "official" ? 0 : 1;
-        const tb = b.trustLevel === "official" ? 0 : 1;
-        if (ta !== tb) return ta - tb;
-        return (a.date || "").localeCompare(b.date || "");
-      });
-      for (const ev of sortedForDigest) {
-        if (picked.length >= 5) break;
-        const c = seenDate.get(ev.date) || 0;
-        if (c >= 2 && sortedForDigest.length > 5) continue;
-        seenDate.set(ev.date, c + 1);
-        picked.push(ev);
-      }
-      const weekN = list.filter(e => e.date >= TODAY && e.date <= WEEK_END).length;
-      const freeN = list.filter(e => e.feeType === "免费").length;
-      const socialN = EVENTS.filter(isSocialItem).length;
-
-      html += `
-        <section class="digest-box">
-          <div class="digest-head">
-            <div class="digest-title"><span class="digest-dot"></span>近期重点活动速览</div>
-            <div class="digest-meta">
-              <span>本周 ${weekN} 场 · 近期共 ${list.length} 场 · ${freeN} 场免费</span>
-              <button class="digest-link" onclick="setView('social')">社媒情报 ${socialN} 条 →</button>
-            </div>
-          </div>
-          <ol class="digest-list">
-            ${picked.map((ev, i) => `
-              <li class="digest-item" onclick="openDrawer('${ev.id}')">
-                <span class="digest-idx">${i + 1}</span>
-                <span class="digest-text">${ev.title}</span>
-                <span class="digest-sub">${md(ev.date)} · ${ev.district} · ${ev.feeText}</span>
-              </li>
-            `).join("")}
-          </ol>
-        </section>
-      `;
-    }
-
-    if (hasFilter) {
-      const parts = [];
-      if (st.channel !== "ALL") parts.push(CHANNEL_META[st.channel]?.label || st.channel);
-      if (st.category !== "ALL") parts.push(st.category);
-      if (st.district !== "ALL") parts.push(st.district);
-      if (st.fee !== "ALL") parts.push(st.fee);
-      if (q) parts.push(`"${q}"`);
-      html += `
-        <div class="active-strip">
-          <span>筛选条件：<b>${parts.join(" · ")}</b>（共 ${list.length} 场）</span>
-          <button class="reset-link" onclick="resetFilters()">清除全部条件</button>
-        </div>
-      `;
-    }
-
-    if (!list.length) {
-      html += `<div class="panel-card" style="padding:48px 20px;text-align:center;color:var(--ink-3);">当前条件下暂无匹配活动。<br/><button class="reset-link" style="margin-top:10px;" onclick="resetFilters()">恢复查看全部近期活动</button></div>`;
-      main.innerHTML = html;
-      return;
-    }
-
-    // Group by date
-    const groups = new Map();
-    for (const ev of list) {
-      const k = ev.date || "待定";
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(ev);
-    }
-
-    html += [...groups.entries()].map(([dateKey, items]) => `
-      <section class="date-group">
-        <div class="date-head">
-          <div class="date-label">${md(dateKey)}<span>${relDayLabel(dateKey)}</span></div>
-          <div class="date-num">${items.length} 场活动</div>
-        </div>
-        ${items.map(ev => renderEventRow(ev, false)).join("")}
-      </section>
-    `).join("");
-
-    main.innerHTML = html;
-  }
-
-  function openDrawer(id) {
-    const ev = EVENTS.find(e => e.id === id);
-    if (!ev) return;
-    history.replaceState(null, "", "#event/" + encodeURIComponent(id));
-    const ch = CHANNEL_META[ev.channel] || CHANNEL_META.official;
-    const dr = document.getElementById("drawer");
-    dr.innerHTML = `
-      <div class="drawer-head">
-        <span style="font-weight:700;font-size:14px;">${isSocialItem(ev) && !ev.date ? "社媒情报详情" : "活动详情"}</span>
-        <button onclick="closeAll()" style="border:none;background:transparent;font-size:20px;color:var(--ink-2);cursor:pointer;">×</button>
+    metaBar.innerHTML = `
+      <div class="meta-left">
+        <span class="meta-count">共 <strong>${filtered.length}</strong> 场 · 当前显示第 ${filtered.length ? startIdx + 1 : 0}–${startIdx + pageItems.length} 场（${dateDesc}）</span>
+        ${hasActiveFilter ? `<button class="reset-btn" onclick="resetAll()">重置筛选</button>` : ""}
       </div>
-      <div class="drawer-body">
-        ${hasRealCover(ev) ? `<img class="drawer-img" src="${ev.coverUrl}" referrerpolicy="no-referrer" onerror="this.remove()" alt="${ev.title}" />` : ""}
-        <div class="row-tags" style="margin-bottom:8px;">
-          <span class="tag ${ch.cls}">${ch.label}</span>
-          <span class="tag tag-cat">${ev.category}</span>
-          <span class="tag">${ev.district}</span>
-          <span class="tag ${ev.feeType==='免费'?'tag-free':ev.feeType==='收费'?'tag-paid':''}">${ev.feeText}</span>
-          <span class="tag">${ev.registrationStatus}</span>
-        </div>
-        <h2 style="margin:0;font-size:18px;line-height:1.4;">${ev.title}</h2>
-        <div class="meta-box">
-          <div><span class="meta-k">活动日期</span><span class="meta-v">${ev.date ? `${md(ev.date)} ${wk(ev.date)}` : "日期待定（请查看原帖）"}</span></div>
-          ${ev.timeText ? `<div><span class="meta-k">具体时段</span><span class="meta-v">${ev.timeText}</span></div>` : ""}
-          ${ev.publishedAt ? `<div><span class="meta-k">发帖时间</span><span class="meta-v">${ev.publishedAt}</span></div>` : ""}
-          <div><span class="meta-k">杭州城区</span><span class="meta-v">${ev.district}</span></div>
-          <div><span class="meta-k">活动地点</span><span class="meta-v">${ev.venue}</span></div>
-          <div><span class="meta-k">主办/发帖</span><span class="meta-v">${ev.organizer}</span></div>
-          <div><span class="meta-k">采集来源</span><span class="meta-v"><a class="src-link" href="${ev.url}" target="_blank" rel="noopener">${ev.sourceName} ↗</a></span></div>
-        </div>
-        <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2);">${ev.summary || "请点击下方按钮前往原页面查看完整议程、适合人群与报名条件。"}</div>
-        ${ev.altSources?.length ? `
-          <div class="alt-box">
-            <div style="font-weight:700;color:var(--teal-dark);margin-bottom:4px;">多源交叉验证（同场活动其他入口）</div>
-            <div>${ev.altSources.map(a => `<a href="${a.url}" target="_blank" rel="noopener">${a.sourceName} ↗</a>`).join("")}</div>
-          </div>
-        ` : ""}
-      </div>
-      <div class="drawer-foot">
-        <button class="btn-ghost" onclick="toggleSave('${ev.id}');openDrawer('${ev.id}')">${saved.has(ev.id)?'已收藏 ★':'加入收藏 ☆'}</button>
-        ${ev.date ? `<button class="btn-ghost" onclick="downloadIcs('${ev.id}')">📅 加入日历</button>` : ""}
-        <a class="btn-primary" href="${ev.url}" target="_blank" rel="noopener">${ev.channel === "official" ? "直达官方报名页 ↗" : "前往原帖核对/报名 ↗"}</a>
-      </div>
+      <button class="quality-toggle ${state.onlyHighQuality ? "active" : ""}" onclick="toggleHighQuality()">
+        <span>★</span> 只看高分实操精选
+      </button>
     `;
-    document.getElementById("mask").classList.add("open");
-    dr.classList.add("open");
-  }
 
-  function escapeIcs(s = "") {
-    return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-  }
-
-  function downloadIcs(id) {
-    const ev = EVENTS.find(e => e.id === id);
-    if (!ev || !ev.date) return;
-    const hm = (ev.timeText || "").match(/(\d{1,2}):(\d{2})/);
-    const hh = hm ? hm[1].padStart(2, "0") : "14";
-    const mm = hm ? hm[2].padStart(2, "0") : "00";
-    const ymd = ev.date.replace(/-/g, "");
-    const endH = String(Math.min(23, Number(hh) + 2)).padStart(2, "0");
-    const uid = `${ev.id}@hangjian-aimeet`;
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Hangjian AIMEET//CN",
-      "BEGIN:VEVENT",
-      `UID:${uid}`,
-      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-      `DTSTART;TZID=Asia/Shanghai:${ymd}T${hh}${mm}00`,
-      `DTEND;TZID=Asia/Shanghai:${ymd}T${endH}${mm}00`,
-      `SUMMARY:${escapeIcs(ev.title)}`,
-      `LOCATION:${escapeIcs(ev.venue || ev.district || "杭州")}`,
-      `DESCRIPTION:${escapeIcs((ev.summary || "") + "\\n报名/详情: " + ev.url)}`,
-      `URL:${ev.url}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${ev.date}-${ev.title.slice(0, 20).replace(/[\\/:*?"<>|]/g, "_")}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
-  }
-
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeAll();
-    if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
-      e.preventDefault();
-      document.getElementById("q").focus();
+    if (pageItems.length === 0) {
+      root.innerHTML = `
+        <div class="empty-box">
+          <h3>当前筛选条件下暂无活动</h3>
+          <p>可以切换其他日期、放宽活动类型，或点右上角“投喂好活动”把你发现的优质工作坊加进来。</p>
+          <button class="icon-btn primary" onclick="resetAll()">查看全部近期活动</button>
+        </div>
+      `;
+      document.getElementById("pagination").innerHTML = "";
+      return;
     }
-  });
 
-  render();
-  if (location.hash.startsWith("#event/")) {
-    const id = decodeURIComponent(location.hash.slice(7));
-    if (EVENTS.some(e => e.id === id)) openDrawer(id);
+    root.innerHTML = `<div class="event-grid">${pageItems.map((ev, i) => renderEventCard(ev, i)).join("")}</div>`;
+    renderPagination(filtered.length);
   }
+
+  window.openDrawer = (id) => {
+    const ev = EVENTS.find((e) => e.id === id);
+    if (!ev) return;
+    const drawer = document.getElementById("drawer");
+    drawer.dataset.eventId = id;
+    const isSaved = saved.has(id);
+    const hasCover = ev.coverUrl && /^https?:\/\//i.test(ev.coverUrl);
+
+    document.getElementById("drawerTags").innerHTML = `
+      <span class="pill pill-cat">${esc(ev.category)}</span>
+      ${(ev.qualityScore || 0) >= 78 ? `<span class="pill pill-pick">★ 精选实操</span>` : ""}
+      <span class="pill ${ev.feeType === "免费" ? "pill-free" : "pill-paid"}">${esc(ev.feeText || ev.feeType)}</span>
+    `;
+
+    document.getElementById("drawerBody").innerHTML = `
+      ${hasCover ? `<img class="drawer-cover" src="${esc(ev.coverUrl)}" referrerpolicy="no-referrer" onerror="this.remove()" alt="" />` : ""}
+      <h2 class="drawer-title">${esc(ev.title)}</h2>
+      <dl class="detail-grid">
+        <dt>活动日期</dt><dd>${esc(ev.date ? `${ev.date}（${wk(ev.date)}）` : "近期 / 见报名页")}</dd>
+        <dt>具体时间</dt><dd>${esc(ev.timeText || "详见活动原页")}</dd>
+        <dt>活动地点</dt><dd>${esc(ev.district)} · ${esc(ev.venue)}</dd>
+        <dt>主办方</dt><dd>${esc(ev.organizer)}</dd>
+        <dt>费用说明</dt><dd>${esc(ev.feeText || "待确认")}</dd>
+        <dt>报名状态</dt><dd>${esc(ev.registrationStatus || "报名开放")}</dd>
+      </dl>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:6px;">活动亮点与简介</div>
+        <p class="drawer-summary">${esc(ev.summary || "点击下方按钮前往活动原页查看完整议程与报名方式。")}</p>
+      </div>
+      ${(ev.tags && ev.tags.length) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">${ev.tags.map((t) => `<span class="pill pill-paid">#${esc(t)}</span>`).join("")}</div>` : ""}
+    `;
+
+    document.getElementById("drawerFoot").innerHTML = `
+      <button class="cta-btn" onclick="toggleSave('${ev.id}')">${isSaved ? "★ 已收藏" : "☆ 收藏活动"}</button>
+      ${ev.url ? `<a class="cta-btn primary" href="${esc(ev.url)}" target="_blank" rel="noopener">前往报名 / 查看原页 ↗</a>` : ""}
+    `;
+
+    document.getElementById("mask").classList.add("open");
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  };
+
+  window.openIngestModal = () => {
+    closeOverlays();
+    document.getElementById("mask").classList.add("open");
+    document.getElementById("ingestModal").classList.add("open");
+    setTimeout(() => document.getElementById("ingTitle").focus(), 60);
+  };
+
+  window.submitIngest = () => {
+    const title = document.getElementById("ingTitle").value.trim();
+    const date = document.getElementById("ingDate").value.trim();
+    const venue = document.getElementById("ingVenue").value.trim();
+    const fee = document.getElementById("ingFee").value.trim();
+    const url = document.getElementById("ingUrl").value.trim();
+    if (!title && !url) {
+      showToast("请至少填写活动标题或链接");
+      return;
+    }
+    const issueTitle = title ? `[投喂] ${title}` : "[投喂] 杭州优质 AI 活动";
+    const lines = [
+      title ? `标题: ${title}` : "",
+      date ? `日期: ${date}` : "",
+      venue ? `地点: ${venue}` : "",
+      fee ? `费用: ${fee}` : "",
+      url ? `链接/报名: ${url}` : ""
+    ].filter(Boolean).join("\n");
+    window.open(
+      `https://github.com/lihahakdlz-arch/hangjian-aimeet/issues/new?labels=ingest-event&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(lines)}`,
+      "_blank",
+      "noopener"
+    );
+    closeOverlays();
+    showToast("已打开提交页，感谢推荐好活动");
+  };
+
+  window.closeOverlays = () => {
+    document.getElementById("mask").classList.remove("open");
+    document.getElementById("drawer").classList.remove("open");
+    document.getElementById("drawer").setAttribute("aria-hidden", "true");
+    document.getElementById("ingestModal").classList.remove("open");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeOverlays();
+  });
+  window.addEventListener("resize", updateNavSlider);
+
+  // Initial render
+  render();
+  requestAnimationFrame(updateNavSlider);
+})();
 </script>
 </body>
 </html>

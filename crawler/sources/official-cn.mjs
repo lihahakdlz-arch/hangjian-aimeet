@@ -284,6 +284,159 @@ export async function crawlOfficialCn(cfg) {
     }
   }
 
+  // 8. 观猹 Watcha 线下活动
+  if (cfg.watchaUrl) {
+    const res = await fetchText(cfg.watchaUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const links = [...res.text.matchAll(/<a[^>]+href="(\/activities\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const seenW = new Set();
+      for (const m of links) {
+        const url = `https://watcha.cn${m[1]}`;
+        if (seenW.has(url)) continue;
+        const txt = stripTags(m[2]);
+        if (!txt || txt.length < 6) continue;
+        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        seenW.add(url);
+        const eventDate = extractEventDate(txt);
+        events.push(
+          normalizeEvent({
+            id: `watcha-${m[1].split("/").pop()}`,
+            title: txt.slice(0, 72),
+            summary: `观猹社区杭州 AI 线下活动：${txt.slice(0, 180)}`,
+            date: eventDate,
+            dateConfirmed: Boolean(eventDate),
+            venue: "杭州（详见观猹活动页）",
+            organizer: "观猹 Watcha",
+            feeText: /免费/.test(txt) ? "免费" : "待确认",
+            url,
+            sourceId: "official",
+            sourceName: "观猹 Watcha",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["观猹", "AI产品", "创作者"]
+          })
+        );
+      }
+    } else {
+      errors.push(`Watcha: HTTP ${res.status}`);
+    }
+  }
+
+  // 9. 模力工场 AGI Camp
+  if (cfg.agicampUrl) {
+    const res = await fetchText(cfg.agicampUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const blocks = [...res.text.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const seenA = new Set();
+      for (const m of blocks) {
+        const txt = stripTags(m[2]);
+        if (!txt || txt.length < 8) continue;
+        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        const url = m[1].startsWith("http") ? m[1] : `https://meet.agicamp.com${m[1].startsWith("/") ? "" : "/"}${m[1]}`;
+        if (seenA.has(url)) continue;
+        seenA.add(url);
+        const eventDate = extractEventDate(txt);
+        events.push(
+          normalizeEvent({
+            title: txt.slice(0, 76),
+            summary: `模力工场 AGI Camp 杭州 AI 实战活动：${txt.slice(0, 180)}`,
+            date: eventDate,
+            dateConfirmed: Boolean(eventDate),
+            venue: "杭州（详见模力工场活动页）",
+            organizer: "模力工场 AGI Camp",
+            feeText: /免费/.test(txt) ? "免费" : "待确认",
+            url,
+            sourceId: "official",
+            sourceName: "模力工场 AGI Camp",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["模力工场", "大模型", "实操"]
+          })
+        );
+      }
+    } else {
+      errors.push(`AGICamp: HTTP ${res.status}`);
+    }
+  }
+
+  // 10. 阿里云开发者社区线下活动
+  if (cfg.aliyunActivityUrl) {
+    const res = await fetchText(cfg.aliyunActivityUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const links = [...res.text.matchAll(/<a[^>]+href="(https:\/\/developer\.aliyun\.com\/(?:activity|trainingcamp)\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const seenAli = new Set();
+      for (const m of links) {
+        const url = m[1].split("?")[0];
+        if (seenAli.has(url)) continue;
+        const txt = stripTags(m[2]);
+        if (!txt || txt.length < 8) continue;
+        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        seenAli.add(url);
+        const eventDate = extractEventDate(txt);
+        events.push(
+          normalizeEvent({
+            title: txt.slice(0, 76),
+            summary: `阿里云开发者社区杭州线下技术活动：${txt.slice(0, 180)}`,
+            date: eventDate,
+            dateConfirmed: Boolean(eventDate),
+            venue: "杭州（详见阿里云开发者社区）",
+            organizer: "阿里云开发者社区",
+            feeText: "免费",
+            url,
+            sourceId: "official",
+            sourceName: "阿里云开发者社区",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["阿里云", "开发者", "实操"]
+          })
+        );
+      }
+    } else {
+      errors.push(`AliyunActivity: HTTP ${res.status}`);
+    }
+  }
+
+  // 11. 开源中国 OSCHINA 线下技术活动
+  if (cfg.oschinaEventUrl) {
+    const res = await fetchText(cfg.oschinaEventUrl, { timeoutMs: 12000 });
+    if (res.ok) {
+      const links = [...res.text.matchAll(/<a[^>]+href="(https:\/\/www\.oschina\.net\/event\/\d+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const seenOsc = new Set();
+      for (const m of links) {
+        const url = m[1];
+        if (seenOsc.has(url)) continue;
+        const txt = stripTags(m[2]);
+        if (!txt || txt.length < 6) continue;
+        if (!isHangzhouRelated(txt) || !isAiRelated(txt)) continue;
+        seenOsc.add(url);
+        const eventDate = extractEventDate(txt);
+        events.push(
+          normalizeEvent({
+            title: txt.slice(0, 76),
+            summary: `开源中国 OSCHINA 杭州开发者线下活动：${txt.slice(0, 180)}`,
+            date: eventDate,
+            dateConfirmed: Boolean(eventDate),
+            venue: "杭州（详见 OSCHINA 活动页）",
+            organizer: "开源中国 OSCHINA",
+            feeText: /免费/.test(txt) ? "免费" : "待确认",
+            url,
+            sourceId: "official",
+            sourceName: "开源中国 OSCHINA",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["开源", "开发者", "AI"]
+          })
+        );
+      }
+    } else {
+      errors.push(`OSCHINA: HTTP ${res.status}`);
+    }
+  }
+
   return {
     source: "official",
     events,
