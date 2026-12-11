@@ -336,6 +336,194 @@ async function crawlExpoAndLabs(elCfg, errors) {
   return out;
 }
 
+async function fetchJike(jikeCfg, errors) {
+  if (jikeCfg?.enabled === false) return [];
+  const out = [];
+  const seen = new Set();
+
+  // Optional RSSHub / custom Jike feeds
+  for (const feed of jikeCfg?.rssFeeds || []) {
+    const feedUrl = typeof feed === "string" ? feed : feed?.url;
+    const feedName = typeof feed === "string" ? "即刻订阅" : feed?.name || "即刻订阅";
+    if (!feedUrl) continue;
+    const res = await fetchText(feedUrl, { timeoutMs: 12000, retries: 1 });
+    if (!res.ok) {
+      errors.push(`JikeRSS "${feedName}": HTTP ${res.status}`);
+      continue;
+    }
+    for (const it of parseRssXmlItems(res.text)) {
+      if (!it.title || seen.has(it.title) || /\uFFFD/.test(it.title)) continue;
+      const hay = `${it.title} ${it.desc}`;
+      if (PAST_RECAP_RE.test(it.title) || FETCH_NOISE_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(it.title, it.desc)) continue;
+      if (!isRecentPubDate(it.pubDate, 45)) continue;
+      seen.add(it.title);
+      const eventDate = extractEventDate(hay, it.pubDate);
+      const isLead = !eventDate;
+      const normalized = normalizeEvent({
+        title: it.title.slice(0, 110),
+        summary: it.desc || `来自即刻「${feedName}」的杭州线下活动/小聚线索（发布于 ${it.pubDate || "近期"}）。`,
+        date: eventDate,
+        dateConfirmed: Boolean(eventDate),
+        publishedAt: it.pubDate,
+        venue: "杭州（详见即刻原帖）",
+        district: detectDistrict(hay),
+        feeText: /免费/.test(hay) ? "免费" : /AA|饮品/.test(hay) ? "AA/饮品" : "待确认",
+        organizer: feedName,
+        url: it.link,
+        sourceId: "extra-platforms",
+        sourceName: "即刻 · 杭州圈子",
+        channel: "jike",
+        contentType: isLead ? "lead" : "event",
+        trustLevel: "lead",
+        registrationStatus: isLead ? "即刻圈子线索" : "即刻活动线索",
+        tags: ["即刻", "杭州圈子", "主理人"]
+      });
+      out.push({ ...normalized, sourceChannel: "jike", isLead });
+    }
+  }
+
+  // Zero-config public Google News RSS discovery for Jike Hangzhou posts/leads
+  const queries = Array.isArray(jikeCfg?.rssQueries) && jikeCfg.rssQueries.length > 0
+    ? jikeCfg.rssQueries
+    : [
+        "site:web.okjike.com 杭州 AI OR 独立开发者 OR 良渚 OR 活动 OR 小聚 when:60d",
+        "即刻 杭州 AI OR 独立开发者 OR Demo Day OR Coffee Chat 线下 when:60d"
+      ];
+  for (const q of queries) {
+    const res = await fetchGoogleNewsRss(q, 18000);
+    if (!res.ok) {
+      errors.push(`JikeDiscover: HTTP ${res.status}`);
+      continue;
+    }
+    for (const it of parseRssXmlItems(res.text)) {
+      const key = it.title.toLowerCase().replace(/[\s\-_|｜·•:：,，.。!！?？()（）【】[\]「」]/g, "").slice(0, 30);
+      if (!key || seen.has(key) || /\uFFFD/.test(it.title)) continue;
+      const hay = `${it.title} ${it.desc}`;
+      if (PAST_RECAP_RE.test(it.title) || FETCH_NOISE_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(it.title, it.desc)) continue;
+      if (!isRecentPubDate(it.pubDate, 45)) continue;
+      seen.add(key);
+      const eventDate = extractEventDate(hay, it.pubDate);
+      const isLead = !eventDate;
+      const normalized = normalizeEvent({
+        title: it.title.slice(0, 110),
+        summary: it.desc || `即刻杭州圈子公开活动线索（来源：${it.media || "即刻"}，发布于 ${it.pubDate || "近期"}），点击查看详情。`,
+        date: eventDate,
+        dateConfirmed: Boolean(eventDate),
+        publishedAt: it.pubDate,
+        venue: "杭州（详见原文）",
+        district: detectDistrict(hay),
+        feeText: /免费/.test(hay) ? "免费" : /AA|饮品/.test(hay) ? "AA/饮品" : "待确认",
+        organizer: it.media || "即刻 · 杭州圈子",
+        url: it.link,
+        sourceId: "extra-platforms",
+        sourceName: "即刻 · 杭州圈子",
+        channel: "jike",
+        contentType: isLead ? "lead" : "event",
+        trustLevel: "lead",
+        registrationStatus: isLead ? "即刻圈子线索" : "即刻活动线索",
+        tags: ["即刻", "杭州圈子", "独立开发"]
+      });
+      out.push({ ...normalized, sourceChannel: "jike", isLead });
+    }
+  }
+  return out;
+}
+
+async function fetchVerticalRssQueries(cfg, defaults, meta, errors) {
+  if (cfg?.enabled === false) return [];
+  const queries = Array.isArray(cfg?.rssQueries) && cfg.rssQueries.length > 0 ? cfg.rssQueries : defaults;
+  const maxAgeDays = cfg?.maxPubAgeDays ?? 45;
+  const out = [];
+  const seen = new Set();
+
+  for (const q of queries) {
+    const res = await fetchGoogleNewsRss(q, 18000);
+    if (!res.ok) {
+      errors.push(`${meta.errLabel}: HTTP ${res.status}`);
+      continue;
+    }
+    for (const it of parseRssXmlItems(res.text)) {
+      const key = it.title.toLowerCase().replace(/[\s\-_|｜·•:：,，.。!！?？()（）【】[\]「」]/g, "").slice(0, 30);
+      if (!key || seen.has(key) || /\uFFFD/.test(it.title)) continue;
+      const hay = `${it.title} ${it.desc}`;
+      if (PAST_RECAP_RE.test(it.title) || FETCH_NOISE_RE.test(hay)) continue;
+      if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(it.title, it.desc)) continue;
+      if (!isRecentPubDate(it.pubDate, maxAgeDays)) continue;
+
+      seen.add(key);
+      const eventDate = extractEventDate(hay, it.pubDate);
+      const isLead = !eventDate;
+      const detectedDistrict = detectDistrict(hay);
+      const district = detectedDistrict !== "杭州市区" ? detectedDistrict : (meta.defaultDistrict || "杭州市区");
+      const normalized = normalizeEvent({
+        title: it.title.slice(0, 110),
+        summary: it.desc || `来自「${it.media || meta.sourcePrefix}」的${meta.summaryLabel}（发布于 ${it.pubDate || "近期"}），点击原文核对时间与报名方式。`,
+        date: eventDate,
+        dateConfirmed: Boolean(eventDate),
+        publishedAt: it.pubDate,
+        venue: meta.defaultVenue || "杭州（详见原文）",
+        district,
+        feeText: /免费|公益/.test(hay) ? "免费" : "待确认",
+        organizer: it.media || meta.sourcePrefix,
+        url: it.link,
+        sourceId: "extra-platforms",
+        sourceName: `${meta.sourcePrefix} · ${it.media || "资讯"}`,
+        channel: "hubs",
+        contentType: isLead ? "lead" : "event",
+        trustLevel: isLead ? "lead" : "official",
+        registrationStatus: isLead ? meta.leadStatus : meta.eventStatus,
+        tags: [...new Set([...(meta.tags || []), "杭州"])]
+      });
+      out.push({ ...normalized, sourceChannel: "hubs", isLead });
+    }
+  }
+  return out;
+}
+
+async function fetchEmbodiedHardware(cfg, errors) {
+  return fetchVerticalRssQueries(
+    cfg,
+    [
+      "杭州 具身智能 OR 人形机器人 OR 机器人 论坛 OR 大会 OR 沙龙 OR 工作坊 when:45d",
+      "杭州 AI硬件 OR 开源硬件 OR 嘉立创 OR 开源社 OR COSCon OR ROS 线下 when:60d"
+    ],
+    {
+      errLabel: "EmbodiedHardware",
+      sourcePrefix: "具身硬件",
+      summaryLabel: "杭州具身智能/AI硬件/开源生态活动资讯",
+      defaultDistrict: "西湖区",
+      defaultVenue: "杭州（详见原文）",
+      leadStatus: "硬件/开源线索",
+      eventStatus: "硬件/开源活动",
+      tags: ["具身智能", "AI硬件", "开源"]
+    },
+    errors
+  );
+}
+
+async function fetchVcIndustry(cfg, errors) {
+  return fetchVerticalRssQueries(
+    cfg,
+    [
+      "杭州 创投 OR 投融资路演 OR 产融对接 OR 项目路演 线下 when:45d",
+      "杭州 投中 OR 清科 OR 创投协会 OR 海创园 OR 浙商 峰会 OR 论坛 when:60d"
+    ],
+    {
+      errLabel: "VcIndustry",
+      sourcePrefix: "创投产融",
+      summaryLabel: "杭州创投/园区产融对接活动资讯",
+      defaultDistrict: "上城区",
+      defaultVenue: "杭州（详见原文）",
+      leadStatus: "创投/产融线索",
+      eventStatus: "创投/产融活动",
+      tags: ["创投", "投融资路演", "产融对接"]
+    },
+    errors
+  );
+}
+
 export async function fetchExtraPlatforms(config = {}) {
   if (config && config.enabled === false) {
     return {
@@ -348,22 +536,44 @@ export async function fetchExtraPlatforms(config = {}) {
   }
 
   const errors = [];
-  const [juejinItems, eventbriteItems, mediaRssItems, expoLabsItems] = await Promise.all([
+  const [
+    juejinItems,
+    eventbriteItems,
+    mediaRssItems,
+    expoLabsItems,
+    jikeItems,
+    embodiedHardwareItems,
+    vcIndustryItems
+  ] = await Promise.all([
     crawlJuejin(config.juejin, errors),
     crawlEventbrite(config.eventbrite, errors),
     crawlMediaRss(config.mediaRss || [], errors),
-    crawlExpoAndLabs(config.expoAndLabs, errors)
+    crawlExpoAndLabs(config.expoAndLabs, errors),
+    fetchJike(config.jike, errors),
+    fetchEmbodiedHardware(config.embodiedHardware, errors),
+    fetchVcIndustry(config.vcIndustry, errors)
   ]);
 
   const byPlatform = {
     juejin: juejinItems.length,
     eventbrite: eventbriteItems.length,
     mediaRss: mediaRssItems.length,
-    expoAndLabs: expoLabsItems.length
+    expoAndLabs: expoLabsItems.length,
+    jike: jikeItems.length,
+    embodiedHardware: embodiedHardwareItems.length,
+    vcIndustry: vcIndustryItems.length
   };
 
-  const combined = [...juejinItems, ...eventbriteItems, ...mediaRssItems, ...expoLabsItems];
-  const maxItems = config?.maxItems ?? 40;
+  const combined = [
+    ...juejinItems,
+    ...eventbriteItems,
+    ...mediaRssItems,
+    ...expoLabsItems,
+    ...jikeItems,
+    ...embodiedHardwareItems,
+    ...vcIndustryItems
+  ];
+  const maxItems = config?.maxItems ?? 65;
   const finalItems = combined.slice(0, maxItems);
 
   return {

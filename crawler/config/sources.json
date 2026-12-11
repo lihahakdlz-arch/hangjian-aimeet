@@ -170,8 +170,8 @@
   },
   "extraPlatforms": {
     "enabled": true,
-    "note": "经实测 HTTP 200 无拦截的增量高价值平台：稀土掘金活动 API、Eventbrite 杭州国际科技/商业活动、钛媒体/创业邦直连 RSS、杭州国际会展与西湖大学/之江实验室科研动态",
-    "maxItems": 40,
+    "note": "经实测 HTTP 200 无拦截的增量高价值平台：稀土掘金活动 API、Eventbrite 杭州国际科技/商业活动、钛媒体/创业邦直连 RSS、杭州国际会展与西湖大学/之江实验室、即刻杭州圈子、具身智能/AI硬件/开源垂直生态、杭州创投/产融对接",
+    "maxItems": 65,
     "juejin": {
       "enabled": true,
       "apiUrl": "https://api.juejin.cn/event_api/v1/event/event_list",
@@ -213,6 +213,28 @@
           "tags": ["36氪", "创投", "产业峰会"],
           "q": "杭州 (36氪 OR 机器之心 OR 创业邦 OR 钛媒体) (峰会 OR 论坛 OR 路演 OR 沙龙 OR 报名) when:45d"
         }
+      ]
+    },
+    "jike": {
+      "enabled": true,
+      "rssQueries": [
+        "site:web.okjike.com 杭州 AI OR 独立开发者 OR 良渚 OR 活动 OR 小聚 when:60d",
+        "即刻 杭州 AI OR 独立开发者 OR Demo Day OR Coffee Chat 线下 when:60d"
+      ],
+      "rssFeeds": []
+    },
+    "embodiedHardware": {
+      "enabled": true,
+      "rssQueries": [
+        "杭州 具身智能 OR 人形机器人 OR 机器人 论坛 OR 大会 OR 沙龙 OR 工作坊 when:45d",
+        "杭州 AI硬件 OR 开源硬件 OR 嘉立创 OR 开源社 OR COSCon OR ROS 线下 when:60d"
+      ]
+    },
+    "vcIndustry": {
+      "enabled": true,
+      "rssQueries": [
+        "杭州 创投 OR 投融资路演 OR 产融对接 OR 项目路演 线下 when:45d",
+        "杭州 投中 OR 清科 OR 创投协会 OR 海创园 OR 浙商 峰会 OR 论坛 when:60d"
       ]
     }
   },
