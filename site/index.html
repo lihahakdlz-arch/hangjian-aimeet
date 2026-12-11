@@ -278,79 +278,88 @@
     color: #FFFFFF;
   }
 
-  /* Main Container */
+  /* Main Two-Column Layout: Left Filter Sidebar + Right Event Grid */
   main.shell {
     position: relative;
     z-index: 1;
-    max-width: 1120px;
+    max-width: 1220px;
     margin: 0 auto;
     padding: 20px 24px 72px;
   }
+  .workspace {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .workspace.no-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-  /* Command Filter Console (Date + Type + Search) */
-  .command-dock {
+  /* Left Sticky Filter Sidebar */
+  aside.filter-sidebar {
+    position: sticky;
+    top: 76px;
     background: var(--surface);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 16px 18px;
-    margin-bottom: 18px;
+    padding: 16px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 13px;
-    animation: dockEnter 0.45s var(--ease-snap) both;
+    gap: 16px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
-  @keyframes dockEnter {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-
-  .dock-row {
+  .filter-group + .filter-group {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
   }
 
-  /* Category Sliding Segment */
+  /* Category Vertical List in Left Sidebar */
   .cat-track {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
     gap: 4px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 4px;
-    flex-wrap: wrap;
-  }
-  [data-theme="light"] .cat-track {
-    background: rgba(15, 23, 42, 0.03);
   }
   .cat-pill {
-    position: relative;
-    z-index: 1;
+    width: 100%;
     border: none;
     background: transparent;
     color: var(--ink-2);
     font-family: var(--sans);
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
-    padding: 7px 13px;
-    border-radius: 9px;
+    padding: 8px 11px;
+    border-radius: 10px;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
     transition: color 0.16s, background 0.18s var(--ease-snap), transform 0.14s;
-    white-space: nowrap;
+    text-align: left;
   }
-  .cat-pill:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+  .cat-pill:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
   [data-theme="light"] .cat-pill:hover { background: rgba(15, 23, 42, 0.04); }
-  .cat-pill:active { transform: scale(0.96); }
+  .cat-pill:active { transform: scale(0.98); }
   .cat-pill.active {
     background: var(--accent);
     color: #FFFFFF;
@@ -361,21 +370,24 @@
     font-family: var(--mono);
     font-size: 11px;
     color: var(--ink-2);
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
   }
-  .cat-pill.active .cat-cnt { color: #FFFFFF; }
+  [data-theme="light"] .cat-cnt { background: rgba(15, 23, 42, 0.06); }
+  .cat-pill.active .cat-cnt { color: #FFFFFF; background: rgba(255, 255, 255, 0.22); }
 
-  /* Search Input (DeepSeek Pill Style) */
+  /* Search Input inside Left Sidebar */
   .search-box {
     display: flex;
     align-items: center;
     gap: 8px;
     background: var(--bg-elev);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0 12px;
+    border-radius: 11px;
+    padding: 0 11px;
     height: 38px;
-    min-width: 240px;
-    flex: 0 1 290px;
+    width: 100%;
     transition: border-color 0.18s, box-shadow 0.18s;
   }
   .search-box:focus-within {
@@ -404,29 +416,20 @@
   }
   .search-clear.show { display: inline-block; }
 
-  /* Date Filter Row: Range Chips + Scrollable Day Ribbon + Native Picker */
-  .date-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
+  /* Date Filters inside Left Sidebar */
   .date-ranges {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    flex-shrink: 0;
   }
   .range-chip {
     border: 1px solid var(--border);
     background: transparent;
     color: var(--ink-2);
     font-family: var(--sans);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
-    padding: 5px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.16s var(--ease-snap);
@@ -444,36 +447,27 @@
 
   .date-ribbon {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
-    flex: 1;
-    min-width: 180px;
-    padding: 2px 0;
-    scrollbar-width: none;
   }
-  .date-ribbon::-webkit-scrollbar { display: none; }
-
   .day-chip {
     border: 1px solid var(--border);
     background: var(--bg-elev);
     color: var(--ink-2);
-    border-radius: 11px;
-    padding: 5px 10px;
+    border-radius: 9px;
+    padding: 5px 8px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
-    flex-shrink: 0;
     transition: all 0.16s var(--ease-snap);
   }
   .day-chip:hover {
     border-color: var(--accent);
     color: var(--ink);
-    transform: translateY(-1px);
   }
   .day-chip:active { transform: scale(0.96); }
   .day-chip.active {
@@ -494,27 +488,24 @@
   [data-theme="light"] .day-chip .day-dot { background: rgba(15, 23, 42, 0.07); }
   .day-chip.active .day-dot { background: rgba(255, 255, 255, 0.24); color: #fff; }
 
-  .date-picker-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
   .date-input {
-    height: 31px;
-    padding: 0 9px;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg-elev);
     color: var(--ink-2);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 12.5px;
     outline: none;
     cursor: pointer;
     transition: border-color 0.16s;
   }
   .date-input:focus { border-color: var(--accent); color: var(--ink); }
   [data-theme="dark"] .date-input::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
+
+  .content-col { min-width: 0; }
 
   /* Status Meta Bar */
   .meta-bar {
@@ -1018,13 +1009,15 @@
   }
 
   /* Responsive */
-  @media (max-width: 860px) {
+  @media (max-width: 920px) {
     .nav-in { padding: 10px 14px; flex-wrap: wrap; }
     .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
     .nav-tab { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12.5px; }
     main.shell { padding: 14px 14px 64px; }
-    .command-dock { padding: 13px; border-radius: 16px; }
-    .search-box { flex: 1 1 100%; min-width: 0; }
+    .workspace { grid-template-columns: 1fr; gap: 14px; }
+    aside.filter-sidebar { position: static; max-height: none; padding: 14px; }
+    .cat-track { flex-direction: row; flex-wrap: wrap; }
+    .cat-pill { width: auto; padding: 6px 11px; font-size: 13px; }
     .search-box input, .date-input, .field input { font-size: 16px; }
     .event-grid, .circle-grid { grid-template-columns: 1fr; }
     .drawer { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; }
@@ -1083,31 +1076,39 @@
   </header>
 
   <main class="shell" id="top">
-    <section class="command-dock" id="commandDock" aria-label="活动筛选控制台">
-      <div class="dock-row">
-        <div class="cat-track" id="catTrack" role="tablist" aria-label="按活动类型筛选"></div>
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7.5"/>
-            <path d="M20 20L16.65 16.65"/>
-          </svg>
-          <input id="q" type="search" placeholder="搜硬件、Workshop、黑客松、云谷..." oninput="onSearchInput()" />
-          <button class="search-clear" id="qClear" onclick="clearSearch()" aria-label="清空搜索">×</button>
+    <div class="workspace" id="workspace">
+      <aside class="filter-sidebar" id="commandDock" aria-label="左侧活动筛选栏">
+        <div class="filter-group">
+          <div class="filter-label">关键词搜索</div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7.5"/>
+              <path d="M20 20L16.65 16.65"/>
+            </svg>
+            <input id="q" type="search" placeholder="搜硬件、Workshop、云谷..." oninput="onSearchInput()" />
+            <button class="search-clear" id="qClear" onclick="clearSearch()" aria-label="清空搜索">×</button>
+          </div>
         </div>
-      </div>
 
-      <div class="date-bar" id="dateBar">
-        <div class="date-ranges" id="dateRanges"></div>
-        <div class="date-ribbon" id="dateRibbon" aria-label="按具体日期筛选"></div>
-        <div class="date-picker-wrap">
+        <div class="filter-group" id="dateBar">
+          <div class="filter-label">按日期筛选</div>
+          <div class="date-ranges" id="dateRanges"></div>
           <input class="date-input" id="exactDateInput" type="date" aria-label="选择指定日期" onchange="onPickExactDate(this.value)" />
+          <div class="date-ribbon" id="dateRibbon" aria-label="按具体日期筛选"></div>
         </div>
-      </div>
-    </section>
 
-    <div class="meta-bar" id="metaBar"></div>
-    <div id="contentRoot"></div>
-    <div class="pagination" id="pagination"></div>
+        <div class="filter-group">
+          <div class="filter-label">按活动类型</div>
+          <div class="cat-track" id="catTrack" role="tablist" aria-label="按活动类型筛选"></div>
+        </div>
+      </aside>
+
+      <section class="content-col">
+        <div class="meta-bar" id="metaBar"></div>
+        <div id="contentRoot"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </div>
 
     <footer class="foot">
       <span>杭见 AIMEET · 专注杭州真正能学到东西的 AI 线下活动（已过滤营销/获客水会）</span>
@@ -1444,8 +1445,11 @@
 
   function renderDock() {
     const dock = document.getElementById("commandDock");
+    const ws = document.getElementById("workspace");
     const dateBar = document.getElementById("dateBar");
-    dock.style.display = state.view === "circles" ? "none" : "flex";
+    const hideSidebar = state.view === "circles";
+    dock.style.display = hideSidebar ? "none" : "flex";
+    ws.classList.toggle("no-sidebar", hideSidebar);
     dateBar.style.display = state.view === "events" ? "flex" : "none";
 
     // Category counts under current date scope
