@@ -3343,5 +3343,29 @@
     "recommendReason": "Antigravity与Gemini实战经验分享，适合关注海外模型工程化落地的开发者到场交流。",
     "_cachedAt": "2026-12-12T06:25:20.935Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9e2f4f761341cebe": {
+    "id": "x-68a8a94cfd",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 70,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "AI工具",
+      "设计效率",
+      "实操分享"
+    ],
+    "collabTags": [
+      "社群交流",
+      "AI从业者",
+      "生态合作"
+    ],
+    "audienceHint": "AI设计工具爱好者",
+    "recommendReason": "GrokBot设计工作流实战分享，适合关注AI工具落地的设计与创业者。",
+    "_cachedAt": "2026-12-12T13:05:45.801Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
