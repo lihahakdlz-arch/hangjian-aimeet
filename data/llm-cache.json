@@ -3162,5 +3162,140 @@
     "recommendReason": "从侧面观察杭州 AI 社区热度，适合判断本地生态氛围。",
     "_cachedAt": "2026-12-11T13:28:53.982Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b707825bf954b4aa": {
+    "id": "hdx-6889630207100",
+    "title": "杭州AIGC Ai短视频 Ai漫剧 Ai工程师7天免费",
+    "date": "2026-12-12",
+    "isSpam": true,
+    "spamReason": "「7天免费」AI短视频/漫剧培训，典型免费课引流卖课，非真实行业交流活动",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "技能培训"
+    ],
+    "collabTags": [
+      "引流"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "免费训练营多为课程转化漏斗，缺乏真实嘉宾与议程，不建议占用线下时间",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3843fc06f08aab22": {
+    "id": "hdx-1891030929100",
+    "title": "免费领取｜前哨AI原创《AI领导力50问》企业管理者实用手册",
+    "date": "2026-12-12",
+    "isSpam": true,
+    "spamReason": "以「免费领取手册」形式做私域加微引流，无实际线下活动",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 10,
+    "collabScore": 5,
+    "knowledgeTags": [
+      "资料引流"
+    ],
+    "collabTags": [
+      "私域引流"
+    ],
+    "audienceHint": "不适合线下参与",
+    "recommendReason": "本质是资料换联系方式的引流贴，没有场地与议程，构不成一场可去的活动",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b9b60e3a51aaf281": {
+    "id": "hdx-2891178879100",
+    "title": "AI赋能实战沙龙：搭建个人超级AI助理，让业务10倍提效",
+    "date": "2026-12-12",
+    "isSpam": true,
+    "spamReason": "「个人超级AI助理」「10倍提效」为典型提效卖课话术，主办方模糊，疑为课程/工具分销引流",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 25,
+    "collabScore": 15,
+    "knowledgeTags": [
+      "提效话术"
+    ],
+    "collabTags": [
+      "课程引流"
+    ],
+    "audienceHint": "谨慎辨别，不建议专程",
+    "recommendReason": "口号化提效标题且无实名主办与讲者，信息密度低，建议先核实再决定是否到场",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b92e09bf3972ee59": {
+    "id": "news-ed0ff974ce",
+    "title": "首届潮生大会（浙港科创论坛）在杭州举办",
+    "date": "2026-12-08",
+    "isSpam": false,
+    "spamReason": "",
+    "hubZone": "其他片区",
+    "organizer": "潮生大会组委会（浙港科创论坛）",
+    "knowledgeScore": 70,
+    "collabScore": 80,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿",
+      "区域协同"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "科创创业者与跨境机构",
+    "recommendReason": "浙港科创资源首次集中对接，政策与产业视角兼具，适合找跨境合作与资本连接",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "03fcf29989a9d639": {
+    "id": "news-cb5df11e15",
+    "title": "100+消费与科技独角兽同台，2026产业独角兽大会落地杭州临平",
+    "date": "2026-12-05",
+    "isSpam": false,
+    "spamReason": "",
+    "hubZone": "其他片区",
+    "organizer": "霞光社",
+    "knowledgeScore": 65,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "产业趋势"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "路演/投融资",
+      "产业对接"
+    ],
+    "audienceHint": "创业者与投资机构",
+    "recommendReason": "百余家独角兽与消费科技决策层同场，是杭州少见的成规模产业对接场，人脉价值高",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cca3e81f51e309f1": {
+    "id": "x-320a95d2c1",
+    "title": "1,100+ people just packed the stands of an open-air stadium in Hangzhou for",
+    "date": null,
+    "isSpam": false,
+    "spamReason": "",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 55,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "技术社群"
+    ],
+    "audienceHint": "AI开发者与社区主理人",
+    "recommendReason": "千人级Grok线下聚会，印证杭州AI社群密度，适合摸清本地开发者圈层与联办机会",
+    "_cachedAt": "2026-12-12T01:21:08.828Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
