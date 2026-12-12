@@ -3297,5 +3297,51 @@
     "recommendReason": "千人级Grok线下聚会，印证杭州AI社群密度，适合摸清本地开发者圈层与联办机会",
     "_cachedAt": "2026-12-12T01:21:08.828Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7fe1f7f92c2ce15e": {
+    "id": "extra-platforms-c8e00b566f",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "世界浙商网",
+    "knowledgeScore": 84,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "技术深度",
+      "硬件/具身",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI硬件与终端从业者",
+    "recommendReason": "GSMA创新论坛首度落地杭州，聚焦终端智能与具身硬件，是看清端侧AI产业走向的窗口。",
+    "_cachedAt": "2026-12-12T06:25:20.935Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "53fbf283bdf841d3": {
+    "id": "x-485b8a594d",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 72,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI开发者与模型玩家",
+    "recommendReason": "Antigravity与Gemini实战经验分享，适合关注海外模型工程化落地的开发者到场交流。",
+    "_cachedAt": "2026-12-12T06:25:20.935Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
