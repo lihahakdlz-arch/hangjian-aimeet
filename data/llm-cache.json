@@ -3451,5 +3451,52 @@
     "recommendReason": "仅为关于AI城市分化的泛观点转述，不构成可参加的线下活动，不建议排入日程。",
     "_cachedAt": "2026-12-13T01:31:47.077Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9d3981daf2b6d62f": {
+    "id": "tencent-salon-2615",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "腾讯云开发者社区",
+    "knowledgeScore": 82,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "技术深度",
+      "实操工作坊",
+      "AI工程"
+    ],
+    "collabTags": [
+      "开发者社区",
+      "技术交流"
+    ],
+    "audienceHint": "AI开发者与技术从业者",
+    "recommendReason": "腾讯云官方开发者线下场，AI工程实操密度高，适合拓展技术视野。",
+    "_cachedAt": "2026-12-13T07:00:55.873Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "35690d26e7d33c30": {
+    "id": "waytoagi-e_bcd52e6de8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "云谷·西湖",
+    "organizer": "云谷中心",
+    "knowledgeScore": 78,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI前沿",
+      "开源生态"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者",
+      "产业对接"
+    ],
+    "audienceHint": "AI创业者与开发者",
+    "recommendReason": "云谷AI生态嘉年华，聚合开源、创业与产业资源，适合找合作与看趋势。",
+    "_cachedAt": "2026-12-13T07:00:55.873Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
