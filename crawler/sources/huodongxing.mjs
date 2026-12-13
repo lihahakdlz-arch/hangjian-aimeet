@@ -56,14 +56,18 @@ function parseListPage(html) {
 }
 
 async function enrichHdxDetail(item) {
-  const res = await fetchText(item.url, { timeoutMs: 12000, retries: 0 });
+  const res = await fetchText(item.url, { timeoutMs: 12000, retries: 1 });
   if (!res.ok) return item;
   const html = res.text;
+  item.detailFetched = true;
 
   // Address from JS var addressContent or HTML
   const addrVar = html.match(/addressContent\s*=\s*`([^`]+)`/);
   if (addrVar && addrVar[1]) {
     item.venue = decodeHtml(addrVar[1]);
+  }
+  if (/线上活动|线上直播|直播间观看|腾讯会议|飞书会议|钉钉直播/i.test(item.venue || "")) {
+    item.isOnline = true;
   }
   // Start date/time from detail page
   const dtMatch = html.match(/(202\d[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2})/);
@@ -71,10 +75,10 @@ async function enrichHdxDetail(item) {
     item.date = toIsoDate(dtMatch[1]);
     item.timeText = dtMatch[1];
   }
-  // Organizer name
+  // Organizer name (avoid matching comment media-heading)
   const orgMatch =
-    html.match(/class="[^"]*media-heading[^"]*"[^>]*>([\s\S]*?)<\/h\d>/i) ||
-    html.match(/<a[^>]+href="\/org\/\d+"[^>]*>([\s\S]*?)<\/a>/i);
+    html.match(/<a[^>]+href="\/org\/\d+"[^>]*>([\s\S]*?)<\/a>/i) ||
+    html.match(/class="[^"]*org-name[^"]*"[^>]*>([\s\S]*?)<\/[\w]+>/i);
   if (orgMatch) {
     const org = stripTags(orgMatch[1]);
     if (org && org.length < 60) item.organizer = org;
@@ -144,15 +148,23 @@ export async function crawlHuodongxing(cfg) {
 
   const events = enriched
     .filter((it) => {
-      const isOnlineOnly = /^线上活动?$/.test((it.venue || "").trim()) || /线上路演|线上活动|在线分享|网络研讨会/.test(it.title);
-      if (isOnlineOnly) return false;
+      const venue = (it.venue || "").trim();
+      const hasConcreteVenue =
+        venue.length >= 4 &&
+        !/^(?:线上|线上活动|杭州|浙江省?杭州市?|全国|待定|详见|未知)/i.test(venue) &&
+        /路|街|道|号|楼|层|园|中心|大厦|酒店|广场|空间|大学|学院|小镇|谷|港|城|区|厅|馆|室|店|村|基地/.test(venue);
+      const isOnlineOnly =
+        it.isOnline ||
+        /线上|直播|腾讯会议|飞书会议|zoom|webinar/i.test(venue) ||
+        /线上路演|线上活动|在线分享|网络研讨会|线上\s*\+\s*线下/.test(it.title);
+      if (isOnlineOnly || !hasConcreteVenue) return false;
       if (FETCH_NOISE_RE.test(`${it.title} ${it.summary || ""}`)) return false;
       return isBroadTargetEvent(it.title, it.summary || "", it.tags || []);
     })
     .map((it) =>
       normalizeEvent({
         ...it,
-        venue: it.venue || "杭州（详见活动行）",
+        venue: it.venue,
         organizer: it.organizer || "活动行主办方",
         sourceId: "huodongxing",
         sourceName: "活动行 · 杭州",

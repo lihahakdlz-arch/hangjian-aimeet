@@ -115,13 +115,13 @@ const HUB_ZONE_PATTERNS = [
 ];
 
 const ONLINE_ONLY_RE =
-  /线上招商|官方线上|纯线上|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|线上圆桌|线上训练营|线上课程|线上闭门(?:课|课程|会|分享|沙龙)?|线上微课|腾讯会议|飞书会议|zoom会议|webinar|直播间观看|在线直播课/i;
+  /线上招商|官方线上|纯线上|线上活动|线上直播|线上分享|线上沙龙|线上讲座|线上公开课|线上圆桌|线上训练营|线上课程|线上闭门(?:课|课程|会|分享|沙龙)?|线上微课|线上\s*\+\s*线下|腾讯会议|飞书会议|钉钉直播|视频号直播|抖音直播|B站直播|zoom会议|webinar|直播间观看|在线直播课|直播课/i;
 const OFFLINE_HINT_RE =
   /线下|现场|面对面|路演厅|咖啡|园区|大厦|广场|小镇|酒店|空间|中心\s*\d|号楼|\d+楼|\d+层|云谷|云栖|良渚|未来科技城|梦想小镇|紫金港|玉泉|滨江|钱江新城|天目里|大屋顶|玉鸟集|国博|奥体|产业园|报告厅|礼堂|会展中心/;
 
-// Ruthlessly block MLM/franchise/tax-course/cert-spam/traffic-hype/pure-sales noise while protecting legitimate startup, Demo Day, founder & industry collab events
+// Ruthlessly block MLM/franchise/tax-course/cert-spam/traffic-hype/pure-sales/anxiety-bait noise while protecting legitimate startup, Demo Day, founder & industry collab events
 const NOISE_PROMO_RE =
-  /官方线上招商会|招商加盟|加盟招商|代理加盟|品牌加盟|项目加盟|行业加盟|加盟发布会|全国招商|代理招募|代理分销|渠道招募|算力代理|中转分销|分销平台|代理商招募|经销商大会|城市合伙人招募|财税筹划|税务筹划|避税|记账报税|财税合规课|财税沙龙|股权激励课|企业出海财税|法税|私域变现|私域割韭菜|裂变获客|流量密码|全域获客|GEO.*获客|抢单与破局|卖课|引流获客|副业变现|副业搞钱|AI变现|从小白到精通|小白到精通|小白月入|零基础变现|暴富|变现训练营|变现实操|直播带货培训|抖音起号|小红书起号|矩阵获客|漫剧.*商业变现|短剧投流|闲鱼副业|跨境铺货|全媒体运营师|训练师证书|证书学习|证书培训|职业资格证|考证班|拿证|技能等级认定|算法备案|大模型备案|产品免费试用|RFID|阅读器|技术伙伴招募|企业AI转型诊断|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场|专场招聘会|房产推介|理财讲座|保险说明会|医美|养生课/i;
+  /官方线上招商会|招商加盟|加盟招商|代理加盟|品牌加盟|项目加盟|行业加盟|加盟发布会|全国招商|代理招募|代理分销|渠道招募|算力代理|中转分销|分销平台|代理商招募|经销商大会|城市合伙人招募|财税筹划|税务筹划|避税|记账报税|财税合规课|财税沙龙|股权激励课|企业出海财税|法税|私域变现|私域割韭菜|裂变获客|流量密码|全域获客|GEO.*获客|抢单与破局|卖课|引流获客|副业变现|副业搞钱|AI变现|从小白到精通|小白到精通|小白月入|零基础变现|零基础.*上手|人人都能上手|破解.*焦虑|告别.*焦虑|缓解.*焦虑|暴富|变现训练营|变现实操|直播带货培训|抖音起号|小红书起号|矩阵获客|漫剧.*商业变现|短剧投流|闲鱼副业|跨境铺货|全媒体运营师|训练师证书|高级工程师培训班|实战训练营暨.*培训|行业年度评选|年度评选|证书学习|证书培训|职业资格证|考证班|拿证|技能等级认定|算法备案|大模型备案|产品免费试用|RFID|阅读器|技术伙伴招募|企业AI转型诊断|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场|专场招聘会|房产推介|理财讲座|保险说明会|医美|养生课/i;
 
 // Target domain: AI + broader tech / startup / industry & business / hardware / VC / founder circles / academic frontier
 const TARGET_EVENT_RE =
@@ -237,6 +237,7 @@ export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
   const tv = `${title} ${venue}`;
   if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
   if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
+  if (/^杭州（详见活动行）$/.test((venue || "").trim()) && (!summary || summary.trim().length < 8)) return true;
   return false;
 }
 
