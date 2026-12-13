@@ -3498,5 +3498,210 @@
     "recommendReason": "云谷AI生态嘉年华，聚合开源、创业与产业资源，适合找合作与看趋势。",
     "_cachedAt": "2026-12-13T07:00:55.873Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "8f652749ceb274fc": {
+    "id": "hdx-4836617272100",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 72,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI入门",
+      "技术体验"
+    ],
+    "collabTags": [
+      "同行交流"
+    ],
+    "audienceHint": "AI工具初学者与产品人",
+    "recommendReason": "主打零门槛上手Agent，适合快速建立实操认知并现场试工具。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7efcdf4384d11925": {
+    "id": "hdx-9812099189922",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 58,
+    "collabScore": 42,
+    "knowledgeTags": [
+      "行业洞察",
+      "认知梳理",
+      "AI趋势"
+    ],
+    "collabTags": [
+      "同行交流"
+    ],
+    "audienceHint": "对Agent焦虑的从业者",
+    "recommendReason": "从焦虑切入梳理Agent落地边界，适合观望者校准预期。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e50988a7228c8f86": {
+    "id": "hdx-8861903731800",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "万企橙行",
+    "knowledgeScore": 65,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "行业洞察",
+      "企业应用",
+      "AI Agent"
+    ],
+    "collabTags": [
+      "产业对接",
+      "企业合作",
+      "生态合作"
+    ],
+    "audienceHint": "企业数字化负责人",
+    "recommendReason": "面向企业侧的Agent落地交流，便于对接服务商与同行需求。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "02d5740c73b9b492": {
+    "id": "hdx-1856495589300",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": ".NET Talks",
+    "knowledgeScore": 88,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "技术深度",
+      "框架GA",
+      "开发者"
+    ],
+    "collabTags": [
+      "开发者社区",
+      "技术交流"
+    ],
+    "audienceHint": ".NET开发者与技术负责人",
+    "recommendReason": "微软Agent Framework GA解读，开发者可一次掌握框架演进与落地路径。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "eb67f8b4b3d5eb67": {
+    "id": "hdx-5844770599500",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "火山引擎",
+    "knowledgeScore": 82,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "技术深度",
+      "行业实践",
+      "AI Agent"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "AI应用开发者与企业",
+    "recommendReason": "火山引擎一线实践拆解，适合看Agent工程化与平台能力落地。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6450f4b2fc72e7bf": {
+    "id": "hdx-2888581667600",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-13",
+    "hubZone": "其他片区",
+    "organizer": "Cappy",
+    "knowledgeScore": 68,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "产品发布",
+      "数据分析",
+      "AI Agent"
+    ],
+    "collabTags": [
+      "产品交流",
+      "生态合作"
+    ],
+    "audienceHint": "数据分析与AI产品人",
+    "recommendReason": "智能数据分析Agent新品发布，可观察产品形态与真实场景结合。",
+    "_cachedAt": "2026-12-13T13:08:28.359Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "209264a9551eda8d": {
+    "id": "x-08ee608bb8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "其他片区",
+    "organizer": "Antigravity 开发者大会（杭州）",
+    "knowledgeScore": 78,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察",
+      "AI 开发"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社群",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI 开发者与 Agent 玩家",
+    "recommendReason": "看对话式导演＋代码化合片的真实成本账，顺带摸到杭州 Agent 开发者圈层。",
+    "_cachedAt": "2026-12-13T13:08:37.299Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3a50fca6bae91c87": {
+    "id": "x-6dda13ac88",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 52,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI 应用"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社群"
+    ],
+    "audienceHint": "AI 爱好者与 Bot 开发者",
+    "recommendReason": "千人级 Grok Bot 聚会落地甬江软件园，跨城生态联动强，重在人脉不在干货。注意场地在宁波。",
+    "_cachedAt": "2026-12-13T13:08:37.299Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cfe5f55e97ab8802": {
+    "id": "x-1c92fd020e",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 38,
+    "collabScore": 58,
+    "knowledgeTags": [
+      "行业洞察",
+      "社群运营"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社群"
+    ],
+    "audienceHint": "AI 社群组织者与运营者",
+    "recommendReason": "复盘 200 人小局如何滚成千人大场的社群样本，属回顾贴，可借鉴不可报名。",
+    "_cachedAt": "2026-12-13T13:08:37.299Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
