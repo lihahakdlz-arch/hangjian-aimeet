@@ -3367,5 +3367,89 @@
     "recommendReason": "GrokBot设计工作流实战分享，适合关注AI工具落地的设计与创业者。",
     "_cachedAt": "2026-12-12T13:05:45.801Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6c1d08f14b11fbd9": {
+    "id": "extra-platforms-85335ba752",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-10",
+    "hubZone": "其他片区",
+    "organizer": "Sohu",
+    "knowledgeScore": 72,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "产业趋势",
+      "具身/硬件"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "产业方、投资人与创业者",
+    "recommendReason": "百余家消费与科技独角兽同台，是年末杭州少有的高密度产业决策者见面场，适合找落地场景与资方。",
+    "_cachedAt": "2026-12-13T01:31:47.077Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5710511edbb11c65": {
+    "id": "news-cf437f1d31",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-12",
+    "hubZone": "其他片区",
+    "organizer": "Sohu",
+    "knowledgeScore": 70,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "硬件/具身",
+      "技术深度"
+    ],
+    "collabTags": [
+      "生态合作",
+      "产业对接",
+      "路演/投融资"
+    ],
+    "audienceHint": "具身智能团队与供应链",
+    "recommendReason": "国际级具身机器人场景应用赛事全球招募，参赛即获真实场景与产业方对接，硬件团队值得占位。",
+    "_cachedAt": "2026-12-13T01:31:47.077Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "93437da8a6a3da00": {
+    "id": "x-536df67370",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "Data Stack Meetup × Bonjour! Bonjour!",
+    "knowledgeScore": 82,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "数据与AI工程从业者",
+    "recommendReason": "Agentic Data Stack 主题首次公开分享，聚焦AI迭代下数据与业务一致性这类真问题，技术人可带痛点去对谈。",
+    "_cachedAt": "2026-12-13T01:31:47.077Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "30a42af0ec0975ac": {
+    "id": "x-1e6d368f59",
+    "isSpam": true,
+    "spamReason": "社媒观点评论帖，无具体活动时间地点与报名信息，非线下活动",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 15,
+    "collabScore": 5,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "无",
+    "recommendReason": "仅为关于AI城市分化的泛观点转述，不构成可参加的线下活动，不建议排入日程。",
+    "_cachedAt": "2026-12-13T01:31:47.077Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

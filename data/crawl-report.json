@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-12T13:05:45.816Z",
-  "beijingDate": "2026-12-12",
-  "durationMs": 61642,
+  "generatedAt": "2026-12-13T01:31:47.222Z",
+  "beijingDate": "2026-12-13",
+  "durationMs": 65294,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 110,
-    "enriched": 1,
-    "filteredSpam": 13,
+    "cached": 101,
+    "enriched": 4,
+    "filteredSpam": 12,
     "errors": []
   },
   "totals": {
-    "rawFetched": 338,
-    "inWindow": 128,
-    "filteredOnlineOrNoise": 25,
-    "filteredByLlmSpam": 13,
-    "finalDeduped": 98,
-    "events": 66,
-    "leads": 32,
-    "upcoming": 27,
-    "recentPast": 39,
-    "socialLeads": 60,
-    "official": 37
+    "rawFetched": 330,
+    "inWindow": 121,
+    "filteredOnlineOrNoise": 24,
+    "filteredByLlmSpam": 12,
+    "finalDeduped": 93,
+    "events": 62,
+    "leads": 31,
+    "upcoming": 24,
+    "recentPast": 38,
+    "socialLeads": 58,
+    "official": 34
   },
   "bySource": {
     "lianpu": {
@@ -31,12 +31,14 @@
       "errors": []
     },
     "waytoagi": {
-      "fetched": 11,
-      "errors": []
+      "fetched": 0,
+      "errors": [
+        "HTTP 522 "
+      ]
     },
     "huodongxing": {
       "fetched": 65,
-      "rawFound": 208,
+      "rawFound": 185,
       "errors": []
     },
     "luma": {
@@ -49,25 +51,26 @@
     },
     "hangzhou-hubs": {
       "fetched": 13,
-      "rawScanned": 67,
-      "errors": []
+      "rawScanned": 56,
+      "errors": [
+        "GoogleRSS [未来科技城·梦想小镇]: HTTP 429"
+      ]
     },
     "extraPlatforms": {
-      "fetched": 31,
+      "fetched": 33,
       "byPlatform": {
         "juejin": 6,
-        "eventbrite": 0,
+        "eventbrite": 1,
         "mediaRss": 0,
         "expoAndLabs": 4,
         "jike": 0,
         "embodiedHardware": 14,
-        "vcIndustry": 4,
+        "vcIndustry": 5,
         "nicheCommunities": 3
       },
       "errors": [
-        "Eventbrite (science-and-tech--events): HTTP 405",
-        "Eventbrite (business--events): HTTP 405",
-        "Eventbrite (events): HTTP 405"
+        "NicheRSS \"DoraHacks · AdventureX\": HTTP 429",
+        "NicheRSS \"天目里·大屋顶·良渚\": HTTP 429"
       ]
     },
     "x": {
@@ -79,57 +82,64 @@
     "xiaohongshu": {
       "mode": "登录态实采(40) + 公开线索发现(0 Token)",
       "fetched": 40,
-      "errors": []
+      "errors": [
+        "XHS Discover \"小红书 杭州 AI 硬件 OR 独立开发者 OR 主理人 工作坊 OR 沙龙 when:60d\": HTTP 429",
+        "XHS Discover \"杭州 良渚 OR 玉鸟集 OR 梦想小镇 OR 未来科技城 创业 OR 创始人 OR 主理人 沙龙 OR 聚会 when:45d\": HTTP 429"
+      ]
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
       "fetched": 6,
-      "errors": []
+      "errors": [
+        "WeChat Discover \"杭州 浙大校友 OR 未来科技城 OR 梦想小镇 OR 滨江高新 OR 钱江新城 论坛 OR 路演 报名 when:45d\": HTTP 429"
+      ]
     },
     "news": {
-      "fetched": 16,
-      "errors": []
+      "fetched": 17,
+      "errors": [
+        "DirectRSS \"极客公园\": HTTP 0"
+      ]
     }
   },
   "byChannel": {
+    "official": 25,
     "xiaohongshu": 25,
-    "official": 28,
     "hubs": 13,
-    "x": 24,
+    "x": 22,
     "niche": 1,
     "news": 6,
     "wechat": 1
   },
   "byCategory": {
-    "创始人·主理人局": 22,
-    "跨界与学术沙龙": 41,
-    "黑客松·Demo": 14,
-    "产业与商业峰会": 15,
-    "实操工作坊": 6
+    "跨界与学术沙龙": 40,
+    "黑客松·Demo": 13,
+    "产业与商业峰会": 13,
+    "实操工作坊": 6,
+    "创始人·主理人局": 21
   },
   "byHub": {
-    "良渚": 4,
+    "良渚": 3,
     "未来科技城": 3,
-    "云谷·西湖": 9,
+    "云谷·西湖": 8,
     "滨江高新": 5,
-    "钱江新城": 9,
-    "其他片区": 68
+    "钱江新城": 8,
+    "其他片区": 66
   },
   "byIntent": {
     "knowledge": 16,
-    "collab": 49,
-    "both": 33
+    "collab": 45,
+    "both": 32
   },
   "byDistrict": {
-    "滨江区": 5,
-    "拱墅区": 3,
-    "杭州市区": 63,
+    "杭州市区": 62,
     "余杭区": 3,
     "萧山区": 2,
-    "良渚": 4,
-    "西湖区": 10,
-    "上城区": 4,
-    "临平区": 3,
+    "良渚": 3,
+    "滨江区": 5,
+    "西湖区": 9,
+    "拱墅区": 3,
+    "上城区": 3,
+    "临平区": 2,
     "钱塘区": 1
   }
 }
