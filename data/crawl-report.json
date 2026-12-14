@@ -1,42 +1,44 @@
 {
-  "generatedAt": "2026-12-14T07:03:20.240Z",
+  "generatedAt": "2026-12-14T13:49:27.403Z",
   "beijingDate": "2026-12-14",
-  "durationMs": 83459,
+  "durationMs": 146531,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
     "cached": 87,
-    "enriched": 2,
-    "filteredSpam": 9,
+    "enriched": 8,
+    "filteredSpam": 13,
     "errors": []
   },
   "totals": {
-    "rawFetched": 250,
-    "inWindow": 98,
+    "rawFetched": 256,
+    "inWindow": 107,
     "filteredOnlineOrNoise": 12,
-    "filteredByLlmSpam": 9,
-    "finalDeduped": 80,
+    "filteredByLlmSpam": 13,
+    "finalDeduped": 82,
     "events": 49,
-    "leads": 31,
-    "upcoming": 16,
-    "recentPast": 33,
-    "socialLeads": 57,
+    "leads": 33,
+    "upcoming": 20,
+    "recentPast": 29,
+    "socialLeads": 55,
     "official": 28
   },
   "bySource": {
     "lianpu": {
-      "fetched": 94,
+      "fetched": 96,
       "errors": []
     },
     "waytoagi": {
-      "fetched": 11,
-      "errors": []
+      "fetched": 0,
+      "errors": [
+        "HTTP 522 "
+      ]
     },
     "huodongxing": {
       "fetched": 0,
-      "rawFound": 221,
+      "rawFound": 207,
       "errors": []
     },
     "luma": {
@@ -48,96 +50,89 @@
       "errors": []
     },
     "hangzhou-hubs": {
-      "fetched": 12,
-      "rawScanned": 62,
+      "fetched": 13,
+      "rawScanned": 60,
       "errors": []
     },
     "extraPlatforms": {
-      "fetched": 18,
+      "fetched": 27,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
-        "expoAndLabs": 2,
+        "expoAndLabs": 1,
         "jike": 0,
-        "embodiedHardware": 2,
+        "embodiedHardware": 11,
         "vcIndustry": 5,
-        "nicheCommunities": 3
+        "nicheCommunities": 4
       },
       "errors": [
         "Eventbrite (science-and-tech--events): HTTP 405",
         "Eventbrite (business--events): HTTP 405",
-        "Eventbrite (events): HTTP 405",
-        "EmbodiedHardware: HTTP 429"
+        "Eventbrite (events): HTTP 405"
       ]
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 30,
+      "fetched": 32,
       "discoveredLumaSlugs": 0,
       "errors": [
-        "X RSS \"site:x.com 杭州 OPC OR VibeCoding OR 独立开发者 OR 良渚 OR 云谷 OR 滨江 活动 OR 聚会 when:45d\": HTTP 429"
+        "X RSS \"site:x.com (杭州 OR Hangzhou) (Founder OR Startup OR 创始人 OR 创业 OR 出海 OR 硬件 OR 路演) (Meetup OR 沙龙 OR Demo OR lu.ma) when:45d\": HTTP 429"
       ]
     },
     "xiaohongshu": {
       "mode": "登录态实采(40) + 公开线索发现(0 Token)",
       "fetched": 40,
-      "errors": [
-        "XHS Discover \"杭州 AI 工作坊 OR Workshop OR AI硬件 OR 实操 OR 动手 线下 when:45d\": HTTP 429"
-      ]
+      "errors": []
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 2,
-      "errors": [
-        "WeChat Discover \"杭州 AI 活动 OR 沙龙 OR 工作坊 OR 训练营 报名 when:30d\": HTTP 429"
-      ]
+      "fetched": 5,
+      "errors": []
     },
     "news": {
       "fetched": 16,
-      "errors": [
-        "DirectRSS \"极客公园\": HTTP 0"
-      ]
+      "errors": []
     }
   },
   "byChannel": {
+    "news": 6,
     "official": 20,
     "xiaohongshu": 25,
-    "hubs": 6,
-    "x": 19,
-    "niche": 1,
-    "news": 9
+    "x": 18,
+    "hubs": 10,
+    "niche": 2,
+    "wechat": 1
   },
   "byCategory": {
-    "黑客松·Demo": 15,
-    "跨界与学术沙龙": 32,
+    "跨界与学术沙龙": 31,
+    "黑客松·Demo": 14,
     "实操工作坊": 5,
-    "产业与商业峰会": 8,
-    "创始人·主理人局": 20
+    "产业与商业峰会": 11,
+    "创始人·主理人局": 21
   },
   "byHub": {
-    "良渚": 2,
+    "良渚": 4,
     "未来科技城": 3,
-    "云谷·西湖": 4,
+    "云谷·西湖": 8,
     "滨江高新": 6,
     "钱江新城": 7,
-    "其他片区": 58
+    "其他片区": 54
   },
   "byIntent": {
-    "knowledge": 11,
-    "collab": 41,
-    "both": 28
+    "knowledge": 12,
+    "collab": 37,
+    "both": 33
   },
   "byDistrict": {
+    "上城区": 5,
     "余杭区": 3,
-    "杭州市区": 54,
-    "西湖区": 4,
+    "杭州市区": 50,
+    "良渚": 4,
+    "西湖区": 8,
     "滨江区": 6,
-    "良渚": 2,
-    "上城区": 4,
-    "拱墅区": 3,
-    "萧山区": 1,
     "临平区": 2,
+    "拱墅区": 3,
     "钱塘区": 1
   }
 }
