@@ -3703,5 +3703,136 @@
     "recommendReason": "复盘 200 人小局如何滚成千人大场的社群样本，属回顾贴，可借鉴不可报名。",
     "_cachedAt": "2026-12-13T13:08:37.299Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4bd312e18efa24a2": {
+    "id": "luma-evt-iRt7SL3MbvpwBtM",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-24",
+    "hubZone": "其他片区",
+    "organizer": "WIDTH / Interlace",
+    "knowledgeScore": 72,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "行业洞察",
+      "跨境支付",
+      "实操拆解"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "跨境支付与出海财务负责人",
+    "recommendReason": "以一笔跨境付款的全链路闯关拆解合规与资金路径，出海团队可对照自查。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4f3c4e190bc2dfde": {
+    "id": "extra-platforms-a1425a0ec6",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-10",
+    "hubZone": "云谷·西湖",
+    "organizer": "Sohu（第七届中国机器人行业年会主办方）",
+    "knowledgeScore": 88,
+    "collabScore": 85,
+    "knowledgeTags": [
+      "硬件/具身",
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "机器人/具身智能从业者",
+    "recommendReason": "机器人行业年度风向标，产业链上下游集中亮相，已落幕可作情报复盘参考。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "8e81414c4e066148": {
+    "id": "extra-platforms-f87a83f953",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-11",
+    "hubZone": "云谷·西湖",
+    "organizer": "www.parkworld.net",
+    "knowledgeScore": 58,
+    "collabScore": 52,
+    "knowledgeTags": [
+      "硬件/具身",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接"
+    ],
+    "audienceHint": "具身智能数据与训练从业者",
+    "recommendReason": "国家数据标注先行先试落地杭州，关注具身数据供给与训练资源者可追踪后续动向。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e3e40fae8478d471": {
+    "id": "extra-platforms-ea2d9f8921",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-08",
+    "hubZone": "钱江新城",
+    "organizer": "国际金融报（首届潮生大会·浙港科创论坛）",
+    "knowledgeScore": 70,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "产业对接",
+      "路演/投融资",
+      "生态合作"
+    ],
+    "audienceHint": "浙港跨境科创创业者",
+    "recommendReason": "浙港科创资源同台对接，港资机构与杭州创业者面对面，适合找跨境合作方。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2cd1cf983691b410": {
+    "id": "wechat-88aa80eefc",
+    "isSpam": true,
+    "spamReason": "政务调研走访新闻，非公开可报名的线下活动，对创业者无参与价值",
+    "date": "2026-12-14",
+    "hubZone": "其他片区",
+    "organizer": "杭州政协",
+    "knowledgeScore": 10,
+    "collabScore": 8,
+    "knowledgeTags": [
+      "政务调研"
+    ],
+    "collabTags": [
+      "政务走访"
+    ],
+    "audienceHint": "无适合参会人群",
+    "recommendReason": "属于政协走访调研的新闻通报，不对外招募，不建议作为活动安排。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "89bf3e1ad4045399": {
+    "id": "x-0d938718cd",
+    "isSpam": true,
+    "spamReason": "以「真用AI赚到钱」为卖点的副业变现引流局，标题焦虑营销、无真实技术或合作议程",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "副业变现"
+    ],
+    "collabTags": [
+      "社群引流"
+    ],
+    "audienceHint": "不建议参加",
+    "recommendReason": "典型「AI赚钱」引流分享，缺议程与主办信息，干货与对接价值均低。",
+    "_cachedAt": "2026-12-14T01:25:15.012Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
