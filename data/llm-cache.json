@@ -3834,5 +3834,44 @@
     "recommendReason": "典型「AI赚钱」引流分享，缺议程与主办信息，干货与对接价值均低。",
     "_cachedAt": "2026-12-14T01:25:15.012Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "61200df9ce794a1d": {
+    "id": "news-85335ba752",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-10",
+    "hubZone": "其他片区",
+    "organizer": "Sohu",
+    "knowledgeScore": 70,
+    "collabScore": 85,
+    "knowledgeTags": [
+      "行业洞察",
+      "产业趋势"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "产业决策者与投资人",
+    "recommendReason": "百位消费与科技独角兽同台，适合把握产业趋势并对接头部资源。",
+    "_cachedAt": "2026-12-14T07:03:20.221Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d3762b800c6f6582": {
+    "id": "x-95a5007ccd",
+    "isSpam": true,
+    "spamReason": "仅为社媒个人经验分享，无具体活动时间、场馆与真实主办信息",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不建议参加",
+    "recommendReason": "仅为个人感悟式社媒帖，无明确活动时间地点，不建议列入日程。",
+    "_cachedAt": "2026-12-14T07:03:20.221Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
