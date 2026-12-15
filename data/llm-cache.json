@@ -4179,5 +4179,49 @@
     "recommendReason": "开源分发工具「麦田」作者首次办线下局，小而真实的独立开发者连接场，适合深聊产品与获客。",
     "_cachedAt": "2026-12-15T06:35:07.067Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b6706cda954e959c": {
+    "id": "modelscope-2026-12-22-杭州市开源人工智能基金会",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "云谷·西湖",
+    "organizer": "魔搭 ModelScope 社区",
+    "knowledgeScore": 82,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "开源生态",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社区",
+      "产业对接"
+    ],
+    "audienceHint": "开源AI开发者与研究者",
+    "recommendReason": "魔搭官方开源AI活动，适合了解前沿与生态合作。",
+    "_cachedAt": "2026-12-15T13:29:55.493Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ac3b654a31d134c8": {
+    "id": "x-16d7805db4",
+    "isSpam": true,
+    "spamReason": "标题为粉丝引流式宣传，无具体场馆、议程与真实主办信息，活动价值不明确。",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 30,
+    "collabScore": 35,
+    "knowledgeTags": [
+      "出海营销"
+    ],
+    "collabTags": [
+      "粉丝引流"
+    ],
+    "audienceHint": "AI出海粉丝/营销从业者",
+    "recommendReason": "信息模糊且以粉丝引流为主，缺少具体场馆与议程，不建议专程前往。",
+    "_cachedAt": "2026-12-15T13:29:55.493Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
