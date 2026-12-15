@@ -4053,5 +4053,61 @@
     "recommendReason": "纯社媒传闻，无场馆主办信息、无日期，不具备可核验的参会价值。",
     "_cachedAt": "2026-12-14T13:49:27.390Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b7b7abde7c3af8ff": {
+    "id": "waytoagi-e_bcd52e6de8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "云谷·西湖",
+    "organizer": "云谷中心",
+    "knowledgeScore": 80,
+    "collabScore": 90,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度",
+      "开源生态"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者、开发者与投资人",
+    "recommendReason": "主论坛加7大生态论坛与场景对接，一天内密集触达云谷AI生态的开发者与决策者。",
+    "_cachedAt": "2026-12-15T01:25:06.584Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "22eed4add9411ae2": {
+    "id": "extra-platforms-9755582742",
+    "isSpam": true,
+    "spamReason": "媒体新闻转载，无具体场馆、时间与报名入口，不构成可参加的线下活动",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "杭州网",
+    "knowledgeScore": 10,
+    "collabScore": 5,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "暂无（非活动信息）",
+    "recommendReason": "仅为政策新闻转述，无参与入口，关注者可直接查官方发布原文。",
+    "_cachedAt": "2026-12-15T01:25:06.584Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7a77c0542a18b59d": {
+    "id": "x-0a1cfbf629",
+    "isSpam": true,
+    "spamReason": "境外媒体政治传闻类社媒帖，无场馆、无议程、无主办方，与杭州线下创业活动无关",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不适用",
+    "recommendReason": "内容为政治传闻搬运，与本地创投与技术生态无关，不建议纳入日程。",
+    "_cachedAt": "2026-12-15T01:25:06.584Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
