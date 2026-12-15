@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-15T01:25:06.597Z",
+  "generatedAt": "2026-12-15T06:35:07.222Z",
   "beijingDate": "2026-12-15",
-  "durationMs": 77094,
+  "durationMs": 101966,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 97,
+    "cached": 95,
     "enriched": 3,
-    "filteredSpam": 15,
+    "filteredSpam": 14,
     "errors": []
   },
   "totals": {
     "rawFetched": 267,
-    "inWindow": 112,
+    "inWindow": 110,
     "filteredOnlineOrNoise": 12,
-    "filteredByLlmSpam": 15,
-    "finalDeduped": 85,
-    "events": 51,
-    "leads": 34,
+    "filteredByLlmSpam": 14,
+    "finalDeduped": 84,
+    "events": 48,
+    "leads": 36,
     "upcoming": 20,
-    "recentPast": 31,
+    "recentPast": 28,
     "socialLeads": 58,
     "official": 28
   },
@@ -36,7 +36,7 @@
     },
     "huodongxing": {
       "fetched": 0,
-      "rawFound": 208,
+      "rawFound": 202,
       "errors": []
     },
     "luma": {
@@ -48,19 +48,19 @@
       "errors": []
     },
     "hangzhou-hubs": {
-      "fetched": 12,
-      "rawScanned": 64,
+      "fetched": 13,
+      "rawScanned": 70,
       "errors": []
     },
     "extraPlatforms": {
-      "fetched": 28,
+      "fetched": 29,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
         "expoAndLabs": 2,
         "jike": 0,
-        "embodiedHardware": 11,
+        "embodiedHardware": 12,
         "vcIndustry": 5,
         "nicheCommunities": 4
       },
@@ -83,25 +83,27 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 5,
-      "errors": []
+      "fetched": 4,
+      "errors": [
+        "WeChat Discover \"杭州 创业路演 OR 投融资 OR 产业对接 OR 创始人 沙龙 OR 峰会 报名 when:30d\": HTTP 429"
+      ]
     },
     "news": {
-      "fetched": 14,
+      "fetched": 13,
       "errors": []
     }
   },
   "byChannel": {
     "official": 21,
     "xiaohongshu": 24,
-    "x": 21,
-    "hubs": 10,
+    "x": 22,
+    "hubs": 9,
     "niche": 2,
-    "news": 6,
+    "news": 5,
     "wechat": 1
   },
   "byCategory": {
-    "黑客松·Demo": 15,
+    "黑客松·Demo": 14,
     "跨界与学术沙龙": 34,
     "实操工作坊": 5,
     "产业与商业峰会": 12,
@@ -110,21 +112,21 @@
   "byHub": {
     "良渚": 6,
     "未来科技城": 3,
-    "云谷·西湖": 7,
+    "云谷·西湖": 6,
     "滨江高新": 6,
     "钱江新城": 8,
     "其他片区": 55
   },
   "byIntent": {
     "knowledge": 11,
-    "collab": 42,
+    "collab": 41,
     "both": 32
   },
   "byDistrict": {
     "余杭区": 3,
     "杭州市区": 51,
     "良渚": 6,
-    "西湖区": 7,
+    "西湖区": 6,
     "滨江区": 6,
     "临平区": 2,
     "上城区": 5,

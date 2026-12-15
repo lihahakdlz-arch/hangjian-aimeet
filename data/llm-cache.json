@@ -4109,5 +4109,75 @@
     "recommendReason": "内容为政治传闻搬运，与本地创投与技术生态无关，不建议纳入日程。",
     "_cachedAt": "2026-12-15T01:25:06.584Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "025b4e84e524f008": {
+    "id": "extra-platforms-7cedcab4ab",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-10",
+    "hubZone": "云谷·西湖",
+    "organizer": "Sohu",
+    "knowledgeScore": 86,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "硬件/具身",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "机器人、具身智能从业者",
+    "recommendReason": "行业年会聚焦具身智能从演示走向真实场景，产业链决策者密集，能一次看清落地节奏与瓶颈。",
+    "_cachedAt": "2026-12-15T06:35:07.067Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "12d9e6527ba6c6b7": {
+    "id": "news-9847496c08",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-11",
+    "hubZone": "其他片区",
+    "organizer": "央视网",
+    "knowledgeScore": 66,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "硬件/具身",
+      "场景应用",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "产业对接",
+      "路演/投融资"
+    ],
+    "audienceHint": "具身智能团队与开发者",
+    "recommendReason": "场景应用大赛由官方媒体背书，适合机器人团队以真实任务验证方案并对接产业需求方。",
+    "_cachedAt": "2026-12-15T06:35:07.067Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f7e217299b583e65": {
+    "id": "x-92056f4518",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "麦当（@czzzzzzJ_）",
+    "knowledgeScore": 58,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "开源工具",
+      "AI应用"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "杭州独立开发与AI创业者",
+    "recommendReason": "开源分发工具「麦田」作者首次办线下局，小而真实的独立开发者连接场，适合深聊产品与获客。",
+    "_cachedAt": "2026-12-15T06:35:07.067Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
