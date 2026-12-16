@@ -4223,5 +4223,120 @@
     "recommendReason": "信息模糊且以粉丝引流为主，缺少具体场馆与议程，不建议专程前往。",
     "_cachedAt": "2026-12-15T13:29:55.493Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "fbab8514cd6cf3f7": {
+    "id": "luma-evt-JjPJ97CoreDlYcE",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "EPIC Connector / articuler.ai / Lois Suen",
+    "knowledgeScore": 74,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度",
+      "生态合作"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "路演/投融资"
+    ],
+    "audienceHint": "AI创业者与出海团队",
+    "recommendReason": "圣诞季「杭向硅谷」跨境AI峰会，直连中美创业与投资生态，适合找合作与出海资源。",
+    "_cachedAt": "2026-12-16T01:01:12.366Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1c77e09b40bf359c": {
+    "id": "extra-platforms-df4ee9db5b",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "中科健兰",
+    "knowledgeScore": 72,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "学术前沿",
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "转化医学研究者与医健创业者",
+    "recommendReason": "转化医学中心落地杭州的学术论坛，医工交叉与临床转化资源集中，适合医健同行对接。",
+    "_cachedAt": "2026-12-16T01:01:12.366Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9c3b8ddd5d3a2305": {
+    "id": "extra-platforms-ea2d9f8921",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "钱江新城",
+    "organizer": "国际金融报",
+    "knowledgeScore": 66,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "浙港科创与投融资从业者",
+    "recommendReason": "首届浙港科创论坛，两地产业与资本同台，适合寻找跨境落地与产业合作机会。",
+    "_cachedAt": "2026-12-16T01:01:12.366Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "68a28e8ac0e966c9": {
+    "id": "hangzhou-hubs-2ba8f2dfb9",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "钱江新城",
+    "organizer": "群核科技 × 上城区政府",
+    "knowledgeScore": 70,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "技术深度",
+      "硬件/具身",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "空间智能与具身智能从业者",
+    "recommendReason": "物理AI空间智能数据共建落地钱江新城，政企合作信号明确，值得关注数据与场景接口。",
+    "_cachedAt": "2026-12-16T01:01:12.366Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d659b67bbb075b0d": {
+    "id": "x-d1b5800b27",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "Grok Bot Meetup 官方社区",
+    "knowledgeScore": 58,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI开发者与社区活跃者",
+    "recommendReason": "官方免费AI社区Meetup杭州场，报名需审核、热度极高，适合结识一线开发者与项目主理人。",
+    "_cachedAt": "2026-12-16T01:01:12.366Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
