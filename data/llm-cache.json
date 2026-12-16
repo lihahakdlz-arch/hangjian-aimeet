@@ -4338,5 +4338,29 @@
     "recommendReason": "官方免费AI社区Meetup杭州场，报名需审核、热度极高，适合结识一线开发者与项目主理人。",
     "_cachedAt": "2026-12-16T01:01:12.366Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "586789d2ab73d6d8": {
+    "id": "news-6067c5d0ae",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-12",
+    "hubZone": "其他片区",
+    "organizer": "央广网",
+    "knowledgeScore": 85,
+    "collabScore": 75,
+    "knowledgeTags": [
+      "硬件/具身",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "路演/投融资"
+    ],
+    "audienceHint": "具身智能与机器人从业者",
+    "recommendReason": "国际具身机器人场景应用大赛招募，适合团队参赛并对接产业资源。",
+    "_cachedAt": "2026-12-16T05:38:19.746Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

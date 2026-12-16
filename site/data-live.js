@@ -1,18 +1,18 @@
 // Auto-generated from data/events-live.json
 window.__HANGJIAN_LIVE__ = {
-  "generatedAt": "2026-12-16T01:01:12.384Z",
+  "generatedAt": "2026-12-16T05:38:19.759Z",
   "beijingDate": "2026-12-16",
   "totals": {
-    "rawFetched": 260,
-    "inWindow": 102,
+    "rawFetched": 262,
+    "inWindow": 103,
     "filteredOnlineOrNoise": 11,
     "filteredByLlmSpam": 12,
     "finalDeduped": 82,
     "events": 45,
     "leads": 37,
-    "upcoming": 19,
-    "recentPast": 26,
-    "socialLeads": 59,
+    "upcoming": 20,
+    "recentPast": 25,
+    "socialLeads": 58,
     "official": 27,
     "coffeeChats": 19
   },
@@ -25,15 +25,15 @@ window.__HANGJIAN_LIVE__ = {
     "其他片区": 54
   },
   "byCategory": {
-    "黑客松·Demo": 12,
+    "黑客松·Demo": 13,
     "实操工作坊": 5,
     "产业与商业峰会": 10,
-    "跨界与学术沙龙": 36,
+    "跨界与学术沙龙": 35,
     "创始人·主理人局": 19
   },
   "byIntent": {
-    "knowledge": 11,
-    "collab": 43,
+    "knowledge": 12,
+    "collab": 42,
     "both": 28
   },
   "llmEnabled": true,
@@ -96,7 +96,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI应用与Agent创业者",
       "recommendReason": "80+Agent展位加21队决赛路演，两天可一次性摸清阿里生态落地资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -154,7 +154,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "硬核开发者与产品人",
       "recommendReason": "72小时围绕企业真实课题共创，并有一年成长陪伴，投入产出比高于普通黑客松",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -212,7 +212,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI工具进阶者",
       "recommendReason": "现场动手制作并测试AI Skill，比纯听讲更能带走方法。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -270,7 +270,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "企业服务创始人及CIO",
       "recommendReason": "崔牛会与e签宝搭台的跨界年会，企业AI落地趋势与决策者密度都够",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -328,7 +328,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "良渚技术人与年轻父母",
       "recommendReason": "每周四固定小聚，AI话题混着育娃日常，最容易沉淀真实关系",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -386,7 +386,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI从业者与青年探索者",
       "recommendReason": "以AI时代青年处境切入，适合在咖啡馆做深度对话与自我复盘。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -444,7 +444,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创始人与出海投资人",
       "recommendReason": "杭州与硅谷双线视角的创始人投资人闭门局，谈技术与全球化，人脉密度高。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -503,7 +503,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与主理人",
       "recommendReason": "良渚首发AI创造者大会，创业、增长、创作三线并行，村里生态浓度极高",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -566,7 +566,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者、开发者与投资人",
       "recommendReason": "主论坛加7大生态论坛与场景对接，一天内密集触达云谷AI生态的开发者与决策者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:11.299Z",
+      "crawledAt": "2026-12-16T05:37:25.794Z",
       "altSources": [
         {
           "sourceName": "联谱 · 杭州 AI",
@@ -630,7 +630,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与出海团队",
       "recommendReason": "圣诞季「杭向硅谷」跨境AI峰会，直连中美创业与投资生态，适合找合作与出海资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.605Z",
+      "crawledAt": "2026-12-16T05:37:22.703Z",
       "altSources": []
     },
     {
@@ -691,7 +691,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "医疗器械研发与投资从业者",
       "recommendReason": "经血管植入器械这一细分赛道的专业产业论坛，落地滨江器械产业带，技术与人脉密度都高。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:59.215Z",
       "altSources": []
     },
     {
@@ -751,7 +751,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与企业技术负责人",
       "recommendReason": "四场垂直落地实战加Demo Jam，适合看AI如何进业务。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:22.225Z",
+      "crawledAt": "2026-12-16T05:37:30.416Z",
       "altSources": [
         {
           "sourceName": "联谱 · 杭州 AI",
@@ -820,7 +820,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI硬件开发者与创业者",
       "recommendReason": "从AI硬件点子到原型现场动手，冠军带做，适合快速验证。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:56.602Z",
+      "crawledAt": "2026-12-16T05:38:14.503Z",
       "altSources": [
         {
           "sourceName": "X · 杭州 AI 情报",
@@ -828,7 +828,7 @@ window.__HANGJIAN_LIVE__ = {
         },
         {
           "sourceName": "X · 杭州 AI 情报",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wQzMzSVQ2cEZrZTRwam1ERVZPdVNoYlBmVXFPbFcxbWpDS0VSSk1pSGNqS05GX1M5bk94eHN0SUhlNUowVVFfNHo3Y2NBY281SWhVRVVabUN3SGVFdHBsMm5B?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zam84eWhqTFZpOTFkNzZEZWhHS0RXOVoxY2tRTzhRalQ5UWptTTEtRWZIOHhvLW04SngtMm1jb0RaYWtKV0gybG4xU3RfU3hPQ3RVeTBSd2RVVUs2bHNTVkZOb0lEU3NDSU44ZA?oc=5"
         }
       ]
     },
@@ -889,7 +889,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创造者与独立开发者",
       "recommendReason": "从客厅DemoDay长成的创造者大会，一小时做出首个iOS App等环节真能上手",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -952,7 +952,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创作者与独立开发者",
       "recommendReason": "良渚AI创作者年度聚会，Demo与工具实战，适合独立开发者连接同好。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:11.299Z",
+      "crawledAt": "2026-12-16T05:37:25.794Z",
       "altSources": []
     },
     {
@@ -1010,7 +1010,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI 爱好者与 Bot 开发者",
       "recommendReason": "千人级 Grok Bot 聚会落地甬江软件园，跨城生态联动强，重在人脉不在干货。注意场地在宁波。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -1070,7 +1070,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "开源AI开发者与研究者",
       "recommendReason": "魔搭官方开源AI活动，适合了解前沿与生态合作。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:20.784Z",
+      "crawledAt": "2026-12-16T05:37:27.959Z",
       "altSources": []
     },
     {
@@ -1128,7 +1128,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "跨境支付与出海财务负责人",
       "recommendReason": "以一笔跨境付款的全链路闯关拆解合规与资金路径，出海团队可对照自查。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.605Z",
+      "crawledAt": "2026-12-16T05:37:22.703Z",
       "altSources": []
     },
     {
@@ -1188,7 +1188,67 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI轻创业者与早期投资人",
       "recommendReason": "限50人小规模路演，含案例复盘与合作对接，效率高于大型峰会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
+      "altSources": []
+    },
+    {
+      "id": "x-b24241a2bb",
+      "title": "全程没打开一次剪辑软件！我用 Antigravity + Gemini 4 Neon + HappyWan API，花了不到 50 块钱，自动肝出一条",
+      "summary": "全程没打开一次剪辑软件！我用 Antigravity + Gemini 4 Neon + HappyWan API，花了不到 50 块钱，自动肝出一条 83 秒、70 年代复古美剧风的 12.27 杭州 Antigravity 开发者大会宣传片🎬 先看成片👆 下面把整套“零人工剪辑、对话式当导演 + 代码化一次合片”的完整工",
+      "date": "2026-12-27",
+      "endDate": "2026-12-27",
+      "publishedAt": "2026-12-10",
+      "timeText": "",
+      "startAt": "2026-12-27T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 活动线索",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vUzNXZWQ0dFFyTGx1SUd2eHVOUTNmWG1taEFVeDQwYkFUQmtkYzcwSkZHZmNNWlM0OHJMNV9yU29MRXRFUFVpVzE4WjdscWRDVjNvcjlzczdFb1htVnMtcGpXdGFtcVBuaEE?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 78,
+      "knowledgeTags": [
+        "技术深度",
+        "行业洞察",
+        "AI 开发"
+      ],
+      "collabScore": 72,
+      "collabTags": [
+        "生态合作",
+        "开发者社群",
+        "创始人/决策者"
+      ],
+      "overallScore": 76,
+      "primaryIntent": "both",
+      "qualityScore": 76,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "技术深度",
+        "行业洞察",
+        "AI 开发"
+      ],
+      "audienceHint": "AI 开发者与 Agent 玩家",
+      "recommendReason": "看对话式导演＋代码化合片的真实成本账，顺带摸到杭州 Agent 开发者圈层。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -1247,7 +1307,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI应用创业者与生态方",
       "recommendReason": "阿里中心场域下的智能体生态大会加生产力大赛决赛，一次看齐百业Agent落地样本。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -1305,7 +1365,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI入门者与跨界从业者",
       "recommendReason": "用咖啡馆轻学术方式把AI底层概念讲清并现场共创，适合补齐认知再谈应用。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -1367,7 +1427,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "产学研与开源开发者",
       "recommendReason": "智谱开源生态社区落地上城，工业智能基地揭牌，可跟进后续产学研合作",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:33.951Z",
+      "crawledAt": "2026-12-16T05:37:50.417Z",
       "altSources": []
     },
     {
@@ -1426,13 +1486,13 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与技术从业者",
       "recommendReason": "腾讯云官方开发者线下场，AI工程实操密度高，适合拓展技术视野。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:22.225Z",
+      "crawledAt": "2026-12-16T05:37:30.416Z",
       "altSources": []
     },
     {
-      "id": "news-cf437f1d31",
+      "id": "news-6067c5d0ae",
       "title": "全球招募！2027第二届杭州国际具身机器人场景应用大赛来了",
-      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-12），点击原文核对具体时间与报名方式。",
+      "summary": "来自「央广网」的最新活动情报（发布于 2026-12-12），点击原文核对具体时间与报名方式。",
       "date": "2026-12-12",
       "endDate": "2026-12-12",
       "publishedAt": "2026-12-12",
@@ -1447,11 +1507,11 @@ window.__HANGJIAN_LIVE__ = {
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "情报线索",
-      "organizer": "Sohu",
+      "organizer": "央广网",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQlJVRVpLRmNzWlBNMnBsMkRKMVFrdElrc3JrNm43R1ZqOUZXV3VyZ1BDUjN1V09lQzY0X2d1NzFGY2FRX0xoclhucEdKSjl1cXFkZ2JMSlMzbXZHRkpUdkxHRG5vbjFyMW83QnJrU3daMl9JeUdFam84bU1LYlo2bmhzTVBobWtr?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EWjBZbFVBMDRhUTk2dmtwb2RmbHlVZ0swb1p1X2NMb2tJM04wNlNuMlJyRTJ2Nmw4T200SjE2RzRZYmRmSUF5UjlQUzhSR2pPTWpLWkVGV0RFQjREODJBTk14RUx0YWNf?oc=5",
       "sourceId": "news",
-      "sourceName": "全网情报 · Sohu",
+      "sourceName": "全网情报 · 央广网",
       "channel": "news",
       "recordType": "event",
       "contentType": "event",
@@ -1461,30 +1521,31 @@ window.__HANGJIAN_LIVE__ = {
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 70,
+      "knowledgeScore": 85,
       "knowledgeTags": [
         "硬件/具身",
-        "技术深度"
+        "技术深度",
+        "行业洞察"
       ],
-      "collabScore": 78,
+      "collabScore": 75,
       "collabTags": [
-        "生态合作",
         "产业对接",
+        "生态合作",
         "路演/投融资"
       ],
-      "overallScore": 75,
-      "primaryIntent": "both",
-      "qualityScore": 75,
-      "qualityTier": "优质",
+      "overallScore": 82,
+      "primaryIntent": "knowledge",
+      "qualityScore": 82,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
         "技术深度",
-        "生态合作"
+        "行业洞察"
       ],
-      "audienceHint": "具身智能团队与供应链",
-      "recommendReason": "国际级具身机器人场景应用赛事全球招募，参赛即获真实场景与产业方对接，硬件团队值得占位。",
+      "audienceHint": "具身智能与机器人从业者",
+      "recommendReason": "国际具身机器人场景应用大赛招募，适合团队参赛并对接产业资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:28.514Z",
+      "crawledAt": "2026-12-16T05:37:44.898Z",
       "altSources": []
     },
     {
@@ -1543,7 +1604,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "一人公司型AI创业者",
       "recommendReason": "滨江30人小规模闭门沙龙，能实测AI工具替代人力的边界，并交换轻创业同路人的真实打法。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -1601,7 +1662,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "跨境卖家与AI工具使用者",
       "recommendReason": "拱墅小型局，AI工具应用与出海打法可深聊，适合就近换实战经验。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -1662,7 +1723,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与投资人",
       "recommendReason": "AI项目路演舞台，能集中见到创始人与创投机构。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": [
         {
           "sourceName": "小红书 · Liora星星 / OPC创投基金（小红书）",
@@ -1728,7 +1789,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "机器人/具身智能从业者",
       "recommendReason": "国内机器人领域年度规格最高的聚会，重磅成果发布与产业链上下游同场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -1786,7 +1847,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与独立创客",
       "recommendReason": "半天从真实需求到可体验Demo，是快速验证AI想法并现场找到搭档的高效场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": []
     },
     {
@@ -1845,7 +1906,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI从业者与校友",
       "recommendReason": "名校校友网络联动AI前沿与产业转化，适合跨界交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -1903,7 +1964,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "城市主理人与个体创业者",
       "recommendReason": "主理人视角聊AI如何改造个体生意，人少话实，资源对接比听讲更有价值。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -1960,7 +2021,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "博士后与硬科技创业者",
       "recommendReason": "博士台上真项目被公开打磨，比听演讲更有用的是看怎么被追问。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:39.471Z",
+      "crawledAt": "2026-12-16T05:37:55.872Z",
       "altSources": []
     },
     {
@@ -2017,7 +2078,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI爱好者与学生开发者",
       "recommendReason": "中试基地里的开放市集加黑客松，门槛低、可摆摊，适合初次进入本地AI圈子。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": []
     },
     {
@@ -2074,7 +2135,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "关注AI落地场景的创业者",
       "recommendReason": "主打AI落地实操与案例，适合找应用场景与同城同行的创业者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -2133,7 +2194,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI治理研究者与政策关注者",
       "recommendReason": "四大主题覆盖开放、安全与全球治理，适合观察AI合规风向。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:14.150Z",
+      "crawledAt": "2026-12-16T05:37:28.354Z",
       "altSources": []
     },
     {
@@ -2192,7 +2253,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI从业者与创业者",
       "recommendReason": "GrokBot Meetup从200人扩到千人场，是杭州AI密度最高的现场之一，人脉与信息量都极大。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -2252,7 +2313,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI从业者与开发者",
       "recommendReason": "杭州千人级 Grok Bot 聚会，本地 AI 社区生态的一次集中展示。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -2309,66 +2370,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI社区活跃分子",
       "recommendReason": "同场GrokBot Meetup的现场记录视角，可侧面了解杭州Personal Agent圈的真实话题与人群。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
-      "altSources": []
-    },
-    {
-      "id": "x-b20ec87936",
-      "title": "太震撼了！杭州创造全球纪录了！🔥 刚才特地让 Grok 和 GPT 都去查了一遍，按照目前可查的数据，今天实际到场超过 1100 人的杭州场，就是全球",
-      "summary": "太震撼了！杭州创造全球纪录了！🔥 刚才特地让 Grok 和 GPT 都去查了一遍，按照目前可查的数据，今天实际到场超过 1100 人的杭州场，就是全球规模最大的 Grok Bot Meetup！（如有疑问，欢迎指正） 作为 SpaceXSI 社区 Build 大使，我和 @li9292 韭二老师共同筹办",
-      "date": "2026-11-29",
-      "endDate": "2026-11-29",
-      "publishedAt": "2026-11-29",
-      "timeText": "",
-      "startAt": "2026-11-29T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05am1Ld2lUVWlSa3dCdVZhVUhMNjM5QnotR0lBUEJOYlF2YmpESEdqSzZyUjI1cEJnUkFmdW5idGhzQWJYM19CMk9SOFprMWQ5c2hGbnBaRXItbFVOTWc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [
-        "行业洞察",
-        "AI生态",
-        "社区运营"
-      ],
-      "collabScore": 80,
-      "collabTags": [
-        "生态合作",
-        "创始人/决策者"
-      ],
-      "overallScore": 71,
-      "primaryIntent": "collab",
-      "qualityScore": 71,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "AI生态",
-        "社区运营"
-      ],
-      "audienceHint": "AI 创业者与 Build 型开发者",
-      "recommendReason": "Build 大使亲述千人场筹备路径，是杭州 AI 生态组织力的一手记录。",
-      "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -2427,7 +2429,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI社区运营者",
       "recommendReason": "展示用 Bot 协作筹办国际社区活动，适合社区运营者取经。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
@@ -2485,7 +2487,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI 社群组织者与开发者",
       "recommendReason": "1100+ 人到场的全球最大 Grok Bot 场次，是观察 AI 社群线下聚集力的样本。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -2545,7 +2547,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI社区组织者与从业者",
       "recommendReason": "1500人报名、1100人到场的AI社区样本，适合观察线下社区动员力。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -2605,7 +2607,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI从业者与社区活跃者",
       "recommendReason": "千人级AI社区现场，适合快速扩展杭州AI人脉，内容偏社区氛围。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.007Z",
+      "crawledAt": "2026-12-16T05:37:22.282Z",
       "altSources": []
     },
     {
@@ -2665,65 +2667,72 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI爱好者与市场运营",
       "recommendReason": "看大模型社区如何线下抢人，适合关注AI品牌与社区运营者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
-      "id": "x-86ca45c390",
-      "title": "💤 一切都像是一场梦，却又那么真实 直到昨天，我才彻底完成杭州 Grok Bot Meetup 千人场的所有收尾工作，写完感谢帖、活动总结，也在大使计",
-      "summary": "💤 一切都像是一场梦，却又那么真实 直到昨天，我才彻底完成杭州 Grok Bot Meetup 千人场的所有收尾工作，写完感谢帖、活动总结，也在大使计划的 Slack 频道提交了整场活动的图文汇报 终于有时间坐下来，好好回味这段经历了 8 天，3 座城市。从长沙到合肥，再到杭",
-      "date": "2026-11-29",
-      "endDate": "2026-11-29",
-      "publishedAt": "2026-12-02",
+      "id": "extra-platforms-97a842711c",
+      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
+      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
+      "date": "2026-11-24",
+      "endDate": "2026-11-24",
+      "publishedAt": "2026-11-24",
       "timeText": "",
-      "startAt": "2026-11-29T09:00:00+08:00",
+      "startAt": "2026-11-24T09:00:00+08:00",
       "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
+      "district": "钱塘区",
+      "hubZone": "钱江新城",
+      "venue": "杭州（详见原文）",
       "mode": "线下",
-      "category": "跨界与学术沙龙",
+      "category": "黑客松·Demo",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
+      "registrationStatus": "创投/产融线索",
+      "organizer": "新华网浙江",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VeFVLNk5rUFhzTGZDaV81YWl1WWVPSEs5WU0tckkwU1lhemlPakM4TlA4UlJ0a2pQUUVWT3B5UDFyN3VxeGZwM1QxNF9OcW9GRFg0VHZ5MmJ0VFZ4Ymc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
+      "sourceId": "extra-platforms",
+      "sourceName": "创投产融 · 新华网浙江",
+      "channel": "hubs",
       "recordType": "event",
       "contentType": "event",
       "isCoffeeChat": false,
       "trustLevel": "lead",
       "tags": [
-        "X",
-        "社媒情报",
-        "AI"
+        "创投",
+        "投融资路演",
+        "产融对接",
+        "杭州",
+        "钱江新城",
+        "产业对接",
+        "投融资",
+        "杭州园区"
       ],
-      "knowledgeScore": 45,
+      "knowledgeScore": 60,
       "knowledgeTags": [
-        "行业洞察",
-        "社区运营"
+        "项目路演",
+        "人才政策",
+        "行业洞察"
       ],
-      "collabScore": 65,
+      "collabScore": 90,
       "collabTags": [
-        "生态合作",
-        "主理人闭门"
-      ],
-      "overallScore": 58,
-      "primaryIntent": "collab",
-      "qualityScore": 58,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "行业洞察",
-        "社区运营",
+        "路演/投融资",
+        "产业对接",
         "生态合作"
       ],
-      "audienceHint": "AI 社区主理人与志愿者",
-      "recommendReason": "三城八天办千人场的完整收尾复盘，对想办大型 AI 活动的人有参考价值。",
+      "overallScore": 80,
+      "primaryIntent": "collab",
+      "qualityScore": 80,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "项目路演",
+        "人才政策",
+        "行业洞察"
+      ],
+      "audienceHint": "海外英才与园区招商",
+      "recommendReason": "海外人才项目集中对接，适合园区招商与投资机构扫项目。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     }
   ],
@@ -2789,7 +2798,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI硬件与终端从业者",
       "recommendReason": "GSMA创新论坛首度落地杭州，聚焦终端智能与具身硬件，是看清端侧AI产业走向的窗口。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -2849,7 +2858,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "产业决策者与投资人",
       "recommendReason": "百家消费与科技独角兽同台临平，产业资源集中，适合谈合作找订单",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -2908,66 +2917,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "想把AI落进业务的团队",
       "recommendReason": "现场手把手搭业务AI工作流，带电脑就能带走可跑通的流程，实操密度高于一般分享会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
-      "altSources": []
-    },
-    {
-      "id": "hangzhou-hubs-97a842711c",
-      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
-      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-24",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "上城区",
-      "hubZone": "钱江新城",
-      "venue": "钱江新城/钱江世纪城（详见原文）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "园区情报线索",
-      "organizer": "新华网浙江",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
-      "sourceId": "hangzhou-hubs",
-      "sourceName": "钱江新城·产业商界 · 新华网浙江",
-      "channel": "hubs",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "钱江新城",
-        "产业对接",
-        "投融资",
-        "杭州园区"
-      ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 90,
-      "collabTags": [
-        "路演/投融资",
-        "产业对接",
-        "生态合作"
-      ],
-      "overallScore": 78,
-      "primaryIntent": "collab",
-      "qualityScore": 78,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "行业洞察",
-        "路演/投融资",
-        "产业对接"
-      ],
-      "audienceHint": "海归创业者与投资人",
-      "recommendReason": "海外英才集中对接，一次见到项目方、资本与政府三方资源。",
-      "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -3027,7 +2977,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "浙港科创与投融资从业者",
       "recommendReason": "首届浙港科创论坛，两地产业与资本同台，适合寻找跨境落地与产业合作机会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -3084,7 +3034,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "数据与AI工程从业者",
       "recommendReason": "Agentic Data Stack 主题首次公开分享，聚焦AI迭代下数据与业务一致性这类真问题，技术人可带痛点去对谈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.006Z",
+      "crawledAt": "2026-12-16T05:37:22.281Z",
       "altSources": []
     },
     {
@@ -3143,7 +3093,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与一人公司实践者",
       "recommendReason": "10-15人闭门小局，聚焦OPC一人公司与AI获客落地路径，人少话题深，适合换真名片。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -3201,7 +3151,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与模型玩家",
       "recommendReason": "Antigravity与Gemini实战经验分享，适合关注海外模型工程化落地的开发者到场交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -3260,7 +3210,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI硬件与出海从业者",
       "recommendReason": "开源社区Datawhale组局，借CES行前聊AI硬件与出海，信息差与人脉一次拿。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -3320,7 +3270,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "转化医学研究者与医健创业者",
       "recommendReason": "转化医学中心落地杭州的学术论坛，医工交叉与临床转化资源集中，适合医健同行对接。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -3380,7 +3330,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI产品与业务落地团队",
       "recommendReason": "聚焦数字员工与Agent落地，适合寻找企业自动化场景的技术业务团队。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -3440,7 +3390,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "空间智能与具身智能从业者",
       "recommendReason": "物理AI空间智能数据共建落地钱江新城，政企合作信号明确，值得关注数据与场景接口。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:59.215Z",
       "altSources": []
     },
     {
@@ -3498,7 +3448,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "产品经理与独立开发者",
       "recommendReason": "两天纯动手的VibeCoding实战、已开十期有沉淀，能把原型真正跑出来。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -3556,7 +3506,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "杭州AI从业者与创业者",
       "recommendReason": "Grok Bot杭州千人大会的现场爆料帖，本地AI圈大佬密度高，适合一次性扫完生态。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -3614,7 +3564,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与社区主理人",
       "recommendReason": "Grok bot主题Meetup复盘，社区自组织、嘉宾自负车马，规格不低，值得盯下一场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -3672,7 +3622,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI开发者与社区活跃者",
       "recommendReason": "官方免费AI社区Meetup杭州场，报名需审核、热度极高，适合结识一线开发者与项目主理人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -3730,7 +3680,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "独立开发者与流量操盘手",
       "recommendReason": "技术找流量、流量找产品，适合独立开发者现场配对合伙人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -3788,7 +3738,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "本地AI产品同频伙伴",
       "recommendReason": "小规模圆桌共创而非单向听课，话题开放，适合快速扎进杭州AI产品圈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -3846,7 +3796,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "杭州独立开发与AI创业者",
       "recommendReason": "开源分发工具「麦田」作者首次办线下局，小而真实的独立开发者连接场，适合深聊产品与获客。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -3903,7 +3853,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "杭州AI从业者与爱好者",
       "recommendReason": "市级AI交流大会的组局线索，适合先占位、提前结识本地AI圈子的人",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -3959,7 +3909,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI技术创业者",
       "recommendReason": "强调不只是听分享，适合带项目寻找AI技术伙伴与合伙人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4016,7 +3966,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "创业者与企二代",
       "recommendReason": "杭州OPC沙龙满员，适合关注企二代AI圈层与资源连接。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4074,7 +4024,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "科技人文爱好者",
       "recommendReason": "轻学术酒吧月历，AI与人文夜话适合拓展认知和跨界交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4132,7 +4082,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI短视频主理人",
       "recommendReason": "小规模Coffee Chat，适合交流AI短视频获客并寻找OPC搭子。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4191,7 +4141,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "非技术背景的老板与创业者",
       "recommendReason": "专为不写代码的老板设计，讲AI提效与可落地变现场景，门槛低、可直接照搬。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -4247,7 +4197,65 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "想找人聊AI的同城者",
       "recommendReason": "一对一coffee chat式的AI搭子约见，门槛低、见效快，适合初到杭州想切入AI圈的人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
+      "altSources": []
+    },
+    {
+      "id": "x-a6f708a809",
+      "title": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没",
+      "summary": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没有中国大陆 有些公司担心中国人使用自己的AI 马斯克担心的是 中国人使用得还不够多",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1qNl9Da1JwMjY2WFRmR0xIcXI4ODJiTWdKZWxIVmszeXBaRzM0RldfUmMwUlg1NWViRzJ0cVlGX25sdmlHWXpENFozTk9KbHVfWW5uMGlEUWFycGVG?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 25,
+      "knowledgeTags": [
+        "AI趋势"
+      ],
+      "collabScore": 70,
+      "collabTags": [
+        "大型聚会",
+        "AI社区",
+        "人脉"
+      ],
+      "overallScore": 54,
+      "primaryIntent": "collab",
+      "qualityScore": 54,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "AI趋势",
+        "大型聚会",
+        "AI社区"
+      ],
+      "audienceHint": "AI爱好者与从业者",
+      "recommendReason": "复盘杭州Grok千人聚会，可见本地AI社区热度与人脉密度。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -4305,7 +4313,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI个体创业者与主理人",
       "recommendReason": "AI轻创业与个体落地的同城圆桌，适合交流真实经验。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -4362,7 +4370,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "良渚周边AI爱好者",
       "recommendReason": "良渚AI局组织者的口碑线索，关注其动态即可锁定本地小圈子活动",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
@@ -4420,7 +4428,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与转型顾问",
       "recommendReason": "借荷妮老师的企业AI转型与良渚实验室背景，快速切入本地AI创业圈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -4474,7 +4482,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "想筛选AI活动的从业者",
       "recommendReason": "复盘他人AI活动现场体验，可作为挑选活动、判断质量的参考",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4530,7 +4538,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "早期个人创业者",
       "recommendReason": "一人公司创业三个月的真实开销复盘，适合准备起步者参考成本结构，但属经验分享非线下局。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.021Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4586,7 +4594,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "智能建筑集成商与工程方",
       "recommendReason": "偏展位招商的行业展会预热稿，信息量有限，适合工程侧找供应商。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -4642,7 +4650,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI创业者与申报者",
       "recommendReason": "杭州AI+OPC名单动态，可据此判断本地一人公司赛道热度与政策风向，非活动本身。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.021Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -4699,7 +4707,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "了解杭州AI热度者",
       "recommendReason": "千人Grok Bot聚会已结束，仅作杭州AI社群规模与热度参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -4756,7 +4764,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "关注AI社群运营者",
       "recommendReason": "偏活动复盘与OPC数据讨论，非报名入口，可读社群运营信号。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -4813,7 +4821,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "AI行业观察者",
       "recommendReason": "对Grok杭州热度的评论，非活动报名，可作社群风向参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -4868,7 +4876,7 @@ window.__HANGJIAN_LIVE__ = {
       "audienceHint": "关注Grok巡回者",
       "recommendReason": "南京活动预告，杭州场已结束，仅作Grok社群扩张动态参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     }
   ],
@@ -5333,30 +5341,30 @@ window.__HANGJIAN_LIVE__ = {
 };
 window.HANGJIAN_DATA = {
   "meta": {
-    "generatedAt": "2026-12-16T01:01:12.384Z",
+    "generatedAt": "2026-12-16T05:38:19.759Z",
     "beijingDate": "2026-12-16",
-    "durationMs": 70647,
+    "durationMs": 63758,
     "llmEnabled": true,
     "llmStats": {
       "enabled": true,
       "baseUrl": "https://api.hoperun-token.cn/v1",
       "model": "deepseek-v4.1-flash-1017",
-      "cached": 89,
-      "enriched": 5,
+      "cached": 93,
+      "enriched": 1,
       "filteredSpam": 12,
       "errors": []
     },
     "totals": {
-      "rawFetched": 260,
-      "inWindow": 102,
+      "rawFetched": 262,
+      "inWindow": 103,
       "filteredOnlineOrNoise": 11,
       "filteredByLlmSpam": 12,
       "finalDeduped": 82,
       "events": 45,
       "leads": 37,
-      "upcoming": 19,
-      "recentPast": 26,
-      "socialLeads": 59,
+      "upcoming": 20,
+      "recentPast": 25,
+      "socialLeads": 58,
       "official": 27
     },
     "bySource": {
@@ -5370,7 +5378,7 @@ window.HANGJIAN_DATA = {
       },
       "huodongxing": {
         "fetched": 0,
-        "rawFound": 210,
+        "rawFound": 203,
         "errors": []
       },
       "luma": {
@@ -5383,11 +5391,11 @@ window.HANGJIAN_DATA = {
       },
       "hangzhou-hubs": {
         "fetched": 10,
-        "rawScanned": 90,
+        "rawScanned": 79,
         "errors": []
       },
       "extraPlatforms": {
-        "fetched": 26,
+        "fetched": 27,
         "byPlatform": {
           "juejin": 6,
           "eventbrite": 0,
@@ -5395,14 +5403,14 @@ window.HANGJIAN_DATA = {
           "expoAndLabs": 2,
           "jike": 0,
           "embodiedHardware": 10,
-          "vcIndustry": 4,
+          "vcIndustry": 5,
           "nicheCommunities": 4
         },
         "errors": [
           "Eventbrite (science-and-tech--events): HTTP 405",
           "Eventbrite (business--events): HTTP 405",
           "Eventbrite (events): HTTP 405",
-          "VcIndustry: HTTP 429"
+          "MediaRSS \"钛媒体\": HTTP 0"
         ]
       },
       "x": {
@@ -5418,7 +5426,7 @@ window.HANGJIAN_DATA = {
       },
       "wechat": {
         "mode": "公开线索发现(0 Token)",
-        "fetched": 5,
+        "fetched": 6,
         "errors": []
       },
       "news": {
@@ -5438,10 +5446,10 @@ window.HANGJIAN_DATA = {
       "wechat": 1
     },
     "byCategory": {
-      "黑客松·Demo": 12,
+      "黑客松·Demo": 13,
       "实操工作坊": 5,
       "产业与商业峰会": 10,
-      "跨界与学术沙龙": 36,
+      "跨界与学术沙龙": 35,
       "创始人·主理人局": 19
     },
     "byHub": {
@@ -5453,8 +5461,8 @@ window.HANGJIAN_DATA = {
       "其他片区": 54
     },
     "byIntent": {
-      "knowledge": 11,
-      "collab": 43,
+      "knowledge": 12,
+      "collab": 42,
       "both": 28
     },
     "byDistrict": {
@@ -5464,9 +5472,10 @@ window.HANGJIAN_DATA = {
       "西湖区": 7,
       "滨江区": 5,
       "临平区": 1,
-      "上城区": 6,
+      "上城区": 5,
       "拱墅区": 3,
-      "萧山区": 1
+      "萧山区": 1,
+      "钱塘区": 1
     }
   },
   "events": [
@@ -5528,7 +5537,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI应用与Agent创业者",
       "recommendReason": "80+Agent展位加21队决赛路演，两天可一次性摸清阿里生态落地资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -5586,7 +5595,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "硬核开发者与产品人",
       "recommendReason": "72小时围绕企业真实课题共创，并有一年成长陪伴，投入产出比高于普通黑客松",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5644,7 +5653,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI工具进阶者",
       "recommendReason": "现场动手制作并测试AI Skill，比纯听讲更能带走方法。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5702,7 +5711,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "企业服务创始人及CIO",
       "recommendReason": "崔牛会与e签宝搭台的跨界年会，企业AI落地趋势与决策者密度都够",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5760,7 +5769,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "良渚技术人与年轻父母",
       "recommendReason": "每周四固定小聚，AI话题混着育娃日常，最容易沉淀真实关系",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -5818,7 +5827,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI从业者与青年探索者",
       "recommendReason": "以AI时代青年处境切入，适合在咖啡馆做深度对话与自我复盘。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5876,7 +5885,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创始人与出海投资人",
       "recommendReason": "杭州与硅谷双线视角的创始人投资人闭门局，谈技术与全球化，人脉密度高。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5935,7 +5944,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与主理人",
       "recommendReason": "良渚首发AI创造者大会，创业、增长、创作三线并行，村里生态浓度极高",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -5998,7 +6007,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者、开发者与投资人",
       "recommendReason": "主论坛加7大生态论坛与场景对接，一天内密集触达云谷AI生态的开发者与决策者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:11.299Z",
+      "crawledAt": "2026-12-16T05:37:25.794Z",
       "altSources": [
         {
           "sourceName": "联谱 · 杭州 AI",
@@ -6062,7 +6071,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与出海团队",
       "recommendReason": "圣诞季「杭向硅谷」跨境AI峰会，直连中美创业与投资生态，适合找合作与出海资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.605Z",
+      "crawledAt": "2026-12-16T05:37:22.703Z",
       "altSources": []
     },
     {
@@ -6123,7 +6132,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "医疗器械研发与投资从业者",
       "recommendReason": "经血管植入器械这一细分赛道的专业产业论坛，落地滨江器械产业带，技术与人脉密度都高。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:59.215Z",
       "altSources": []
     },
     {
@@ -6183,7 +6192,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与企业技术负责人",
       "recommendReason": "四场垂直落地实战加Demo Jam，适合看AI如何进业务。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:22.225Z",
+      "crawledAt": "2026-12-16T05:37:30.416Z",
       "altSources": [
         {
           "sourceName": "联谱 · 杭州 AI",
@@ -6252,7 +6261,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI硬件开发者与创业者",
       "recommendReason": "从AI硬件点子到原型现场动手，冠军带做，适合快速验证。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:56.602Z",
+      "crawledAt": "2026-12-16T05:38:14.503Z",
       "altSources": [
         {
           "sourceName": "X · 杭州 AI 情报",
@@ -6260,7 +6269,7 @@ window.HANGJIAN_DATA = {
         },
         {
           "sourceName": "X · 杭州 AI 情报",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wQzMzSVQ2cEZrZTRwam1ERVZPdVNoYlBmVXFPbFcxbWpDS0VSSk1pSGNqS05GX1M5bk94eHN0SUhlNUowVVFfNHo3Y2NBY281SWhVRVVabUN3SGVFdHBsMm5B?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zam84eWhqTFZpOTFkNzZEZWhHS0RXOVoxY2tRTzhRalQ5UWptTTEtRWZIOHhvLW04SngtMm1jb0RaYWtKV0gybG4xU3RfU3hPQ3RVeTBSd2RVVUs2bHNTVkZOb0lEU3NDSU44ZA?oc=5"
         }
       ]
     },
@@ -6321,7 +6330,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创造者与独立开发者",
       "recommendReason": "从客厅DemoDay长成的创造者大会，一小时做出首个iOS App等环节真能上手",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -6384,7 +6393,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创作者与独立开发者",
       "recommendReason": "良渚AI创作者年度聚会，Demo与工具实战，适合独立开发者连接同好。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:11.299Z",
+      "crawledAt": "2026-12-16T05:37:25.794Z",
       "altSources": []
     },
     {
@@ -6442,7 +6451,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI 爱好者与 Bot 开发者",
       "recommendReason": "千人级 Grok Bot 聚会落地甬江软件园，跨城生态联动强，重在人脉不在干货。注意场地在宁波。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -6502,7 +6511,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "开源AI开发者与研究者",
       "recommendReason": "魔搭官方开源AI活动，适合了解前沿与生态合作。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:20.784Z",
+      "crawledAt": "2026-12-16T05:37:27.959Z",
       "altSources": []
     },
     {
@@ -6560,7 +6569,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "跨境支付与出海财务负责人",
       "recommendReason": "以一笔跨境付款的全链路闯关拆解合规与资金路径，出海团队可对照自查。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.605Z",
+      "crawledAt": "2026-12-16T05:37:22.703Z",
       "altSources": []
     },
     {
@@ -6620,7 +6629,67 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI轻创业者与早期投资人",
       "recommendReason": "限50人小规模路演，含案例复盘与合作对接，效率高于大型峰会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
+      "altSources": []
+    },
+    {
+      "id": "x-b24241a2bb",
+      "title": "全程没打开一次剪辑软件！我用 Antigravity + Gemini 4 Neon + HappyWan API，花了不到 50 块钱，自动肝出一条",
+      "summary": "全程没打开一次剪辑软件！我用 Antigravity + Gemini 4 Neon + HappyWan API，花了不到 50 块钱，自动肝出一条 83 秒、70 年代复古美剧风的 12.27 杭州 Antigravity 开发者大会宣传片🎬 先看成片👆 下面把整套“零人工剪辑、对话式当导演 + 代码化一次合片”的完整工",
+      "date": "2026-12-27",
+      "endDate": "2026-12-27",
+      "publishedAt": "2026-12-10",
+      "timeText": "",
+      "startAt": "2026-12-27T09:00:00+08:00",
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 活动线索",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vUzNXZWQ0dFFyTGx1SUd2eHVOUTNmWG1taEFVeDQwYkFUQmtkYzcwSkZHZmNNWlM0OHJMNV9yU29MRXRFUFVpVzE4WjdscWRDVjNvcjlzczdFb1htVnMtcGpXdGFtcVBuaEE?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 78,
+      "knowledgeTags": [
+        "技术深度",
+        "行业洞察",
+        "AI 开发"
+      ],
+      "collabScore": 72,
+      "collabTags": [
+        "生态合作",
+        "开发者社群",
+        "创始人/决策者"
+      ],
+      "overallScore": 76,
+      "primaryIntent": "both",
+      "qualityScore": 76,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "技术深度",
+        "行业洞察",
+        "AI 开发"
+      ],
+      "audienceHint": "AI 开发者与 Agent 玩家",
+      "recommendReason": "看对话式导演＋代码化合片的真实成本账，顺带摸到杭州 Agent 开发者圈层。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -6684,7 +6753,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI硬件与终端从业者",
       "recommendReason": "GSMA创新论坛首度落地杭州，聚焦终端智能与具身硬件，是看清端侧AI产业走向的窗口。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -6744,7 +6813,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "产业决策者与投资人",
       "recommendReason": "百家消费与科技独角兽同台临平，产业资源集中，适合谈合作找订单",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -6803,66 +6872,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "想把AI落进业务的团队",
       "recommendReason": "现场手把手搭业务AI工作流，带电脑就能带走可跑通的流程，实操密度高于一般分享会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
-      "altSources": []
-    },
-    {
-      "id": "hangzhou-hubs-97a842711c",
-      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
-      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
-      "date": null,
-      "endDate": null,
-      "publishedAt": "2026-11-24",
-      "timeText": "",
-      "startAt": null,
-      "city": "杭州",
-      "district": "上城区",
-      "hubZone": "钱江新城",
-      "venue": "钱江新城/钱江世纪城（详见原文）",
-      "mode": "线下",
-      "category": "产业与商业峰会",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "园区情报线索",
-      "organizer": "新华网浙江",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
-      "sourceId": "hangzhou-hubs",
-      "sourceName": "钱江新城·产业商界 · 新华网浙江",
-      "channel": "hubs",
-      "recordType": "lead",
-      "contentType": "lead",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "钱江新城",
-        "产业对接",
-        "投融资",
-        "杭州园区"
-      ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 90,
-      "collabTags": [
-        "路演/投融资",
-        "产业对接",
-        "生态合作"
-      ],
-      "overallScore": 78,
-      "primaryIntent": "collab",
-      "qualityScore": 78,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "行业洞察",
-        "路演/投融资",
-        "产业对接"
-      ],
-      "audienceHint": "海归创业者与投资人",
-      "recommendReason": "海外英才集中对接，一次见到项目方、资本与政府三方资源。",
-      "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -6922,7 +6932,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "浙港科创与投融资从业者",
       "recommendReason": "首届浙港科创论坛，两地产业与资本同台，适合寻找跨境落地与产业合作机会。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -6979,7 +6989,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "数据与AI工程从业者",
       "recommendReason": "Agentic Data Stack 主题首次公开分享，聚焦AI迭代下数据与业务一致性这类真问题，技术人可带痛点去对谈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.006Z",
+      "crawledAt": "2026-12-16T05:37:22.281Z",
       "altSources": []
     },
     {
@@ -7038,7 +7048,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与一人公司实践者",
       "recommendReason": "10-15人闭门小局，聚焦OPC一人公司与AI获客落地路径，人少话题深，适合换真名片。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -7096,7 +7106,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与模型玩家",
       "recommendReason": "Antigravity与Gemini实战经验分享，适合关注海外模型工程化落地的开发者到场交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -7155,7 +7165,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI硬件与出海从业者",
       "recommendReason": "开源社区Datawhale组局，借CES行前聊AI硬件与出海，信息差与人脉一次拿。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -7215,7 +7225,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "转化医学研究者与医健创业者",
       "recommendReason": "转化医学中心落地杭州的学术论坛，医工交叉与临床转化资源集中，适合医健同行对接。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -7275,7 +7285,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI产品与业务落地团队",
       "recommendReason": "聚焦数字员工与Agent落地，适合寻找企业自动化场景的技术业务团队。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7335,7 +7345,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "空间智能与具身智能从业者",
       "recommendReason": "物理AI空间智能数据共建落地钱江新城，政企合作信号明确，值得关注数据与场景接口。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:45.002Z",
+      "crawledAt": "2026-12-16T05:37:59.215Z",
       "altSources": []
     },
     {
@@ -7393,7 +7403,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "产品经理与独立开发者",
       "recommendReason": "两天纯动手的VibeCoding实战、已开十期有沉淀，能把原型真正跑出来。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7451,7 +7461,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "杭州AI从业者与创业者",
       "recommendReason": "Grok Bot杭州千人大会的现场爆料帖，本地AI圈大佬密度高，适合一次性扫完生态。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -7509,7 +7519,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与社区主理人",
       "recommendReason": "Grok bot主题Meetup复盘，社区自组织、嘉宾自负车马，规格不低，值得盯下一场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -7567,7 +7577,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与社区活跃者",
       "recommendReason": "官方免费AI社区Meetup杭州场，报名需审核、热度极高，适合结识一线开发者与项目主理人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -7625,7 +7635,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "独立开发者与流量操盘手",
       "recommendReason": "技术找流量、流量找产品，适合独立开发者现场配对合伙人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7683,7 +7693,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "本地AI产品同频伙伴",
       "recommendReason": "小规模圆桌共创而非单向听课，话题开放，适合快速扎进杭州AI产品圈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -7741,7 +7751,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "杭州独立开发与AI创业者",
       "recommendReason": "开源分发工具「麦田」作者首次办线下局，小而真实的独立开发者连接场，适合深聊产品与获客。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -7798,7 +7808,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "杭州AI从业者与爱好者",
       "recommendReason": "市级AI交流大会的组局线索，适合先占位、提前结识本地AI圈子的人",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7854,7 +7864,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI技术创业者",
       "recommendReason": "强调不只是听分享，适合带项目寻找AI技术伙伴与合伙人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7911,7 +7921,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "创业者与企二代",
       "recommendReason": "杭州OPC沙龙满员，适合关注企二代AI圈层与资源连接。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -7969,7 +7979,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "科技人文爱好者",
       "recommendReason": "轻学术酒吧月历，AI与人文夜话适合拓展认知和跨界交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -8027,7 +8037,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI短视频主理人",
       "recommendReason": "小规模Coffee Chat，适合交流AI短视频获客并寻找OPC搭子。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -8086,7 +8096,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "非技术背景的老板与创业者",
       "recommendReason": "专为不写代码的老板设计，讲AI提效与可落地变现场景，门槛低、可直接照搬。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -8142,7 +8152,65 @@ window.HANGJIAN_DATA = {
       "audienceHint": "想找人聊AI的同城者",
       "recommendReason": "一对一coffee chat式的AI搭子约见，门槛低、见效快，适合初到杭州想切入AI圈的人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
+      "altSources": []
+    },
+    {
+      "id": "x-a6f708a809",
+      "title": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没",
+      "summary": "马斯克这回赢麻了 杭州一场Grok聚会 来了1100多人 马斯克本人还在评论区回了句：Cool 另一边 GPT和Claude的官方支持地区名单里 至今没有中国大陆 有些公司担心中国人使用自己的AI 马斯克担心的是 中国人使用得还不够多",
+      "date": null,
+      "endDate": null,
+      "publishedAt": "2026-11-30",
+      "timeText": "",
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州（详见 X 原帖）",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "X 社区动态",
+      "organizer": "X 杭州 AI 社区",
+      "coverUrl": "",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1qNl9Da1JwMjY2WFRmR0xIcXI4ODJiTWdKZWxIVmszeXBaRzM0RldfUmMwUlg1NWViRzJ0cVlGX25sdmlHWXpENFozTk9KbHVfWW5uMGlEUWFycGVG?oc=5",
+      "sourceId": "x",
+      "sourceName": "X · 杭州 AI 情报",
+      "channel": "x",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "lead",
+      "tags": [
+        "X",
+        "社媒情报",
+        "AI"
+      ],
+      "knowledgeScore": 25,
+      "knowledgeTags": [
+        "AI趋势"
+      ],
+      "collabScore": 70,
+      "collabTags": [
+        "大型聚会",
+        "AI社区",
+        "人脉"
+      ],
+      "overallScore": 54,
+      "primaryIntent": "collab",
+      "qualityScore": 54,
+      "qualityTier": "常规",
+      "qualityHighlights": [
+        "AI趋势",
+        "大型聚会",
+        "AI社区"
+      ],
+      "audienceHint": "AI爱好者与从业者",
+      "recommendReason": "复盘杭州Grok千人聚会，可见本地AI社区热度与人脉密度。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -8200,7 +8268,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI个体创业者与主理人",
       "recommendReason": "AI轻创业与个体落地的同城圆桌，适合交流真实经验。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -8257,7 +8325,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "良渚周边AI爱好者",
       "recommendReason": "良渚AI局组织者的口碑线索，关注其动态即可锁定本地小圈子活动",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
@@ -8315,7 +8383,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与转型顾问",
       "recommendReason": "借荷妮老师的企业AI转型与良渚实验室背景，快速切入本地AI创业圈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -8369,7 +8437,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "想筛选AI活动的从业者",
       "recommendReason": "复盘他人AI活动现场体验，可作为挑选活动、判断质量的参考",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -8425,7 +8493,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "早期个人创业者",
       "recommendReason": "一人公司创业三个月的真实开销复盘，适合准备起步者参考成本结构，但属经验分享非线下局。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.021Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -8481,7 +8549,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "智能建筑集成商与工程方",
       "recommendReason": "偏展位招商的行业展会预热稿，信息量有限，适合工程侧找供应商。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -8537,7 +8605,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与申报者",
       "recommendReason": "杭州AI+OPC名单动态，可据此判断本地一人公司赛道热度与政策风向，非活动本身。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.021Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -8594,7 +8662,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "了解杭州AI热度者",
       "recommendReason": "千人Grok Bot聚会已结束，仅作杭州AI社群规模与热度参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -8651,7 +8719,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "关注AI社群运营者",
       "recommendReason": "偏活动复盘与OPC数据讨论，非报名入口，可读社群运营信号。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -8708,7 +8776,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI行业观察者",
       "recommendReason": "对Grok杭州热度的评论，非活动报名，可作社群风向参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -8763,7 +8831,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "关注Grok巡回者",
       "recommendReason": "南京活动预告，杭州场已结束，仅作Grok社群扩张动态参考。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -8822,7 +8890,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI应用创业者与生态方",
       "recommendReason": "阿里中心场域下的智能体生态大会加生产力大赛决赛，一次看齐百业Agent落地样本。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -8880,7 +8948,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI入门者与跨界从业者",
       "recommendReason": "用咖啡馆轻学术方式把AI底层概念讲清并现场共创，适合补齐认知再谈应用。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.776Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -8942,7 +9010,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "产学研与开源开发者",
       "recommendReason": "智谱开源生态社区落地上城，工业智能基地揭牌，可跟进后续产学研合作",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:33.951Z",
+      "crawledAt": "2026-12-16T05:37:50.417Z",
       "altSources": []
     },
     {
@@ -9001,13 +9069,13 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与技术从业者",
       "recommendReason": "腾讯云官方开发者线下场，AI工程实操密度高，适合拓展技术视野。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:22.225Z",
+      "crawledAt": "2026-12-16T05:37:30.416Z",
       "altSources": []
     },
     {
-      "id": "news-cf437f1d31",
+      "id": "news-6067c5d0ae",
       "title": "全球招募！2027第二届杭州国际具身机器人场景应用大赛来了",
-      "summary": "来自「Sohu」的最新活动情报（发布于 2026-12-12），点击原文核对具体时间与报名方式。",
+      "summary": "来自「央广网」的最新活动情报（发布于 2026-12-12），点击原文核对具体时间与报名方式。",
       "date": "2026-12-12",
       "endDate": "2026-12-12",
       "publishedAt": "2026-12-12",
@@ -9022,11 +9090,11 @@ window.HANGJIAN_DATA = {
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "情报线索",
-      "organizer": "Sohu",
+      "organizer": "央广网",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQlJVRVpLRmNzWlBNMnBsMkRKMVFrdElrc3JrNm43R1ZqOUZXV3VyZ1BDUjN1V09lQzY0X2d1NzFGY2FRX0xoclhucEdKSjl1cXFkZ2JMSlMzbXZHRkpUdkxHRG5vbjFyMW83QnJrU3daMl9JeUdFam84bU1LYlo2bmhzTVBobWtr?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EWjBZbFVBMDRhUTk2dmtwb2RmbHlVZ0swb1p1X2NMb2tJM04wNlNuMlJyRTJ2Nmw4T200SjE2RzRZYmRmSUF5UjlQUzhSR2pPTWpLWkVGV0RFQjREODJBTk14RUx0YWNf?oc=5",
       "sourceId": "news",
-      "sourceName": "全网情报 · Sohu",
+      "sourceName": "全网情报 · 央广网",
       "channel": "news",
       "recordType": "event",
       "contentType": "event",
@@ -9036,30 +9104,31 @@ window.HANGJIAN_DATA = {
         "情报线索",
         "AI"
       ],
-      "knowledgeScore": 70,
+      "knowledgeScore": 85,
       "knowledgeTags": [
         "硬件/具身",
-        "技术深度"
+        "技术深度",
+        "行业洞察"
       ],
-      "collabScore": 78,
+      "collabScore": 75,
       "collabTags": [
-        "生态合作",
         "产业对接",
+        "生态合作",
         "路演/投融资"
       ],
-      "overallScore": 75,
-      "primaryIntent": "both",
-      "qualityScore": 75,
-      "qualityTier": "优质",
+      "overallScore": 82,
+      "primaryIntent": "knowledge",
+      "qualityScore": 82,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "硬件/具身",
         "技术深度",
-        "生态合作"
+        "行业洞察"
       ],
-      "audienceHint": "具身智能团队与供应链",
-      "recommendReason": "国际级具身机器人场景应用赛事全球招募，参赛即获真实场景与产业方对接，硬件团队值得占位。",
+      "audienceHint": "具身智能与机器人从业者",
+      "recommendReason": "国际具身机器人场景应用大赛招募，适合团队参赛并对接产业资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:28.514Z",
+      "crawledAt": "2026-12-16T05:37:44.898Z",
       "altSources": []
     },
     {
@@ -9118,7 +9187,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "一人公司型AI创业者",
       "recommendReason": "滨江30人小规模闭门沙龙，能实测AI工具替代人力的边界，并交换轻创业同路人的真实打法。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.019Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -9176,7 +9245,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "跨境卖家与AI工具使用者",
       "recommendReason": "拱墅小型局，AI工具应用与出海打法可深聊，适合就近换实战经验。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.297Z",
       "altSources": []
     },
     {
@@ -9237,7 +9306,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI创业者与投资人",
       "recommendReason": "AI项目路演舞台，能集中见到创始人与创投机构。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": [
         {
           "sourceName": "小红书 · Liora星星 / OPC创投基金（小红书）",
@@ -9303,7 +9372,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "机器人/具身智能从业者",
       "recommendReason": "国内机器人领域年度规格最高的聚会，重磅成果发布与产业链上下游同场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:41.548Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     },
     {
@@ -9361,7 +9430,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI开发者与独立创客",
       "recommendReason": "半天从真实需求到可体验Demo，是快速验证AI想法并现场找到搭档的高效场",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": []
     },
     {
@@ -9420,7 +9489,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI从业者与校友",
       "recommendReason": "名校校友网络联动AI前沿与产业转化，适合跨界交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -9478,7 +9547,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "城市主理人与个体创业者",
       "recommendReason": "主理人视角聊AI如何改造个体生意，人少话实，资源对接比听讲更有价值。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.193Z",
       "altSources": []
     },
     {
@@ -9535,7 +9604,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "博士后与硬科技创业者",
       "recommendReason": "博士台上真项目被公开打磨，比听演讲更有用的是看怎么被追问。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:39.471Z",
+      "crawledAt": "2026-12-16T05:37:55.872Z",
       "altSources": []
     },
     {
@@ -9592,7 +9661,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI爱好者与学生开发者",
       "recommendReason": "中试基地里的开放市集加黑客松，门槛低、可摆摊，适合初次进入本地AI圈子。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:46.777Z",
+      "crawledAt": "2026-12-16T05:37:30.194Z",
       "altSources": []
     },
     {
@@ -9649,7 +9718,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "关注AI落地场景的创业者",
       "recommendReason": "主打AI落地实操与案例，适合找应用场景与同城同行的创业者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -9708,7 +9777,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI治理研究者与政策关注者",
       "recommendReason": "四大主题覆盖开放、安全与全球治理，适合观察AI合规风向。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:14.150Z",
+      "crawledAt": "2026-12-16T05:37:28.354Z",
       "altSources": []
     },
     {
@@ -9767,7 +9836,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI从业者与创业者",
       "recommendReason": "GrokBot Meetup从200人扩到千人场，是杭州AI密度最高的现场之一，人脉与信息量都极大。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -9827,7 +9896,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI从业者与开发者",
       "recommendReason": "杭州千人级 Grok Bot 聚会，本地 AI 社区生态的一次集中展示。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.285Z",
       "altSources": []
     },
     {
@@ -9884,66 +9953,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI社区活跃分子",
       "recommendReason": "同场GrokBot Meetup的现场记录视角，可侧面了解杭州Personal Agent圈的真实话题与人群。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.020Z",
-      "altSources": []
-    },
-    {
-      "id": "x-b20ec87936",
-      "title": "太震撼了！杭州创造全球纪录了！🔥 刚才特地让 Grok 和 GPT 都去查了一遍，按照目前可查的数据，今天实际到场超过 1100 人的杭州场，就是全球",
-      "summary": "太震撼了！杭州创造全球纪录了！🔥 刚才特地让 Grok 和 GPT 都去查了一遍，按照目前可查的数据，今天实际到场超过 1100 人的杭州场，就是全球规模最大的 Grok Bot Meetup！（如有疑问，欢迎指正） 作为 SpaceXSI 社区 Build 大使，我和 @li9292 韭二老师共同筹办",
-      "date": "2026-11-29",
-      "endDate": "2026-11-29",
-      "publishedAt": "2026-11-29",
-      "timeText": "",
-      "startAt": "2026-11-29T09:00:00+08:00",
-      "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
-      "mode": "线下",
-      "category": "跨界与学术沙龙",
-      "feeText": "待确认",
-      "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
-      "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05am1Ld2lUVWlSa3dCdVZhVUhMNjM5QnotR0lBUEJOYlF2YmpESEdqSzZyUjI1cEJnUkFmdW5idGhzQWJYM19CMk9SOFprMWQ5c2hGbnBaRXItbFVOTWc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
-      "recordType": "event",
-      "contentType": "event",
-      "isCoffeeChat": false,
-      "trustLevel": "lead",
-      "tags": [
-        "X",
-        "社媒情报",
-        "AI"
-      ],
-      "knowledgeScore": 55,
-      "knowledgeTags": [
-        "行业洞察",
-        "AI生态",
-        "社区运营"
-      ],
-      "collabScore": 80,
-      "collabTags": [
-        "生态合作",
-        "创始人/决策者"
-      ],
-      "overallScore": 71,
-      "primaryIntent": "collab",
-      "qualityScore": 71,
-      "qualityTier": "优质",
-      "qualityHighlights": [
-        "行业洞察",
-        "AI生态",
-        "社区运营"
-      ],
-      "audienceHint": "AI 创业者与 Build 型开发者",
-      "recommendReason": "Build 大使亲述千人场筹备路径，是杭州 AI 生态组织力的一手记录。",
-      "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.298Z",
       "altSources": []
     },
     {
@@ -10002,7 +10012,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI社区运营者",
       "recommendReason": "展示用 Bot 协作筹办国际社区活动，适合社区运营者取经。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
@@ -10060,7 +10070,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI 社群组织者与开发者",
       "recommendReason": "1100+ 人到场的全球最大 Grok Bot 场次，是观察 AI 社群线下聚集力的样本。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.010Z",
+      "crawledAt": "2026-12-16T05:37:22.286Z",
       "altSources": []
     },
     {
@@ -10120,7 +10130,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI社区组织者与从业者",
       "recommendReason": "1500人报名、1100人到场的AI社区样本，适合观察线下社区动员力。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:22.284Z",
       "altSources": []
     },
     {
@@ -10180,7 +10190,7 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI从业者与社区活跃者",
       "recommendReason": "千人级AI社区现场，适合快速扩展杭州AI人脉，内容偏社区氛围。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.007Z",
+      "crawledAt": "2026-12-16T05:37:22.282Z",
       "altSources": []
     },
     {
@@ -10240,65 +10250,72 @@ window.HANGJIAN_DATA = {
       "audienceHint": "AI爱好者与市场运营",
       "recommendReason": "看大模型社区如何线下抢人，适合关注AI品牌与社区运营者。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.008Z",
+      "crawledAt": "2026-12-16T05:37:22.283Z",
       "altSources": []
     },
     {
-      "id": "x-86ca45c390",
-      "title": "💤 一切都像是一场梦，却又那么真实 直到昨天，我才彻底完成杭州 Grok Bot Meetup 千人场的所有收尾工作，写完感谢帖、活动总结，也在大使计",
-      "summary": "💤 一切都像是一场梦，却又那么真实 直到昨天，我才彻底完成杭州 Grok Bot Meetup 千人场的所有收尾工作，写完感谢帖、活动总结，也在大使计划的 Slack 频道提交了整场活动的图文汇报 终于有时间坐下来，好好回味这段经历了 8 天，3 座城市。从长沙到合肥，再到杭",
-      "date": "2026-11-29",
-      "endDate": "2026-11-29",
-      "publishedAt": "2026-12-02",
+      "id": "extra-platforms-97a842711c",
+      "title": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办",
+      "summary": "跨越山海赴约 智汇钱塘弄潮 第21届海外英才杭州项目对接会举办 新华网浙江",
+      "date": "2026-11-24",
+      "endDate": "2026-11-24",
+      "publishedAt": "2026-11-24",
       "timeText": "",
-      "startAt": "2026-11-29T09:00:00+08:00",
+      "startAt": "2026-11-24T09:00:00+08:00",
       "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "杭州（详见 X 原帖）",
+      "district": "钱塘区",
+      "hubZone": "钱江新城",
+      "venue": "杭州（详见原文）",
       "mode": "线下",
-      "category": "跨界与学术沙龙",
+      "category": "黑客松·Demo",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "X 社区动态",
-      "organizer": "X 杭州 AI 社区",
+      "registrationStatus": "创投/产融线索",
+      "organizer": "新华网浙江",
       "coverUrl": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VeFVLNk5rUFhzTGZDaV81YWl1WWVPSEs5WU0tckkwU1lhemlPakM4TlA4UlJ0a2pQUUVWT3B5UDFyN3VxeGZwM1QxNF9OcW9GRFg0VHZ5MmJ0VFZ4Ymc?oc=5",
-      "sourceId": "x",
-      "sourceName": "X · 杭州 AI 情报",
-      "channel": "x",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LV01uT0RsOTRORXJITGxvLXRMV24zbEYyR3JDZl9DSDEwaEh5aXBWd3JOUmp4STQyOGdNbkVleklxVndpNXRKWVVuLVNBZ0xqb2w5OTNidzJBZzl5YmFoaGhYMlZSTDdhWFBvM3FKZmJCRlRn?oc=5",
+      "sourceId": "extra-platforms",
+      "sourceName": "创投产融 · 新华网浙江",
+      "channel": "hubs",
       "recordType": "event",
       "contentType": "event",
       "isCoffeeChat": false,
       "trustLevel": "lead",
       "tags": [
-        "X",
-        "社媒情报",
-        "AI"
+        "创投",
+        "投融资路演",
+        "产融对接",
+        "杭州",
+        "钱江新城",
+        "产业对接",
+        "投融资",
+        "杭州园区"
       ],
-      "knowledgeScore": 45,
+      "knowledgeScore": 60,
       "knowledgeTags": [
-        "行业洞察",
-        "社区运营"
+        "项目路演",
+        "人才政策",
+        "行业洞察"
       ],
-      "collabScore": 65,
+      "collabScore": 90,
       "collabTags": [
-        "生态合作",
-        "主理人闭门"
-      ],
-      "overallScore": 58,
-      "primaryIntent": "collab",
-      "qualityScore": 58,
-      "qualityTier": "常规",
-      "qualityHighlights": [
-        "行业洞察",
-        "社区运营",
+        "路演/投融资",
+        "产业对接",
         "生态合作"
       ],
-      "audienceHint": "AI 社区主理人与志愿者",
-      "recommendReason": "三城八天办千人场的完整收尾复盘，对想办大型 AI 活动的人有参考价值。",
+      "overallScore": 80,
+      "primaryIntent": "collab",
+      "qualityScore": 80,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "项目路演",
+        "人才政策",
+        "行业洞察"
+      ],
+      "audienceHint": "海外英才与园区招商",
+      "recommendReason": "海外人才项目集中对接，适合园区招商与投资机构扫项目。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-16T01:00:08.009Z",
+      "crawledAt": "2026-12-16T05:37:54.708Z",
       "altSources": []
     }
   ]
