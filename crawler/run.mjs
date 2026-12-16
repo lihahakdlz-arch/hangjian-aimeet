@@ -165,7 +165,8 @@ const rawResults = [
   newsRes
 ];
 
-// Source-level resilience cache: never lose events if one site temporarily rate-limits
+// Source-level resilience cache: never lose events if one site temporarily rate-limits (48h max age)
+const SOURCE_CACHE_MAX_AGE_MS = 48 * 3600 * 1000;
 const cacheDir = path.resolve(__dirname, "../data/source-cache");
 fs.mkdirSync(cacheDir, { recursive: true });
 const allResults = rawResults.map((r) => {
@@ -177,11 +178,31 @@ const allResults = rawResults.map((r) => {
   if (!r.stats?.disabled && fs.existsSync(cFile)) {
     try {
       const cached = JSON.parse(fs.readFileSync(cFile, "utf8"));
+      const savedMs = cached.savedAt ? Date.parse(cached.savedAt) : fs.statSync(cFile).mtimeMs;
+      const ageMs = Number.isFinite(savedMs) ? Date.now() - savedMs : Infinity;
+      const cacheAgeHours = Number.isFinite(ageMs) ? Math.round((ageMs / 3600000) * 10) / 10 : null;
+      if (ageMs > SOURCE_CACHE_MAX_AGE_MS) {
+        return {
+          ...r,
+          stats: {
+            ...r.stats,
+            cacheSkippedStale: true,
+            cacheSavedAt: cached.savedAt || null,
+            cacheAgeHours
+          }
+        };
+      }
       if (Array.isArray(cached.events) && cached.events.length > 0) {
         return {
           ...r,
           events: cached.events,
-          stats: { ...r.stats, fetched: cached.events.length, fromCache: true, cacheSavedAt: cached.savedAt }
+          stats: {
+            ...r.stats,
+            fetched: cached.events.length,
+            fromCache: true,
+            cacheSavedAt: cached.savedAt || null,
+            cacheAgeHours
+          }
         };
       }
     } catch {
@@ -222,7 +243,7 @@ const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [
 // Filter by date window (keep upcoming + recent past for dated events; keep recent 25 days for undated leads)
 const todayStr = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const todayMs = new Date(`${todayStr}T00:00:00+08:00`).getTime();
-const minMs = todayMs - (cfg.windowDaysPast ?? 7) * 86400000;
+const minMs = todayMs - (cfg.windowDaysPast ?? 2) * 86400000;
 const maxMs = todayMs + (cfg.windowDaysFuture ?? 90) * 86400000;
 const minLeadMs = todayMs - 25 * 86400000;
 
@@ -255,7 +276,26 @@ const deduped = deduplicateEvents(inWindow);
 
 // Optional OpenAI-compatible LLM enrichment (gracefully skips when LLM_API_KEY is unset)
 const llmRes = await enrichEventsWithLLM(deduped);
-const finalEvents = llmRes.events;
+
+// Re-apply time-window & score threshold after LLM enrichment so backfilled dates/scores cannot bypass filtering
+let filteredPostLlmWindow = 0;
+let filteredPostLlmScore = 0;
+const finalEvents = llmRes.events.filter((ev) => {
+  if (ev.date) {
+    const startMs = new Date(`${ev.date}T00:00:00+08:00`).getTime();
+    const endStr = ev.endDate || ev.date;
+    const endMs = new Date(`${endStr}T00:00:00+08:00`).getTime();
+    if ((!Number.isNaN(endMs) && endMs < minMs) || (!Number.isNaN(startMs) && startMs > maxMs)) {
+      filteredPostLlmWindow++;
+      return false;
+    }
+  }
+  if ((ev.overallScore ?? 60) < 48) {
+    filteredPostLlmScore++;
+    return false;
+  }
+  return true;
+});
 
 // Sort: dated upcoming ascending (same day sorted by overallScore desc) -> undated fresh leads by overallScore desc -> recent past desc
 finalEvents.sort((a, b) => {
@@ -309,6 +349,8 @@ const report = {
     inWindow: inWindow.length,
     filteredOnlineOrNoise,
     filteredByLlmSpam: llmRes.stats.filteredSpam || 0,
+    filteredPostLlmWindow,
+    filteredPostLlmScore,
     finalDeduped: finalEvents.length,
     events: confirmedEventCount,
     leads: leadRecordCount,

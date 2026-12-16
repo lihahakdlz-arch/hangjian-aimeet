@@ -6,6 +6,7 @@ import {
   isHangzhouRelated,
   toIsoDate,
   extractEventDate,
+  extractRealArticleUrl,
   detectDistrict
 } from "../lib/normalize.mjs";
 import {
@@ -121,6 +122,7 @@ function parseRssItems(xml = "", isBing = false) {
     };
     const rawTitle = pick("title");
     const rawLink = pick("link");
+    const rawDesc = block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] || "";
     const desc = stripTags(pick("description")).slice(0, 260);
     const pubDate = toIsoDate(pick("pubDate"));
     const newsSource = pick("News:Source") || pick("source");
@@ -136,7 +138,7 @@ function parseRssItems(xml = "", isBing = false) {
       }
     }
 
-    const url = isBing ? extractBingTargetUrl(rawLink) : rawLink;
+    const url = isBing ? extractBingTargetUrl(rawLink) : extractRealArticleUrl(rawLink, rawDesc, block);
     if (!title || !url) continue;
     items.push({ title, url, desc, pubDate, media: media || "杭州创新园区资讯" });
   }

@@ -7,7 +7,8 @@ import {
   normalizeEvent,
   isHangzhouRelated,
   toIsoDate,
-  extractEventDate
+  extractEventDate,
+  extractRealArticleUrl
 } from "../lib/normalize.mjs";
 import { isBroadTargetEvent } from "./_filters.mjs";
 
@@ -61,16 +62,18 @@ async function searchXViaGoogleRss(queries = []) {
       errors.push(`X RSS "${q}": HTTP ${res.status}`);
       continue;
     }
-    const items = [
-      ...res.text.matchAll(
-        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
-      )
-    ];
-    for (const m of items) {
-      const rawTitle = decodeHtml(m[1].replace(/<!\[CDATA\[|\]\]>/g, ""));
+    const blocks = [...res.text.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
+    for (const m of blocks) {
+      const block = m[1];
+      const pick = (tag) => {
+        const hit = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+        return hit ? hit[1] : "";
+      };
+      const rawTitle = decodeHtml(pick("title").replace(/<!\[CDATA\[|\]\]>/g, ""));
       const text = rawTitle.replace(/\s*-\s*X\s*$/i, "").replace(/\s*-\s*Twitter\s*$/i, "").trim();
-      const link = decodeHtml(m[2]);
-      const pubDate = toIsoDate(m[3]);
+      const rawDesc = pick("description");
+      const link = extractRealArticleUrl(pick("link").replace(/<!\[CDATA\[|\]\]>/g, ""), rawDesc, block);
+      const pubDate = toIsoDate(pick("pubDate").replace(/<!\[CDATA\[|\]\]>/g, ""));
       if (!text || text.length < 14) continue;
       if (CHATTER_NOISE_RE.test(text)) continue;
       if (!isHangzhouRelated(text) || !isBroadTargetEvent(text) || !EVENT_SIGNAL_RE.test(text)) continue;

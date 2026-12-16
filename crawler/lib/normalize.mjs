@@ -23,6 +23,74 @@ export function stripTags(html = "") {
   );
 }
 
+function isNonGoogleArticleUrl(candidate = "") {
+  try {
+    const u = new URL(candidate);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+    const host = u.hostname.toLowerCase();
+    if (host === "news.google.com" || host === "google.com" || host.endsWith(".google.com") || host.endsWith(".gstatic.com")) {
+      return false;
+    }
+    // Avoid bare publisher homepage URLs when looking for an article link
+    if (!u.pathname || u.pathname === "/") return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function extractRealArticleUrl(rawLink = "", rawDescHtml = "", rawItemXml = "") {
+  const link = decodeHtml(rawLink || "").trim();
+  if (!link) return "";
+
+  let isGoogleNews = false;
+  try {
+    const parsed = new URL(link);
+    isGoogleNews = parsed.hostname.toLowerCase() === "news.google.com";
+    const directParam = parsed.searchParams.get("url");
+    if (directParam && isNonGoogleArticleUrl(directParam)) return directParam;
+  } catch {
+    return link;
+  }
+  if (!isGoogleNews) return link;
+
+  // 1. Prefer real article URL embedded in description HTML or item XML links
+  const candidates = [];
+  const descDecoded = decodeHtml(String(rawDescHtml || "").replace(/<!\[CDATA\[|\]\]>/g, ""));
+  for (const src of [String(rawDescHtml || ""), descDecoded, String(rawItemXml || "")]) {
+    if (!src) continue;
+    for (const m of src.matchAll(/<a\s+[^>]*href=["'](https?:\/\/[^"'\s<>]+)["']/gi)) {
+      candidates.push(decodeHtml(m[1]));
+    }
+    for (const m of src.matchAll(/<guid[^>]*>(https?:\/\/[^<\s]+)<\/guid>/gi)) {
+      candidates.push(decodeHtml(m[1]));
+    }
+    for (const m of src.matchAll(/https?:\/\/[^\s"'<>]+/gi)) {
+      candidates.push(decodeHtml(m[0].replace(/[),.;]+$/, "")));
+    }
+  }
+  for (const c of candidates) {
+    if (isNonGoogleArticleUrl(c)) return c;
+  }
+
+  // 2. Best-effort decode of legacy Google News base64 article tokens (CBMi...)
+  const tokenMatch = link.match(/\/articles\/([A-Za-z0-9_-]{20,})/);
+  if (tokenMatch) {
+    try {
+      const b64 = tokenMatch[1].replace(/-/g, "+").replace(/_/g, "/");
+      const buf = Buffer.from(b64, "base64").toString("latin1");
+      const urlHit = buf.match(/https?:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]{10,}/);
+      if (urlHit && isNonGoogleArticleUrl(urlHit[0])) {
+        return urlHit[0];
+      }
+    } catch {
+      // ignore decode failures
+    }
+  }
+
+  return link;
+}
+
 export const HUB_ZONES = [
   "良渚",
   "未来科技城",
@@ -90,27 +158,27 @@ const HUB_ZONE_PATTERNS = [
   {
     zone: "良渚",
     pattern:
-      /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|良渚新城|良渚实验室|梦栖小镇|自由良渚|良渚数字文化/
+      /良渚|文化村|大谷仓|大屋顶|瓶窑|玉鸟集|玉鸟流苏|安溪|良渚新城|良渚实验室|梦栖小镇|自由良渚|良渚数字文化/
   },
   {
     zone: "未来科技城",
     pattern:
-      /未来科技城|梦想小镇|海创园|仓前|五常|欧美金融城|EFC|人工智能小镇|云城|杭州西站|阿里巴巴西溪|阿里西溪|淘宝城|亲橙里|之江实验室|南湖科学中心|浙大校友企业总部|未来研创园|菜鸟总部|钉钉|恒生科技园|启师傅|余杭/
+      /未来科技城|未科|梦想小镇|海创园|仓前|五常|欧美金融城|EFC|西溪园区|人工智能小镇|云城|杭州西站|阿里巴巴西溪|阿里西溪|淘宝城|亲橙里|之江实验室|南湖科学中心|浙大校友企业总部|未来研创园|菜鸟总部|钉钉|恒生科技园|中电海康|字节跳动|同花顺|绿汀路|余杭塘路|良睦路|海曙路|启师傅|余杭/i
   },
   {
     zone: "云谷·西湖",
     pattern:
-      /云谷|云栖|西湖大学|浙大|浙江大学|紫金港|玉泉|西溪谷|西溪|文三|文二|黄龙|天目里|蚂蚁|魔搭|艺创|转塘|三墩|蒋村|西湖区|浙大科技园|求是村|浙工大|浙江工业大学|中国美院|WaytoAGI|观点跃迁|CCF\s*YOCSEF/i
+      /云谷|云谷小镇|云谷中心|云栖|云栖小镇|西湖大学|浙大|浙江大学|紫金港|玉泉|西溪谷|西溪|文三|文二|文一西路|黄龙|天目里|蚂蚁|蚂蚁A空间|蚂蚁Z空间|魔搭|模域空间|智慧网谷|艺创|转塘|三墩|蒋村|西湖区|浙大科技园|求是村|浙工大|浙江工业大学|中国美院|学院路|教工路|古墩路|WaytoAGI|观点跃迁|CCF\s*YOCSEF/i
   },
   {
     zone: "滨江高新",
     pattern:
-      /滨江|高新区|杭州高新|物联网街|物联网|智造谷|网易|海康|大华|吉利|宇树|宇视|新华三|白马湖|星光大道|宝龙城|长河|浦沿|西兴|网商路|江南大道|火炬大道|滨康路|江陵路|阿里中心|海创基地|零磁谷|北航杭州|大创小镇/
+      /滨江|高新区|杭州高新|物联网小镇|物联网街|物联网|智造谷|网易|海康|大华|吉利|宇树|宇视|新华三|白马湖|星光大道|星耀城|宝龙城|长河|浦沿|西兴|网商路|信诚路|江南大道|火炬大道|滨康路|滨盛路|滨和路|江陵路|江汉路|江晖路|丹枫路|伟业路|东信大道|聚才路|阿里中心|智慧新天地|海创基地|零磁谷|北航杭州|大创小镇/
   },
   {
     zone: "钱江新城",
     pattern:
-      /钱江新城|市民中心|来福士|万象城|高德置地|平安金融中心|新业路|富春路|钱江路|UDC|望江|近江|湖滨|庆春|上城|钱江世纪城|奥体|国际博览中心|国博|UniHub|一人宇宙|培风社/i
+      /钱江新城|钱江世纪城|奥体|莲荷里|博奥|湘湖|市民中心|来福士|万象城|高德置地|平安金融中心|迪凯|未来数智港|杭州东站|新业路|富春路|钱江路|UDC|望江|近江|湖滨|庆春|上城|国际博览中心|国博|亚运村|图灵小镇|杭州湾信息港|信息港|钱湾智谷|萧山科技城|UniHub|一人宇宙|培风社/i
   }
 ];
 
@@ -659,6 +727,27 @@ export function normalizeEvent(raw) {
     tags
   });
 
+  const timeText = decodeHtml(raw.timeText || "");
+  const timeMatch = timeText.match(/(\d{1,2}):(\d{2})/);
+  const rawStartAtStr = typeof raw.startAt === "string" ? raw.startAt.trim() : "";
+  const rawHasClock = /T\d{2}:\d{2}/.test(rawStartAtStr);
+  const rawLooksFabricated09 = /T09:00:00\+08:00$/.test(rawStartAtStr) && !timeMatch && raw.timeKnown !== true;
+
+  let startAt = null;
+  let timeKnown = false;
+  if (raw.timeKnown === false) {
+    startAt = null;
+    timeKnown = false;
+  } else if (rawHasClock && !rawLooksFabricated09) {
+    startAt = rawStartAtStr;
+    timeKnown = true;
+  } else if (date && timeMatch) {
+    const hh = timeMatch[1].padStart(2, "0");
+    const mm = timeMatch[2];
+    startAt = `${date}T${hh}:${mm}:00+08:00`;
+    timeKnown = true;
+  }
+
   return {
     id: raw.id || makeStableId(sourceId || "evt", raw.url || `${date || publishedAt || "na"}-${title}`),
     title,
@@ -666,8 +755,9 @@ export function normalizeEvent(raw) {
     date,
     endDate,
     publishedAt: finalPublishedAt,
-    timeText: decodeHtml(raw.timeText || ""),
-    startAt: raw.startAt || (date ? `${date}T09:00:00+08:00` : null),
+    timeText,
+    timeKnown,
+    startAt,
     city: raw.city || "杭州",
     district,
     hubZone,

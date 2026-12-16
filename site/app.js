@@ -60,75 +60,19 @@
     overall: "按综合评分"
   };
 
-  const DEFAULT_CIRCLES = [
-    {
-      id: "circle-vibefriends",
-      name: "VibeCafé / VibeFriends 杭州",
-      platform: "公众号 / 周四小聚",
-      crowd: "95/00后独立开发者 · AI Builder",
-      coffeeSpots: "西湖区 / 良渚周边独立咖啡馆",
-      desc: "每周四杭州线下 Vibe Coding 与 AI 开发者轻松小聚，不端着、不听宣讲，直接聊正在做的产品。",
-      url: "https://vibecafe.ai/thursday",
-      icebreaker: "哈喽！在 AIMEET 看到你们每周四的杭州 VibeCafé 小聚，我最近也在做 AI 相关项目，想报名这周四一起喝杯咖啡交流下～"
-    },
-    {
-      id: "circle-liangzhu",
-      name: "自由良渚 · AI 创作者社区",
-      platform: "小红书 / 即刻",
-      crowd: "独立开发者 · 数字游民 · OPC 创作者",
-      coffeeSpots: "良渚玉鸟集 · 大屋顶周边咖啡馆",
-      desc: "良渚文化村与大谷仓周边的独立开发者与数字游民聚集地，高频举办小型夜话与产品切磋。",
-      url: "https://m.okjike.com/users/BCF44823-B2AF-4216-BD56-4B881554266B",
-      icebreaker: "你好！在 AIMEET 看到良渚 AI 创作者社区，我平时也关注独立开发与 AI 产品，有空想去玉鸟集这边约杯咖啡认识下各位！"
-    },
-    {
-      id: "circle-qishifu",
-      name: "启师傅 · AI Demo Day",
-      platform: "小红书 / 官网",
-      crowd: "AI 独立创始人 · 产品经理 · 早期投资人",
-      coffeeSpots: "余杭区 · 未来科技城周边",
-      desc: "杭州本地极受欢迎的 AI Builder 路演与产品交流主理人，高频举办 Demo Day 与实操复盘。",
-      url: "https://qishifu.ai/demoday/",
-      icebreaker: "启师傅你好！在 AIMEET 看到你们的杭州 AI Demo Day，我这边在做 AI 应用方向，很想来现场认识同频 Builder 顺便约聊！"
-    },
-    {
-      id: "circle-unihub",
-      name: "UniHub 一人宇宙 · OPC 社区",
-      platform: "公众号 / 官网",
-      crowd: "超级个体 · 一人公司创始人 · 商业化探索者",
-      coffeeSpots: "上城区 · 钱江新城周边",
-      desc: "杭州钱江新城 AI 超级个体与一人公司创业社区，定期举办 AI 商业化与获客闭门交流。",
-      url: "https://unihubopc.com/",
-      icebreaker: "你好！在 AIMEET 看到 UniHub OPC 社区，我正在探索 AI 独立产品商业化，想了解下近期的闭门约聊或交流局～"
-    },
-    {
-      id: "circle-stack-anyway",
-      name: "观点跃迁 · STACK ANYWAY",
-      platform: "小红书 / 微信工作坊",
-      crowd: "AI 硬件极客 · 一线 Builder · 设计师",
-      coffeeSpots: "西湖区 · 云谷 / 天目里周边",
-      desc: "一线 AI Builder 主理的硬核线下工作坊，1小时讲解 + 2小时实操答疑，真动手出原型。",
-      url: "https://www.xiaohongshu.com/search_result?keyword=Jiayi1AI",
-      icebreaker: "哈喽！在 AIMEET 看到 STACK ANYWAY 的线下工作坊，对 AI 硬件与原型共创特别感兴趣，想约聊交流下近期场次！"
-    },
-    {
-      id: "circle-waytoagi",
-      name: "WaytoAGI · 杭州同路人",
-      platform: "X / 社区官网",
-      crowd: "AI 工具实践者 · 黑客松玩家 · 跨界创作者",
-      coffeeSpots: "西湖区 · 云谷与魔搭空间",
-      desc: "国内活跃的 AI 知识库与线下实践社群，杭州常驻云谷与魔搭空间举办共创营与切磋会。",
-      url: "https://events.waytoagi.com/",
-      icebreaker: "你好！在 AIMEET 看到 WaytoAGI 杭州同路人社群，平时在杭州做 AI 应用实践，想加入一起参与线下切磋和约聊！"
-    }
-  ];
-
   const ROLE_LABELS = {
     all: "全部",
     ecosystem: "生态合作方",
     peer: "同频共创人",
     host: "社区主理人"
   };
+
+  const VALID_VIEWS = new Set(["schedule", "leads", "past", "ecosystem"]);
+  const VALID_WEEKS = new Set(["all", "this-week", "next-week", "week-3", "later"]);
+  const VALID_FEES = new Set(["all", "免费", "收费", "待确认"]);
+  const VALID_SORTS = new Set(["smart", "date", "knowledge", "collab", "overall"]);
+  const VALID_ROLES = new Set(["all", "ecosystem", "peer", "host"]);
+  const KNOWN_ANCHORS = new Set(["top", "picks-section", "directory-section"]);
 
   const state = {
     intent: "all",       // all | knowledge | collab
@@ -145,6 +89,10 @@
 
   let dataset = {
     beijingDate: "",
+    dataDate: "",
+    todayBeijing: "",
+    staleDays: 0,
+    weekBuckets: [],
     generatedAt: "",
     llmEnabled: false,
     filteredNoise: 26,
@@ -157,7 +105,10 @@
   };
 
   let toastTimer = null;
+  let searchDebounceTimer = null;
   let squirrelTipIndex = 0;
+  let lastFocusedBeforeDrawer = null;
+  let isApplyingHash = false;
 
   /* ------------------------------------------------------------------------
      Utilities
@@ -170,6 +121,21 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function safeExternalUrl(url) {
+    if (!url || typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch {
+      return "";
+    }
+    return "";
   }
 
   function clamp(num, min, max) {
@@ -199,7 +165,14 @@
     if (!dateStr || typeof dateStr !== "string") return null;
     const m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
-    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const day = Number(m[3]);
+    const d = new Date(Date.UTC(y, mo - 1, day));
+    if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo - 1 || d.getUTCDate() !== day) {
+      return null;
+    }
+    return d;
   }
 
   function diffDays(dateA, dateB) {
@@ -212,10 +185,10 @@
   function addDaysIso(dateStr, days) {
     const d = parseIsoDate(dateStr);
     if (!d) return dateStr;
-    d.setDate(d.getDate() + days);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
+    d.setUTCDate(d.getUTCDate() + days);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
   }
 
@@ -224,10 +197,10 @@
     return m ? `${m[2]}/${m[3]}` : dateStr;
   }
 
-  function getWeekBuckets() {
-    const today = dataset.beijingDate || getTodayBeijing();
+  function getWeekBuckets(baseDateStr) {
+    const today = baseDateStr || dataset.todayBeijing || getTodayBeijing();
     const todayDate = parseIsoDate(today) || new Date();
-    const dow = todayDate.getDay(); // 0=Sun, 1=Mon..6=Sat
+    const dow = todayDate.getUTCDay(); // 0=Sun, 1=Mon..6=Sat
     const daysToSun = dow === 0 ? 0 : 7 - dow;
 
     const w1Start = today;
@@ -252,14 +225,24 @@
     ];
   }
 
+  function computeWeekBucket(dateStr, endDateStr, buckets, todayStr) {
+    if (!dateStr || !parseIsoDate(dateStr)) return "";
+    // Ongoing multi-day event started before today but still active
+    if (todayStr && dateStr < todayStr && endDateStr && endDateStr >= todayStr) {
+      return "this-week";
+    }
+    for (const b of buckets) {
+      if (b.key === "all") continue;
+      if (b.start && dateStr < b.start) continue;
+      if (b.end && dateStr > b.end) continue;
+      return b.key;
+    }
+    return "later";
+  }
+
   function matchesWeekBucket(ev, weekKey) {
     if (!weekKey || weekKey === "all") return true;
-    if (!ev.date) return false;
-    const bucket = getWeekBuckets().find((b) => b.key === weekKey);
-    if (!bucket) return true;
-    if (bucket.start && ev.date < bucket.start) return false;
-    if (bucket.end && ev.date > bucket.end) return false;
-    return true;
+    return ev._weekBucket === weekKey;
   }
 
   function formatDotDate(dateStr) {
@@ -271,12 +254,12 @@
 
   function getWeekdayCn(dateStr) {
     const d = parseIsoDate(dateStr);
-    return d ? WEEKDAYS_CN[d.getDay()] : "";
+    return d ? WEEKDAYS_CN[d.getUTCDay()] : "";
   }
 
   function getWeekdayEn(dateStr) {
     const d = parseIsoDate(dateStr);
-    return d ? WEEKDAYS_EN[d.getDay()] : "";
+    return d ? WEEKDAYS_EN[d.getUTCDay()] : "";
   }
 
   function extractTimeRange(timeText) {
@@ -288,6 +271,15 @@
       return range === "00:00–23:59" ? "" : range;
     }
     return matches[0] === "00:00" ? "" : matches[0];
+  }
+
+  function getEventTimeRange(ev) {
+    if (!ev || ev.timeKnown === false) return "";
+    return extractTimeRange(ev.timeText);
+  }
+
+  function hasKnownTime(ev) {
+    return Boolean(getEventTimeRange(ev));
   }
 
   function inferHubZone(ev) {
@@ -378,11 +370,16 @@
   }
 
   function normalizeDataset(raw) {
-    const meta = raw.meta || {};
-    const totals = raw.totals || meta.totals || {};
-    const beijingDate = raw.beijingDate || meta.beijingDate || getTodayBeijing();
-    const generatedAt = raw.generatedAt || meta.generatedAt || "";
-    const llmEnabled = Boolean(raw.llmEnabled ?? meta.llmEnabled);
+    const safeRaw = raw && typeof raw === "object" ? raw : {};
+    const meta = safeRaw.meta || {};
+    const totals = safeRaw.totals || meta.totals || {};
+    const todayBeijing = getTodayBeijing();
+    const dataDate = safeRaw.beijingDate || meta.beijingDate || "";
+    const beijingDate = dataDate || todayBeijing;
+    const staleDays = dataDate && parseIsoDate(dataDate) ? diffDays(todayBeijing, dataDate) : 0;
+    const weekBuckets = getWeekBuckets(todayBeijing);
+    const generatedAt = safeRaw.generatedAt || meta.generatedAt || "";
+    const llmEnabled = Boolean(safeRaw.llmEnabled ?? meta.llmEnabled);
     const filteredNoise = Number(totals.filteredOnlineOrNoise) || 26;
 
     const merged = [];
@@ -400,8 +397,12 @@
         const hubZone = inferHubZone(item);
         const feeType = normalizeFeeType(item);
         const scores = fallbackDualScores(item);
+        const validStart = parseIsoDate(item.date) ? item.date : "";
+        const validEnd = item.endDate && parseIsoDate(item.endDate) && (!validStart || item.endDate >= validStart)
+          ? item.endDate
+          : validStart;
 
-        merged.push({
+        const normalized = {
           ...item,
           id,
           recordType,
@@ -413,13 +414,36 @@
           venue: item.venue || `${hubZone}（详见报名页）`,
           sourceName: item.sourceName || "杭见采集",
           tags: Array.isArray(item.tags) ? item.tags : [],
+          effectiveEndDate: validEnd,
           ...scores
-        });
+        };
+
+        normalized._hay = [
+          normalized.title,
+          normalized.summary,
+          normalized.organizer,
+          normalized.venue,
+          normalized.hubZone,
+          normalized.district,
+          normalized.category,
+          normalized.audienceHint,
+          normalized.recommendReason,
+          normalized.sourceName,
+          ...(normalized.tags || []),
+          ...(normalized.knowledgeTags || []),
+          ...(normalized.collabTags || [])
+        ].join(" ").toLowerCase();
+
+        normalized._weekBucket = recordType === "lead" || !validStart
+          ? ""
+          : computeWeekBucket(validStart, validEnd, weekBuckets, todayBeijing);
+
+        merged.push(normalized);
       }
     };
 
-    pushList(raw.events, null);
-    pushList(raw.leads, "lead");
+    pushList(safeRaw.events, null);
+    pushList(safeRaw.leads, "lead");
 
     const upcoming = [];
     const past = [];
@@ -430,20 +454,18 @@
       byId.set(ev.id, ev);
       if (ev.recordType === "lead" || !parseIsoDate(ev.date)) {
         leads.push(ev);
-      } else if (ev.date >= beijingDate) {
+      } else if ((ev.effectiveEndDate || ev.date) >= todayBeijing) {
         upcoming.push(ev);
       } else {
         past.push(ev);
       }
     }
 
-    const rawCircles = Array.isArray(raw.circles) && raw.circles.length
-      ? raw.circles
-      : (Array.isArray(window.HANGJIAN_CIRCLES) && window.HANGJIAN_CIRCLES.length ? window.HANGJIAN_CIRCLES : DEFAULT_CIRCLES);
+    const rawCircles = Array.isArray(safeRaw.circles) ? safeRaw.circles : [];
 
     const circles = rawCircles.map((c, idx) => {
       const roleType = ["ecosystem", "peer", "host"].includes(c.roleType) ? c.roleType : "host";
-      return {
+      const normalizedCircle = {
         id: c.id || `circle-${idx}`,
         name: c.name || "杭州 Builder 圈子",
         roleType,
@@ -458,13 +480,19 @@
               : "线下小聚共创 · 早期项目与人脉交流"
         ),
         desc: c.desc || "欢迎同频的杭州 Builder 线下喝杯咖啡、交流项目与合作机会。",
-        url: c.url || "#",
+        url: safeExternalUrl(c.url),
         icebreaker: c.icebreaker || `哈喽！在 AIMEET 看到「${c.name || "你们的圈子"}」，我目前也在杭州关注 AI 与生态合作，有空方便约杯咖啡认识一下吗？`
       };
+      normalizedCircle._hay = `${normalizedCircle.name} ${normalizedCircle.platform} ${normalizedCircle.crowd} ${normalizedCircle.coffeeSpots} ${normalizedCircle.collabAngle} ${normalizedCircle.desc}`.toLowerCase();
+      return normalizedCircle;
     });
 
     return {
       beijingDate,
+      dataDate,
+      todayBeijing,
+      staleDays,
+      weekBuckets,
       generatedAt,
       llmEnabled,
       filteredNoise,
@@ -495,6 +523,20 @@
     let targetX = 0.5;
     let targetY = 0.5;
     let rafId = null;
+    let isHeroVisible = true;
+    let isPageVisible = !document.hidden;
+
+    function stopLoop() {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function startLoop() {
+      if (reducedMotion || !isHeroVisible || !isPageVisible || rafId != null) return;
+      rafId = requestAnimationFrame(loop);
+    }
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -556,6 +598,10 @@
     }
 
     function loop(now) {
+      if (!isHeroVisible || !isPageVisible || reducedMotion) {
+        rafId = null;
+        return;
+      }
       draw(now);
       rafId = requestAnimationFrame(loop);
     }
@@ -573,11 +619,25 @@
       });
     }
 
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        isHeroVisible = Boolean(entry && entry.isIntersecting);
+        if (isHeroVisible) startLoop();
+        else stopLoop();
+      }, { threshold: 0.01 });
+      observer.observe(heroEl || canvas);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startLoop();
+      else stopLoop();
+    });
+
     window.addEventListener("resize", resize);
     resize();
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(loop);
-    }
+    startLoop();
 
     // Re-render static frame on theme change if reduced motion
     window.__redrawHeroCanvas = () => {
@@ -601,22 +661,7 @@
 
     if (state.query) {
       const q = state.query.toLowerCase();
-      const hay = [
-        ev.title,
-        ev.summary,
-        ev.organizer,
-        ev.venue,
-        ev.hubZone,
-        ev.district,
-        ev.category,
-        ev.audienceHint,
-        ev.recommendReason,
-        ev.sourceName,
-        ...(ev.tags || []),
-        ...(ev.knowledgeTags || []),
-        ...(ev.collabTags || [])
-      ].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!(ev._hay || "").includes(q)) return false;
     }
 
     if (!ignoreIntentThreshold && state.intent === "knowledge") {
@@ -650,19 +695,24 @@
     return list;
   }
 
-  function groupChronologically(events) {
+  function groupChronologically(events, weekBuckets) {
     // Unified with #week-dropdown natural calendar-week buckets (no separate 今明 group)
-    const weekDefs = getWeekBuckets().filter((b) => b.key !== "all");
-    const groups = weekDefs.map((b) => ({
-      key: b.key,
-      title: b.title,
-      range: b.range,
-      items: []
-    }));
+    const allBuckets = Array.isArray(weekBuckets) && weekBuckets.length ? weekBuckets : (dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets());
+    const weekDefs = allBuckets.filter((b) => b.key !== "all");
+    const groupByKey = new Map();
+    const groups = weekDefs.map((b) => {
+      const g = {
+        key: b.key,
+        title: b.title,
+        range: b.range,
+        items: []
+      };
+      groupByKey.set(b.key, g);
+      return g;
+    });
 
     for (const ev of events) {
-      const target = weekDefs.find((b) => matchesWeekBucket(ev, b.key));
-      const group = groups.find((g) => g.key === (target ? target.key : "later"));
+      const group = groupByKey.get(ev._weekBucket) || groupByKey.get("later");
       if (group) group.items.push(ev);
     }
 
@@ -677,9 +727,11 @@
     const pool = dataset.upcoming.length ? dataset.upcoming : dataset.allItems;
     if (!pool.length) return [];
 
+    const today = dataset.todayBeijing || getTodayBeijing();
     const scored = pool.map((ev) => {
-      const d = diffDays(ev.date, dataset.beijingDate);
-      const proximityBoost = d >= 0 && d <= 14 ? 8 : d >= 0 && d <= 30 ? 3 : 0;
+      const d = diffDays(ev.date, today);
+      const isOngoing = ev.date && ev.date < today && (ev.effectiveEndDate || ev.date) >= today;
+      const proximityBoost = (isOngoing || (d >= 0 && d <= 14)) ? 8 : d >= 0 && d <= 30 ? 3 : 0;
       const tierBoost = ev.qualityTier === "精选" ? 6 : 0;
       const primaryScore = state.intent === "knowledge"
         ? ev.knowledgeScore * 1.15 + ev.overallScore * 0.15
@@ -704,6 +756,40 @@
       .replace(/;/g, "\\;");
   }
 
+  function utf8ByteLength(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str).length;
+    }
+    return unescape(encodeURIComponent(str)).length;
+  }
+
+  function foldIcsLine(line) {
+    const str = String(line || "");
+    if (utf8ByteLength(str) <= 75) return str;
+    const chunks = [];
+    let current = "";
+    let currentBytes = 0;
+    let limit = 75;
+    for (const ch of str) {
+      const chBytes = utf8ByteLength(ch);
+      if (currentBytes + chBytes > limit && current.length > 0) {
+        chunks.push(current);
+        current = " " + ch;
+        currentBytes = 1 + chBytes;
+        limit = 75;
+      } else {
+        current += ch;
+        currentBytes += chBytes;
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks.join("\r\n");
+  }
+
+  function formatIcsDateOnly(dateStr) {
+    return String(dateStr || "").replace(/-/g, "");
+  }
+
   function formatIcsLocalDateTime(dateStr, hh, mm) {
     const clean = dateStr.replace(/-/g, "");
     return `${clean}T${String(hh).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
@@ -725,7 +811,7 @@
 
   function parseStartEndTimes(timeText) {
     const matches = String(timeText || "").match(/(\d{1,2}):(\d{2})/g);
-    if (!matches || matches.length === 0) return { sh: 9, sm: 30, eh: 12, em: 0 };
+    if (!matches || matches.length === 0) return null;
     const [sh, sm] = matches[0].split(":").map(Number);
     if (matches.length >= 2) {
       const [eh, em] = matches[1].split(":").map(Number);
@@ -733,7 +819,8 @@
         return { sh, sm, eh, em };
       }
     }
-    return { sh: sh || 9, sm: sm || 30, eh: Math.min((sh || 9) + 2, 23), em: sm || 0 };
+    if (sh === 0 && sm === 0) return null;
+    return { sh, sm, eh: Math.min(sh + 2, 23), em: sm };
   }
 
   function downloadICS(ev) {
@@ -742,18 +829,20 @@
       return;
     }
 
-    const { sh, sm, eh, em } = parseStartEndTimes(ev.timeText);
-    const dtStart = formatIcsLocalDateTime(ev.date, sh, sm);
-    const dtEnd = formatIcsLocalDateTime(ev.endDate && parseIsoDate(ev.endDate) ? ev.endDate : ev.date, eh, em);
+    const endIso = ev.effectiveEndDate && parseIsoDate(ev.effectiveEndDate) ? ev.effectiveEndDate : ev.date;
+    const knownTime = hasKnownTime(ev);
+    const parsedTimes = knownTime ? parseStartEndTimes(ev.timeText) : null;
     const dtStamp = formatUtcStamp(new Date());
     const uid = `${ev.id.replace(/[^a-zA-Z0-9_-]/g, "")}@aimeet.local`;
+    const safeUrl = safeExternalUrl(ev.url);
 
     const descParts = [
       ev.recommendReason ? `编辑精选：${ev.recommendReason}` : "",
       ev.audienceHint ? `适合谁去：${ev.audienceHint}` : "",
       `知识密度 ${ev.knowledgeScore} · 合作机会 ${ev.collabScore}`,
       ev.organizer ? `主办方：${ev.organizer}` : "",
-      ev.url ? `报名/原文：${ev.url}` : ""
+      !parsedTimes ? "提示：具体开场时间待定，请以报名原文为准。" : "",
+      safeUrl ? `报名/原文：${safeUrl}` : ""
     ].filter(Boolean);
 
     const lines = [
@@ -761,30 +850,54 @@
       "VERSION:2.0",
       "PRODID:-//AIMEET//Hangzhou Events//ZH",
       "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VTIMEZONE",
-      "TZID:Asia/Shanghai",
-      "BEGIN:STANDARD",
-      "DTSTART:19700101T000000",
-      "TZOFFSETFROM:+0800",
-      "TZOFFSETTO:+0800",
-      "TZNAME:CST",
-      "END:STANDARD",
-      "END:VTIMEZONE",
+      "METHOD:PUBLISH"
+    ];
+
+    if (parsedTimes) {
+      lines.push(
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Shanghai",
+        "BEGIN:STANDARD",
+        "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0800",
+        "TZOFFSETTO:+0800",
+        "TZNAME:CST",
+        "END:STANDARD",
+        "END:VTIMEZONE"
+      );
+    }
+
+    lines.push(
       "BEGIN:VEVENT",
       `UID:${uid}`,
-      `DTSTAMP:${dtStamp}`,
-      `DTSTART;TZID=Asia/Shanghai:${dtStart}`,
-      `DTEND;TZID=Asia/Shanghai:${dtEnd}`,
+      `DTSTAMP:${dtStamp}`
+    );
+
+    if (parsedTimes) {
+      const dtStart = formatIcsLocalDateTime(ev.date, parsedTimes.sh, parsedTimes.sm);
+      const dtEnd = formatIcsLocalDateTime(endIso, parsedTimes.eh, parsedTimes.em);
+      lines.push(
+        `DTSTART;TZID=Asia/Shanghai:${dtStart}`,
+        `DTEND;TZID=Asia/Shanghai:${dtEnd}`
+      );
+    } else {
+      const nextDayIso = addDaysIso(endIso, 1);
+      lines.push(
+        `DTSTART;VALUE=DATE:${formatIcsDateOnly(ev.date)}`,
+        `DTEND;VALUE=DATE:${formatIcsDateOnly(nextDayIso)}`
+      );
+    }
+
+    lines.push(
       `SUMMARY:${escapeIcsText(ev.title)}`,
       `LOCATION:${escapeIcsText(`${ev.hubZone} · ${ev.venue}`)}`,
-      `DESCRIPTION:${escapeIcsText(descParts.join("\n"))}`,
-      ev.url ? `URL:${ev.url}` : "",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].filter(Boolean);
+      `DESCRIPTION:${escapeIcsText(descParts.join("\n"))}`
+    );
+    if (safeUrl) lines.push(`URL:${safeUrl}`);
+    lines.push("END:VEVENT", "END:VCALENDAR");
 
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const foldedContent = lines.filter(Boolean).map(foldIcsLine).join("\r\n");
+    const blob = new Blob([foldedContent], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     const safeName = ev.title.replace(/[\\/:*?"<>|]/g, "").slice(0, 32) || "aimeet-event";
@@ -794,7 +907,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("已导出 .ics 日历文件");
+    showToast(parsedTimes ? "已导出 .ics 日历文件" : "已导出全天 .ics 日历文件（具体时间待定）");
   }
 
   function copyPlainText(text, successMsg) {
@@ -808,13 +921,19 @@
   }
 
   function copyEventInfo(ev) {
+    const timeRange = getEventTimeRange(ev);
+    const timeDisplay = ev.timeKnown === false ? "时间待定" : timeRange;
+    const dateRangeStr = ev.date && ev.effectiveEndDate && ev.effectiveEndDate > ev.date
+      ? `${ev.date} 至 ${ev.effectiveEndDate}`
+      : ev.date;
+    const safeUrl = safeExternalUrl(ev.url);
     const lines = [
       `【AIMEET】${ev.title}`,
-      ev.date ? `时间：${ev.date} ${getWeekdayCn(ev.date)} ${extractTimeRange(ev.timeText)}`.trim() : "时间：待确认（社媒线索）",
+      ev.date ? `时间：${dateRangeStr} ${getWeekdayCn(ev.date)} ${timeDisplay}`.trim() : "时间：待确认（社媒线索）",
       `地点：${ev.hubZone} · ${ev.venue}`,
       `主办：${ev.organizer} | 费用：${ev.feeText}`,
       ev.audienceHint ? `适合：${ev.audienceHint}` : "",
-      ev.url ? `链接：${ev.url}` : ""
+      safeUrl ? `链接：${safeUrl}` : ""
     ].filter(Boolean).join("\n");
 
     copyPlainText(lines, "已复制活动信息");
@@ -957,7 +1076,7 @@
     `).join("");
   }
 
-  function renderWeekPopover() {
+  function renderWeekPopover(weekBuckets) {
     const wrap = document.getElementById("week-dropdown");
     const menu = document.getElementById("week-menu");
     const trigger = document.getElementById("week-trigger");
@@ -968,8 +1087,15 @@
     wrap.hidden = !showWeek;
     if (!showWeek) return;
 
-    const buckets = getWeekBuckets();
+    const buckets = Array.isArray(weekBuckets) && weekBuckets.length
+      ? weekBuckets
+      : (dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets());
     const baseWithoutWeek = dataset.upcoming.filter((ev) => matchesFilters(ev, { ignoreWeek: true }));
+    const bucketCounts = new Map();
+    for (const ev of baseWithoutWeek) {
+      const k = ev._weekBucket || "later";
+      bucketCounts.set(k, (bucketCounts.get(k) || 0) + 1);
+    }
     const activeBucket = buckets.find((b) => b.key === state.week) || buckets[0];
 
     if (triggerLabel) triggerLabel.textContent = activeBucket.label;
@@ -978,7 +1104,7 @@
     menu.innerHTML = buckets.map((b) => {
       const count = b.key === "all"
         ? baseWithoutWeek.length
-        : baseWithoutWeek.filter((ev) => matchesWeekBucket(ev, b.key)).length;
+        : (bucketCounts.get(b.key) || 0);
       const selected = state.week === b.key;
       return `
         <button
@@ -1072,17 +1198,36 @@
     return dataset.upcoming;
   }
 
+  function renderEmptyState(title, desc, buttonText) {
+    return `
+      <div class="empty-state">
+        <h3 class="empty-title">${escapeHtml(title)}</h3>
+        <p class="empty-desc">${escapeHtml(desc)}</p>
+        <button type="button" class="btn-secondary" data-action="reset-filters">${escapeHtml(buttonText)}</button>
+      </div>
+    `;
+  }
+
   function renderEventRow(ev, idx = 0) {
-    const timeRange = extractTimeRange(ev.timeText);
-    const dateSub = `${getWeekdayCn(ev.date)}${timeRange ? " · " + timeRange : ""}`;
+    const timeRange = getEventTimeRange(ev);
+    const timePart = ev.timeKnown === false ? "时间待定" : timeRange;
+    const dateSub = `${getWeekdayCn(ev.date)}${timePart ? " · " + timePart : ""}`;
     const tag = getIntentTagMeta(ev, false);
 
-    const dDiff = diffDays(ev.date, dataset.beijingDate);
-    const dayBadge = dDiff === 0
-      ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
-      : dDiff === 1
-        ? `<span class="date-micro-badge">明天</span>`
-        : "";
+    const today = dataset.todayBeijing || getTodayBeijing();
+    const dDiff = diffDays(ev.date, today);
+    const isOngoing = Boolean(ev.date && ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
+    const dayBadge = isOngoing
+      ? `<span class="date-micro-badge date-micro-badge--today">进行中</span>`
+      : dDiff === 0
+        ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
+        : dDiff === 1
+          ? `<span class="date-micro-badge">明天</span>`
+          : "";
+
+    const dateLabel = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
+      ? `${formatDotDate(ev.date)}–${formatDotDate(ev.effectiveEndDate)}`
+      : formatDotDate(ev.date);
 
     const placePart = ev.venue && !ev.venue.includes("详见") && ev.venue !== ev.hubZone
       ? ev.venue
@@ -1099,7 +1244,7 @@
         aria-label="查看活动详情：${escapeHtml(ev.title)}"
       >
         <div class="event-date-col">
-          <span class="event-date-num"><span>${escapeHtml(formatDotDate(ev.date))}</span>${dayBadge}</span>
+          <span class="event-date-num"><span>${escapeHtml(dateLabel)}</span>${dayBadge}</span>
           <span class="event-date-sub">${escapeHtml(dateSub)}</span>
         </div>
 
@@ -1165,6 +1310,7 @@
   }
 
   function renderCircleCard(c, idx = 0) {
+    const safeUrl = safeExternalUrl(c.url);
     return `
       <article class="circle-card" style="--stagger:${idx}">
         <div>
@@ -1191,7 +1337,7 @@
 
         <div class="circle-actions">
           <button type="button" class="circle-btn-copy" data-icebreaker-id="${escapeHtml(c.id)}">复制破冰话术</button>
-          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="circle-btn-go">去对接 ↗</a>
+          ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="circle-btn-go">去对接 ↗</a>` : ""}
         </div>
       </article>
     `;
@@ -1207,12 +1353,13 @@
     const sortWrap = document.getElementById("sort-popover-wrap");
     if (!root) return;
 
+    const weekBuckets = dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets();
     const isEcosystem = state.view === "ecosystem";
     if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem;
     if (rolePillsEl) rolePillsEl.hidden = !isEcosystem;
     if (feeWrap) feeWrap.hidden = isEcosystem;
     if (sortWrap) sortWrap.hidden = isEcosystem;
-    renderWeekPopover();
+    renderWeekPopover(weekBuckets);
 
     const scheduleEl = document.getElementById("count-schedule");
     const leadsEl = document.getElementById("count-leads");
@@ -1228,12 +1375,10 @@
       if (resetBtn) resetBtn.hidden = !hasEcoFilter;
 
       const allCircles = dataset.circles || [];
-      const queryMatched = allCircles.filter((c) => {
-        if (!state.query) return true;
-        const q = state.query.toLowerCase();
-        const hay = `${c.name} ${c.platform} ${c.crowd} ${c.coffeeSpots} ${c.collabAngle} ${c.desc}`.toLowerCase();
-        return hay.includes(q);
-      });
+      const q = state.query.toLowerCase();
+      const queryMatched = q
+        ? allCircles.filter((c) => (c._hay || "").includes(q))
+        : allCircles;
 
       renderRolePills(queryMatched);
 
@@ -1255,15 +1400,11 @@
 
       if (totalItems === 0) {
         renderPagination(0, 1, 0, 0);
-        root.innerHTML = `
-          <div class="empty-state">
-            <h3 class="empty-title">当前筛选条件下暂无匹配的生态伙伴</h3>
-            <p class="empty-desc">可以尝试切换合作角色，或清空搜索关键词。</p>
-            <button type="button" class="btn-secondary" id="empty-reset-btn">重置筛选</button>
-          </div>
-        `;
-        const btn = document.getElementById("empty-reset-btn");
-        if (btn) btn.addEventListener("click", resetAllFilters);
+        root.innerHTML = renderEmptyState(
+          "当前筛选条件下暂无匹配的生态伙伴",
+          "可以尝试切换合作角色，或清空搜索关键词。",
+          "重置筛选"
+        );
         return;
       }
 
@@ -1316,28 +1457,35 @@
           ? " · 找合作优先"
           : "";
       const pageNote = totalItems > PAGE_SIZE ? ` · 第 ${state.page}/${totalPages} 页` : "";
-      metaEl.textContent = `共 ${totalItems} ${viewName}${intentNote}${pageNote}${relaxedIntent ? "（已展示全部匹配项并按意图排序）" : ""}`;
+      metaEl.textContent = `共 ${totalItems} ${viewName}${intentNote}${pageNote}`;
     }
 
     if (totalItems === 0) {
       renderPagination(0, 1, 0, 0);
-      root.innerHTML = `
-        <div class="empty-state">
-          <h3 class="empty-title">当前筛选条件下暂无活动</h3>
-          <p class="empty-desc">可以尝试切换活动类型、放宽费用条件，或查看「社媒线索池」。</p>
-          <button type="button" class="btn-secondary" id="empty-reset-btn">重置全部筛选</button>
-        </div>
-      `;
-      const btn = document.getElementById("empty-reset-btn");
-      if (btn) btn.addEventListener("click", resetAllFilters);
+      root.innerHTML = renderEmptyState(
+        "当前筛选条件下暂无活动",
+        "可以尝试切换活动类型、放宽费用条件，或查看「社媒线索池」。",
+        "重置全部筛选"
+      );
       return;
     }
 
     renderPagination(totalItems, totalPages, startIdx, endIdx);
 
+    const intentLabel = state.intent === "knowledge" ? "拓视野" : "找合作";
+    const relaxBannerHtml = relaxedIntent
+      ? `
+        <div class="relax-notice" role="status">
+          <span>当前「${intentLabel}」严格筛选下暂无匹配活动，已自动放宽条件并按「${intentLabel}」优先级为您排序。</span>
+          <button type="button" class="relax-notice-btn" data-action="reset-intent">切回全部意图</button>
+        </div>
+      `
+      : "";
+
     if (state.view === "leads") {
       const pageItems = sortItems(filtered, "leads").slice(startIdx, endIdx);
       root.innerHTML = `
+        ${relaxBannerHtml}
         <p class="leads-note">收录来自小红书、X、公众号及本地社群的未定档预告与招募线索，点击卡片可查看详情并前往原帖核实时间。</p>
         <div class="leads-grid">
           ${pageItems.map(renderLeadCard).join("")}
@@ -1349,6 +1497,7 @@
     if (state.view === "past") {
       const pageItems = sortItems(filtered, "past").slice(startIdx, endIdx);
       root.innerHTML = `
+        ${relaxBannerHtml}
         <section class="time-group">
           <div class="time-group-head">
             <h3 class="time-group-title">近期已结束</h3>
@@ -1366,6 +1515,7 @@
       const pageItems = sortItems(filtered, "schedule").slice(startIdx, endIdx);
       const label = state.sort === "knowledge" ? "按知识密度排序" : state.sort === "collab" ? "按合作机会排序" : "按综合评分排序";
       root.innerHTML = `
+        ${relaxBannerHtml}
         <section class="time-group">
           <div class="time-group-head">
             <h3 class="time-group-title">${label}</h3>
@@ -1380,11 +1530,11 @@
     }
 
     // Chronological schedule: flatten grouped order, slice to strictly <= 8 items, then re-group
-    const fullChronoFlat = groupChronologically(filtered).flatMap((g) => g.items);
+    const fullChronoFlat = groupChronologically(filtered, weekBuckets).flatMap((g) => g.items);
     const pageSlice = fullChronoFlat.slice(startIdx, endIdx);
-    const pageGroups = groupChronologically(pageSlice);
+    const pageGroups = groupChronologically(pageSlice, weekBuckets);
 
-    root.innerHTML = pageGroups.map((g) => `
+    root.innerHTML = relaxBannerHtml + pageGroups.map((g) => `
       <section class="time-group">
         <div class="time-group-head">
           <h3 class="time-group-title">
@@ -1403,11 +1553,10 @@
   /* ------------------------------------------------------------------------
      Apple-Style Floating Detail Sheet
      ------------------------------------------------------------------------ */
-  function openDrawer(eventId) {
+  function openDrawer(eventId, { syncHash = true } = {}) {
     const ev = dataset.byId.get(eventId);
     if (!ev) return;
 
-    state.activeEventId = eventId;
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("detail-drawer");
     const badgesEl = document.getElementById("drawer-badges");
@@ -1416,11 +1565,22 @@
 
     if (!backdrop || !drawer || !badgesEl || !bodyEl || !footerEl) return;
 
+    if (!state.activeEventId && document.activeElement instanceof HTMLElement) {
+      lastFocusedBeforeDrawer = document.activeElement;
+    }
+
+    state.activeEventId = eventId;
+    if (syncHash) syncHashFromState();
+
     const isLead = ev.recordType === "lead" || !parseIsoDate(ev.date);
-    const timeRange = extractTimeRange(ev.timeText);
+    const timeRange = getEventTimeRange(ev);
+    const timeDisplay = ev.timeKnown === false ? "时间待定" : timeRange;
+    const dateSpan = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
+      ? `${ev.date} 至 ${ev.effectiveEndDate}`
+      : `${ev.date} ${getWeekdayCn(ev.date)}`;
     const fullDateText = isLead
       ? "待确认（请以原文为准）"
-      : `${ev.date} ${getWeekdayCn(ev.date)}${timeRange ? " · " + timeRange : ""}`;
+      : `${dateSpan}${timeDisplay ? " · " + timeDisplay : ""}`;
 
     const tag = getIntentTagMeta(ev, true);
     badgesEl.innerHTML = `
@@ -1489,9 +1649,10 @@
       </div>
     `;
 
+    const safeUrl = safeExternalUrl(ev.url);
     footerEl.innerHTML = `
-      ${ev.url ? `
-        <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      ${safeUrl ? `
+        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
           前往报名 / 原文
         </a>
       ` : ""}
@@ -1517,12 +1678,15 @@
     document.body.style.overflow = "hidden";
   }
 
-  function closeDrawer() {
+  function closeDrawer({ syncHash = true } = {}) {
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("detail-drawer");
     if (!backdrop || !drawer) return;
 
+    const wasOpen = Boolean(state.activeEventId);
     state.activeEventId = null;
+    if (syncHash && wasOpen) syncHashFromState();
+
     backdrop.classList.remove("is-open");
     drawer.classList.remove("is-open");
     drawer.setAttribute("aria-hidden", "true");
@@ -1530,6 +1694,11 @@
     setTimeout(() => {
       if (!state.activeEventId) backdrop.hidden = true;
     }, 260);
+
+    if (lastFocusedBeforeDrawer && lastFocusedBeforeDrawer.isConnected) {
+      try { lastFocusedBeforeDrawer.focus(); } catch {}
+    }
+    lastFocusedBeforeDrawer = null;
   }
 
   /* ------------------------------------------------------------------------
@@ -1606,8 +1775,21 @@
       updateBubbleSide();
     };
 
+    let rafId = null;
+
+    const stopTick = () => {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
     const tick = (now) => {
-      if (!dragging && roaming) {
+      if (!roaming || reducedMotion || document.hidden) {
+        rafId = null;
+        return;
+      }
+      if (!dragging) {
         if (now >= nextWaypointAt) {
           target = pickNextWaypoint();
           nextWaypointAt = now + 4800 + Math.random() * 3200;
@@ -1620,13 +1802,21 @@
         const tilt = Math.max(-6, Math.min(6, vx * 1.4));
         renderTransform(tilt);
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     };
 
+    const startTick = () => {
+      if (reducedMotion || !roaming || document.hidden || rafId != null) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopTick();
+      else startTick();
+    });
+
     renderTransform(0);
-    if (!reducedMotion) {
-      requestAnimationFrame(tick);
-    }
+    startTick();
 
     if (!reducedMotion && pupilL && pupilR) {
       window.addEventListener("mousemove", (e) => {
@@ -1707,8 +1897,10 @@
         modeBtn.textContent = roaming ? "停靠" : "漫游";
         if (roaming) {
           nextWaypointAt = performance.now() + 400;
+          startTick();
           showToast("小觅已开启自由漫游");
         } else {
+          stopTick();
           target = { ...pos };
           renderTransform(0);
           showToast("小觅已停靠在当前位置");
@@ -1766,17 +1958,128 @@
   }
 
   function initTheme() {
-    let saved = "light";
+    let saved = "";
     try {
       const stored = localStorage.getItem("hangjian-theme");
       if (stored === "dark" || stored === "light") saved = stored;
     } catch {
-      saved = "light";
+      saved = "";
     }
-    applyTheme(saved);
+    if (!saved) {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      saved = prefersDark ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", saved);
+    if (typeof window.__redrawHeroCanvas === "function") {
+      window.__redrawHeroCanvas();
+    }
   }
 
-  function setIntent(intent) {
+  /* ------------------------------------------------------------------------
+     URL Hash State Sync (Bi-directional: #e=<id>&view=...&category=...&week=...&q=...)
+     ------------------------------------------------------------------------ */
+  function syncHashFromState() {
+    if (isApplyingHash) return;
+    const params = new URLSearchParams();
+    if (state.view !== "schedule") params.set("view", state.view);
+    if (state.intent !== "all") params.set("intent", state.intent);
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.view === "schedule" && state.week !== "all") params.set("week", state.week);
+    if (state.fee !== "all") params.set("fee", state.fee);
+    if (state.sort !== "smart") params.set("sort", state.sort);
+    if (state.view === "ecosystem" && state.circleRole !== "all") params.set("role", state.circleRole);
+    if (state.query) params.set("q", state.query);
+    if (state.activeEventId) params.set("e", state.activeEventId);
+
+    const qs = params.toString();
+    const targetUrl = qs ? `#${qs}` : `${window.location.pathname}${window.location.search}`;
+    try {
+      window.history.replaceState(null, "", targetUrl);
+    } catch {
+      // Ignore history API restrictions on certain file:// origins
+    }
+  }
+
+  function syncSearchUI() {
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+    const kbd = document.getElementById("command-kbd");
+    const hasQ = Boolean(state.query);
+    if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
+    if (searchClear) searchClear.hidden = !hasQ;
+    if (kbd) kbd.hidden = hasQ;
+  }
+
+  function applyStateFromHash({ fromHashChange = false } = {}) {
+    const rawHash = (window.location.hash || "").replace(/^#/, "");
+    if (rawHash && KNOWN_ANCHORS.has(rawHash)) {
+      return false;
+    }
+
+    isApplyingHash = true;
+    try {
+      const params = new URLSearchParams(rawHash);
+      const nextView = params.get("view");
+      const nextIntent = params.get("intent");
+      const nextCategory = params.get("category");
+      const nextWeek = params.get("week");
+      const nextFee = params.get("fee");
+      const nextSort = params.get("sort");
+      const nextRole = params.get("role");
+      const nextQuery = params.get("q");
+      const nextEventId = params.get("e");
+
+      state.view = VALID_VIEWS.has(nextView) ? nextView : "schedule";
+      state.intent = INTENT_META[nextIntent] ? nextIntent : "all";
+      state.category = nextCategory ? nextCategory : "all";
+      state.week = VALID_WEEKS.has(nextWeek) ? nextWeek : "all";
+      state.fee = VALID_FEES.has(nextFee) ? nextFee : "all";
+      state.sort = VALID_SORTS.has(nextSort) ? nextSort : "smart";
+      state.circleRole = VALID_ROLES.has(nextRole) ? nextRole : "all";
+      state.query = nextQuery ? nextQuery.trim() : "";
+      state.page = 1;
+
+      syncSearchUI();
+      syncPopoverUI("fee", state.fee);
+      syncPopoverUI("sort", state.sort);
+
+      // Sync tab & segmented UI without re-writing hash
+      document.body.dataset.intent = state.intent;
+      const seg = document.getElementById("intent-segmented");
+      if (seg) seg.setAttribute("data-index", String(INTENT_META[state.intent].index));
+      document.querySelectorAll(".segmented-btn").forEach((btn) => {
+        const active = btn.dataset.intent === state.intent;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      const descEl = document.getElementById("intent-desc");
+      if (descEl) descEl.textContent = INTENT_META[state.intent].desc;
+
+      document.querySelectorAll(".view-tab").forEach((tab) => {
+        const active = tab.dataset.view === state.view;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      });
+
+      renderPicks();
+      renderDirectory();
+
+      if (nextEventId && dataset.byId.has(nextEventId)) {
+        if (state.activeEventId !== nextEventId) {
+          openDrawer(nextEventId, { syncHash: false });
+        }
+      } else if (fromHashChange && state.activeEventId) {
+        closeDrawer({ syncHash: false });
+      }
+      return true;
+    } finally {
+      isApplyingHash = false;
+    }
+  }
+
+  function setIntent(intent, { syncHash = true } = {}) {
     const valid = INTENT_META[intent] ? intent : "all";
     state.intent = valid;
     state.page = 1;
@@ -1789,6 +2092,7 @@
       const active = btn.dataset.intent === valid;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.setAttribute("tabindex", active ? "0" : "-1");
     });
 
     const descEl = document.getElementById("intent-desc");
@@ -1796,21 +2100,26 @@
 
     renderPicks();
     renderDirectory();
+    if (syncHash) syncHashFromState();
   }
 
-  function setView(view) {
-    state.view = view;
+  function setView(view, { syncHash = true } = {}) {
+    const valid = VALID_VIEWS.has(view) ? view : "schedule";
+    state.view = valid;
     state.page = 1;
     closeAllPopovers();
     document.querySelectorAll(".view-tab").forEach((tab) => {
-      const active = tab.dataset.view === view;
+      const active = tab.dataset.view === valid;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
     });
     renderDirectory();
+    if (syncHash) syncHashFromState();
   }
 
   function resetAllFilters() {
+    clearTimeout(searchDebounceTimer);
     state.week = "all";
     state.category = "all";
     state.fee = "all";
@@ -1819,20 +2128,42 @@
     state.circleRole = "all";
     state.page = 1;
 
-    const searchInput = document.getElementById("search-input");
-    const searchClear = document.getElementById("search-clear");
-    const kbd = document.getElementById("command-kbd");
-
-    if (searchInput) searchInput.value = "";
-    if (searchClear) searchClear.hidden = true;
-    if (kbd) kbd.hidden = false;
-
+    syncSearchUI();
     syncPopoverUI("week", "all");
     syncPopoverUI("fee", "all");
     syncPopoverUI("sort", "smart");
     closeAllPopovers();
 
     setIntent("all");
+  }
+
+  function getFocusableInDrawer(drawer) {
+    return Array.from(
+      drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => !el.hidden && el.offsetParent !== null);
+  }
+
+  function bindTablistKeyboard(tablistSelector, onActivate) {
+    const tablist = document.querySelector(tablistSelector);
+    if (!tablist) return;
+    tablist.addEventListener("keydown", (e) => {
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      else return;
+
+      e.preventDefault();
+      const targetTab = tabs[nextIdx];
+      onActivate(targetTab);
+      targetTab.focus();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1844,6 +2175,14 @@
       themeBtn.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme");
         applyTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    const freshnessClose = document.getElementById("freshness-close");
+    const freshnessBanner = document.getElementById("freshness-banner");
+    if (freshnessClose && freshnessBanner) {
+      freshnessClose.addEventListener("click", () => {
+        freshnessBanner.hidden = true;
       });
     }
 
@@ -1860,11 +2199,13 @@
     document.querySelectorAll(".segmented-btn").forEach((btn) => {
       btn.addEventListener("click", () => setIntent(btn.dataset.intent || "all"));
     });
+    bindTablistKeyboard("#intent-segmented", (tab) => setIntent(tab.dataset.intent || "all"));
 
     // View tabs
     document.querySelectorAll(".view-tab").forEach((tab) => {
       tab.addEventListener("click", () => setView(tab.dataset.view || "schedule"));
     });
+    bindTablistKeyboard(".view-tabs", (tab) => setView(tab.dataset.view || "schedule"));
 
     // Category pills (primary filter bar — no district filtering)
     const categoryPills = document.getElementById("category-pills");
@@ -1875,10 +2216,11 @@
         state.category = btn.dataset.category || "all";
         state.page = 1;
         renderDirectory();
+        syncHashFromState();
       });
     }
 
-    // Custom Apple/Linear Popover Menus (Fee & Sort)
+    // Custom Apple/Linear Popover Menus (Week, Fee & Sort)
     document.querySelectorAll(".popover-wrap").forEach((wrap) => {
       const name = wrap.dataset.popover;
       const trigger = wrap.querySelector(".popover-trigger");
@@ -1906,6 +2248,7 @@
         syncPopoverUI(name, val);
         closeAllPopovers();
         renderDirectory();
+        syncHashFromState();
       });
     });
 
@@ -1931,22 +2274,29 @@
     const resetBtn = document.getElementById("reset-filters");
     if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
 
-    // Command search bar
+    // Command search bar (debounced ~150ms)
     const searchInput = document.getElementById("search-input");
     const searchClear = document.getElementById("search-clear");
     const kbd = document.getElementById("command-kbd");
     if (searchInput) {
       searchInput.addEventListener("input", () => {
-        state.query = searchInput.value.trim();
-        state.page = 1;
-        const hasQ = Boolean(state.query);
+        const nextVal = searchInput.value.trim();
+        const hasQ = Boolean(nextVal);
         if (searchClear) searchClear.hidden = !hasQ;
         if (kbd) kbd.hidden = hasQ;
-        renderDirectory();
+
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          state.query = nextVal;
+          state.page = 1;
+          renderDirectory();
+          syncHashFromState();
+        }, 150);
       });
     }
     if (searchClear) {
       searchClear.addEventListener("click", () => {
+        clearTimeout(searchDebounceTimer);
         state.query = "";
         state.page = 1;
         if (searchInput) {
@@ -1956,6 +2306,7 @@
         searchClear.hidden = true;
         if (kbd) kbd.hidden = false;
         renderDirectory();
+        syncHashFromState();
       });
     }
 
@@ -1989,6 +2340,12 @@
     }
     if (timelineRoot) {
       timelineRoot.addEventListener("click", (e) => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          if (actionBtn.dataset.action === "reset-filters") resetAllFilters();
+          else if (actionBtn.dataset.action === "reset-intent") setIntent("all");
+          return;
+        }
         const iceBtn = e.target.closest("[data-icebreaker-id]");
         if (iceBtn) {
           const circle = (dataset.circles || []).find((c) => c.id === iceBtn.dataset.icebreakerId);
@@ -2009,28 +2366,60 @@
         state.circleRole = btn.dataset.role || "all";
         state.page = 1;
         renderDirectory();
+        syncHashFromState();
       });
     }
 
     // Detail sheet close
     const drawerClose = document.getElementById("drawer-close");
     const drawerBackdrop = document.getElementById("drawer-backdrop");
-    if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
-    if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+    if (drawerClose) drawerClose.addEventListener("click", () => closeDrawer());
+    if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => closeDrawer());
 
-    // Global keyboard shortcuts
+    // URL hash navigation
+    window.addEventListener("hashchange", () => {
+      applyStateFromHash({ fromHashChange: true });
+    });
+
+    // Global keyboard shortcuts & drawer Tab focus trap
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && state.activeEventId) {
+        const drawer = document.getElementById("detail-drawer");
+        if (drawer) {
+          const focusables = getFocusableInDrawer(drawer);
+          if (focusables.length === 0) {
+            e.preventDefault();
+            drawer.focus();
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || document.activeElement === drawer || !drawer.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (document.activeElement === last || !drawer.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
+
       if (e.key === "Escape") {
         closeAllPopovers();
         if (state.activeEventId) {
           closeDrawer();
         } else if (document.activeElement === searchInput && state.query) {
+          clearTimeout(searchDebounceTimer);
           state.query = "";
           state.page = 1;
           searchInput.value = "";
           if (searchClear) searchClear.hidden = true;
           if (kbd) kbd.hidden = false;
           renderDirectory();
+          syncHashFromState();
         }
       } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const tag = (document.activeElement?.tagName || "").toLowerCase();
@@ -2046,6 +2435,8 @@
     const navMeta = document.getElementById("nav-meta");
     const heroLive = document.getElementById("hero-live-text");
     const footerMeta = document.getElementById("footer-meta");
+    const freshnessBanner = document.getElementById("freshness-banner");
+    const freshnessText = document.getElementById("freshness-text");
 
     if (navMeta) navMeta.textContent = `更新于 ${dataset.beijingDate}`;
     if (heroLive) {
@@ -2054,18 +2445,34 @@
     if (footerMeta) {
       footerMeta.textContent = `更新于 ${dataset.beijingDate} · 支持一键导出 .ics 日历 · 每日自动同步`;
     }
+
+    if (freshnessBanner && freshnessText) {
+      if (dataset.dataDate && dataset.staleDays > 2) {
+        freshnessText.textContent = `数据快照更新于 ${dataset.dataDate}（距今已 ${dataset.staleDays} 天），已按今日北京时间（${dataset.todayBeijing}）自动过滤过期场次，具体时间请以报名原文为准。`;
+        freshnessBanner.hidden = false;
+      } else {
+        freshnessBanner.hidden = true;
+      }
+    }
   }
 
   function boot() {
     initTheme();
-    const raw = window.__HANGJIAN_LIVE__ || window.HANGJIAN_DATA || {};
+    const raw = window.__HANGJIAN_LIVE__ && typeof window.__HANGJIAN_LIVE__ === "object"
+      ? window.__HANGJIAN_LIVE__
+      : {};
     dataset = normalizeDataset(raw);
 
     hydrateHeader();
     syncPopoverUI("fee", state.fee);
     syncPopoverUI("sort", state.sort);
     bindEvents();
-    setIntent("all");
+
+    const appliedHash = applyStateFromHash({ fromHashChange: false });
+    if (!appliedHash) {
+      setIntent("all", { syncHash: false });
+    }
+
     initSquirrel();
     initBackToTop();
     initHeroCanvas();

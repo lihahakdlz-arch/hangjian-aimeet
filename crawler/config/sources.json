@@ -1,6 +1,6 @@
 {
   "city": "杭州",
-  "windowDaysPast": 7,
+  "windowDaysPast": 2,
   "windowDaysFuture": 90,
   "lianpu": {
     "enabled": true,
@@ -178,17 +178,22 @@
       "count": 60
     },
     "eventbrite": {
-      "enabled": true,
+      "enabled": false,
+      "disabledReason": "HTTP 405 on Eventbrite listing pages",
       "urls": [
         "https://www.eventbrite.com/d/china--hangzhou/science-and-tech--events/",
         "https://www.eventbrite.com/d/china--hangzhou/business--events/",
         "https://www.eventbrite.com/d/china--hangzhou/events/"
       ]
     },
-    "mediaRss": [
-      { "name": "钛媒体", "url": "https://www.tmtpost.com/rss.xml" },
-      { "name": "创业邦", "url": "https://www.cyzone.cn/rss/" }
-    ],
+    "mediaRss": {
+      "enabled": false,
+      "disabledReason": "0 yield on Hangzhou offline AI events",
+      "feeds": [
+        { "name": "钛媒体", "url": "https://www.tmtpost.com/rss.xml" },
+        { "name": "创业邦", "url": "https://www.cyzone.cn/rss/" }
+      ]
+    },
     "expoAndLabs": {
       "enabled": true,
       "queries": [
@@ -216,7 +221,8 @@
       ]
     },
     "jike": {
-      "enabled": true,
+      "enabled": false,
+      "disabledReason": "HTTP 429 rate-limited via RSS discovery",
       "rssQueries": [
         "site:web.okjike.com 杭州 AI OR 独立开发者 OR 良渚 OR 活动 OR 小聚 when:60d",
         "即刻 杭州 AI OR 独立开发者 OR Demo Day OR Coffee Chat 线下 when:60d"

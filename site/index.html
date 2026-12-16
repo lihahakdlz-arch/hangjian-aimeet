@@ -5,10 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AIMEET · 看见杭州正在发生的事</title>
   <meta name="description" content="AIMEET 杭州：每日定点同步高质量科技、创业与产业线下活动，直连杭州生态合作方、同频共创人与年轻主理人。" />
+  <link rel="canonical" href="https://lihahakdlz-arch.github.io/hangjian-aimeet/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='9.5' fill='%23111315'/%3E%3Cpath d='M10.5 25.5L18 9.2L25.5 25.5' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.2 21.2C14.7 19.1 16.3 18.2 18 18.2C19.7 18.2 21.3 19.1 22.8 21.2' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M7.5 22.4C11.8 17.6 18.8 14.3 28.2 14.4' stroke='%232563EB' stroke-width='1.9' stroke-linecap='round'/%3E%3Ccircle cx='28.2' cy='14.4' r='2.2' fill='%232563EB'/%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="AIMEET 杭州" />
+  <meta property="og:locale" content="zh_CN" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lihahakdlz-arch.github.io/hangjian-aimeet/" />
   <meta property="og:title" content="AIMEET · 看见杭州正在发生的事" />
   <meta property="og:description" content="AIMEET 杭州高质量科技、创业与产业线下现场策展与生态名录。" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AIMEET · 看见杭州正在发生的事" />
+  <meta name="twitter:description" content="AIMEET 杭州高质量科技、创业与产业线下现场策展与生态名录。" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hangjian-theme");
+        var theme = (saved === "dark" || saved === "light")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=20261216" />
 </head>
 <body>
   <div class="app-shell">
@@ -84,14 +103,23 @@
           <div class="intent-control-wrap">
             <div class="segmented" id="intent-segmented" role="tablist" aria-label="参会意图切换" data-index="0">
               <span class="segmented-thumb" id="segmented-thumb" aria-hidden="true"></span>
-              <button type="button" role="tab" class="segmented-btn is-active" data-intent="all" aria-selected="true">全部</button>
-              <button type="button" role="tab" class="segmented-btn" data-intent="knowledge" aria-selected="false">拓视野</button>
-              <button type="button" role="tab" class="segmented-btn" data-intent="collab" aria-selected="false">找合作</button>
+              <button type="button" role="tab" id="tab-intent-all" class="segmented-btn is-active" data-intent="all" aria-selected="true" aria-controls="timeline-root" tabindex="0">全部</button>
+              <button type="button" role="tab" id="tab-intent-knowledge" class="segmented-btn" data-intent="knowledge" aria-selected="false" aria-controls="timeline-root" tabindex="-1">拓视野</button>
+              <button type="button" role="tab" id="tab-intent-collab" class="segmented-btn" data-intent="collab" aria-selected="false" aria-controls="timeline-root" tabindex="-1">找合作</button>
             </div>
             <p class="intent-caption" id="intent-desc">按综合编辑推荐与时间先后编排</p>
           </div>
         </div>
       </section>
+
+      <!-- Non-intrusive Data Freshness Notice (shown when snapshot is >2 days old) -->
+      <div class="freshness-banner" id="freshness-banner" role="status" aria-live="polite" hidden>
+        <div class="container freshness-banner-inner">
+          <span class="freshness-dot" aria-hidden="true"></span>
+          <span class="freshness-text" id="freshness-text"></span>
+          <button type="button" class="freshness-close" id="freshness-close" aria-label="关闭提示">×</button>
+        </div>
+      </div>
 
       <!-- Apple-Style Bento Showcase: Top 3 Weekly Picks -->
       <section class="section picks-section" id="picks-section" aria-labelledby="picks-heading">
@@ -112,16 +140,16 @@
         <div class="container">
           <div class="directory-top">
             <div class="view-tabs" role="tablist" aria-label="内容视图">
-              <button type="button" role="tab" class="view-tab is-active" data-view="schedule" aria-selected="true">
+              <button type="button" role="tab" id="tab-view-schedule" class="view-tab is-active" data-view="schedule" aria-selected="true" aria-controls="timeline-root" tabindex="0">
                 正式日程 <span class="tab-num" id="count-schedule">0</span>
               </button>
-              <button type="button" role="tab" class="view-tab" data-view="leads" aria-selected="false">
+              <button type="button" role="tab" id="tab-view-leads" class="view-tab" data-view="leads" aria-selected="false" aria-controls="timeline-root" tabindex="-1">
                 社媒线索池 <span class="tab-num" id="count-leads">0</span>
               </button>
-              <button type="button" role="tab" class="view-tab" data-view="past" aria-selected="false">
+              <button type="button" role="tab" id="tab-view-past" class="view-tab" data-view="past" aria-selected="false" aria-controls="timeline-root" tabindex="-1">
                 近期回顾 <span class="tab-num" id="count-past">0</span>
               </button>
-              <button type="button" role="tab" class="view-tab" data-view="ecosystem" aria-selected="false">
+              <button type="button" role="tab" id="tab-view-ecosystem" class="view-tab" data-view="ecosystem" aria-selected="false" aria-controls="timeline-root" tabindex="-1">
                 生态名录 <span class="tab-num" id="count-ecosystem">0</span>
               </button>
             </div>
@@ -440,7 +468,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Zero-build live data bundle (works on http://, GitHub Pages, and file://) -->
-  <script src="./data-live.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data-live.js?v=20261216" defer></script>
+  <script src="./app.js?v=20261216" defer></script>
 </body>
 </html>

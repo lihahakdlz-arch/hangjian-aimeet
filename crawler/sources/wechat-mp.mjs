@@ -5,7 +5,8 @@ import {
   normalizeEvent,
   isHangzhouRelated,
   toIsoDate,
-  extractEventDate
+  extractEventDate,
+  extractRealArticleUrl
 } from "../lib/normalize.mjs";
 import { isBroadTargetEvent } from "./_filters.mjs";
 
@@ -156,7 +157,7 @@ async function discoverWechatViaRss(queries = []) {
       const parts = fullTitle.split(" - ");
       const media = parts.length > 1 ? parts.pop().trim() : "微信公众号";
       const title = parts.join(" - ").trim();
-      const link = decodeHtml(m[2]);
+      const link = extractRealArticleUrl(m[2], m[3] || "", m[0]);
       const desc = stripTags((m[3] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).slice(0, 240);
       const pubDate = toIsoDate(m[4]);
       const hay = `${title} ${desc}`;

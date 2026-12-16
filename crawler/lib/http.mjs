@@ -19,7 +19,13 @@ export async function fetchText(url, options = {}) {
         signal: ctrl.signal
       });
       const text = await res.text();
-      return { ok: res.ok, status: res.status, text, url: res.url };
+      return {
+        ok: res.ok,
+        status: res.status,
+        text,
+        url: res.url,
+        retryAfter: res.headers.get("retry-after") || null
+      };
     } catch (err) {
       lastErr = err;
       if (attempt < retries) {
@@ -61,16 +67,31 @@ export async function mapPool(items, concurrency, fn) {
 }
 
 // Shared sequential queue for Google News RSS to prevent concurrent HTTP 429 rate-limits
+const GN_INTERVAL_MS = 2200;
+const GN_MAX_429_RETRIES = 3;
 let gnChain = Promise.resolve();
 let lastGnAt = 0;
 
 export function fetchGoogleNewsRss(query, timeoutMs = 18000) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`;
   const task = gnChain.then(async () => {
-    const wait = Math.max(0, 1100 - (Date.now() - lastGnAt));
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    lastGnAt = Date.now();
-    return fetchText(url, { timeoutMs });
+    let res;
+    for (let attempt = 0; attempt <= GN_MAX_429_RETRIES; attempt++) {
+      const wait = Math.max(0, GN_INTERVAL_MS - (Date.now() - lastGnAt));
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      lastGnAt = Date.now();
+      res = await fetchText(url, { timeoutMs, retries: 1 });
+      if (res.status !== 429 || attempt === GN_MAX_429_RETRIES) {
+        return res;
+      }
+      const retryAfterSec = Number(res.retryAfter);
+      const backoffMs =
+        Number.isFinite(retryAfterSec) && retryAfterSec > 0
+          ? Math.min(30000, retryAfterSec * 1000)
+          : 3000 * 2 ** attempt;
+      await new Promise((r) => setTimeout(r, backoffMs));
+    }
+    return res;
   });
   gnChain = task.catch(() => {});
   return task;

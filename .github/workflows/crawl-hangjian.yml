@@ -30,6 +30,14 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Restore & persist source fallback cache
+        uses: actions/cache@v4
+        with:
+          path: data/source-cache
+          key: source-cache-${{ github.run_id }}
+          restore-keys: |
+            source-cache-
+
       - name: Run Hangjian multi-source crawler (with optional LLM enrichment)
         env:
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
@@ -63,10 +71,25 @@ jobs:
             ];
             for (const [name, st] of Object.entries(r.bySource || {})) {
               const errs = Array.isArray(st?.errors) ? st.errors : [];
-              const status = st?.disabled ? "⚪ 已禁用" : st?.fromCache ? "🟡 缓存兜底" : errs.length > 0 ? "⚠️ 部分异常" : "✅ 正常";
+              const status = st?.disabled
+                ? "⚪ 已禁用"
+                : st?.cacheSkippedStale
+                ? `🟠 缓存过期跳过(${st?.cacheAgeHours ?? ">48"}h)`
+                : st?.fromCache
+                ? `🟡 缓存兜底(${st?.cacheAgeHours ?? "?"}h)`
+                : errs.length > 0
+                ? "⚠️ 部分异常"
+                : "✅ 正常";
               lines.push(`| \`${name}\` | ${st?.fetched ?? 0} | ${status} | ${errs.length} |`);
             }
             lines.push("");
+            if (fs.existsSync("data/xhs-events.json")) {
+              const xhsAgeDays = (Date.now() - fs.statSync("data/xhs-events.json").mtimeMs) / 86400000;
+              if (xhsAgeDays > 3) {
+                lines.push(`> ⚠️ **数据新鲜度警告**：\`data/xhs-events.json\` 已 **${xhsAgeDays.toFixed(1)} 天** 未更新（阈值 3 天），小红书 Layer 0 登录态实采数据可能已过时，请及时重新同步。`);
+                lines.push("");
+              }
+            }
             fs.appendFileSync(summaryFile, lines.join("\n"), "utf8");
           '
 

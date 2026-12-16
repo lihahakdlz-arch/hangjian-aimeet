@@ -1,5 +1,13 @@
 import { fetchText, fetchGoogleNewsRss } from "../lib/http.mjs";
-import { decodeHtml, stripTags, normalizeEvent, isHangzhouRelated, toIsoDate, extractEventDate } from "../lib/normalize.mjs";
+import {
+  decodeHtml,
+  stripTags,
+  normalizeEvent,
+  isHangzhouRelated,
+  toIsoDate,
+  extractEventDate,
+  extractRealArticleUrl
+} from "../lib/normalize.mjs";
 import { isBroadTargetEvent, PAST_RECAP_RE, BROAD_EVENT_SIGNAL_RE, FETCH_NOISE_RE } from "./_filters.mjs";
 
 export async function crawlNewsRss(cfg) {
@@ -62,19 +70,21 @@ export async function crawlNewsRss(cfg) {
       errors.push(`RSS "${q}": HTTP ${res.status}`);
       continue;
     }
-    const items = [
-      ...res.text.matchAll(
-        /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>[\s\S]*?<\/item>/gi
-      )
-    ];
+    const blocks = [...res.text.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
 
-    for (const m of items) {
-      const fullTitle = decodeHtml(m[1].replace(/<!\[CDATA\[|\]\]>/g, ""));
+    for (const m of blocks) {
+      const block = m[1];
+      const pick = (tag) => {
+        const hit = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+        return hit ? hit[1] : "";
+      };
+      const fullTitle = decodeHtml(pick("title").replace(/<!\[CDATA\[|\]\]>/g, ""));
       const parts = fullTitle.split(" - ");
       const media = parts.length > 1 ? parts.pop().trim() : "媒体资讯";
       const title = parts.join(" - ").trim();
-      const link = decodeHtml(m[2]);
-      const pubDate = toIsoDate(m[3]);
+      const rawDesc = pick("description");
+      const link = extractRealArticleUrl(pick("link").replace(/<!\[CDATA\[|\]\]>/g, ""), rawDesc, block);
+      const pubDate = toIsoDate(pick("pubDate").replace(/<!\[CDATA\[|\]\]>/g, ""));
 
       if (!title || seenTitles.has(title)) continue;
       if (PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(title)) continue;

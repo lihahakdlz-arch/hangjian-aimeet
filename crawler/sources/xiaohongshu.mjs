@@ -8,7 +8,8 @@ import {
   normalizeEvent,
   isHangzhouRelated,
   toIsoDate,
-  extractEventDate
+  extractEventDate,
+  extractRealArticleUrl
 } from "../lib/normalize.mjs";
 import { isBroadTargetEvent } from "./_filters.mjs";
 
@@ -139,7 +140,7 @@ async function discoverXhsViaRss(queries = []) {
       const parts = fullTitle.split(" - ");
       const media = parts.length > 1 ? parts.pop().trim() : "小红书线索";
       const title = parts.join(" - ").trim();
-      const link = decodeHtml(m[2]);
+      const link = extractRealArticleUrl(m[2], m[3] || "", m[0]);
       const desc = stripTags((m[3] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).slice(0, 240);
       const pubDate = toIsoDate(m[4]);
       const hay = `${title} ${desc}`;
@@ -185,15 +186,27 @@ export async function crawlXiaohongshu(cfg) {
   const errors = [];
   const modes = [];
 
-  // Layer 0: Browser-synced real Xiaohongshu events (data/xhs-events.json)
+  // Layer 0: Browser-synced real Xiaohongshu events (data/xhs-events.json), max 14 days old
+  const XHS_LOCAL_MAX_AGE_MS = 14 * 86400000;
+  let localStaleFiltered = 0;
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const xhsLocalPath = path.resolve(__dirname, "../../data/xhs-events.json");
   if (fs.existsSync(xhsLocalPath)) {
     try {
       const localArr = JSON.parse(fs.readFileSync(xhsLocalPath, "utf8"));
       if (Array.isArray(localArr) && localArr.length > 0) {
-        modes.push(`登录态实采(${localArr.length})`);
+        const nowMs = Date.now();
+        let keptLocal = 0;
         for (const item of localArr) {
+          const refDate = toIsoDate(item.date) || toIsoDate(item.publishedAt);
+          if (refDate) {
+            const refMs = new Date(`${refDate}T00:00:00+08:00`).getTime();
+            if (!Number.isNaN(refMs) && nowMs - refMs > XHS_LOCAL_MAX_AGE_MS) {
+              localStaleFiltered++;
+              continue;
+            }
+          }
+          keptLocal++;
           events.push(
             normalizeEvent({
               ...item,
@@ -206,6 +219,7 @@ export async function crawlXiaohongshu(cfg) {
             })
           );
         }
+        modes.push(`登录态实采(${keptLocal}/${localArr.length})`);
       }
     } catch (err) {
       errors.push(`xhs-events.json: ${err.message}`);
@@ -247,6 +261,7 @@ export async function crawlXiaohongshu(cfg) {
     stats: {
       mode: modes.join(" + "),
       fetched: Math.min(events.length, 40),
+      localStaleFiltered,
       errors
     }
   };

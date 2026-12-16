@@ -6,6 +6,7 @@ import {
   isHangzhouRelated,
   toIsoDate,
   extractEventDate,
+  extractRealArticleUrl,
   detectDistrict
 } from "../lib/normalize.mjs";
 import {
@@ -43,7 +44,9 @@ function parseRssXmlItems(xml = "") {
       return hit ? decodeHtml(hit[1].replace(/<!\[CDATA\[|\]\]>/g, "")).trim() : "";
     };
     const rawTitle = pick("title");
-    const link = pick("link");
+    const rawLink = pick("link");
+    const rawDesc = block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] || "";
+    const link = extractRealArticleUrl(rawLink, rawDesc, block);
     const desc = stripTags(pick("description")).slice(0, 260);
     const pubDate = toIsoDate(pick("pubDate"));
     if (!rawTitle || !link) continue;
@@ -216,7 +219,14 @@ async function crawlEventbrite(ebCfg, errors) {
   return out;
 }
 
-async function crawlMediaRss(feeds = [], errors) {
+async function crawlMediaRss(mediaCfg, errors) {
+  if (mediaCfg && !Array.isArray(mediaCfg) && mediaCfg.enabled === false) return [];
+  const feeds = Array.isArray(mediaCfg)
+    ? mediaCfg
+    : Array.isArray(mediaCfg?.feeds)
+      ? mediaCfg.feeds
+      : [];
+  if (feeds.length === 0) return [];
   const out = [];
   const seen = new Set();
   for (const feed of feeds) {
@@ -855,7 +865,7 @@ export async function fetchExtraPlatforms(config = {}) {
   ] = await Promise.all([
     crawlJuejin(config.juejin, errors),
     crawlEventbrite(config.eventbrite, errors),
-    crawlMediaRss(config.mediaRss || [], errors),
+    crawlMediaRss(config.mediaRss, errors),
     crawlExpoAndLabs(config.expoAndLabs, errors),
     fetchJike(config.jike, errors),
     fetchEmbodiedHardware(config.embodiedHardware, errors),
