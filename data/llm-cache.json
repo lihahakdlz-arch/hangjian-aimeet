@@ -6265,5 +6265,129 @@
     "recommendReason": "信息价值限于行业营销风向观测，缺乏可参与的线下场景，不构成策展级活动。",
     "_cachedAt": "2026-12-17T00:50:41.978Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "8c6d2c0de9db5219": {
+    "id": "extra-platforms-78a11b2093",
+    "isSpam": true,
+    "spamReason": "「华商创新论坛」已办至第39届，主办方 rceo.cn 为榜单评选类站点，属典型付费买奖/招商型峰会，无真实技术与合作价值",
+    "date": "2026-12-27",
+    "hubZone": "云谷·西湖",
+    "organizer": "rceo.cn",
+    "knowledgeScore": 25,
+    "collabScore": 35,
+    "knowledgeTags": [
+      "行业论坛"
+    ],
+    "collabTags": [
+      "榜单评选"
+    ],
+    "audienceHint": "不建议科技创业者前往",
+    "recommendReason": "高频次评选型商业论坛，议程空泛，时间成本高于收获",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1a70486a084ef870": {
+    "id": "lianpu-89c32eaba5",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "杭州天基星算智能科技有限公司",
+    "knowledgeScore": 58,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "AI落地",
+      "交付实操"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "真实订单"
+    ],
+    "audienceHint": "AI交付团队与需求方",
+    "recommendReason": "以真实订单撮合交付方与项目方，是少见能当场谈成合作的对接场",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c36152756b028281": {
+    "id": "lianpu-6e5075773f",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-18",
+    "hubZone": "其他片区",
+    "organizer": "共识酒馆",
+    "knowledgeScore": 30,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "AI跨界"
+    ],
+    "collabTags": [
+      "生态合作",
+      "轻社交"
+    ],
+    "audienceHint": "杭州AI从业者与爱好者",
+    "recommendReason": "酒馆场景的圣诞礼物交换，破冰成本低，适合认识本地AI圈子新面孔",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9792aceaaf0366a1": {
+    "id": "x-38e5d6a80b",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 48,
+    "collabScore": 60,
+    "knowledgeTags": [
+      "AI硬件",
+      "硬件/具身"
+    ],
+    "collabTags": [
+      "生态合作",
+      "社区社交"
+    ],
+    "audienceHint": "AI硬件玩家与社区活跃者",
+    "recommendReason": "现场抽 FoloToy AI Passport 等硬件，能摸到实体 AI 玩具并聊社区玩法",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ee8e290f90d04bb2": {
+    "id": "x-99e4b9d19d",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 55,
+    "collabScore": 65,
+    "knowledgeTags": [
+      "出海洞察",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI产品出海从业者",
+    "recommendReason": "围绕AI产品出海打法的线下聚会，适合找同路人交流增长与变现经验",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6328070793bf428d": {
+    "id": "x-bbbbe2526e",
+    "isSpam": true,
+    "spamReason": "仅为阿里千问办公赠送 Token 的品牌营销吐槽帖，无具体线下时间地点与真实议程，不构成杭州线下活动",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 10,
+    "collabScore": 10,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "无需前往",
+    "recommendReason": "品牌送会员的营销帖，缺乏可参与的线下场景，不建议列入日程",
+    "_cachedAt": "2026-12-17T05:40:26.206Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
