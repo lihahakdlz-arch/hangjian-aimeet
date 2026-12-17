@@ -6389,5 +6389,207 @@
     "recommendReason": "品牌送会员的营销帖，缺乏可参与的线下场景，不建议列入日程",
     "_cachedAt": "2026-12-17T05:40:26.206Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d5428c12e1209dd3": {
+    "id": "luma-evt-JjPJ97CoreDlYcE",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "EPIC Connector / articuler.ai / Lois Suen / Shiyin Hong",
+    "knowledgeScore": 78,
+    "collabScore": 92,
+    "knowledgeTags": [
+      "技术前沿",
+      "全球化实战",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "路演/投融资",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者、投资人与研究者",
+    "recommendReason": "硅谷与全球AI创始人、投资人飞抵杭州同台，技术前沿到产品资本一次聊透。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a43908b7e1d562b8": {
+    "id": "bonjour-6b23a2edcea3b9a76ab8c6f8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "shao（Mirabase）",
+    "knowledgeScore": 75,
+    "collabScore": 90,
+    "knowledgeTags": [
+      "技术前沿",
+      "Agent基础设施",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "路演/投融资"
+    ],
+    "audienceHint": "AI创业者与Agent方向从业者",
+    "recommendReason": "与上条为同一场圣诞峰会，本地创始人可借此直连硅谷嘉宾与投资人。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9f41512465a37d8e": {
+    "id": "extra-platforms-9755582742",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "杭州网",
+    "knowledgeScore": 55,
+    "collabScore": 30,
+    "knowledgeTags": [
+      "具身智能",
+      "数据标注",
+      "政策动向"
+    ],
+    "collabTags": [
+      "产业对接"
+    ],
+    "audienceHint": "具身智能与数据服务从业者",
+    "recommendReason": "国家数据标注先行先试落地杭州，是判断具身智能数据链资源流向的风向标。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b4646eb0666b1e31": {
+    "id": "lianpu-b1c9689c61",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-21",
+    "hubZone": "其他片区",
+    "organizer": "蚂上加速器 / DuoDuoLand / 西湖创谷",
+    "knowledgeScore": 62,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "创业经验",
+      "前沿信号"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "主理人闭门",
+      "生态合作"
+    ],
+    "audienceHint": "30岁以下AI创业者与学者",
+    "recommendReason": "饭局式小桌交流，30岁以下AI创业者与学者交换前沿信号最直接。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "20fe9850b51b0644": {
+    "id": "lianpu-1beaea90ca",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "云谷·西湖",
+    "organizer": "知乎盐沙龙",
+    "knowledgeScore": 92,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "学术前沿",
+      "AI4S",
+      "世界模型"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "科研人员与AI4S方向工程师",
+    "recommendReason": "知乎携手西湖大学聊AI4S与世界模型，学术深度在杭州同类活动中少见。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "58903d30dc2b0dcb": {
+    "id": "news-b683e81c80",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-17",
+    "hubZone": "其他片区",
+    "organizer": "低空经济资源网",
+    "knowledgeScore": 60,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "低空经济",
+      "场景应用",
+      "产业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "低空经济与硬科技从业者",
+    "recommendReason": "低空装备场景应用报告会落地杭州，可摸清本地低空产业链的配套与订单机会。",
+    "_cachedAt": "2026-12-17T12:43:10.600Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5655cf2ab202274c": {
+    "id": "hangzhou-hubs-e33b95dbb8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "未来科技城",
+    "organizer": "潮新闻客户端（科学咖啡馆·余杭专场）",
+    "knowledgeScore": 62,
+    "collabScore": 58,
+    "knowledgeTags": [
+      "行业洞察",
+      "科技+文旅",
+      "场景落地"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "研学文旅与科技从业者",
+    "recommendReason": "以「科学咖啡馆」形式聊研学旅游的科技场景落地，跨界对接氛围轻，适合找合作场景。",
+    "_cachedAt": "2026-12-17T12:43:20.251Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "51090c97eb5c6479": {
+    "id": "x-a9c205a9b2",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "EPIC Connector",
+    "knowledgeScore": 74,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI前沿",
+      "产品Demo"
+    ],
+    "collabTags": [
+      "路演/投融资",
+      "出海",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者与出海团队",
+    "recommendReason": "硅谷双连线＋投资人圆桌＋产品Demo路演，是本周出海AI项目最高效的见人场。",
+    "_cachedAt": "2026-12-17T12:43:20.251Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6ff92327accceca3": {
+    "id": "x-8d459d8348",
+    "isSpam": true,
+    "spamReason": "标题挂杭州，正文明确为深圳举办的 Personal Agent 大会，杭州无落地场馆，属社媒转载挂名线索",
+    "date": "2026-12-25",
+    "hubZone": "其他片区",
+    "organizer": "WayToBot 社区 × 稀土掘金",
+    "knowledgeScore": 20,
+    "collabScore": 25,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不建议按本地活动安排",
+    "recommendReason": "实际举办地在深圳，杭州读者不必为此预留圣诞夜档期。",
+    "_cachedAt": "2026-12-17T12:43:20.251Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
