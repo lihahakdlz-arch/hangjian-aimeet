@@ -105,10 +105,12 @@
     query: "",
     page: 1,
     circleRole: "all",    // all | ecosystem | peer | host
+    circleHub: "all",     // all | HUB_ZONES...
     leadKind: "all",      // all | upcoming_lead | industry_news
     leadPlatform: "all",  // all | x | xiaohongshu | wechat | media | community
     newsExpanded: false,
-    activeEventId: null
+    activeEventId: null,
+    activeCircleId: null
   };
 
   let dataset = {
@@ -125,7 +127,8 @@
     leads: [],
     past: [],
     circles: [],
-    byId: new Map()
+    byId: new Map(),
+    circlesById: new Map()
   };
 
   let toastTimer = null;
@@ -587,15 +590,23 @@
     }
 
     const rawCircles = Array.isArray(safeRaw.circles) ? safeRaw.circles : [];
+    const circlesById = new Map();
 
     const circles = rawCircles.map((c, idx) => {
       const roleType = ["ecosystem", "peer", "host"].includes(c.roleType) ? c.roleType : "host";
+      const hubZone = c.hubZone && HUB_ZONES.includes(c.hubZone)
+        ? c.hubZone
+        : inferHubZone({ district: c.district, venue: c.coffeeSpots, title: c.name, organizer: c.name });
       const normalizedCircle = {
         id: c.id || `circle-${idx}`,
         name: c.name || "杭州 Builder 圈子",
         roleType,
         platform: c.platform || "线下社群",
+        district: c.district || hubZone,
+        hubZone,
+        type: c.type || c.platform || "本地社群",
         crowd: c.crowd || c.type || "95/00后科技与创业从业者",
+        vibe: c.vibe || "",
         coffeeSpots: c.coffeeSpots || c.district || "杭州市区热门咖啡馆",
         collabAngle: c.collabAngle || (
           roleType === "ecosystem"
@@ -604,11 +615,28 @@
               ? "信息源互通 · 社区联名小聚与共创"
               : "线下小聚共创 · 早期项目与人脉交流"
         ),
+        howToConnect: c.howToConnect || c.platform || "点击前往官方主页或社群入口对接",
         desc: c.desc || "欢迎同频的杭州 Builder 线下喝杯咖啡、交流项目与合作机会。",
+        tags: Array.isArray(c.tags) ? c.tags : [],
+        keyword: c.keyword || "",
         url: safeExternalUrl(c.url),
         icebreaker: c.icebreaker || `哈喽！在 AIMEET 看到「${c.name || "你们的圈子"}」，我目前也在杭州关注 AI 与生态合作，有空方便约杯咖啡认识一下吗？`
       };
-      normalizedCircle._hay = `${normalizedCircle.name} ${normalizedCircle.platform} ${normalizedCircle.crowd} ${normalizedCircle.coffeeSpots} ${normalizedCircle.collabAngle} ${normalizedCircle.desc}`.toLowerCase();
+      normalizedCircle._hay = [
+        normalizedCircle.name,
+        normalizedCircle.platform,
+        normalizedCircle.district,
+        normalizedCircle.hubZone,
+        normalizedCircle.type,
+        normalizedCircle.crowd,
+        normalizedCircle.vibe,
+        normalizedCircle.coffeeSpots,
+        normalizedCircle.collabAngle,
+        normalizedCircle.howToConnect,
+        normalizedCircle.desc,
+        ...(normalizedCircle.tags || [])
+      ].join(" ").toLowerCase();
+      circlesById.set(normalizedCircle.id, normalizedCircle);
       return normalizedCircle;
     });
 
@@ -626,7 +654,8 @@
       leads,
       past,
       circles,
-      byId
+      byId,
+      circlesById
     };
   }
 
@@ -1383,22 +1412,25 @@
     `;
   }
 
-  function renderEventRow(ev, idx = 0) {
+  function renderEventRow(ev, idx = 0, { isPast = false } = {}) {
     const timeRange = getEventTimeRange(ev);
     const timePart = ev.timeKnown === false ? "时间待定" : timeRange;
     const dateSub = `${getWeekdayCn(ev.date)}${timePart ? " · " + timePart : ""}`;
     const tag = getIntentTagMeta(ev, false);
 
     const today = dataset.todayBeijing || getTodayBeijing();
+    const isPastRow = isPast || Boolean(parseIsoDate(ev.date) && (ev.effectiveEndDate || ev.date) < today);
     const dDiff = diffDays(ev.date, today);
-    const isOngoing = Boolean(ev.date && ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
-    const dayBadge = isOngoing
-      ? `<span class="date-micro-badge date-micro-badge--today">进行中</span>`
-      : dDiff === 0
-        ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
-        : dDiff === 1
-          ? `<span class="date-micro-badge">明天</span>`
-          : "";
+    const isOngoing = !isPastRow && Boolean(ev.date && ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
+    const dayBadge = isPastRow
+      ? `<span class="date-micro-badge date-micro-badge--past">已结束</span>`
+      : isOngoing
+        ? `<span class="date-micro-badge date-micro-badge--today">进行中</span>`
+        : dDiff === 0
+          ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
+          : dDiff === 1
+            ? `<span class="date-micro-badge">明天</span>`
+            : "";
 
     const dateLabel = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
       ? `${formatDotDate(ev.date)}–${formatDotDate(ev.effectiveEndDate)}`
@@ -1407,11 +1439,11 @@
     const placePart = ev.venue && !ev.venue.includes("详见") && ev.venue !== ev.hubZone
       ? ev.venue
       : ev.organizer;
-    const subParts = [ev.hubZone, placePart, ev.feeText !== "待确认" ? ev.feeText : ""].filter(Boolean);
+    const subParts = [ev.hubZone, placePart, !isPastRow && ev.feeText !== "待确认" ? ev.feeText : ""].filter(Boolean);
 
     return `
       <article
-        class="event-row"
+        class="event-row${isPastRow ? " event-row--past" : ""}"
         style="--stagger:${idx}"
         data-event-id="${escapeHtml(ev.id)}"
         tabindex="0"
@@ -1642,57 +1674,151 @@
     return `${GITHUB_ISSUES_NEW_URL}?${params.toString()}`;
   }
 
-  function renderRolePills(allCircles) {
-    const rolePillsEl = document.getElementById("role-pills");
-    if (!rolePillsEl) return;
+  function renderUsersSvg() {
+    return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><circle cx="6.2" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.35"/><path d="M2.5 12.6c.4-2 1.8-3 3.7-3s3.3 1 3.7 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><circle cx="11.2" cy="6.2" r="1.7" stroke="currentColor" stroke-width="1.3"/><path d="M10.8 9.9c1.3.2 2.3 1 2.7 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  }
 
-    const counts = { all: allCircles.length, ecosystem: 0, peer: 0, host: 0 };
-    for (const c of allCircles) {
-      if (counts[c.roleType] != null) counts[c.roleType]++;
+  function renderRoleBadge(roleType) {
+    const key = ["ecosystem", "peer", "host"].includes(roleType) ? roleType : "host";
+    const label = ROLE_LABELS[key] || "社区主理人";
+    return `
+      <span class="role-badge role-badge--${key}">
+        <span class="role-dot role-dot--${key}" aria-hidden="true"></span>
+        <span>${escapeHtml(label)}</span>
+      </span>
+    `;
+  }
+
+  function formatLeadSourceDisplay(ev) {
+    const plat = String(ev.platformLabel || "").trim();
+    let src = String(ev.sourceName || "").trim();
+    if (plat && src) {
+      const escaped = plat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      src = src
+        .replace(new RegExp(`[（(]\\s*${escaped}\\s*[)）]`, "gi"), "")
+        .replace(new RegExp(`^${escaped}\\s*[·•\\-|/：:]\\s*`, "i"), "")
+        .trim();
+    }
+    if (!src || src.toLowerCase() === plat.toLowerCase()) return plat || "本地社群";
+    return plat ? `${plat} · ${src}` : src;
+  }
+
+  function buildPastRecapSearchUrl(ev) {
+    const q = `${ev.title || ""} 杭州 复盘 回顾 总结`;
+    return `https://www.bing.com/search?q=${encodeURIComponent(q)}`;
+  }
+
+  function copyPastEventOrganizerInfo(ev) {
+    const safeUrl = safeExternalUrl(ev.url);
+    const lines = [
+      `【AIMEET 近期回顾】${ev.title}`,
+      ev.date ? `举办日期：${ev.date}` : "",
+      `主办方：${ev.organizer}`,
+      `地点：${ev.hubZone} · ${ev.venue}`,
+      ev.recommendReason ? `亮点：${ev.recommendReason}` : "",
+      safeUrl ? `原文：${safeUrl}` : ""
+    ].filter(Boolean).join("\n");
+    copyPlainText(lines, "已复制活动与主办方信息");
+  }
+
+  function renderEcosystemFilterBar(queryMatched) {
+    const rolePillsEl = document.getElementById("role-pills");
+    const hubPillsEl = document.getElementById("hub-pills");
+    if (!rolePillsEl || !hubPillsEl) return;
+
+    const rolePool = state.circleHub === "all"
+      ? queryMatched
+      : queryMatched.filter((c) => c.hubZone === state.circleHub);
+    const roleCounts = { all: rolePool.length, ecosystem: 0, peer: 0, host: 0 };
+    for (const c of rolePool) {
+      if (roleCounts[c.roleType] != null) roleCounts[c.roleType]++;
     }
     const roles = ["all", "ecosystem", "peer", "host"];
     rolePillsEl.innerHTML = roles.map((r) => `
       <button
         type="button"
-        class="role-pill ${state.circleRole === r ? "is-active" : ""}"
+        class="lead-filter-pill lead-filter-pill--kind ${state.circleRole === r ? "is-active" : ""}"
         data-role="${r}"
         aria-pressed="${state.circleRole === r ? "true" : "false"}"
       >
+        ${r !== "all" ? `<span class="role-dot role-dot--${r}" aria-hidden="true"></span>` : ""}
         <span>${ROLE_LABELS[r]}</span>
-        <span class="role-pill-count">${counts[r]}</span>
+        <span class="lead-filter-count">${roleCounts[r]}</span>
       </button>
     `).join("");
+
+    const hubPool = state.circleRole === "all"
+      ? queryMatched
+      : queryMatched.filter((c) => c.roleType === state.circleRole);
+    const hubCounts = new Map();
+    for (const c of hubPool) {
+      const h = c.hubZone || "其他片区";
+      hubCounts.set(h, (hubCounts.get(h) || 0) + 1);
+    }
+    const dynamicHubs = HUB_ZONES.filter((h) => (hubCounts.get(h) || 0) > 0 || state.circleHub === h);
+    hubPillsEl.innerHTML = [
+      `<button
+        type="button"
+        class="lead-filter-pill lead-filter-pill--platform ${state.circleHub === "all" ? "is-active" : ""}"
+        data-hub="all"
+        aria-pressed="${state.circleHub === "all" ? "true" : "false"}"
+      >
+        <span>全部片区</span>
+        <span class="lead-filter-count">${hubPool.length}</span>
+      </button>`,
+      ...dynamicHubs.map((h) => `
+        <button
+          type="button"
+          class="lead-filter-pill lead-filter-pill--platform ${state.circleHub === h ? "is-active" : ""}"
+          data-hub="${escapeHtml(h)}"
+          aria-pressed="${state.circleHub === h ? "true" : "false"}"
+        >
+          <span>${escapeHtml(h)}</span>
+          <span class="lead-filter-count">${hubCounts.get(h) || 0}</span>
+        </button>
+      `)
+    ].join("");
   }
 
   function renderCircleCard(c, idx = 0) {
     const safeUrl = safeExternalUrl(c.url);
+    const hubMeta = c.district && c.district !== c.hubZone ? `${c.hubZone} · ${c.district}` : c.hubZone;
     return `
-      <article class="circle-card" style="--stagger:${idx}">
-        <div>
-          <div class="circle-top">
-            <h4 class="circle-name">${escapeHtml(c.name)}</h4>
-            <span class="circle-platform">${escapeHtml(ROLE_LABELS[c.roleType] || c.platform)}</span>
-          </div>
-
-          <p class="circle-collab-angle">合作切入：${escapeHtml(c.collabAngle)}</p>
-
-          <div class="circle-facts" style="margin-top:10px;">
-            <div class="circle-fact-line">
-              <span class="circle-fact-key">人群</span>
-              <span class="circle-fact-val" title="${escapeHtml(c.crowd)}">${escapeHtml(c.crowd)}</span>
-            </div>
-            <div class="circle-fact-line">
-              <span class="circle-fact-key">据点</span>
-              <span class="circle-fact-val" title="${escapeHtml(c.coffeeSpots)}">${escapeHtml(c.coffeeSpots)}</span>
-            </div>
-          </div>
-
-          <p class="circle-desc" style="margin-top:9px;">${escapeHtml(c.desc)}</p>
+      <article
+        class="circle-card"
+        style="--stagger:${idx}"
+        data-circle-id="${escapeHtml(c.id)}"
+        tabindex="0"
+        role="button"
+        aria-label="查看生态伙伴详情：${escapeHtml(c.name)}"
+      >
+        <div class="circle-card-head">
+          ${renderRoleBadge(c.roleType)}
+          <span class="circle-hub-meta" title="${escapeHtml(hubMeta)}">${escapeHtml(c.hubZone)}</span>
         </div>
 
-        <div class="circle-actions">
-          <button type="button" class="circle-btn-copy" data-icebreaker-id="${escapeHtml(c.id)}">复制破冰话术</button>
-          ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="circle-btn-go">去对接 ↗</a>` : ""}
+        <div class="circle-card-body">
+          <h4 class="circle-name">${escapeHtml(c.name)}</h4>
+          <p class="circle-collab-desc" title="${escapeHtml(c.collabAngle)}">${escapeHtml(c.collabAngle)}</p>
+          <div class="lead-clues">
+            <span class="lead-clue-chip" title="人群：${escapeHtml(c.crowd)}">
+              ${renderUsersSvg()}
+              <span>${escapeHtml(c.crowd)}</span>
+            </span>
+            <span class="lead-clue-chip" title="据点：${escapeHtml(c.coffeeSpots)}">
+              ${renderPinSvg()}
+              <span>${escapeHtml(c.coffeeSpots)}</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="circle-foot">
+          <span class="circle-type-label" title="${escapeHtml(c.type || c.platform)}">${escapeHtml(c.type || c.platform)}</span>
+          <div class="circle-foot-actions">
+            <button type="button" class="circle-mini-btn" data-icebreaker-id="${escapeHtml(c.id)}" data-stop-card="true">复制破冰话术</button>
+            ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="circle-mini-go" data-stop-card="true">去对接 ↗</a>` : ""}
+            ${renderChevronSvg("row-chevron")}
+          </div>
         </div>
       </article>
     `;
@@ -1704,7 +1830,7 @@
     const resetBtn = document.getElementById("reset-filters");
     const categoryPillsEl = document.getElementById("category-pills");
     const leadsFilterBarEl = document.getElementById("leads-filter-bar");
-    const rolePillsEl = document.getElementById("role-pills");
+    const ecosystemFilterBarEl = document.getElementById("ecosystem-filter-bar");
     const feeWrap = document.getElementById("fee-popover-wrap");
     const sortWrap = document.getElementById("sort-popover-wrap");
     if (!root) return;
@@ -1714,7 +1840,7 @@
     const isLeads = state.view === "leads";
     if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem || isLeads;
     if (leadsFilterBarEl) leadsFilterBarEl.hidden = !isLeads;
-    if (rolePillsEl) rolePillsEl.hidden = !isEcosystem;
+    if (ecosystemFilterBarEl) ecosystemFilterBarEl.hidden = !isEcosystem;
     if (feeWrap) feeWrap.hidden = isEcosystem || isLeads;
     if (sortWrap) sortWrap.hidden = isEcosystem;
     syncSortLabelsForView();
@@ -1730,7 +1856,7 @@
     if (ecoEl) ecoEl.textContent = String(dataset.circles.length);
 
     if (isEcosystem) {
-      const hasEcoFilter = state.circleRole !== "all" || state.query !== "";
+      const hasEcoFilter = state.circleRole !== "all" || state.circleHub !== "all" || state.query !== "";
       if (resetBtn) resetBtn.hidden = !hasEcoFilter;
 
       const allCircles = dataset.circles || [];
@@ -1739,11 +1865,13 @@
         ? allCircles.filter((c) => (c._hay || "").includes(q))
         : allCircles;
 
-      renderRolePills(queryMatched);
+      renderEcosystemFilterBar(queryMatched);
 
-      const filteredCircles = state.circleRole === "all"
-        ? queryMatched
-        : queryMatched.filter((c) => c.roleType === state.circleRole);
+      const filteredCircles = queryMatched.filter((c) => {
+        if (state.circleRole !== "all" && c.roleType !== state.circleRole) return false;
+        if (state.circleHub !== "all" && c.hubZone !== state.circleHub) return false;
+        return true;
+      });
 
       const totalItems = filteredCircles.length;
       const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
@@ -1761,7 +1889,7 @@
         renderPagination(0, 1, 0, 0);
         root.innerHTML = renderEmptyState(
           "当前筛选条件下暂无匹配的生态伙伴",
-          "可以尝试切换合作角色，或清空搜索关键词。",
+          "可以尝试切换合作角色、所在片区，或清空搜索关键词。",
           "重置筛选"
         );
         return;
@@ -1770,9 +1898,18 @@
       renderPagination(totalItems, totalPages, startIdx, endIdx);
       const pageItems = filteredCircles.slice(startIdx, endIdx);
       root.innerHTML = `
-        <div class="circles-grid">
-          ${pageItems.map((c, i) => renderCircleCard(c, i)).join("")}
-        </div>
+        <section class="leads-tier" aria-label="杭州生态合作方与同频圈子">
+          <div class="leads-tier-head">
+            <div class="leads-tier-title-wrap">
+              <h3 class="leads-tier-title">杭州生态合作方与同频圈子</h3>
+              <span class="leads-tier-sub">点击卡片查看完整圈子氛围、对接方式与破冰话术</span>
+            </div>
+            <span class="leads-tier-count">${totalItems} 家</span>
+          </div>
+          <div class="circles-grid">
+            ${pageItems.map((c, i) => renderCircleCard(c, i)).join("")}
+          </div>
+        </section>
       `;
       return;
     }
@@ -1952,11 +2089,14 @@
         ${relaxBannerHtml}
         <section class="time-group">
           <div class="time-group-head">
-            <h3 class="time-group-title">近期已结束</h3>
+            <h3 class="time-group-title">
+              <span>近期已结束</span>
+              <span class="time-group-sub">近期已举办的杭州线下现场档案，点击可查复盘与主办方</span>
+            </h3>
             <span class="time-group-count">本页 ${pageItems.length} 场</span>
           </div>
           <div class="event-list">
-            ${pageItems.map(renderEventRow).join("")}
+            ${pageItems.map((ev, i) => renderEventRow(ev, i, { isPast: true })).join("")}
           </div>
         </section>
       `;
@@ -2017,14 +2157,17 @@
 
     if (!backdrop || !drawer || !badgesEl || !bodyEl || !footerEl) return;
 
-    if (!state.activeEventId && document.activeElement instanceof HTMLElement) {
+    if (!state.activeEventId && !state.activeCircleId && document.activeElement instanceof HTMLElement) {
       lastFocusedBeforeDrawer = document.activeElement;
     }
 
     state.activeEventId = eventId;
+    state.activeCircleId = null;
     if (syncHash) syncHashFromState();
 
     const isLead = ev.recordType === "lead" || !parseIsoDate(ev.date);
+    const today = dataset.todayBeijing || getTodayBeijing();
+    const isPast = !isLead && Boolean(parseIsoDate(ev.date)) && (ev.effectiveEndDate || ev.date) < today;
     const timeRange = getEventTimeRange(ev);
     const timeDisplay = ev.timeKnown === false ? "时间待定" : timeRange;
     const dateSpan = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
@@ -2042,6 +2185,12 @@
         <span>${escapeHtml(leadKindLabel)}</span>
         <span class="${tag.cls}">${tag.label}</span>
       `;
+    } else if (isPast) {
+      badgesEl.innerHTML = `
+        <span class="sheet-status-badge sheet-status-badge--past">已结束</span>
+        <span class="${tag.cls}">${tag.label}</span>
+        <span>${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.category)}</span>
+      `;
     } else {
       badgesEl.innerHTML = `
         <span class="${tag.cls}">${tag.label}</span>
@@ -2057,12 +2206,16 @@
     const drawerTitle = isLead ? (ev.cleanTitle || ev.title) : ev.title;
     const leadFreshness = isLead ? formatLeadFreshness(ev.publishedAt) : "";
     const leadFreshnessText = ev.publishedAt ? `${leadFreshness}（${ev.publishedAt}）` : leadFreshness;
+    const leadSourceDisplay = isLead ? formatLeadSourceDisplay(ev) : "";
+    const feeLine = isPast
+      ? escapeHtml(ev.feeText)
+      : `${escapeHtml(ev.feeText)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}`;
 
     const factsHtml = isLead
       ? `
         <div class="sheet-facts">
           <span class="sheet-fact-label">来源平台</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.platformLabel)} · ${escapeHtml(ev.sourceName)}</span>
+          <span class="sheet-fact-val">${escapeHtml(leadSourceDisplay)}</span>
 
           <span class="sheet-fact-label">发布时间</span>
           <span class="sheet-fact-val">${escapeHtml(leadFreshnessText)}</span>
@@ -2089,7 +2242,7 @@
           <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
 
           <span class="sheet-fact-label">费用</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.feeText)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}</span>
+          <span class="sheet-fact-val">${feeLine}</span>
         </div>
       `;
 
@@ -2132,7 +2285,7 @@
       ` : ""}
 
       <div class="sheet-source">
-        <span>来源：${escapeHtml(ev.sourceName)}</span>
+        <span>来源：${escapeHtml(isLead ? leadSourceDisplay : ev.sourceName)}</span>
         <span>${ev.enrichedBy === "llm" ? "AI 核验" : "规则引擎评分"}</span>
       </div>
     `;
@@ -2154,11 +2307,27 @@
           提交定档转正
         </a>
       `;
+    } else if (isPast) {
+      const recapUrl = buildPastRecapSearchUrl(ev);
+      footerEl.innerHTML = `
+        ${safeUrl ? `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            查看活动原文 ↗
+          </a>
+        ` : ""}
+        <a href="${escapeHtml(recapUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          搜现场复盘
+        </a>
+        <button type="button" class="btn-secondary" id="drawer-copy-past-btn">复制活动/主办方</button>
+      `;
+
+      const copyPastBtn = document.getElementById("drawer-copy-past-btn");
+      if (copyPastBtn) copyPastBtn.addEventListener("click", () => copyPastEventOrganizerInfo(ev));
     } else {
       footerEl.innerHTML = `
         ${safeUrl ? `
           <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            前往报名 / 原文
+            前往报名 / 原文 ↗
           </a>
         ` : ""}
         <button type="button" class="btn-secondary" id="drawer-ics-btn">导出日历 (.ics)</button>
@@ -2182,13 +2351,123 @@
     document.body.style.overflow = "hidden";
   }
 
+  function openCircleDrawer(circleId, { syncHash = true } = {}) {
+    const c = dataset.circlesById.get(circleId);
+    if (!c) return;
+
+    const backdrop = document.getElementById("drawer-backdrop");
+    const drawer = document.getElementById("detail-drawer");
+    const badgesEl = document.getElementById("drawer-badges");
+    const bodyEl = document.getElementById("drawer-body");
+    const footerEl = document.getElementById("drawer-footer");
+    if (!backdrop || !drawer || !badgesEl || !bodyEl || !footerEl) return;
+
+    if (!state.activeEventId && !state.activeCircleId && document.activeElement instanceof HTMLElement) {
+      lastFocusedBeforeDrawer = document.activeElement;
+    }
+
+    state.activeEventId = null;
+    state.activeCircleId = circleId;
+    if (syncHash) syncHashFromState();
+
+    badgesEl.innerHTML = `
+      ${renderRoleBadge(c.roleType)}
+      <span>${escapeHtml(c.hubZone)}${c.type ? " · " + escapeHtml(c.type) : ""}</span>
+    `;
+
+    const hubDisplay = c.district && c.district !== c.hubZone ? `${c.hubZone} · ${c.district}` : c.hubZone;
+    const tagsHtml = (c.tags || []).length
+      ? `<div class="sheet-tags-row">${c.tags.map((t) => `<span class="mini-chip">${escapeHtml(t)}</span>`).join("")}</div>`
+      : "";
+
+    bodyEl.innerHTML = `
+      <h2 class="sheet-title" id="drawer-title">${escapeHtml(c.name)}</h2>
+
+      <div class="sheet-facts">
+        <span class="sheet-fact-label">所在片区</span>
+        <span class="sheet-fact-val">${escapeHtml(hubDisplay)}</span>
+
+        <span class="sheet-fact-label">常驻据点</span>
+        <span class="sheet-fact-val">${escapeHtml(c.coffeeSpots)}</span>
+
+        <span class="sheet-fact-label">目标人群</span>
+        <span class="sheet-fact-val">${escapeHtml(c.crowd)}</span>
+
+        <span class="sheet-fact-label">对接渠道</span>
+        <span class="sheet-fact-val">${escapeHtml(c.howToConnect || c.platform)}</span>
+      </div>
+
+      <div>
+        <h3 class="sheet-block-title">合作切入</h3>
+        <p class="sheet-highlight">${escapeHtml(c.collabAngle)}</p>
+      </div>
+
+      <div>
+        <h3 class="sheet-block-title">圈子氛围与简介</h3>
+        ${c.vibe ? `<p class="sheet-audience" style="margin-top:0;margin-bottom:8px;"><strong>现场氛围：</strong>${escapeHtml(c.vibe)}</p>` : ""}
+        <p class="sheet-summary">${escapeHtml(c.desc)}</p>
+        ${tagsHtml}
+      </div>
+
+      <div>
+        <h3 class="sheet-block-title">破冰话术参考</h3>
+        <blockquote class="sheet-icebreaker-box">${escapeHtml(c.icebreaker)}</blockquote>
+      </div>
+
+      <div class="sheet-source">
+        <span>渠道：${escapeHtml(c.platform)}</span>
+        <span>AIMEET 杭州生态名录</span>
+      </div>
+    `;
+
+    const safeUrl = safeExternalUrl(c.url);
+    footerEl.innerHTML = `
+      ${safeUrl ? `
+        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          去对接 ↗
+        </a>
+      ` : ""}
+      <button type="button" class="btn-secondary" id="drawer-circle-copy-btn">复制破冰话术</button>
+      <button type="button" class="btn-secondary btn-secondary--accent" id="drawer-circle-search-btn">搜 TA 近期活动</button>
+    `;
+
+    const copyBtn = document.getElementById("drawer-circle-copy-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copyPlainText(c.icebreaker, `已复制「${c.name}」破冰话术`));
+    }
+
+    const searchBtn = document.getElementById("drawer-circle-search-btn");
+    if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const kw = (c.keyword || c.name || "").trim();
+        closeDrawer({ syncHash: false });
+        state.query = kw;
+        state.page = 1;
+        syncSearchUI();
+        setView("schedule");
+        const dirEl = document.getElementById("directory-section");
+        if (dirEl) dirEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    backdrop.hidden = false;
+    drawer.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      drawer.focus();
+    });
+    document.body.style.overflow = "hidden";
+  }
+
   function closeDrawer({ syncHash = true } = {}) {
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("detail-drawer");
     if (!backdrop || !drawer) return;
 
-    const wasOpen = Boolean(state.activeEventId);
+    const wasOpen = Boolean(state.activeEventId || state.activeCircleId);
     state.activeEventId = null;
+    state.activeCircleId = null;
     if (syncHash && wasOpen) syncHashFromState();
 
     backdrop.classList.remove("is-open");
@@ -2196,7 +2475,7 @@
     drawer.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     setTimeout(() => {
-      if (!state.activeEventId) backdrop.hidden = true;
+      if (!state.activeEventId && !state.activeCircleId) backdrop.hidden = true;
     }, 260);
 
     if (lastFocusedBeforeDrawer && lastFocusedBeforeDrawer.isConnected) {
@@ -2494,8 +2773,10 @@
     if (state.view === "leads" && state.leadKind !== "all") params.set("lk", state.leadKind);
     if (state.view === "leads" && state.leadPlatform !== "all") params.set("lp", state.leadPlatform);
     if (state.view === "ecosystem" && state.circleRole !== "all") params.set("role", state.circleRole);
+    if (state.view === "ecosystem" && state.circleHub !== "all") params.set("hub", state.circleHub);
     if (state.query) params.set("q", state.query);
     if (state.activeEventId) params.set("e", state.activeEventId);
+    else if (state.activeCircleId) params.set("c", state.activeCircleId);
 
     const qs = params.toString();
     const targetUrl = qs ? `#${qs}` : `${window.location.pathname}${window.location.search}`;
@@ -2532,10 +2813,12 @@
       const nextFee = params.get("fee");
       const nextSort = params.get("sort");
       const nextRole = params.get("role");
+      const nextHub = params.get("hub");
       const nextLeadKind = params.get("lk");
       const nextLeadPlatform = params.get("lp");
       const nextQuery = params.get("q");
       const nextEventId = params.get("e");
+      const nextCircleId = params.get("c");
 
       state.view = VALID_VIEWS.has(nextView) ? nextView : "schedule";
       state.intent = INTENT_META[nextIntent] ? nextIntent : "all";
@@ -2544,6 +2827,7 @@
       state.fee = VALID_FEES.has(nextFee) ? nextFee : "all";
       state.sort = VALID_SORTS.has(nextSort) ? nextSort : "smart";
       state.circleRole = VALID_ROLES.has(nextRole) ? nextRole : "all";
+      state.circleHub = nextHub && HUB_ZONES.includes(nextHub) ? nextHub : "all";
       state.leadKind = VALID_LEAD_KINDS.has(nextLeadKind) ? nextLeadKind : "all";
       state.leadPlatform = VALID_LEAD_PLATFORMS.has(nextLeadPlatform) ? nextLeadPlatform : "all";
       state.newsExpanded = false;
@@ -2581,7 +2865,11 @@
         if (state.activeEventId !== nextEventId) {
           openDrawer(nextEventId, { syncHash: false });
         }
-      } else if (fromHashChange && state.activeEventId) {
+      } else if (nextCircleId && dataset.circlesById.has(nextCircleId)) {
+        if (state.activeCircleId !== nextCircleId) {
+          openCircleDrawer(nextCircleId, { syncHash: false });
+        }
+      } else if (fromHashChange && (state.activeEventId || state.activeCircleId)) {
         closeDrawer({ syncHash: false });
       }
       return true;
@@ -2637,6 +2925,7 @@
     state.query = "";
     state.sort = "smart";
     state.circleRole = "all";
+    state.circleHub = "all";
     state.leadKind = "all";
     state.leadPlatform = "all";
     state.newsExpanded = false;
@@ -2856,15 +3145,27 @@
 
     // Card / Row clicks & keyboard activation
     const handleCardClick = (e) => {
-      if (e.target.closest("a[data-stop-card], a")) return;
+      if (e.target.closest("a[data-stop-card], button[data-stop-card], a")) return;
+      const circleCard = e.target.closest("[data-circle-id]");
+      if (circleCard) {
+        openCircleDrawer(circleCard.dataset.circleId);
+        return;
+      }
       const card = e.target.closest("[data-event-id]");
       if (card) openDrawer(card.dataset.eventId);
     };
 
     const handleCardKeydown = (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("button, a")) return;
+      const circleCard = e.target.closest("[data-circle-id]");
+      if (circleCard) {
+        e.preventDefault();
+        openCircleDrawer(circleCard.dataset.circleId);
+        return;
+      }
       const card = e.target.closest("[data-event-id]");
-      if (!card || e.target.closest("button, a")) return;
+      if (!card) return;
       e.preventDefault();
       openDrawer(card.dataset.eventId);
     };
@@ -2902,7 +3203,8 @@
         }
         const iceBtn = e.target.closest("[data-icebreaker-id]");
         if (iceBtn) {
-          const circle = (dataset.circles || []).find((c) => c.id === iceBtn.dataset.icebreakerId);
+          e.stopPropagation();
+          const circle = dataset.circlesById.get(iceBtn.dataset.icebreakerId);
           if (circle) copyPlainText(circle.icebreaker, `已复制「${circle.name}」破冰话术`);
           return;
         }
@@ -2911,16 +3213,28 @@
       timelineRoot.addEventListener("keydown", handleCardKeydown);
     }
 
-    // Role filter pills for 生态名录 tab
-    const rolePillsEl = document.getElementById("role-pills");
-    if (rolePillsEl) {
-      rolePillsEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-role]");
-        if (!btn) return;
-        state.circleRole = btn.dataset.role || "all";
-        state.page = 1;
-        renderDirectory();
-        syncHashFromState();
+    // Ecosystem filter bar (role pills & hub zone pills)
+    const ecoFilterBar = document.getElementById("ecosystem-filter-bar");
+    if (ecoFilterBar) {
+      ecoFilterBar.addEventListener("click", (e) => {
+        const roleBtn = e.target.closest("[data-role]");
+        if (roleBtn) {
+          state.circleRole = roleBtn.dataset.role || "all";
+          state.page = 1;
+          renderDirectory();
+          syncHashFromState();
+          return;
+        }
+        const hubBtn = e.target.closest("[data-hub]");
+        if (hubBtn) {
+          const nextHub = hubBtn.dataset.hub || "all";
+          if (nextHub === "all" || HUB_ZONES.includes(nextHub)) {
+            state.circleHub = nextHub;
+            state.page = 1;
+            renderDirectory();
+            syncHashFromState();
+          }
+        }
       });
     }
 
@@ -2937,7 +3251,8 @@
 
     // Global keyboard shortcuts & drawer Tab focus trap
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Tab" && state.activeEventId) {
+      const isDrawerOpen = Boolean(state.activeEventId || state.activeCircleId);
+      if (e.key === "Tab" && isDrawerOpen) {
         const drawer = document.getElementById("detail-drawer");
         if (drawer) {
           const focusables = getFocusableInDrawer(drawer);
@@ -2963,7 +3278,7 @@
 
       if (e.key === "Escape") {
         closeAllPopovers();
-        if (state.activeEventId) {
+        if (isDrawerOpen) {
           closeDrawer();
         } else if (document.activeElement === searchInput && state.query) {
           clearTimeout(searchDebounceTimer);
