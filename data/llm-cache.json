@@ -6729,5 +6729,204 @@
     "recommendReason": "良渚已形成常态化的 AI 线下小局，值得关注这位主理人的后续场次以蹲具体日程。",
     "_cachedAt": "2026-12-18T00:47:44.844Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "8da9c988cc83dd8f": {
+    "id": "extra-platforms-1d3f47f125",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-16",
+    "hubZone": "钱江新城",
+    "organizer": "低空经济资源网",
+    "knowledgeScore": 78,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "产业趋势",
+      "低空经济"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "企业决策者"
+    ],
+    "audienceHint": "低空经济产业链企业与投资人",
+    "recommendReason": "国家级低空装备产业年度大会落地杭州国际博览中心，政策、整机与供应链资源一次到位。",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "399938c683f5ade4": {
+    "id": "extra-platforms-d0b38b77bc",
+    "isSpam": true,
+    "spamReason": "媒体转载的论坛新闻稿，无具体场馆地址与可报名入口，主办方为新闻聚合站而非真实办会机构，属于无法参与的挂名线索",
+    "date": null,
+    "hubZone": "钱江新城",
+    "organizer": "Dosya Haber",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "无（非可参与活动）",
+    "recommendReason": "",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "42b150be4347a66f": {
+    "id": "lianpu-cf939db627",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-26",
+    "hubZone": "云谷·西湖",
+    "organizer": "AURA AI / 初隅linkup创业链接力社群 / 文三数字生活街区",
+    "knowledgeScore": 58,
+    "collabScore": 84,
+    "knowledgeTags": [
+      "创业实操",
+      "AI应用",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "路演/投融资",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业早期团队与投资人",
+    "recommendReason": "六位实战嘉宾拆解AI轻创业真实路径，文三街区现场可直接对接资源与同行。",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ca186b991c1f832a": {
+    "id": "lianpu-36f34a698a",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "其他片区",
+    "organizer": "阿里云 / 千熵文化",
+    "knowledgeScore": 72,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "实操演示",
+      "AI办公",
+      "渠道政策"
+    ],
+    "collabTags": [
+      "生态合作",
+      "产业对接",
+      "渠道伙伴"
+    ],
+    "audienceHint": "云生态服务商与企业IT负责人",
+    "recommendReason": "千问办公产品现场实操演示，MaaS渠道政策一手解读，适合服务商当面谈合作。",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9af75b04f7a8446d": {
+    "id": "lianpu-53bc2e0945",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-23",
+    "hubZone": "其他片区",
+    "organizer": "满天星OPC社区",
+    "knowledgeScore": 75,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察",
+      "交付实践"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "交付工程师与AI小团队创始人",
+    "recommendReason": "从业务转型与小团队创业双视角拆解FDE交付与市场机会，务实不空谈。",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a03cd5ccc92c0890": {
+    "id": "lianpu-0240209872",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "其他片区",
+    "organizer": "米陌科技",
+    "knowledgeScore": 62,
+    "collabScore": 60,
+    "knowledgeTags": [
+      "产品发布",
+      "行业洞察",
+      "出海工具"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI工具用户与出海从业者",
+    "recommendReason": "五大产品更新一次讲清，GlobalLead AI 等新品现场放出公测名额。",
+    "_cachedAt": "2026-12-18T05:39:01.567Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "70b7b7f8a5cc5aca": {
+    "id": "news-1755bb422a",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-18",
+    "hubZone": "其他片区",
+    "organizer": "低空经济资源网",
+    "knowledgeScore": 78,
+    "collabScore": 86,
+    "knowledgeTags": [
+      "产业洞察",
+      "政策前沿",
+      "低空经济"
+    ],
+    "collabTags": [
+      "产业对接",
+      "政府/企业"
+    ],
+    "audienceHint": "低空产业链企业与投资人",
+    "recommendReason": "低空装备产业大会落地杭州，链主企业与地方政策同台，是看清赛道风向的窗口。",
+    "_cachedAt": "2026-12-18T05:39:16.144Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4c37e381371250e9": {
+    "id": "x-91c7f1a629",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 58,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "AI硬件",
+      "实操体验"
+    ],
+    "collabTags": [
+      "社区人脉",
+      "生态合作"
+    ],
+    "audienceHint": "杭州AI硬件玩家与内容创作者",
+    "recommendReason": "现场抽送可刷机的AI硬件胸牌，能摸到AI硬件产品化的一手体验与同好。",
+    "_cachedAt": "2026-12-18T05:39:16.144Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5c124eb72f2cb0b4": {
+    "id": "x-fa19315cdd",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 18,
+    "collabScore": 28,
+    "knowledgeTags": [
+      "社群动态"
+    ],
+    "collabTags": [
+      "社群人脉"
+    ],
+    "audienceHint": "关注AI社群动向的杭州爱好者",
+    "recommendReason": "仅记录杭州Grok聚会破千人的社群热度，无时间地点，仅作生态观察参考。",
+    "_cachedAt": "2026-12-18T05:39:16.144Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
