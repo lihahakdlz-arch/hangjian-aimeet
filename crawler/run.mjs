@@ -26,7 +26,12 @@ import {
   normalizeEvent
 } from "./lib/normalize.mjs";
 import { enrichEventsWithLLM } from "./lib/llm-enrich.mjs";
-import { enrichLeadItem, isConcludedNewsLead } from "./lib/leads.mjs";
+import {
+  classifyRecordBucket,
+  enrichLeadItem,
+  getBeijingTodayStr,
+  isConcludedNewsLead
+} from "./lib/leads.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -213,6 +218,8 @@ const allResults = rawResults.map((r) => {
   return r;
 });
 
+const todayStr = getBeijingTodayStr();
+
 // Re-apply latest hub zone, category, recordType & dual-dimension scoring to all items (including cached ones)
 const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [])].map((ev) => {
   const locationContext = `${ev.venue || ""} ${ev.title || ""} ${ev.summary || ""} ${ev.organizer || ""} ${ev.sourceName || ""}`;
@@ -225,7 +232,7 @@ const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [
     ev.sourceId === "manual" && ev.category && CATEGORIES.includes(ev.category)
       ? ev.category
       : detectCategory(ev.title, ev.summary, ev.tags);
-  const recordType = ev.date ? "event" : "lead";
+  const recordType = classifyRecordBucket(ev, todayStr);
   const isCoffeeChat = detectCoffeeChat(ev.title, ev.summary, ev.tags, category);
   const dual = computeDualScore({ ...ev, district, hubZone, category });
   return {
@@ -242,7 +249,6 @@ const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [
 });
 
 // Filter by date window (keep upcoming + recent past for dated events; keep recent 25 days for undated leads)
-const todayStr = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const todayMs = new Date(`${todayStr}T00:00:00+08:00`).getTime();
 const minMs = todayMs - (cfg.windowDaysPast ?? 2) * 86400000;
 const maxMs = todayMs + (cfg.windowDaysFuture ?? 90) * 86400000;
@@ -305,14 +311,19 @@ const finalEvents = llmRes.events
     return true;
   })
   .map((ev) => {
-    const recordType = ev.recordType || (ev.date ? "event" : "lead");
-    return recordType === "lead" ? enrichLeadItem({ ...ev, recordType, contentType: recordType }) : ev;
+    const recordType = classifyRecordBucket(ev, todayStr);
+    return recordType === "lead"
+      ? enrichLeadItem(ev, todayStr)
+      : { ...ev, recordType: "event", contentType: "event" };
   });
 
-// Sort: dated upcoming ascending (same day sorted by overallScore desc) -> undated fresh leads by overallScore desc -> recent past desc
+// Sort: official upcoming ascending -> leads (dated_social asc -> upcoming_lead -> industry_news) -> recent past desc
+const LEAD_KIND_ORDER = { dated_social: 0, upcoming_lead: 1, industry_news: 2 };
 finalEvents.sort((a, b) => {
-  const aRank = a.recordType === "event" && a.date ? (a.date >= todayStr ? 0 : 2) : 1;
-  const bRank = b.recordType === "event" && b.date ? (b.date >= todayStr ? 0 : 2) : 1;
+  const aEnd = a.endDate || a.date;
+  const bEnd = b.endDate || b.date;
+  const aRank = a.recordType === "event" && aEnd ? (aEnd >= todayStr ? 0 : 2) : 1;
+  const bRank = b.recordType === "event" && bEnd ? (bEnd >= todayStr ? 0 : 2) : 1;
   if (aRank !== bRank) return aRank - bRank;
   if (aRank === 0) {
     const dc = a.date.localeCompare(b.date);
@@ -320,6 +331,13 @@ finalEvents.sort((a, b) => {
     return (b.overallScore || 0) - (a.overallScore || 0);
   }
   if (aRank === 1) {
+    const ka = LEAD_KIND_ORDER[a.leadKind] ?? 1;
+    const kb = LEAD_KIND_ORDER[b.leadKind] ?? 1;
+    if (ka !== kb) return ka - kb;
+    if (a.leadKind === "dated_social") {
+      const dc = (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99");
+      if (dc !== 0) return dc;
+    }
     const qc = (b.overallScore || 0) - (a.overallScore || 0);
     if (qc !== 0) return qc;
     return (b.publishedAt || "0000-00-00").localeCompare(a.publishedAt || "0000-00-00");
@@ -331,8 +349,8 @@ finalEvents.sort((a, b) => {
 
 const confirmedEventCount = finalEvents.filter((e) => e.recordType === "event").length;
 const leadRecordCount = finalEvents.filter((e) => e.recordType === "lead").length;
-const upcomingCount = finalEvents.filter((e) => e.recordType === "event" && e.date && e.date >= todayStr).length;
-const recentPastCount = finalEvents.filter((e) => e.recordType === "event" && e.date && e.date < todayStr).length;
+const upcomingCount = finalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) >= todayStr).length;
+const recentPastCount = finalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) < todayStr).length;
 const socialLeadCount = finalEvents.filter(
   (e) => e.recordType === "lead" || e.channel === "x" || e.channel === "xiaohongshu" || e.channel === "wechat" || e.channel === "news"
 ).length;
@@ -353,11 +371,14 @@ for (const e of finalEvents) {
 const leadItems = finalEvents.filter((e) => e.recordType === "lead");
 const byLeadKind = leadItems.reduce(
   (acc, e) => {
-    const k = e.leadKind === "industry_news" ? "industry_news" : "upcoming_lead";
+    const k =
+      e.leadKind === "dated_social" || e.leadKind === "industry_news"
+        ? e.leadKind
+        : "upcoming_lead";
     acc[k] = (acc[k] || 0) + 1;
     return acc;
   },
-  { upcoming_lead: 0, industry_news: 0 }
+  { dated_social: 0, upcoming_lead: 0, industry_news: 0 }
 );
 const byLeadPlatform = leadItems.reduce((acc, e) => {
   const k = e.platformKey || "community";
@@ -382,6 +403,7 @@ const report = {
     finalDeduped: finalEvents.length,
     events: confirmedEventCount,
     leads: leadRecordCount,
+    datedSocial: byLeadKind.dated_social,
     upcomingLeads: byLeadKind.upcoming_lead,
     industryNews: byLeadKind.industry_news,
     upcoming: upcomingCount,

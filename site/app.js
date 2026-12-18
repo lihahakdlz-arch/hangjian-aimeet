@@ -69,9 +69,12 @@
 
   const LEAD_KIND_LABELS = {
     all: "全部",
-    upcoming_lead: "活动预告·约局",
-    industry_news: "行业·落地快讯"
+    dated_social: "已定档活动",
+    upcoming_lead: "未定档预告",
+    industry_news: "行业快讯"
   };
+
+  const SOCIAL_CHANNELS = new Set(["x", "xiaohongshu", "wechat"]);
 
   const PLATFORM_ORDER = ["x", "xiaohongshu", "wechat", "media", "community"];
 
@@ -91,7 +94,7 @@
   const VALID_FEES = new Set(["all", "免费", "收费", "待确认"]);
   const VALID_SORTS = new Set(["smart", "date", "knowledge", "collab", "overall"]);
   const VALID_ROLES = new Set(["all", "ecosystem", "peer", "host"]);
-  const VALID_LEAD_KINDS = new Set(["all", "upcoming_lead", "industry_news"]);
+  const VALID_LEAD_KINDS = new Set(["all", "dated_social", "upcoming_lead", "industry_news"]);
   const VALID_LEAD_PLATFORMS = new Set(["all", ...PLATFORM_ORDER]);
   const KNOWN_ANCHORS = new Set(["top", "picks-section", "directory-section"]);
 
@@ -348,7 +351,11 @@
     return "community";
   }
 
-  function inferLeadKind(item, platformKey) {
+  function inferLeadKind(item, platformKey, hasValidUpcomingDate = false) {
+    if (hasValidUpcomingDate && (item.leadKind === "dated_social" || SOCIAL_CHANNELS.has(String(item.channel || "").toLowerCase()))) {
+      return "dated_social";
+    }
+    if (item.leadKind === "dated_social" && hasValidUpcomingDate) return "dated_social";
     if (item.leadKind === "upcoming_lead" || item.leadKind === "industry_news") return item.leadKind;
     const text = `${item.title || ""} ${item.summary || ""} ${item.registrationStatus || ""}`;
     const hasEventSignal = /报名|招募|约局|见面会|沙龙|工作坊|峰会|黑客松|路演|Demo|线下局|聚会|饭局|闭门|交流局|开放麦|Workshop|Meetup|Coffee/i.test(text) || Boolean(item.isCoffeeChat);
@@ -388,15 +395,33 @@
     return "杭州·地点待核实";
   }
 
-  function formatLeadFreshness(publishedAt) {
-    if (!publishedAt || !parseIsoDate(publishedAt)) return "近期线索";
-    const today = dataset.todayBeijing || getTodayBeijing();
-    const diff = diffDays(today, publishedAt);
-    if (diff <= 0) return "今天";
-    if (diff === 1) return "昨天";
-    if (diff <= 14) return `${diff}天前`;
+  function formatCalendarPublishDate(publishedAt) {
+    if (!publishedAt || !parseIsoDate(publishedAt)) return "近期发布";
     const m = String(publishedAt).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    return m ? `${Number(m[2])}月${Number(m[3])}日` : "近期线索";
+    if (!m) return "近期发布";
+    const todayYear = (dataset.todayBeijing || getTodayBeijing()).slice(0, 4);
+    const yearPrefix = m[1] !== todayYear ? `${m[1]}年` : "";
+    return `${yearPrefix}${Number(m[2])}月${Number(m[3])}日发布`;
+  }
+
+  function formatMonthDayCn(dateStr) {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[2])}月${Number(m[3])}日` : "";
+  }
+
+  function formatSocialEventDate(ev) {
+    if (!ev || !parseIsoDate(ev.date)) return "";
+    const startMd = formatMonthDayCn(ev.date);
+    if (ev.effectiveEndDate && ev.effectiveEndDate > ev.date) {
+      const endMd = formatMonthDayCn(ev.effectiveEndDate);
+      return `${startMd}–${endMd}`;
+    }
+    const wk = getWeekdayCn(ev.date);
+    return wk ? `${startMd} ${wk}` : startMd;
+  }
+
+  function formatLeadFreshness(publishedAt) {
+    return formatCalendarPublishDate(publishedAt);
   }
 
   function computeLeadRecencyBoost(publishedAt) {
@@ -511,9 +536,17 @@
         const validEnd = item.endDate && parseIsoDate(item.endDate) && (!validStart || item.endDate >= validStart)
           ? item.endDate
           : validStart;
+        const channelLower = String(item.channel || "").toLowerCase();
+        const isSocialChannel = SOCIAL_CHANNELS.has(channelLower);
+        const isPastDated = Boolean(validStart && (validEnd || validStart) < todayBeijing);
+        const isUpcomingDated = Boolean(validStart && (validEnd || validStart) >= todayBeijing);
+        const isDatedSocial = isUpcomingDated && (isSocialChannel || recordType === "lead" || item.leadKind === "dated_social");
+        const effectiveRecordType = isPastDated
+          ? "event"
+          : (isDatedSocial || !validStart || recordType === "lead" ? "lead" : "event");
         const platformKey = inferPlatformKey(item);
         const platformLabel = (item.platformLabel && String(item.platformLabel).trim()) || PLATFORM_LABELS[platformKey] || "本地社群";
-        const leadKind = inferLeadKind(item, platformKey);
+        const leadKind = isDatedSocial ? "dated_social" : inferLeadKind(item, platformKey, false);
         const cleanTitle = (item.cleanTitle && String(item.cleanTitle).trim()) || fallbackCleanTitle(item.title);
         const timeHint = inferTimeHint(item);
         const locationHint = inferLocationHint(item, hubZone);
@@ -522,7 +555,7 @@
         const normalized = {
           ...item,
           id,
-          recordType,
+          recordType: effectiveRecordType,
           hubZone,
           feeType,
           feeText: item.feeText || feeType,
@@ -562,7 +595,7 @@
           ...(normalized.collabTags || [])
         ].join(" ").toLowerCase();
 
-        normalized._weekBucket = recordType === "lead" || !validStart
+        normalized._weekBucket = effectiveRecordType === "lead" || !validStart
           ? ""
           : computeWeekBucket(validStart, validEnd, weekBuckets, todayBeijing);
 
@@ -580,12 +613,14 @@
 
     for (const ev of merged) {
       byId.set(ev.id, ev);
-      if (ev.recordType === "lead" || !parseIsoDate(ev.date)) {
-        leads.push(ev);
-      } else if ((ev.effectiveEndDate || ev.date) >= todayBeijing) {
-        upcoming.push(ev);
-      } else {
+      const hasValidDate = Boolean(parseIsoDate(ev.date));
+      const endRef = ev.effectiveEndDate || ev.date;
+      if (hasValidDate && endRef < todayBeijing) {
         past.push(ev);
+      } else if (ev.recordType === "lead" || !hasValidDate) {
+        leads.push(ev);
+      } else {
+        upcoming.push(ev);
       }
     }
 
@@ -1493,12 +1528,12 @@
     if (!kindContainer || !platContainer) return;
 
     const kindPool = dataset.leads.filter((ev) => matchesFilters(ev, { ignoreLeadKind: true }));
-    const kindCounts = { all: kindPool.length, upcoming_lead: 0, industry_news: 0 };
+    const kindCounts = { all: kindPool.length, dated_social: 0, upcoming_lead: 0, industry_news: 0 };
     for (const ev of kindPool) {
       if (kindCounts[ev.leadKind] != null) kindCounts[ev.leadKind]++;
     }
 
-    const kindOrder = ["all", "upcoming_lead", "industry_news"];
+    const kindOrder = ["all", "dated_social", "upcoming_lead", "industry_news"];
     kindContainer.innerHTML = kindOrder.map((k) => `
       <button
         type="button"
@@ -1547,14 +1582,43 @@
 
   function renderLeadCard(ev, idx = 0) {
     const tag = getIntentTagMeta(ev, false);
-    const freshness = formatLeadFreshness(ev.publishedAt);
+    const isDated = ev.leadKind === "dated_social" && Boolean(parseIsoDate(ev.date));
     const headline = ev.cleanTitle || ev.title;
     const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
     const safeUrl = safeExternalUrl(ev.url);
 
+    let headerMetaHtml = "";
+    let timeChipText = "";
+    let locChipText = "";
+
+    if (isDated) {
+      const today = dataset.todayBeijing || getTodayBeijing();
+      const dDiff = diffDays(ev.date, today);
+      const isOngoing = Boolean(ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
+      const dayBadge = isOngoing
+        ? `<span class="date-micro-badge date-micro-badge--today">进行中</span>`
+        : dDiff === 0
+          ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
+          : dDiff === 1
+            ? `<span class="date-micro-badge">明天</span>`
+            : "";
+      const eventDateLabel = formatSocialEventDate(ev);
+      const timeRange = getEventTimeRange(ev);
+      headerMetaHtml = `<span class="lead-event-date-pill">${escapeHtml(eventDateLabel)}</span>${dayBadge}`;
+      timeChipText = timeRange ? `${formatMonthDayCn(ev.date)} ${timeRange}` : eventDateLabel;
+      locChipText = ev.venue && !/详见|待定|待核实|^杭州$/.test(ev.venue)
+        ? (ev.venue.length > 22 ? `${ev.venue.slice(0, 21)}…` : ev.venue)
+        : (ev.locationHint || ev.hubZone || "杭州");
+    } else {
+      const publishLabel = formatCalendarPublishDate(ev.publishedAt);
+      headerMetaHtml = `<span class="lead-freshness">${escapeHtml(publishLabel)}</span>`;
+      timeChipText = (!ev.timeHint || ev.timeHint === "时间待核实") ? "活动日期待定" : ev.timeHint;
+      locChipText = ev.locationHint || "杭州·地点待核实";
+    }
+
     return `
       <article
-        class="lead-card"
+        class="lead-card${isDated ? " lead-card--dated" : ""}"
         style="--stagger:${idx}"
         data-event-id="${escapeHtml(ev.id)}"
         tabindex="0"
@@ -1564,7 +1628,7 @@
         <div class="lead-card-head">
           <div class="lead-source-group">
             ${renderPlatformBadge(ev, false)}
-            <span class="lead-freshness">${escapeHtml(freshness)}</span>
+            ${headerMetaHtml}
           </div>
           <span class="${tag.cls}">${tag.label}</span>
         </div>
@@ -1573,13 +1637,13 @@
           <h4 class="lead-title">${escapeHtml(headline)}</h4>
           ${summaryText ? `<p class="lead-desc">${escapeHtml(summaryText)}</p>` : ""}
           <div class="lead-clues">
-            <span class="lead-clue-chip" title="${escapeHtml(ev.timeHint)}">
+            <span class="lead-clue-chip" title="${escapeHtml(timeChipText)}">
               ${renderClockSvg()}
-              <span>${escapeHtml(ev.timeHint)}</span>
+              <span>${escapeHtml(timeChipText)}</span>
             </span>
-            <span class="lead-clue-chip" title="${escapeHtml(ev.locationHint)}">
+            <span class="lead-clue-chip" title="${escapeHtml(locChipText)}">
               ${renderPinSvg()}
-              <span>${escapeHtml(ev.locationHint)}</span>
+              <span>${escapeHtml(locChipText)}</span>
             </span>
           </div>
         </div>
@@ -1605,7 +1669,7 @@
   }
 
   function renderNewsRow(ev) {
-    const freshness = formatLeadFreshness(ev.publishedAt);
+    const publishLabel = formatCalendarPublishDate(ev.publishedAt);
     const headline = ev.cleanTitle || ev.title;
     const loc = ev.locationHint && ev.locationHint !== "杭州·地点待核实"
       ? ev.locationHint
@@ -1622,7 +1686,7 @@
       >
         <div class="news-row-left">
           ${renderPlatformBadge(ev, true)}
-          <span class="lead-freshness">${escapeHtml(freshness)}</span>
+          <span class="lead-freshness">${escapeHtml(publishLabel)}</span>
         </div>
         <div class="news-row-main">
           <h4 class="news-row-title" title="${escapeHtml(headline)}">${escapeHtml(headline)}</h4>
@@ -1966,20 +2030,33 @@
       : "";
 
     if (isLeads) {
-      const sortedLeads = sortItems(filtered, "leads");
-      const totalItems = sortedLeads.length;
-      const upcomingLeads = sortedLeads.filter((ev) => ev.leadKind !== "industry_news");
-      const newsLeads = sortedLeads.filter((ev) => ev.leadKind === "industry_news");
+      const totalItems = filtered.length;
+      const datedSocialRaw = filtered.filter((ev) => ev.leadKind === "dated_social");
+      const datedSocialLeads = (state.sort === "knowledge" || state.sort === "collab" || state.sort === "overall")
+        ? sortItems(datedSocialRaw, "leads")
+        : datedSocialRaw.slice().sort((a, b) =>
+            (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99") || b.overallScore - a.overallScore
+          );
+      const upcomingLeads = sortItems(
+        filtered.filter((ev) => ev.leadKind === "upcoming_lead"),
+        "leads"
+      );
+      const newsLeads = sortItems(
+        filtered.filter((ev) => ev.leadKind === "industry_news"),
+        "leads"
+      );
 
       renderPagination(0, 1, 0, 0);
 
       if (metaEl) {
-        if (state.leadKind === "upcoming_lead") {
-          metaEl.textContent = `共 ${totalItems} 条活动预告·约局${intentNote}`;
+        if (state.leadKind === "dated_social") {
+          metaEl.textContent = `共 ${totalItems} 条已定档社媒活动${intentNote}`;
+        } else if (state.leadKind === "upcoming_lead") {
+          metaEl.textContent = `共 ${totalItems} 条未定档预告与约局${intentNote}`;
         } else if (state.leadKind === "industry_news") {
-          metaEl.textContent = `共 ${totalItems} 条行业·落地快讯${intentNote}`;
+          metaEl.textContent = `共 ${totalItems} 条行业与园区快讯${intentNote}`;
         } else {
-          metaEl.textContent = `共 ${totalItems} 条社媒线索（${upcomingLeads.length} 条预告约局 · ${newsLeads.length} 条行业快讯）${intentNote}`;
+          metaEl.textContent = `共 ${totalItems} 条社媒线索（${datedSocialLeads.length} 条已定档 · ${upcomingLeads.length} 条未定档 · ${newsLeads.length} 条行业快讯）${intentNote}`;
         }
       }
 
@@ -1992,15 +2069,33 @@
         return;
       }
 
-      const showUpcomingTier = state.leadKind !== "industry_news" && upcomingLeads.length > 0;
-      const showNewsTier = state.leadKind !== "upcoming_lead" && newsLeads.length > 0;
+      const showDatedTier = (state.leadKind === "all" || state.leadKind === "dated_social") && datedSocialLeads.length > 0;
+      const showUpcomingTier = (state.leadKind === "all" || state.leadKind === "upcoming_lead") && upcomingLeads.length > 0;
+      const showNewsTier = (state.leadKind === "all" || state.leadKind === "industry_news") && newsLeads.length > 0;
+
+      const datedTierHtml = showDatedTier
+        ? `
+          <section class="leads-tier" aria-label="已定档社媒活动">
+            <div class="leads-tier-head">
+              <div class="leads-tier-title-wrap">
+                <h3 class="leads-tier-title">已定档社媒活动</h3>
+                <span class="leads-tier-sub">来自 X、小红书、公众号的近期定档活动，按活动日期先后编排</span>
+              </div>
+              <span class="leads-tier-count">${datedSocialLeads.length} 条</span>
+            </div>
+            <div class="leads-grid">
+              ${datedSocialLeads.map((ev, i) => renderLeadCard(ev, i)).join("")}
+            </div>
+          </section>
+        `
+        : "";
 
       const upcomingTierHtml = showUpcomingTier
         ? `
-          <section class="leads-tier" aria-label="活动预告与招募约局">
+          <section class="leads-tier" aria-label="未定档预告与约局">
             <div class="leads-tier-head">
               <div class="leads-tier-title-wrap">
-                <h3 class="leads-tier-title">活动预告与招募约局</h3>
+                <h3 class="leads-tier-title">未定档预告与约局</h3>
                 <span class="leads-tier-sub">未定档预告、招募与线下约局，点击可核实并提交转正</span>
               </div>
               <span class="leads-tier-count">${upcomingLeads.length} 条</span>
@@ -2037,11 +2132,11 @@
           : "";
 
         newsTierHtml = `
-          <section class="leads-tier" aria-label="行业与落地快讯">
+          <section class="leads-tier" aria-label="行业与园区快讯">
             <div class="leads-tier-head">
               <div class="leads-tier-title-wrap">
-                <h3 class="leads-tier-title">行业与落地快讯</h3>
-                <span class="leads-tier-sub">杭州 AI 产业动态、融资与产品落地情报</span>
+                <h3 class="leads-tier-title">行业与园区快讯</h3>
+                <span class="leads-tier-sub">杭州 AI 产业动态、园区落地与融资情报</span>
               </div>
               <span class="leads-tier-count">${newsLeads.length} 条</span>
             </div>
@@ -2053,7 +2148,7 @@
         `;
       }
 
-      root.innerHTML = relaxBannerHtml + upcomingTierHtml + newsTierHtml;
+      root.innerHTML = relaxBannerHtml + datedTierHtml + upcomingTierHtml + newsTierHtml;
       return;
     }
 
@@ -2165,21 +2260,31 @@
     state.activeCircleId = null;
     if (syncHash) syncHashFromState();
 
-    const isLead = ev.recordType === "lead" || !parseIsoDate(ev.date);
+    const hasValidDate = Boolean(parseIsoDate(ev.date));
     const today = dataset.todayBeijing || getTodayBeijing();
-    const isPast = !isLead && Boolean(parseIsoDate(ev.date)) && (ev.effectiveEndDate || ev.date) < today;
+    const isPast = hasValidDate && (ev.effectiveEndDate || ev.date) < today;
+    const isDatedSocial = !isPast && hasValidDate && ev.leadKind === "dated_social" && ev.recordType === "lead";
+    const isUndatedLead = !isPast && !isDatedSocial && (ev.recordType === "lead" || !hasValidDate);
+    const isLead = isDatedSocial || isUndatedLead;
+
     const timeRange = getEventTimeRange(ev);
     const timeDisplay = ev.timeKnown === false ? "时间待定" : timeRange;
     const dateSpan = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
       ? `${ev.date} 至 ${ev.effectiveEndDate}`
       : `${ev.date} ${getWeekdayCn(ev.date)}`;
-    const fullDateText = isLead
-      ? (ev.timeHint || "时间待核实")
+    const fullDateText = isUndatedLead
+      ? ((!ev.timeHint || ev.timeHint === "时间待核实") ? "活动日期待定" : ev.timeHint)
       : `${dateSpan}${timeDisplay ? " · " + timeDisplay : ""}`;
 
     const tag = getIntentTagMeta(ev, true);
-    const leadKindLabel = LEAD_KIND_LABELS[ev.leadKind] || "活动预告·约局";
-    if (isLead) {
+    const leadKindLabel = LEAD_KIND_LABELS[ev.leadKind] || "未定档预告";
+    if (isDatedSocial) {
+      badgesEl.innerHTML = `
+        ${renderPlatformBadge(ev, false)}
+        <span>已定档社媒活动</span>
+        <span class="${tag.cls}">${tag.label}</span>
+      `;
+    } else if (isUndatedLead) {
       badgesEl.innerHTML = `
         ${renderPlatformBadge(ev, false)}
         <span>${escapeHtml(leadKindLabel)}</span>
@@ -2204,47 +2309,70 @@
       || `<span class="mini-chip">线下交流</span>`;
 
     const drawerTitle = isLead ? (ev.cleanTitle || ev.title) : ev.title;
-    const leadFreshness = isLead ? formatLeadFreshness(ev.publishedAt) : "";
-    const leadFreshnessText = ev.publishedAt ? `${leadFreshness}（${ev.publishedAt}）` : leadFreshness;
+    const publishCalendarText = formatCalendarPublishDate(ev.publishedAt);
     const leadSourceDisplay = isLead ? formatLeadSourceDisplay(ev) : "";
     const feeLine = isPast
       ? escapeHtml(ev.feeText)
       : `${escapeHtml(ev.feeText)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}`;
+    const venueDisplay = ev.venue && ev.hubZone && ev.venue.startsWith(ev.hubZone)
+      ? ev.venue
+      : `${ev.hubZone} · ${ev.venue}`;
 
-    const factsHtml = isLead
+    const factsHtml = isDatedSocial
       ? `
         <div class="sheet-facts">
-          <span class="sheet-fact-label">来源平台</span>
-          <span class="sheet-fact-val">${escapeHtml(leadSourceDisplay)}</span>
-
-          <span class="sheet-fact-label">发布时间</span>
-          <span class="sheet-fact-val">${escapeHtml(leadFreshnessText)}</span>
-
-          <span class="sheet-fact-label">时间线索</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.timeHint || "时间待核实")}</span>
-
-          <span class="sheet-fact-label">地点线索</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.locationHint || "杭州·地点待核实")}</span>
-
-          <span class="sheet-fact-label">发布方</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
-        </div>
-      `
-      : `
-        <div class="sheet-facts">
-          <span class="sheet-fact-label">时间</span>
+          <span class="sheet-fact-label">活动时间</span>
           <span class="sheet-fact-val">${escapeHtml(fullDateText)}</span>
 
           <span class="sheet-fact-label">地点</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.venue)}</span>
+          <span class="sheet-fact-val">${escapeHtml(venueDisplay)}</span>
 
-          <span class="sheet-fact-label">主办方</span>
-          <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
+          <span class="sheet-fact-label">来源平台</span>
+          <span class="sheet-fact-val">${escapeHtml(leadSourceDisplay)}</span>
+
+          ${ev.publishedAt ? `
+            <span class="sheet-fact-label">发布时间</span>
+            <span class="sheet-fact-val">${escapeHtml(publishCalendarText)}</span>
+          ` : ""}
 
           <span class="sheet-fact-label">费用</span>
           <span class="sheet-fact-val">${feeLine}</span>
         </div>
-      `;
+      `
+      : isUndatedLead
+        ? `
+          <div class="sheet-facts">
+            <span class="sheet-fact-label">来源平台</span>
+            <span class="sheet-fact-val">${escapeHtml(leadSourceDisplay)}</span>
+
+            <span class="sheet-fact-label">发布时间</span>
+            <span class="sheet-fact-val">${escapeHtml(publishCalendarText)}</span>
+
+            <span class="sheet-fact-label">时间线索</span>
+            <span class="sheet-fact-val">${escapeHtml((!ev.timeHint || ev.timeHint === "时间待核实") ? "活动日期待定" : ev.timeHint)}</span>
+
+            <span class="sheet-fact-label">地点线索</span>
+            <span class="sheet-fact-val">${escapeHtml(ev.locationHint || "杭州·地点待核实")}</span>
+
+            <span class="sheet-fact-label">发布方</span>
+            <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
+          </div>
+        `
+        : `
+          <div class="sheet-facts">
+            <span class="sheet-fact-label">时间</span>
+            <span class="sheet-fact-val">${escapeHtml(fullDateText)}</span>
+
+            <span class="sheet-fact-label">地点</span>
+            <span class="sheet-fact-val">${escapeHtml(venueDisplay)}</span>
+
+            <span class="sheet-fact-label">主办方</span>
+            <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
+
+            <span class="sheet-fact-label">费用</span>
+            <span class="sheet-fact-val">${feeLine}</span>
+          </div>
+        `;
 
     bodyEl.innerHTML = `
       <h2 class="sheet-title" id="drawer-title">${escapeHtml(drawerTitle)}</h2>
@@ -2279,7 +2407,7 @@
 
       ${ev.summary ? `
         <div>
-          <h3 class="sheet-block-title">${isLead ? "线索原文摘要" : "活动简介"}</h3>
+          <h3 class="sheet-block-title">${isUndatedLead ? "线索原文摘要" : "活动简介"}</h3>
           <p class="sheet-summary">${escapeHtml(ev.summary)}</p>
         </div>
       ` : ""}
@@ -2291,7 +2419,23 @@
     `;
 
     const safeUrl = safeExternalUrl(ev.url);
-    if (isLead) {
+    if (isDatedSocial) {
+      footerEl.innerHTML = `
+        ${safeUrl ? `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            直达原帖 ↗
+          </a>
+        ` : ""}
+        <button type="button" class="btn-secondary" id="drawer-ics-btn">导出日历 (.ics)</button>
+        <button type="button" class="btn-secondary" id="drawer-copy-btn">复制信息</button>
+      `;
+
+      const icsBtn = document.getElementById("drawer-ics-btn");
+      if (icsBtn) icsBtn.addEventListener("click", () => downloadICS(ev));
+
+      const copyBtn = document.getElementById("drawer-copy-btn");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyEventInfo(ev));
+    } else if (isUndatedLead) {
       const searchUrl = buildLeadSearchUrl(ev);
       const promoteUrl = buildLeadPromoteIssueUrl(ev);
       footerEl.innerHTML = `

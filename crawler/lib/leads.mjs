@@ -1,5 +1,49 @@
 import { decodeHtml, detectDistrict, detectHubZone, toIsoDate } from "./normalize.mjs";
 
+export const SOCIAL_CHANNELS = new Set(["x", "xiaohongshu", "wechat"]);
+
+export function getBeijingTodayStr() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+export function isValidIsoDate(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+export function isSocialChannelItem(item = {}) {
+  const channel = String(item.channel || "").toLowerCase();
+  const sourceId = String(item.sourceId || "").toLowerCase();
+  const url = String(item.url || "").toLowerCase();
+  if (SOCIAL_CHANNELS.has(channel) || SOCIAL_CHANNELS.has(sourceId)) return true;
+  if (/x\.com|twitter\.com|xiaohongshu\.com|xhslink\.com|mp\.weixin\.qq\.com/.test(url)) return true;
+  return false;
+}
+
+/**
+ * Strict source-based boundary between "event" (正式日程 / 近期回顾) and "lead" (社媒线索池):
+ * - Past dated items (endDate || date < todayStr) -> "event" (for 近期回顾)
+ * - Upcoming dated social items (x / xiaohongshu / wechat, or non-official news) -> "lead" (dated_social)
+ * - Upcoming dated official / niche / manual / hubs items -> "event" (for 正式日程)
+ * - Undated items -> "lead" (upcoming_lead / industry_news)
+ */
+export function classifyRecordBucket(item = {}, todayStr = getBeijingTodayStr()) {
+  const hasDate = isValidIsoDate(item.date);
+  const effectiveEndDate = isValidIsoDate(item.endDate) ? item.endDate : hasDate ? item.date : null;
+
+  if (hasDate && effectiveEndDate < todayStr) {
+    return "event";
+  }
+
+  if (hasDate && effectiveEndDate >= todayStr) {
+    if (isSocialChannelItem(item)) return "lead";
+    const channel = String(item.channel || "").toLowerCase();
+    if (channel === "news" && item.trustLevel !== "official") return "lead";
+    return "event";
+  }
+
+  return "lead";
+}
+
 const PLATFORM_META = {
   x: { key: "x", label: "X" },
   xiaohongshu: { key: "xiaohongshu", label: "小红书" },
@@ -9,19 +53,19 @@ const PLATFORM_META = {
 };
 
 const MEDIA_HINT_RE =
-  /36kr|36氪|量子位|极客公园|infoq|机器之心|虎嗅|钛媒体|澎湃|中国日报|新浪|腾讯新闻|网易新闻|搜狐|中华网|光明网|新华网|人民网|世界浙商网|全网情报|直连\s*rss|媒体资讯|科技媒体/i;
+  /36kr|36氪|量子位|极客公园|infoq|机器之心|虎嗅|钛媒体|澎湃|中国日报|新浪|腾讯新闻|网易新闻|搜狐|中华网|光明网|新华网|人民网|世界浙商网|凤凰网|国际金融报|潮新闻|霞光社|全网情报|直连\s*rss|媒体资讯|科技媒体/i;
 
 const UPCOMING_OVERRIDE_RE =
   /开放报名|即日起.{0,6}报名|扫码报名|点击报名|报名通道|报名开启|免费报名|限\d+人|即将启幕|即将开启|即将举办|即将登陆|定档|招募|招人|招伙伴|找搭子|找合伙人|寻找.{0,8}伙伴|下个月|下周|本周末|本周[五六日天]|行前见面会|活动预告|诚邀|欢迎报名|欢迎参加|有没有想参加|coffee\s*chat|lu\.ma|luma\.com|call\s*for/i;
 
 const CONCLUDED_PRESS_RE =
-  /圆满落幕|顺利落幕|完美落幕|成功举办|顺利举办|圆满举办|顺利闭幕|圆满闭幕|完美收官|圆满收官|正式收官|已结束|活动回顾|精彩回顾|现场回顾|复盘总结|总结大会|正式揭牌|揭牌仪式|挂牌成立|正式启用|正式开园|顺利召开|圆满召开|成功召开|在杭州召开|在杭州举行|在杭召开|在杭举行|在杭举办|在杭州举办|首度落地.{0,12}举行|顺利启幕/;
+  /圆满落幕|顺利落幕|完美落幕|成功举办|顺利举办|圆满举办|顺利闭幕|圆满闭幕|完美收官|圆满收官|正式收官|已结束|活动回顾|精彩回顾|现场回顾|复盘总结|总结大会|正式揭牌|揭牌仪式|揭牌活动.{0,8}举行|挂牌成立|正式启用|正式开园|顺利召开|圆满召开|成功召开|在杭州召开|在杭州举行|在杭召开|在杭举行|在杭举办|在杭州举办|在(?:西湖|余杭|滨江|上城|拱墅|萧山|钱塘|临平|良渚)区?举行|首度落地.{0,12}举行|顺利启幕|对接会举办/;
 
 const PAST_SOCIAL_RECAP_RE =
   /^(?:去[了过]|参加[了过]|刚参加完|昨天去[了过]|周末去[了过]|打卡[了过]).{0,24}(?:活动|沙龙|峰会|大会|见面会|路演|聚会|线下)/;
 
 const UPCOMING_LEAD_RE =
-  /报名|预约|招募|招人|招伙伴|找搭子|找合伙人|寻找.{0,8}伙伴|约局|约聊|约咖啡|coffee\s*chat|小聚|线下局|共创局|创业局|交流局|沙龙|工作坊|workshop|实战课|训练营|实战营|见面会|路演|黑客松|hackathon|meetup|demo\s*day|开放日|征集|邀约|诚邀|欢迎参加|有没有想参加|定档|即将|预告|行前|限\d+人|组队|call\s*for|rsvp|lu\.ma|luma\.com|线下AI学习|线下交流/i;
+  /报名|预约|招募|招人|招伙伴|找搭子|找合伙人|寻找.{0,8}伙伴|约局|约聊|约咖啡|coffee\s*chat|小聚|线下局|线下活动|共创局|创业局|交流局|沙龙|工作坊|workshop|实战课|训练营|实战营|见面会|路演|黑客松|hackathon|meetup|demo\s*day|开放日|征集|邀约|诚邀|欢迎参加|有没有想参加|定档|即将|预告|行前|限\d+人|组队|call\s*for|rsvp|lu\.ma|luma\.com|线下AI学习|线下交流/i;
 
 const INDUSTRY_NEWS_RE =
   /研报|报告|白皮书|行业分析|高盛|产业链|房地产|资本市场|上市|战略合作|签约|产业基地|基地落地|产业园|实验室成立|获批|政策|扶持|补贴|榜单|百强|指数|快讯|深度报道|洞察报告|博览会定档|科博会|大会四大主题|论道/;
@@ -69,8 +113,8 @@ export function detectLeadPlatform(item = {}) {
 }
 
 export function isConcludedNewsLead(item = {}) {
-  const recordType = item.recordType || (item.date ? "event" : "lead");
-  if (recordType !== "lead") return false;
+  // Dated events and dated_social items are never filtered by undated concluded-news rules
+  if (isValidIsoDate(item.date)) return false;
 
   const title = decodeHtml(item.title || "");
   const cleanSummary = decodeHtml(item.summary || "").replace(BOILERPLATE_SUMMARY_RE, " ").trim();
@@ -245,6 +289,7 @@ function isGenericVenueText(venue = "") {
   if (!v) return true;
   if (/详见|见报名页|见原文|待定|未知|^杭州市?区?$|^杭州$|^杭州线下$/.test(v)) return true;
   if (/^杭州[（(].*[）)]$/.test(v)) return true;
+  if (v.length > 26 && /举行|召开|举办|揭牌|开幕|启幕/.test(v)) return true;
   return false;
 }
 
@@ -289,9 +334,13 @@ export function extractLocationHint(item = {}) {
   return "杭州·地点待核实";
 }
 
-export function enrichLeadItem(item = {}) {
+export function enrichLeadItem(item = {}, todayStr = getBeijingTodayStr()) {
   const platform = detectLeadPlatform(item);
-  const leadKind = classifyLeadKind(item, platform.key);
+  const hasDate = isValidIsoDate(item.date);
+  const effectiveEndDate = isValidIsoDate(item.endDate) ? item.endDate : hasDate ? item.date : null;
+  const isDatedSocial = hasDate && effectiveEndDate >= todayStr && isSocialChannelItem(item);
+
+  const leadKind = isDatedSocial ? "dated_social" : classifyLeadKind(item, platform.key);
   const cleanTitle = cleanLeadTitle(item.title || "");
   const timeHint = extractTimeHint(item);
   const locationHint = extractLocationHint(item);
@@ -299,6 +348,8 @@ export function enrichLeadItem(item = {}) {
 
   return {
     ...item,
+    recordType: "lead",
+    contentType: "lead",
     leadKind,
     platformKey: platform.key,
     platformLabel: platform.label,
