@@ -6928,5 +6928,132 @@
     "recommendReason": "仅记录杭州Grok聚会破千人的社群热度，无时间地点，仅作生态观察参考。",
     "_cachedAt": "2026-12-18T05:39:16.144Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "bc2cc973367e44ce": {
+    "id": "extra-platforms-68c3fd94cc",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "36氪",
+    "knowledgeScore": 82,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "技术深度",
+      "硬件/具身",
+      "产品落地"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "路演/投融资",
+      "生态合作"
+    ],
+    "audienceHint": "AI硬件创业者与产品负责人",
+    "recommendReason": "36氪自办Builder场，一线年轻创始人拆解AI硬件从原型到量产的实战路径。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "235bca9b249fe572": {
+    "id": "eleduck-YgfrNd",
+    "isSpam": true,
+    "spamReason": "远程兼职招募贴（80元/人测试员），非杭州线下活动，属副业信息引流",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "王博龙",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "非活动，不适合收录",
+    "recommendReason": "仅为远程一次性测试兼职帖，无线下场景与行业交流价值。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7b204b94b4672542": {
+    "id": "news-1c26ff735c",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-18",
+    "hubZone": "其他片区",
+    "organizer": "世界浙商网",
+    "knowledgeScore": 76,
+    "collabScore": 84,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿",
+      "生物医药"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "生物医药与医疗健康从业者",
+    "recommendReason": "产学研医四方同台的生物医药专场，适合找临床资源与产业合作方。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "57d4a9e8f55553f3": {
+    "id": "x-68a8a94cfd",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 48,
+    "collabScore": 58,
+    "knowledgeTags": [
+      "AI应用",
+      "工具实践"
+    ],
+    "collabTags": [
+      "主理人社群",
+      "生态合作"
+    ],
+    "audienceHint": "AI工具重度用户与设计从业者",
+    "recommendReason": "用手机调度Agent打理设计工作台的轻量分享，可窥AI工作流落地玩法。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "bcc43fbe75002329": {
+    "id": "x-20443b8d49",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 25,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "AI入门"
+    ],
+    "collabTags": [
+      "主理人社群"
+    ],
+    "audienceHint": "AI新手与社媒运营者",
+    "recommendReason": "社媒面基随笔，仅反映杭州AI社群活跃度，实质干货信息有限。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "888a6ebd36c97699": {
+    "id": "x-b20ec87936",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-11-29",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 20,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "AI社群"
+    ],
+    "collabTags": [
+      "主理人社群",
+      "生态合作"
+    ],
+    "audienceHint": "AI社区组织者与活动策划",
+    "recommendReason": "记录了杭州千人级AI Meetup的现场规模，可作社群运营与组局参考。",
+    "_cachedAt": "2026-12-18T12:44:27.964Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
