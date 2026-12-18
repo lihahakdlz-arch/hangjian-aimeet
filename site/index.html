@@ -27,7 +27,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261216" />
+  <link rel="stylesheet" href="./styles.css?v=20261218" />
 </head>
 <body>
   <div class="app-shell">
@@ -259,10 +259,19 @@
             </div>
           </div>
 
-          <!-- Context-Aware Pill Filter Bar: Category Pills (event views) OR Role Pills (ecosystem view) -->
+          <!-- Context-Aware Pill Filter Bar: Category Pills (schedule/past) OR Leads Filter Bar (leads) OR Role Pills (ecosystem) -->
           <div class="category-bar">
             <div class="category-pills" id="category-pills" role="group" aria-label="按活动类型筛选">
               <!-- Populated by app.js -->
+            </div>
+            <div class="leads-filter-bar" id="leads-filter-bar" hidden>
+              <div class="leads-filter-group" id="lead-kind-pills" role="group" aria-label="按线索类型筛选">
+                <!-- Populated by app.js -->
+              </div>
+              <span class="leads-filter-divider" aria-hidden="true"></span>
+              <div class="leads-filter-group" id="lead-platform-pills" role="group" aria-label="按来源渠道筛选">
+                <!-- Populated by app.js -->
+              </div>
             </div>
             <div class="role-pills" id="role-pills" role="group" aria-label="按生态角色筛选" hidden>
               <!-- Populated by app.js -->
@@ -468,7 +477,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Zero-build live data bundle (works on http://, GitHub Pages, and file://) -->
-  <script src="./data-live.js?v=20261216" defer></script>
-  <script src="./app.js?v=20261216" defer></script>
+  <script src="./data-live.js?v=20261218" defer></script>
+  <script src="./app.js?v=20261218" defer></script>
 </body>
 </html>

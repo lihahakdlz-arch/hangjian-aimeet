@@ -26,6 +26,7 @@ import {
   normalizeEvent
 } from "./lib/normalize.mjs";
 import { enrichEventsWithLLM } from "./lib/llm-enrich.mjs";
+import { enrichLeadItem, isConcludedNewsLead } from "./lib/leads.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -264,6 +265,7 @@ const inWindowAll = rawCombined.filter((ev) => {
 const inWindow = inWindowAll.filter((ev) => {
   if (ev.mode === "线上" || ev.district === "线上") return false;
   if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) return false;
+  if (isConcludedNewsLead(ev)) return false;
   if (ev.sourceId !== "manual" && ev.sourceId !== "hangzhou-hubs" && !isTargetEvent(ev.title, ev.summary, ev.tags)) {
     return false;
   }
@@ -277,25 +279,35 @@ const deduped = deduplicateEvents(inWindow);
 // Optional OpenAI-compatible LLM enrichment (gracefully skips when LLM_API_KEY is unset)
 const llmRes = await enrichEventsWithLLM(deduped);
 
-// Re-apply time-window & score threshold after LLM enrichment so backfilled dates/scores cannot bypass filtering
+// Re-apply time-window, concluded-news filter & score threshold after LLM enrichment so backfilled dates/scores cannot bypass filtering
 let filteredPostLlmWindow = 0;
 let filteredPostLlmScore = 0;
-const finalEvents = llmRes.events.filter((ev) => {
-  if (ev.date) {
-    const startMs = new Date(`${ev.date}T00:00:00+08:00`).getTime();
-    const endStr = ev.endDate || ev.date;
-    const endMs = new Date(`${endStr}T00:00:00+08:00`).getTime();
-    if ((!Number.isNaN(endMs) && endMs < minMs) || (!Number.isNaN(startMs) && startMs > maxMs)) {
-      filteredPostLlmWindow++;
+let filteredConcludedLeads = 0;
+const finalEvents = llmRes.events
+  .filter((ev) => {
+    if (ev.date) {
+      const startMs = new Date(`${ev.date}T00:00:00+08:00`).getTime();
+      const endStr = ev.endDate || ev.date;
+      const endMs = new Date(`${endStr}T00:00:00+08:00`).getTime();
+      if ((!Number.isNaN(endMs) && endMs < minMs) || (!Number.isNaN(startMs) && startMs > maxMs)) {
+        filteredPostLlmWindow++;
+        return false;
+      }
+    }
+    if (isConcludedNewsLead(ev)) {
+      filteredConcludedLeads++;
       return false;
     }
-  }
-  if ((ev.overallScore ?? 60) < 48) {
-    filteredPostLlmScore++;
-    return false;
-  }
-  return true;
-});
+    if ((ev.overallScore ?? 60) < 48) {
+      filteredPostLlmScore++;
+      return false;
+    }
+    return true;
+  })
+  .map((ev) => {
+    const recordType = ev.recordType || (ev.date ? "event" : "lead");
+    return recordType === "lead" ? enrichLeadItem({ ...ev, recordType, contentType: recordType }) : ev;
+  });
 
 // Sort: dated upcoming ascending (same day sorted by overallScore desc) -> undated fresh leads by overallScore desc -> recent past desc
 finalEvents.sort((a, b) => {
@@ -338,6 +350,21 @@ for (const e of finalEvents) {
   byIntent[k] = (byIntent[k] || 0) + 1;
 }
 
+const leadItems = finalEvents.filter((e) => e.recordType === "lead");
+const byLeadKind = leadItems.reduce(
+  (acc, e) => {
+    const k = e.leadKind === "industry_news" ? "industry_news" : "upcoming_lead";
+    acc[k] = (acc[k] || 0) + 1;
+    return acc;
+  },
+  { upcoming_lead: 0, industry_news: 0 }
+);
+const byLeadPlatform = leadItems.reduce((acc, e) => {
+  const k = e.platformKey || "community";
+  acc[k] = (acc[k] || 0) + 1;
+  return acc;
+}, {});
+
 const report = {
   generatedAt: new Date().toISOString(),
   beijingDate: todayStr,
@@ -348,12 +375,15 @@ const report = {
     rawFetched: rawCombined.length,
     inWindow: inWindow.length,
     filteredOnlineOrNoise,
+    filteredConcludedLeads,
     filteredByLlmSpam: llmRes.stats.filteredSpam || 0,
     filteredPostLlmWindow,
     filteredPostLlmScore,
     finalDeduped: finalEvents.length,
     events: confirmedEventCount,
     leads: leadRecordCount,
+    upcomingLeads: byLeadKind.upcoming_lead,
+    industryNews: byLeadKind.industry_news,
     upcoming: upcomingCount,
     recentPast: recentPastCount,
     socialLeads: socialLeadCount,
@@ -364,6 +394,8 @@ const report = {
     acc[e.channel || "official"] = (acc[e.channel || "official"] || 0) + 1;
     return acc;
   }, {}),
+  byLeadKind,
+  byLeadPlatform,
   byCategory: finalEvents.reduce((acc, e) => {
     acc[e.category] = (acc[e.category] || 0) + 1;
     return acc;

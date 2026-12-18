@@ -1,29 +1,31 @@
 {
-  "generatedAt": "2026-12-16T05:38:19.759Z",
-  "beijingDate": "2026-12-16",
-  "durationMs": 63758,
-  "llmEnabled": true,
+  "generatedAt": "2026-12-17T11:14:15.650Z",
+  "beijingDate": "2026-12-17",
+  "durationMs": 851028,
+  "llmEnabled": false,
   "llmStats": {
-    "enabled": true,
-    "baseUrl": "https://api.hoperun-token.cn/v1",
-    "model": "deepseek-v4.1-flash-1017",
-    "cached": 93,
-    "enriched": 1,
-    "filteredSpam": 12,
+    "enabled": false,
+    "baseUrl": null,
+    "model": null,
+    "cached": 0,
+    "enriched": 0,
+    "filteredSpam": 0,
     "errors": []
   },
   "totals": {
-    "rawFetched": 262,
-    "inWindow": 103,
-    "filteredOnlineOrNoise": 11,
-    "filteredByLlmSpam": 12,
-    "finalDeduped": 82,
-    "events": 45,
-    "leads": 37,
-    "upcoming": 20,
-    "recentPast": 25,
-    "socialLeads": 58,
-    "official": 27
+    "rawFetched": 173,
+    "inWindow": 43,
+    "filteredOnlineOrNoise": 4,
+    "filteredByLlmSpam": 0,
+    "filteredPostLlmWindow": 0,
+    "filteredPostLlmScore": 0,
+    "finalDeduped": 40,
+    "events": 26,
+    "leads": 14,
+    "upcoming": 21,
+    "recentPast": 5,
+    "socialLeads": 17,
+    "official": 23
   },
   "bySource": {
     "lianpu": {
@@ -36,103 +38,151 @@
     },
     "huodongxing": {
       "fetched": 0,
-      "rawFound": 203,
-      "errors": []
+      "rawFound": 296,
+      "errors": [],
+      "cacheSkippedStale": true,
+      "cacheSavedAt": "2026-12-11T06:00:23.760Z",
+      "cacheAgeHours": 149.2
     },
     "luma": {
       "fetched": 3,
       "errors": []
     },
     "official": {
-      "fetched": 24,
+      "fetched": 25,
       "errors": []
     },
     "hangzhou-hubs": {
-      "fetched": 10,
-      "rawScanned": 79,
-      "errors": []
+      "fetched": 0,
+      "rawScanned": 0,
+      "errors": [
+        "GoogleRSS [浙大与高校创新]: HTTP 0",
+        "GoogleRSS [良渚文化村·玉鸟集]: HTTP 0",
+        "GoogleRSS [未来科技城·梦想小镇]: HTTP 0",
+        "GoogleRSS [云谷·云栖小镇]: HTTP 0",
+        "GoogleRSS [滨江高新·物联网街]: HTTP 0",
+        "GoogleRSS [钱江新城·产业商界]: HTTP 0"
+      ],
+      "cacheSkippedStale": true,
+      "cacheSavedAt": "2026-12-13T14:33:38.532Z",
+      "cacheAgeHours": 92.7
     },
     "extraPlatforms": {
-      "fetched": 27,
+      "fetched": 9,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
-        "expoAndLabs": 2,
+        "expoAndLabs": 0,
         "jike": 0,
-        "embodiedHardware": 10,
-        "vcIndustry": 5,
-        "nicheCommunities": 4
+        "embodiedHardware": 0,
+        "vcIndustry": 0,
+        "nicheCommunities": 3
       },
       "errors": [
-        "Eventbrite (science-and-tech--events): HTTP 405",
-        "Eventbrite (business--events): HTTP 405",
-        "Eventbrite (events): HTTP 405",
-        "MediaRSS \"钛媒体\": HTTP 0"
+        "ExpoLabs \"杭州国际会展\": HTTP 0",
+        "V2EX: HTTP 0",
+        "EmbodiedHardware: HTTP 0",
+        "VcIndustry: HTTP 0",
+        "ExpoLabs \"西湖大学·之江实验室\": HTTP 0",
+        "NicheRSS \"Bonjour! 社区\": HTTP 0",
+        "EmbodiedHardware: HTTP 0",
+        "VcIndustry: HTTP 0",
+        "ExpoLabs \"创投媒体·杭州活动\": HTTP 0",
+        "NicheRSS \"DoraHacks · AdventureX\": HTTP 0",
+        "NicheRSS \"天目里·大屋顶·良渚\": HTTP 0",
+        "NicheRSS \"豆瓣同城 · 杭州\": HTTP 0"
       ]
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 35,
+      "fetched": 0,
       "discoveredLumaSlugs": 0,
-      "errors": []
+      "errors": [
+        "X RSS \"site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:45d\": HTTP 0",
+        "X RSS \"site:x.com Hangzhou AI OR Agent OR Hackathon OR Meetup OR Demo OR lu.ma when:45d\": HTTP 0",
+        "X RSS \"site:x.com 杭州 OPC OR VibeCoding OR 独立开发者 OR 良渚 OR 云谷 OR 滨江 活动 OR 聚会 when:45d\": HTTP 0",
+        "X RSS \"site:x.com 杭州 Cursor OR Dify OR TRAE OR 魔搭 OR WaytoAGI OR Claude 线下 OR 聚会 when:60d\": HTTP 0",
+        "X RSS \"site:x.com (WaytoAGI OR dify_ai OR cursor_ai OR ModelScope2022 OR Heni_Sharon) 杭州 OR Hangzhou when:60d\": HTTP 0",
+        "X RSS \"site:x.com (杭州 OR Hangzhou) (Founder OR Startup OR 创始人 OR 创业 OR 出海 OR 硬件 OR 路演) (Meetup OR 沙龙 OR Demo OR lu.ma) when:45d\": HTTP 0"
+      ],
+      "cacheSkippedStale": true,
+      "cacheSavedAt": "2026-12-13T14:33:38.536Z",
+      "cacheAgeHours": 92.7
     },
     "xiaohongshu": {
-      "mode": "登录态实采(40) + 公开线索发现(0 Token)",
-      "fetched": 40,
-      "errors": []
+      "mode": "登录态实采(29/40) + 公开线索发现(0 Token)",
+      "fetched": 29,
+      "localStaleFiltered": 11,
+      "errors": [
+        "XHS Discover \"杭州 AI 工作坊 OR Workshop OR AI硬件 OR 实操 OR 动手 线下 when:45d\": HTTP 0",
+        "XHS Discover \"杭州 AI Demo Day OR 黑客松 OR 共创 OR Build Night OR 开源 线下 when:45d\": HTTP 0",
+        "XHS Discover \"小红书 杭州 AI 硬件 OR 独立开发者 OR 主理人 工作坊 OR 沙龙 when:60d\": HTTP 0",
+        "XHS Discover \"杭州 良渚 OR 玉鸟集 OR 梦想小镇 OR 未来科技城 创业 OR 创始人 OR 主理人 沙龙 OR 聚会 when:45d\": HTTP 0",
+        "XHS Discover \"杭州 创业路演 OR 出海 OR 硬件 OR 商业闭门会 线下 报名 when:45d\": HTTP 0"
+      ]
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 6,
-      "errors": []
+      "fetched": 0,
+      "errors": [
+        "WeChat Discover \"杭州 AI 活动 OR 沙龙 OR 工作坊 OR 训练营 报名 when:30d\": HTTP 0",
+        "WeChat Discover \"杭州 大模型 OR 智能体 OR 具身智能 峰会 OR 论坛 OR 开发者 报名 when:30d\": HTTP 0",
+        "WeChat Discover \"杭州 公众号 AI 沙龙 OR 峰会 OR 黑客松 OR 报名 when:60d\": HTTP 0",
+        "WeChat Discover \"杭州 创业路演 OR 投融资 OR 产业对接 OR 创始人 沙龙 OR 峰会 报名 when:30d\": HTTP 0",
+        "WeChat Discover \"杭州 浙大校友 OR 未来科技城 OR 梦想小镇 OR 滨江高新 OR 钱江新城 论坛 OR 路演 报名 when:45d\": HTTP 0"
+      ],
+      "cacheSkippedStale": true,
+      "cacheSavedAt": "2026-12-13T14:33:38.539Z",
+      "cacheAgeHours": 92.7
     },
     "news": {
-      "fetched": 10,
+      "fetched": 0,
       "errors": [
-        "DirectRSS \"极客公园\": HTTP 403"
-      ]
+        "DirectRSS \"极客公园\": HTTP 403",
+        "RSS \"杭州 AI 工作坊 OR Workshop OR 黑客松 OR Demo Day when:30d\": HTTP 0",
+        "RSS \"杭州 AI硬件 OR 具身智能 OR 机器人 OR Agent 实操 OR 开发者 when:30d\": HTTP 0",
+        "RSS \"杭州 VibeCoding OR 独立开发者 OR Datawhale OR 魔搭 OR 开源 线下 when:30d\": HTTP 0",
+        "RSS \"杭州 创业路演 OR 投融资 OR 创始人 OR 产业对接 峰会 OR 沙龙 OR 报名 when:30d\": HTTP 0",
+        "RSS \"杭州 硬科技 OR 芯片 OR 生物医药 OR 低空经济 OR 科技出海 论坛 OR 大会 when:30d\": HTTP 0",
+        "RSS \"杭州 梦想小镇 OR 未来科技城 OR 滨江高新 OR 钱江新城 OR 浙大 峰会 OR 路演 when:30d\": HTTP 0"
+      ],
+      "cacheSkippedStale": true,
+      "cacheSavedAt": "2026-12-13T14:33:38.540Z",
+      "cacheAgeHours": 92.7
     }
   },
   "byChannel": {
-    "xiaohongshu": 24,
     "official": 20,
-    "x": 23,
-    "hubs": 9,
-    "niche": 2,
-    "news": 3,
-    "wechat": 1
+    "niche": 3,
+    "xiaohongshu": 17
   },
   "byCategory": {
-    "黑客松·Demo": 13,
-    "实操工作坊": 5,
-    "产业与商业峰会": 10,
-    "跨界与学术沙龙": 35,
-    "创始人·主理人局": 19
+    "产业与商业峰会": 3,
+    "跨界与学术沙龙": 11,
+    "创始人·主理人局": 12,
+    "实操工作坊": 6,
+    "黑客松·Demo": 8
   },
   "byHub": {
-    "良渚": 6,
+    "良渚": 3,
     "未来科技城": 3,
-    "云谷·西湖": 7,
-    "滨江高新": 5,
-    "钱江新城": 7,
-    "其他片区": 54
+    "云谷·西湖": 6,
+    "滨江高新": 1,
+    "钱江新城": 0,
+    "其他片区": 27
   },
   "byIntent": {
-    "knowledge": 12,
-    "collab": 42,
-    "both": 28
+    "knowledge": 9,
+    "collab": 20,
+    "both": 11
   },
   "byDistrict": {
     "余杭区": 3,
-    "杭州市区": 50,
-    "良渚": 6,
-    "西湖区": 7,
-    "滨江区": 5,
-    "临平区": 1,
-    "上城区": 5,
-    "拱墅区": 3,
-    "萧山区": 1,
-    "钱塘区": 1
+    "杭州市区": 26,
+    "西湖区": 6,
+    "滨江区": 1,
+    "良渚": 3,
+    "萧山区": 1
   }
 }

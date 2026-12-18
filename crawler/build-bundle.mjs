@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectCoffeeChat } from "./lib/normalize.mjs";
+import { enrichLeadItem, isConcludedNewsLead } from "./lib/leads.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
@@ -35,8 +36,12 @@ const allItems = rawItems.map((item) => {
 });
 
 const events = allItems.filter((item) => (item.recordType || (item.date ? "event" : "lead")) === "event");
-const leads = allItems.filter((item) => (item.recordType || (item.date ? "event" : "lead")) === "lead");
-const coffeeChatCount = allItems.filter((item) => item.isCoffeeChat).length;
+const rawLeads = allItems.filter((item) => (item.recordType || (item.date ? "event" : "lead")) === "lead");
+const leads = rawLeads.filter((item) => !isConcludedNewsLead(item)).map((item) => enrichLeadItem(item));
+const filteredConcludedLeadCount = rawLeads.length - leads.length;
+const upcomingLeadCount = leads.filter((item) => item.leadKind === "upcoming_lead").length;
+const industryNewsCount = leads.filter((item) => item.leadKind === "industry_news").length;
+const coffeeChatCount = [...events, ...leads].filter((item) => item.isCoffeeChat).length;
 
 const livePayload = {
   generatedAt: meta.generatedAt || new Date().toISOString(),
@@ -45,6 +50,9 @@ const livePayload = {
     ...(meta.totals || {}),
     events: events.length,
     leads: leads.length,
+    upcomingLeads: upcomingLeadCount,
+    industryNews: industryNewsCount,
+    filteredConcludedLeads: filteredConcludedLeadCount,
     coffeeChats: coffeeChatCount
   },
   byHub: meta.byHub || {},
@@ -68,5 +76,5 @@ const outPath = path.join(siteDir, "data-live.js");
 fs.writeFileSync(outPath, bundleJs, "utf8");
 const kb = (Buffer.byteLength(bundleJs, "utf8") / 1024).toFixed(1);
 console.log(
-  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}，社媒线索: ${leads.length}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
+  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}，社媒线索: ${leads.length}（预告/约局 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤已落幕/回顾 ${filteredConcludedLeadCount}），Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
 );

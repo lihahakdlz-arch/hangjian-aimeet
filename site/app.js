@@ -67,23 +67,47 @@
     host: "社区主理人"
   };
 
+  const LEAD_KIND_LABELS = {
+    all: "全部",
+    upcoming_lead: "活动预告·约局",
+    industry_news: "行业·落地快讯"
+  };
+
+  const PLATFORM_ORDER = ["x", "xiaohongshu", "wechat", "media", "community"];
+
+  const PLATFORM_LABELS = {
+    x: "X",
+    xiaohongshu: "小红书",
+    wechat: "公众号",
+    media: "科技媒体",
+    community: "本地社群"
+  };
+
+  const NEWS_COLLAPSED_LIMIT = 5;
+  const GITHUB_ISSUES_NEW_URL = "https://github.com/lihahakdlz-arch/hangjian-aimeet/issues/new";
+
   const VALID_VIEWS = new Set(["schedule", "leads", "past", "ecosystem"]);
   const VALID_WEEKS = new Set(["all", "this-week", "next-week", "week-3", "later"]);
   const VALID_FEES = new Set(["all", "免费", "收费", "待确认"]);
   const VALID_SORTS = new Set(["smart", "date", "knowledge", "collab", "overall"]);
   const VALID_ROLES = new Set(["all", "ecosystem", "peer", "host"]);
+  const VALID_LEAD_KINDS = new Set(["all", "upcoming_lead", "industry_news"]);
+  const VALID_LEAD_PLATFORMS = new Set(["all", ...PLATFORM_ORDER]);
   const KNOWN_ANCHORS = new Set(["top", "picks-section", "directory-section"]);
 
   const state = {
-    intent: "all",       // all | knowledge | collab
-    view: "schedule",    // schedule | leads | past | ecosystem
-    week: "all",         // all | this-week | next-week | week-3 | later
+    intent: "all",        // all | knowledge | collab
+    view: "schedule",     // schedule | leads | past | ecosystem
+    week: "all",          // all | this-week | next-week | week-3 | later
     category: "all",
     fee: "all",
-    sort: "smart",       // smart | date | knowledge | collab | overall
+    sort: "smart",        // smart | date | knowledge | collab | overall
     query: "",
     page: 1,
-    circleRole: "all",   // all | ecosystem | peer | host
+    circleRole: "all",    // all | ecosystem | peer | host
+    leadKind: "all",      // all | upcoming_lead | industry_news
+    leadPlatform: "all",  // all | x | xiaohongshu | wechat | media | community
+    newsExpanded: false,
     activeEventId: null
   };
 
@@ -300,6 +324,89 @@
     return "待确认";
   }
 
+  function inferPlatformKey(item) {
+    if (item.platformKey && PLATFORM_LABELS[item.platformKey]) return item.platformKey;
+    const ch = String(item.channel || "").toLowerCase();
+    const sid = String(item.sourceId || "").toLowerCase();
+    const sname = String(item.sourceName || "").toLowerCase();
+    const url = String(item.url || "").toLowerCase();
+    if (ch === "x" || sid === "x" || /x\.com|twitter\.com/.test(url) || /(^|\s)x(\s|·|$)|twitter/.test(sname)) {
+      return "x";
+    }
+    if (ch === "xiaohongshu" || sid === "xiaohongshu" || /xiaohongshu\.com|xhslink\.com/.test(url) || sname.includes("小红书")) {
+      return "xiaohongshu";
+    }
+    if (ch === "wechat" || sid === "wechat" || /mp\.weixin\.qq\.com/.test(url) || /公众号|微信/.test(sname)) {
+      return "wechat";
+    }
+    if (ch === "media" || sid === "media" || /36kr|qbitai|jiqizhixin|huxiu|geekpark|ithome|kr\.com/.test(url) || /36氪|量子位|机器之心|虎嗅|极客公园|科技媒体|快讯/.test(sname)) {
+      return "media";
+    }
+    return "community";
+  }
+
+  function inferLeadKind(item, platformKey) {
+    if (item.leadKind === "upcoming_lead" || item.leadKind === "industry_news") return item.leadKind;
+    const text = `${item.title || ""} ${item.summary || ""} ${item.registrationStatus || ""}`;
+    const hasEventSignal = /报名|招募|约局|见面会|沙龙|工作坊|峰会|黑客松|路演|Demo|线下局|聚会|饭局|闭门|交流局|开放麦|Workshop|Meetup|Coffee/i.test(text) || Boolean(item.isCoffeeChat);
+    const hasNewsSignal = /融资|获投|估值|财报|发布|上线|开源|报告|收购|政策|落地|突破|营收|完成.*轮/.test(text);
+    if (platformKey === "media" && !hasEventSignal) return "industry_news";
+    if (hasNewsSignal && !hasEventSignal) return "industry_news";
+    return "upcoming_lead";
+  }
+
+  function fallbackCleanTitle(rawTitle) {
+    const cleaned = String(rawTitle || "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/#[^\s#]{1,24}/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    return cleaned || String(rawTitle || "").trim();
+  }
+
+  function inferTimeHint(item) {
+    if (item.timeHint && String(item.timeHint).trim()) return String(item.timeHint).trim();
+    const tText = String(item.timeText || "").trim();
+    if (tText) return tText.slice(0, 20);
+    const blob = `${item.title || ""} ${item.summary || ""}`;
+    const m = blob.match(/(本周末|这周末|下周末|下周[一二三四五六日天]?|下个月|本月底|月底|近期|\d{1,2}月(?:初|中旬|底|下旬|份)?)/);
+    return m ? m[1] : "时间待核实";
+  }
+
+  function inferLocationHint(item, hubZone) {
+    if (item.locationHint && String(item.locationHint).trim()) return String(item.locationHint).trim();
+    const venue = String(item.venue || "").trim();
+    if (venue && !/详见|待定|待核实|^杭州$/.test(venue)) {
+      return venue.length > 22 ? `${venue.slice(0, 21)}…` : venue;
+    }
+    if (hubZone && hubZone !== "其他片区") return hubZone;
+    const dist = String(item.district || "").trim();
+    if (dist && dist !== "杭州市区" && dist !== "杭州") return dist;
+    return "杭州·地点待核实";
+  }
+
+  function formatLeadFreshness(publishedAt) {
+    if (!publishedAt || !parseIsoDate(publishedAt)) return "近期线索";
+    const today = dataset.todayBeijing || getTodayBeijing();
+    const diff = diffDays(today, publishedAt);
+    if (diff <= 0) return "今天";
+    if (diff === 1) return "昨天";
+    if (diff <= 14) return `${diff}天前`;
+    const m = String(publishedAt).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[2])}月${Number(m[3])}日` : "近期线索";
+  }
+
+  function computeLeadRecencyBoost(publishedAt) {
+    if (!publishedAt || !parseIsoDate(publishedAt)) return 0;
+    const today = dataset.todayBeijing || getTodayBeijing();
+    const diff = diffDays(today, publishedAt);
+    if (diff <= 1) return 10;
+    if (diff <= 3) return 7;
+    if (diff <= 7) return 4;
+    if (diff <= 14) return 2;
+    return 0;
+  }
+
   function fallbackDualScores(ev) {
     const base = clamp(ev.qualityScore != null ? ev.qualityScore : 72, 35, 98);
     const text = `${ev.title || ""} ${ev.summary || ""} ${ev.category || ""} ${(ev.tags || []).join(" ")}`;
@@ -401,6 +508,13 @@
         const validEnd = item.endDate && parseIsoDate(item.endDate) && (!validStart || item.endDate >= validStart)
           ? item.endDate
           : validStart;
+        const platformKey = inferPlatformKey(item);
+        const platformLabel = (item.platformLabel && String(item.platformLabel).trim()) || PLATFORM_LABELS[platformKey] || "本地社群";
+        const leadKind = inferLeadKind(item, platformKey);
+        const cleanTitle = (item.cleanTitle && String(item.cleanTitle).trim()) || fallbackCleanTitle(item.title);
+        const timeHint = inferTimeHint(item);
+        const locationHint = inferLocationHint(item, hubZone);
+        const publishedAt = parseIsoDate(item.publishedAt) ? String(item.publishedAt).slice(0, 10) : null;
 
         const normalized = {
           ...item,
@@ -415,16 +529,27 @@
           sourceName: item.sourceName || "杭见采集",
           tags: Array.isArray(item.tags) ? item.tags : [],
           effectiveEndDate: validEnd,
+          platformKey,
+          platformLabel,
+          leadKind,
+          cleanTitle,
+          timeHint,
+          locationHint,
+          publishedAt,
           ...scores
         };
 
         normalized._hay = [
           normalized.title,
+          normalized.cleanTitle,
           normalized.summary,
           normalized.organizer,
           normalized.venue,
           normalized.hubZone,
           normalized.district,
+          normalized.locationHint,
+          normalized.timeHint,
+          normalized.platformLabel,
           normalized.category,
           normalized.audienceHint,
           normalized.recommendReason,
@@ -654,10 +779,24 @@
     return ev.overallScore;
   }
 
-  function matchesFilters(ev, { ignoreCategory = false, ignoreWeek = false, ignoreIntentThreshold = false } = {}) {
-    if (!ignoreWeek && state.view === "schedule" && state.week !== "all" && !matchesWeekBucket(ev, state.week)) return false;
-    if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
-    if (state.fee !== "all" && ev.feeType !== state.fee) return false;
+  function matchesFilters(
+    ev,
+    {
+      ignoreCategory = false,
+      ignoreWeek = false,
+      ignoreIntentThreshold = false,
+      ignoreLeadKind = false,
+      ignoreLeadPlatform = false
+    } = {}
+  ) {
+    if (state.view === "leads") {
+      if (!ignoreLeadKind && state.leadKind !== "all" && ev.leadKind !== state.leadKind) return false;
+      if (!ignoreLeadPlatform && state.leadPlatform !== "all" && ev.platformKey !== state.leadPlatform) return false;
+    } else {
+      if (!ignoreWeek && state.view === "schedule" && state.week !== "all" && !matchesWeekBucket(ev, state.week)) return false;
+      if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
+      if (state.fee !== "all" && ev.feeType !== state.fee) return false;
+    }
 
     if (state.query) {
       const q = state.query.toLowerCase();
@@ -678,15 +817,35 @@
     const mode = state.sort;
 
     list.sort((a, b) => {
-      if (mode === "knowledge") return b.knowledgeScore - a.knowledgeScore || b.overallScore - a.overallScore;
-      if (mode === "collab") return b.collabScore - a.collabScore || b.overallScore - a.overallScore;
-      if (mode === "overall") return b.overallScore - a.overallScore;
+      if (mode === "knowledge") {
+        return b.knowledgeScore - a.knowledgeScore ||
+          (view === "leads" ? (b.publishedAt || "").localeCompare(a.publishedAt || "") : 0) ||
+          b.overallScore - a.overallScore;
+      }
+      if (mode === "collab") {
+        return b.collabScore - a.collabScore ||
+          (view === "leads" ? (b.publishedAt || "").localeCompare(a.publishedAt || "") : 0) ||
+          b.overallScore - a.overallScore;
+      }
+      if (mode === "overall") {
+        return b.overallScore - a.overallScore ||
+          (view === "leads" ? (b.publishedAt || "").localeCompare(a.publishedAt || "") : 0);
+      }
       if (mode === "date") {
+        if (view === "leads") {
+          return (b.publishedAt || "0000-00-00").localeCompare(a.publishedAt || "0000-00-00") || b.overallScore - a.overallScore;
+        }
         if (view === "past") return (b.date || "").localeCompare(a.date || "");
         return (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99") || b.overallScore - a.overallScore;
       }
 
-      if (view === "leads") return getActiveScore(b) - getActiveScore(a) || b.overallScore - a.overallScore;
+      if (view === "leads") {
+        const rankA = getActiveScore(a) + computeLeadRecencyBoost(a.publishedAt);
+        const rankB = getActiveScore(b) + computeLeadRecencyBoost(b.publishedAt);
+        return rankB - rankA ||
+          (b.publishedAt || "0000-00-00").localeCompare(a.publishedAt || "0000-00-00") ||
+          b.overallScore - a.overallScore;
+      }
       if (view === "past") return (b.date || "").localeCompare(a.date || "") || getActiveScore(b) - getActiveScore(a);
       if (state.intent !== "all") return getActiveScore(b) - getActiveScore(a) || (a.date || "").localeCompare(b.date || "");
       return (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99") || b.overallScore - a.overallScore;
@@ -1124,17 +1283,33 @@
     }).join("");
   }
 
+  function getSortLabel(value) {
+    if (value === "date" && state.view === "leads") return "按最新发布";
+    return SORT_LABELS[value] || value;
+  }
+
+  function syncSortLabelsForView() {
+    const sortMenu = document.getElementById("sort-menu");
+    if (sortMenu) {
+      const dateOpt = sortMenu.querySelector('.popover-option[data-value="date"] > span');
+      if (dateOpt) dateOpt.textContent = state.view === "leads" ? "按最新发布" : "按日期先后";
+    }
+    const triggerLabel = document.getElementById("sort-trigger-label");
+    if (triggerLabel) triggerLabel.textContent = getSortLabel(state.sort);
+  }
+
   function syncPopoverUI(name, value) {
     if (name === "week") {
       renderWeekPopover();
       return;
     }
-    const labels = name === "fee" ? FEE_LABELS : SORT_LABELS;
     const trigger = document.getElementById(`${name}-trigger`);
     const triggerLabel = document.getElementById(`${name}-trigger-label`);
     const menu = document.getElementById(`${name}-menu`);
 
-    if (triggerLabel) triggerLabel.textContent = labels[value] || value;
+    if (triggerLabel) {
+      triggerLabel.textContent = name === "fee" ? (FEE_LABELS[value] || value) : getSortLabel(value);
+    }
     if (trigger) {
       const isFiltered = (name === "fee" && value !== "all") || (name === "sort" && value !== "smart");
       trigger.classList.toggle("is-filtered", isFiltered);
@@ -1261,30 +1436,210 @@
     `;
   }
 
-  function renderLeadCard(ev) {
+  function renderPlatformBadge(ev, compact = false) {
+    const key = PLATFORM_LABELS[ev.platformKey] ? ev.platformKey : "community";
+    const label = ev.platformLabel || PLATFORM_LABELS[key] || "本地社群";
+    return `
+      <span class="platform-badge platform-badge--${escapeHtml(key)}${compact ? " platform-badge--compact" : ""}">
+        <span class="platform-dot platform-dot--${escapeHtml(key)}" aria-hidden="true"></span>
+        <span>${escapeHtml(label)}</span>
+      </span>
+    `;
+  }
+
+  function renderClockSvg() {
+    return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8.2L10.3 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  function renderPinSvg() {
+    return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><path d="M8 13.8S12.5 9.8 12.5 6.4a4.5 4.5 0 1 0-9 0C3.5 9.8 8 13.8 8 13.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="6.4" r="1.4" fill="currentColor"/></svg>`;
+  }
+
+  function renderLeadsFilterBar() {
+    const kindContainer = document.getElementById("lead-kind-pills");
+    const platContainer = document.getElementById("lead-platform-pills");
+    if (!kindContainer || !platContainer) return;
+
+    const kindPool = dataset.leads.filter((ev) => matchesFilters(ev, { ignoreLeadKind: true }));
+    const kindCounts = { all: kindPool.length, upcoming_lead: 0, industry_news: 0 };
+    for (const ev of kindPool) {
+      if (kindCounts[ev.leadKind] != null) kindCounts[ev.leadKind]++;
+    }
+
+    const kindOrder = ["all", "upcoming_lead", "industry_news"];
+    kindContainer.innerHTML = kindOrder.map((k) => `
+      <button
+        type="button"
+        class="lead-filter-pill lead-filter-pill--kind ${state.leadKind === k ? "is-active" : ""}"
+        data-lead-kind="${escapeHtml(k)}"
+        aria-pressed="${state.leadKind === k ? "true" : "false"}"
+      >
+        <span>${escapeHtml(LEAD_KIND_LABELS[k])}</span>
+        <span class="lead-filter-count">${kindCounts[k]}</span>
+      </button>
+    `).join("");
+
+    const platPool = dataset.leads.filter((ev) => matchesFilters(ev, { ignoreLeadPlatform: true }));
+    const platCounts = new Map();
+    for (const ev of platPool) {
+      const k = PLATFORM_LABELS[ev.platformKey] ? ev.platformKey : "community";
+      platCounts.set(k, (platCounts.get(k) || 0) + 1);
+    }
+
+    const dynamicPlatforms = PLATFORM_ORDER.filter((k) => (platCounts.get(k) || 0) > 0 || state.leadPlatform === k);
+    const platPills = [
+      `<button
+        type="button"
+        class="lead-filter-pill lead-filter-pill--platform ${state.leadPlatform === "all" ? "is-active" : ""}"
+        data-lead-platform="all"
+        aria-pressed="${state.leadPlatform === "all" ? "true" : "false"}"
+      >
+        <span>全部渠道</span>
+        <span class="lead-filter-count">${platPool.length}</span>
+      </button>`,
+      ...dynamicPlatforms.map((k) => `
+        <button
+          type="button"
+          class="lead-filter-pill lead-filter-pill--platform ${state.leadPlatform === k ? "is-active" : ""}"
+          data-lead-platform="${escapeHtml(k)}"
+          aria-pressed="${state.leadPlatform === k ? "true" : "false"}"
+        >
+          <span class="platform-dot platform-dot--${escapeHtml(k)}" aria-hidden="true"></span>
+          <span>${escapeHtml(PLATFORM_LABELS[k])}</span>
+          <span class="lead-filter-count">${platCounts.get(k) || 0}</span>
+        </button>
+      `)
+    ];
+    platContainer.innerHTML = platPills.join("");
+  }
+
+  function renderLeadCard(ev, idx = 0) {
     const tag = getIntentTagMeta(ev, false);
+    const freshness = formatLeadFreshness(ev.publishedAt);
+    const headline = ev.cleanTitle || ev.title;
+    const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
+    const safeUrl = safeExternalUrl(ev.url);
+
     return `
       <article
         class="lead-card"
+        style="--stagger:${idx}"
         data-event-id="${escapeHtml(ev.id)}"
         tabindex="0"
         role="button"
-        aria-label="查看社媒线索：${escapeHtml(ev.title)}"
+        aria-label="查看社媒线索：${escapeHtml(headline)}"
       >
-        <div>
-          <div class="lead-meta">
-            <span>${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.sourceName)}</span>
-            <span class="${tag.cls}">${tag.label}</span>
+        <div class="lead-card-head">
+          <div class="lead-source-group">
+            ${renderPlatformBadge(ev, false)}
+            <span class="lead-freshness">${escapeHtml(freshness)}</span>
           </div>
-          <h4 class="lead-title" style="margin-top:10px;">${escapeHtml(ev.title)}</h4>
-          <p class="lead-desc" style="margin-top:6px;">${escapeHtml(ev.recommendReason || ev.summary || ev.audienceHint)}</p>
+          <span class="${tag.cls}">${tag.label}</span>
         </div>
+
+        <div class="lead-card-body">
+          <h4 class="lead-title">${escapeHtml(headline)}</h4>
+          ${summaryText ? `<p class="lead-desc">${escapeHtml(summaryText)}</p>` : ""}
+          <div class="lead-clues">
+            <span class="lead-clue-chip" title="${escapeHtml(ev.timeHint)}">
+              ${renderClockSvg()}
+              <span>${escapeHtml(ev.timeHint)}</span>
+            </span>
+            <span class="lead-clue-chip" title="${escapeHtml(ev.locationHint)}">
+              ${renderPinSvg()}
+              <span>${escapeHtml(ev.locationHint)}</span>
+            </span>
+          </div>
+        </div>
+
         <div class="lead-foot">
-          <span>${escapeHtml(ev.category)}</span>
+          <span class="lead-category">${escapeHtml(ev.category)}</span>
+          <div class="lead-foot-actions">
+            ${safeUrl ? `
+              <a
+                href="${escapeHtml(safeUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lead-ext-link"
+                data-stop-card="true"
+                aria-label="直达原帖：${escapeHtml(headline)}"
+              >直达原帖 ↗</a>
+            ` : ""}
+            ${renderChevronSvg("row-chevron")}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNewsRow(ev) {
+    const freshness = formatLeadFreshness(ev.publishedAt);
+    const headline = ev.cleanTitle || ev.title;
+    const loc = ev.locationHint && ev.locationHint !== "杭州·地点待核实"
+      ? ev.locationHint
+      : (ev.hubZone && ev.hubZone !== "其他片区" ? ev.hubZone : "杭州");
+    const safeUrl = safeExternalUrl(ev.url);
+
+    return `
+      <article
+        class="news-row"
+        data-event-id="${escapeHtml(ev.id)}"
+        tabindex="0"
+        role="button"
+        aria-label="查看行业快讯：${escapeHtml(headline)}"
+      >
+        <div class="news-row-left">
+          ${renderPlatformBadge(ev, true)}
+          <span class="lead-freshness">${escapeHtml(freshness)}</span>
+        </div>
+        <div class="news-row-main">
+          <h4 class="news-row-title" title="${escapeHtml(headline)}">${escapeHtml(headline)}</h4>
+          <span class="news-row-loc">${escapeHtml(loc)}</span>
+        </div>
+        <div class="news-row-right">
+          ${safeUrl ? `
+            <a
+              href="${escapeHtml(safeUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="news-ext-link"
+              data-stop-card="true"
+              aria-label="打开原帖：${escapeHtml(headline)}"
+            >原帖 ↗</a>
+          ` : ""}
           ${renderChevronSvg("row-chevron")}
         </div>
       </article>
     `;
+  }
+
+  function buildLeadSearchUrl(ev) {
+    const headline = ev.cleanTitle || ev.title || "";
+    const q = `${headline} 杭州 活动 时间 地点 报名`;
+    return `https://www.bing.com/search?q=${encodeURIComponent(q)}`;
+  }
+
+  function buildLeadPromoteIssueUrl(ev) {
+    const headline = ev.cleanTitle || ev.title || "杭州活动线索";
+    const safeUrl = safeExternalUrl(ev.url);
+    const loc = ev.locationHint || ev.venue || "杭州";
+    const summarySnippet = String(ev.summary || ev.recommendReason || "").replace(/\s+/g, " ").trim().slice(0, 180);
+    const issueTitle = `[投喂] ${headline}`;
+    const issueBody = [
+      `链接: ${safeUrl || "（请补充活动原帖或报名链接）"}`,
+      `标题: ${headline}`,
+      `日期: `,
+      `地点: ${loc}`,
+      `费用: ${ev.feeText || "待确认"}`,
+      `简介: ${summarySnippet}`
+    ].join("\n");
+
+    const params = new URLSearchParams({
+      labels: "ingest-event",
+      title: issueTitle,
+      body: issueBody
+    });
+    return `${GITHUB_ISSUES_NEW_URL}?${params.toString()}`;
   }
 
   function renderRolePills(allCircles) {
@@ -1348,6 +1703,7 @@
     const metaEl = document.getElementById("results-meta");
     const resetBtn = document.getElementById("reset-filters");
     const categoryPillsEl = document.getElementById("category-pills");
+    const leadsFilterBarEl = document.getElementById("leads-filter-bar");
     const rolePillsEl = document.getElementById("role-pills");
     const feeWrap = document.getElementById("fee-popover-wrap");
     const sortWrap = document.getElementById("sort-popover-wrap");
@@ -1355,10 +1711,13 @@
 
     const weekBuckets = dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets();
     const isEcosystem = state.view === "ecosystem";
-    if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem;
+    const isLeads = state.view === "leads";
+    if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem || isLeads;
+    if (leadsFilterBarEl) leadsFilterBarEl.hidden = !isLeads;
     if (rolePillsEl) rolePillsEl.hidden = !isEcosystem;
-    if (feeWrap) feeWrap.hidden = isEcosystem;
+    if (feeWrap) feeWrap.hidden = isEcosystem || isLeads;
     if (sortWrap) sortWrap.hidden = isEcosystem;
+    syncSortLabelsForView();
     renderWeekPopover(weekBuckets);
 
     const scheduleEl = document.getElementById("count-schedule");
@@ -1418,16 +1777,29 @@
       return;
     }
 
-    const hasActiveFilter =
-      (state.view === "schedule" && state.week !== "all") ||
-      state.category !== "all" ||
-      state.fee !== "all" ||
-      state.sort !== "smart" ||
-      state.query !== "" ||
-      state.intent !== "all";
+    const hasActiveFilter = isLeads
+      ? (
+        state.leadKind !== "all" ||
+        state.leadPlatform !== "all" ||
+        state.sort !== "smart" ||
+        state.query !== "" ||
+        state.intent !== "all"
+      )
+      : (
+        (state.view === "schedule" && state.week !== "all") ||
+        state.category !== "all" ||
+        state.fee !== "all" ||
+        state.sort !== "smart" ||
+        state.query !== "" ||
+        state.intent !== "all"
+      );
     if (resetBtn) resetBtn.hidden = !hasActiveFilter;
 
-    renderCategoryPills();
+    if (isLeads) {
+      renderLeadsFilterBar();
+    } else {
+      renderCategoryPills();
+    }
 
     const baseList = getViewBaseList();
     let filtered = baseList.filter((ev) => matchesFilters(ev));
@@ -1441,6 +1813,113 @@
       }
     }
 
+    const intentLabel = state.intent === "knowledge" ? "拓视野" : "找合作";
+    const intentNote = state.intent === "knowledge"
+      ? " · 拓视野优先"
+      : state.intent === "collab"
+        ? " · 找合作优先"
+        : "";
+    const relaxBannerHtml = relaxedIntent
+      ? `
+        <div class="relax-notice" role="status">
+          <span>当前「${intentLabel}」严格筛选下暂无匹配内容，已自动放宽条件并按「${intentLabel}」优先级为您排序。</span>
+          <button type="button" class="relax-notice-btn" data-action="reset-intent">切回全部意图</button>
+        </div>
+      `
+      : "";
+
+    if (isLeads) {
+      const sortedLeads = sortItems(filtered, "leads");
+      const totalItems = sortedLeads.length;
+      const upcomingLeads = sortedLeads.filter((ev) => ev.leadKind !== "industry_news");
+      const newsLeads = sortedLeads.filter((ev) => ev.leadKind === "industry_news");
+
+      renderPagination(0, 1, 0, 0);
+
+      if (metaEl) {
+        if (state.leadKind === "upcoming_lead") {
+          metaEl.textContent = `共 ${totalItems} 条活动预告·约局${intentNote}`;
+        } else if (state.leadKind === "industry_news") {
+          metaEl.textContent = `共 ${totalItems} 条行业·落地快讯${intentNote}`;
+        } else {
+          metaEl.textContent = `共 ${totalItems} 条社媒线索（${upcomingLeads.length} 条预告约局 · ${newsLeads.length} 条行业快讯）${intentNote}`;
+        }
+      }
+
+      if (totalItems === 0) {
+        root.innerHTML = renderEmptyState(
+          "当前筛选条件下暂无社媒线索",
+          "可以尝试切换线索类型、来源渠道，或清空搜索关键词。",
+          "重置全部筛选"
+        );
+        return;
+      }
+
+      const showUpcomingTier = state.leadKind !== "industry_news" && upcomingLeads.length > 0;
+      const showNewsTier = state.leadKind !== "upcoming_lead" && newsLeads.length > 0;
+
+      const upcomingTierHtml = showUpcomingTier
+        ? `
+          <section class="leads-tier" aria-label="活动预告与招募约局">
+            <div class="leads-tier-head">
+              <div class="leads-tier-title-wrap">
+                <h3 class="leads-tier-title">活动预告与招募约局</h3>
+                <span class="leads-tier-sub">未定档预告、招募与线下约局，点击可核实并提交转正</span>
+              </div>
+              <span class="leads-tier-count">${upcomingLeads.length} 条</span>
+            </div>
+            <div class="leads-grid">
+              ${upcomingLeads.map((ev, i) => renderLeadCard(ev, i)).join("")}
+            </div>
+          </section>
+        `
+        : "";
+
+      let newsTierHtml = "";
+      if (showNewsTier) {
+        const shouldCollapse = state.leadKind === "all" && newsLeads.length > NEWS_COLLAPSED_LIMIT;
+        const visibleNews = shouldCollapse && !state.newsExpanded
+          ? newsLeads.slice(0, NEWS_COLLAPSED_LIMIT)
+          : newsLeads;
+        const toggleHtml = shouldCollapse
+          ? `
+            <div class="news-toggle-wrap">
+              <button
+                type="button"
+                class="news-toggle-btn"
+                data-action="toggle-news"
+                aria-expanded="${state.newsExpanded ? "true" : "false"}"
+              >
+                <span>${state.newsExpanded ? "收起" : `展开全部 ${newsLeads.length} 条快讯`}</span>
+                <svg class="news-toggle-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          `
+          : "";
+
+        newsTierHtml = `
+          <section class="leads-tier" aria-label="行业与落地快讯">
+            <div class="leads-tier-head">
+              <div class="leads-tier-title-wrap">
+                <h3 class="leads-tier-title">行业与落地快讯</h3>
+                <span class="leads-tier-sub">杭州 AI 产业动态、融资与产品落地情报</span>
+              </div>
+              <span class="leads-tier-count">${newsLeads.length} 条</span>
+            </div>
+            <div class="news-list">
+              ${visibleNews.map(renderNewsRow).join("")}
+            </div>
+            ${toggleHtml}
+          </section>
+        `;
+      }
+
+      root.innerHTML = relaxBannerHtml + upcomingTierHtml + newsTierHtml;
+      return;
+    }
+
     const totalItems = filtered.length;
     const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
     if (state.page > totalPages) state.page = totalPages;
@@ -1450,12 +1929,7 @@
     const endIdx = Math.min(startIdx + PAGE_SIZE, totalItems);
 
     if (metaEl) {
-      const viewName = state.view === "schedule" ? "场正式日程" : state.view === "leads" ? "条社媒线索" : "场近期回顾";
-      const intentNote = state.intent === "knowledge"
-        ? " · 拓视野优先"
-        : state.intent === "collab"
-          ? " · 找合作优先"
-          : "";
+      const viewName = state.view === "schedule" ? "场正式日程" : "场近期回顾";
       const pageNote = totalItems > PAGE_SIZE ? ` · 第 ${state.page}/${totalPages} 页` : "";
       metaEl.textContent = `共 ${totalItems} ${viewName}${intentNote}${pageNote}`;
     }
@@ -1471,28 +1945,6 @@
     }
 
     renderPagination(totalItems, totalPages, startIdx, endIdx);
-
-    const intentLabel = state.intent === "knowledge" ? "拓视野" : "找合作";
-    const relaxBannerHtml = relaxedIntent
-      ? `
-        <div class="relax-notice" role="status">
-          <span>当前「${intentLabel}」严格筛选下暂无匹配活动，已自动放宽条件并按「${intentLabel}」优先级为您排序。</span>
-          <button type="button" class="relax-notice-btn" data-action="reset-intent">切回全部意图</button>
-        </div>
-      `
-      : "";
-
-    if (state.view === "leads") {
-      const pageItems = sortItems(filtered, "leads").slice(startIdx, endIdx);
-      root.innerHTML = `
-        ${relaxBannerHtml}
-        <p class="leads-note">收录来自小红书、X、公众号及本地社群的未定档预告与招募线索，点击卡片可查看详情并前往原帖核实时间。</p>
-        <div class="leads-grid">
-          ${pageItems.map(renderLeadCard).join("")}
-        </div>
-      `;
-      return;
-    }
 
     if (state.view === "past") {
       const pageItems = sortItems(filtered, "past").slice(startIdx, endIdx);
@@ -1579,36 +2031,72 @@
       ? `${ev.date} 至 ${ev.effectiveEndDate}`
       : `${ev.date} ${getWeekdayCn(ev.date)}`;
     const fullDateText = isLead
-      ? "待确认（请以原文为准）"
+      ? (ev.timeHint || "时间待核实")
       : `${dateSpan}${timeDisplay ? " · " + timeDisplay : ""}`;
 
     const tag = getIntentTagMeta(ev, true);
-    badgesEl.innerHTML = `
-      <span class="${tag.cls}">${tag.label}</span>
-      <span>${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.category)}</span>
-    `;
+    const leadKindLabel = LEAD_KIND_LABELS[ev.leadKind] || "活动预告·约局";
+    if (isLead) {
+      badgesEl.innerHTML = `
+        ${renderPlatformBadge(ev, false)}
+        <span>${escapeHtml(leadKindLabel)}</span>
+        <span class="${tag.cls}">${tag.label}</span>
+      `;
+    } else {
+      badgesEl.innerHTML = `
+        <span class="${tag.cls}">${tag.label}</span>
+        <span>${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.category)}</span>
+      `;
+    }
 
     const kTagsHtml = (ev.knowledgeTags || []).map((t) => `<span class="mini-chip">${escapeHtml(t)}</span>`).join("")
       || `<span class="mini-chip">主题分享</span>`;
     const cTagsHtml = (ev.collabTags || []).map((t) => `<span class="mini-chip">${escapeHtml(t)}</span>`).join("")
       || `<span class="mini-chip">线下交流</span>`;
 
+    const drawerTitle = isLead ? (ev.cleanTitle || ev.title) : ev.title;
+    const leadFreshness = isLead ? formatLeadFreshness(ev.publishedAt) : "";
+    const leadFreshnessText = ev.publishedAt ? `${leadFreshness}（${ev.publishedAt}）` : leadFreshness;
+
+    const factsHtml = isLead
+      ? `
+        <div class="sheet-facts">
+          <span class="sheet-fact-label">来源平台</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.platformLabel)} · ${escapeHtml(ev.sourceName)}</span>
+
+          <span class="sheet-fact-label">发布时间</span>
+          <span class="sheet-fact-val">${escapeHtml(leadFreshnessText)}</span>
+
+          <span class="sheet-fact-label">时间线索</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.timeHint || "时间待核实")}</span>
+
+          <span class="sheet-fact-label">地点线索</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.locationHint || "杭州·地点待核实")}</span>
+
+          <span class="sheet-fact-label">发布方</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
+        </div>
+      `
+      : `
+        <div class="sheet-facts">
+          <span class="sheet-fact-label">时间</span>
+          <span class="sheet-fact-val">${escapeHtml(fullDateText)}</span>
+
+          <span class="sheet-fact-label">地点</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.venue)}</span>
+
+          <span class="sheet-fact-label">主办方</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
+
+          <span class="sheet-fact-label">费用</span>
+          <span class="sheet-fact-val">${escapeHtml(ev.feeText)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}</span>
+        </div>
+      `;
+
     bodyEl.innerHTML = `
-      <h2 class="sheet-title" id="drawer-title">${escapeHtml(ev.title)}</h2>
+      <h2 class="sheet-title" id="drawer-title">${escapeHtml(drawerTitle)}</h2>
 
-      <div class="sheet-facts">
-        <span class="sheet-fact-label">时间</span>
-        <span class="sheet-fact-val">${escapeHtml(fullDateText)}</span>
-
-        <span class="sheet-fact-label">地点</span>
-        <span class="sheet-fact-val">${escapeHtml(ev.hubZone)} · ${escapeHtml(ev.venue)}</span>
-
-        <span class="sheet-fact-label">主办方</span>
-        <span class="sheet-fact-val">${escapeHtml(ev.organizer)}</span>
-
-        <span class="sheet-fact-label">费用</span>
-        <span class="sheet-fact-val">${escapeHtml(ev.feeText)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}</span>
-      </div>
+      ${factsHtml}
 
       <div>
         <h3 class="sheet-block-title">策展亮点</h3>
@@ -1638,7 +2126,7 @@
 
       ${ev.summary ? `
         <div>
-          <h3 class="sheet-block-title">活动简介</h3>
+          <h3 class="sheet-block-title">${isLead ? "线索原文摘要" : "活动简介"}</h3>
           <p class="sheet-summary">${escapeHtml(ev.summary)}</p>
         </div>
       ` : ""}
@@ -1650,23 +2138,39 @@
     `;
 
     const safeUrl = safeExternalUrl(ev.url);
-    footerEl.innerHTML = `
-      ${safeUrl ? `
-        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          前往报名 / 原文
+    if (isLead) {
+      const searchUrl = buildLeadSearchUrl(ev);
+      const promoteUrl = buildLeadPromoteIssueUrl(ev);
+      footerEl.innerHTML = `
+        ${safeUrl ? `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            直达原帖核实 ↗
+          </a>
+        ` : ""}
+        <a href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          全网查时间地点
         </a>
-      ` : ""}
-      ${!isLead ? `
+        <a href="${escapeHtml(promoteUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-secondary--accent">
+          提交定档转正
+        </a>
+      `;
+    } else {
+      footerEl.innerHTML = `
+        ${safeUrl ? `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            前往报名 / 原文
+          </a>
+        ` : ""}
         <button type="button" class="btn-secondary" id="drawer-ics-btn">导出日历 (.ics)</button>
-      ` : ""}
-      <button type="button" class="btn-secondary" id="drawer-copy-btn">复制信息</button>
-    `;
+        <button type="button" class="btn-secondary" id="drawer-copy-btn">复制信息</button>
+      `;
 
-    const icsBtn = document.getElementById("drawer-ics-btn");
-    if (icsBtn) icsBtn.addEventListener("click", () => downloadICS(ev));
+      const icsBtn = document.getElementById("drawer-ics-btn");
+      if (icsBtn) icsBtn.addEventListener("click", () => downloadICS(ev));
 
-    const copyBtn = document.getElementById("drawer-copy-btn");
-    if (copyBtn) copyBtn.addEventListener("click", () => copyEventInfo(ev));
+      const copyBtn = document.getElementById("drawer-copy-btn");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyEventInfo(ev));
+    }
 
     backdrop.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
@@ -1983,10 +2487,12 @@
     const params = new URLSearchParams();
     if (state.view !== "schedule") params.set("view", state.view);
     if (state.intent !== "all") params.set("intent", state.intent);
-    if (state.category !== "all") params.set("category", state.category);
+    if (state.view !== "leads" && state.view !== "ecosystem" && state.category !== "all") params.set("category", state.category);
     if (state.view === "schedule" && state.week !== "all") params.set("week", state.week);
-    if (state.fee !== "all") params.set("fee", state.fee);
-    if (state.sort !== "smart") params.set("sort", state.sort);
+    if (state.view !== "leads" && state.view !== "ecosystem" && state.fee !== "all") params.set("fee", state.fee);
+    if (state.view !== "ecosystem" && state.sort !== "smart") params.set("sort", state.sort);
+    if (state.view === "leads" && state.leadKind !== "all") params.set("lk", state.leadKind);
+    if (state.view === "leads" && state.leadPlatform !== "all") params.set("lp", state.leadPlatform);
     if (state.view === "ecosystem" && state.circleRole !== "all") params.set("role", state.circleRole);
     if (state.query) params.set("q", state.query);
     if (state.activeEventId) params.set("e", state.activeEventId);
@@ -2026,6 +2532,8 @@
       const nextFee = params.get("fee");
       const nextSort = params.get("sort");
       const nextRole = params.get("role");
+      const nextLeadKind = params.get("lk");
+      const nextLeadPlatform = params.get("lp");
       const nextQuery = params.get("q");
       const nextEventId = params.get("e");
 
@@ -2036,6 +2544,9 @@
       state.fee = VALID_FEES.has(nextFee) ? nextFee : "all";
       state.sort = VALID_SORTS.has(nextSort) ? nextSort : "smart";
       state.circleRole = VALID_ROLES.has(nextRole) ? nextRole : "all";
+      state.leadKind = VALID_LEAD_KINDS.has(nextLeadKind) ? nextLeadKind : "all";
+      state.leadPlatform = VALID_LEAD_PLATFORMS.has(nextLeadPlatform) ? nextLeadPlatform : "all";
+      state.newsExpanded = false;
       state.query = nextQuery ? nextQuery.trim() : "";
       state.page = 1;
 
@@ -2126,6 +2637,9 @@
     state.query = "";
     state.sort = "smart";
     state.circleRole = "all";
+    state.leadKind = "all";
+    state.leadPlatform = "all";
+    state.newsExpanded = false;
     state.page = 1;
 
     syncSearchUI();
@@ -2217,6 +2731,36 @@
         state.page = 1;
         renderDirectory();
         syncHashFromState();
+      });
+    }
+
+    // Dedicated leads filter bar (kind & platform channel pills)
+    const leadsFilterBar = document.getElementById("leads-filter-bar");
+    if (leadsFilterBar) {
+      leadsFilterBar.addEventListener("click", (e) => {
+        const kindBtn = e.target.closest("[data-lead-kind]");
+        if (kindBtn) {
+          const nextKind = kindBtn.dataset.leadKind || "all";
+          if (VALID_LEAD_KINDS.has(nextKind)) {
+            state.leadKind = nextKind;
+            state.newsExpanded = false;
+            state.page = 1;
+            renderDirectory();
+            syncHashFromState();
+          }
+          return;
+        }
+        const platBtn = e.target.closest("[data-lead-platform]");
+        if (platBtn) {
+          const nextPlat = platBtn.dataset.leadPlatform || "all";
+          if (VALID_LEAD_PLATFORMS.has(nextPlat)) {
+            state.leadPlatform = nextPlat;
+            state.newsExpanded = false;
+            state.page = 1;
+            renderDirectory();
+            syncHashFromState();
+          }
+        }
       });
     }
 
@@ -2312,6 +2856,7 @@
 
     // Card / Row clicks & keyboard activation
     const handleCardClick = (e) => {
+      if (e.target.closest("a[data-stop-card], a")) return;
       const card = e.target.closest("[data-event-id]");
       if (card) openDrawer(card.dataset.eventId);
     };
@@ -2340,10 +2885,19 @@
     }
     if (timelineRoot) {
       timelineRoot.addEventListener("click", (e) => {
+        const extLink = e.target.closest("a[data-stop-card]");
+        if (extLink) {
+          e.stopPropagation();
+          return;
+        }
         const actionBtn = e.target.closest("[data-action]");
         if (actionBtn) {
           if (actionBtn.dataset.action === "reset-filters") resetAllFilters();
           else if (actionBtn.dataset.action === "reset-intent") setIntent("all");
+          else if (actionBtn.dataset.action === "toggle-news") {
+            state.newsExpanded = !state.newsExpanded;
+            renderDirectory();
+          }
           return;
         }
         const iceBtn = e.target.closest("[data-icebreaker-id]");
