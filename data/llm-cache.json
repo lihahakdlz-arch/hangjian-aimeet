@@ -6591,5 +6591,143 @@
     "recommendReason": "实际举办地在深圳，杭州读者不必为此预留圣诞夜档期。",
     "_cachedAt": "2026-12-17T12:43:20.251Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "932d7ec1166462ee": {
+    "id": "news-d5d1b8cdf1",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-17",
+    "hubZone": "其他片区",
+    "organizer": "中国新闻网",
+    "knowledgeScore": 82,
+    "collabScore": 85,
+    "knowledgeTags": [
+      "行业洞察",
+      "低空经济",
+      "政策趋势"
+    ],
+    "collabTags": [
+      "产业对接",
+      "企业决策者",
+      "生态合作"
+    ],
+    "audienceHint": "低空经济企业与产业方",
+    "recommendReason": "低空装备是杭州今年重点产业赛道，这场大会集结了政策、整机与配套企业，适合观察产业落地节奏。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cd7d541652ae32d3": {
+    "id": "x-c070789f34",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 62,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "AI实操",
+      "社区分享",
+      "工具评测"
+    ],
+    "collabTags": [
+      "生态合作",
+      "同城交流",
+      "创始人/决策者"
+    ],
+    "audienceHint": "杭州 AI 开发者与爱好者",
+    "recommendReason": "12/19 线下分享会，签到即进奖池且有真实 AI 工具赞助方到场，适合顺带认识同城从业者。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "06fd73a3f5c769bc": {
+    "id": "x-189609cc4d",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 58,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "出海实战",
+      "AI应用",
+      "增长运营"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "同城交流"
+    ],
+    "audienceHint": "AI 出海创业者与独立开发者",
+    "recommendReason": "一场聚会集中了 AI 出海产品与自媒体实操者，适合听真实数据而非概念，也便于现场找人。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "84f10a9155ee3650": {
+    "id": "x-9df211882b",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 56,
+    "collabScore": 38,
+    "knowledgeTags": [
+      "行业洞察",
+      "Vibe Coding",
+      "产品反思"
+    ],
+    "collabTags": [
+      "同城交流"
+    ],
+    "audienceHint": "AI 产品开发者与创业者",
+    "recommendReason": "对「人人两小时做产品」热潮的一线冷水复盘，适合判断 Vibe Coding 真实产品价值的开发者阅读。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "24e2c16fe2d9e023": {
+    "id": "x-16d7805db4",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 50,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "出海实战",
+      "社区分享"
+    ],
+    "collabTags": [
+      "同城交流",
+      "生态合作"
+    ],
+    "audienceHint": "AI 出海从业者与同城粉丝",
+    "recommendReason": "12/19 杭州同场可直面出海实操者，粉丝向聚会节奏轻，适合快速扩圈找人。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "929c60057c809a5c": {
+    "id": "x-6f290fb7ca",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "良渚",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 32,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "社区活动",
+      "AI"
+    ],
+    "collabTags": [
+      "主理人闭门",
+      "同城交流"
+    ],
+    "audienceHint": "良渚周边 AI 爱好者",
+    "recommendReason": "良渚已形成常态化的 AI 线下小局，值得关注这位主理人的后续场次以蹲具体日程。",
+    "_cachedAt": "2026-12-18T00:47:44.844Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
