@@ -8,6 +8,7 @@ import {
   getBeijingTodayStr,
   isConcludedNewsLead
 } from "./lib/leads.mjs";
+import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
@@ -18,8 +19,13 @@ const circles = fs.existsSync(circlesPath) ? JSON.parse(fs.readFileSync(circlesP
 const meta = live.meta || {};
 const rawItems = Array.isArray(live.events) ? live.events : [];
 
+// Apply offline cached / legacy base64 Google News URL resolutions (zero network delay)
+const { items: urlResolvedItems, stats: urlCacheStats } = await resolveGoogleNewsUrls(rawItems, {
+  enableNetwork: false
+});
+
 // Ensure every item carries up-to-date isCoffeeChat and honest timeKnown/startAt fields
-const allItems = rawItems.map((item) => {
+const allItems = urlResolvedItems.map((item) => {
   const hasParsedTime = Boolean(item.timeText && /\d{1,2}:\d{2}/.test(item.timeText));
   const looksFabricated09 =
     typeof item.startAt === "string" && /T09:00:00\+08:00$/.test(item.startAt) && !hasParsedTime;
@@ -119,6 +125,7 @@ fs.mkdirSync(siteDir, { recursive: true });
 const outPath = path.join(siteDir, "data-live.js");
 fs.writeFileSync(outPath, bundleJs, "utf8");
 const kb = (Buffer.byteLength(bundleJs, "utf8") / 1024).toFixed(1);
+const resolvedUrlCount = urlCacheStats.cacheHits + urlCacheStats.decodedOffline;
 console.log(
-  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${leads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤已落幕/回顾 ${filteredConcludedLeadCount}），Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
+  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${leads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤已落幕/回顾 ${filteredConcludedLeadCount}），直链缓存命中: ${resolvedUrlCount}/${urlCacheStats.googleNewsUrls}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
 );

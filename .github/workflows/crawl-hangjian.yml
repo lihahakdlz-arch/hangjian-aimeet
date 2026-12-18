@@ -99,6 +99,7 @@ jobs:
           git config user.email "bot@hangjian.local"
           git add data/events-live.json data/crawl-report.json site/data-live.js
           if [ -f data/llm-cache.json ]; then git add data/llm-cache.json; fi
+          if [ -f data/url-cache.json ]; then git add data/url-cache.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): auto crawl hangzhou AI events"
             git push

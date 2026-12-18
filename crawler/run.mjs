@@ -32,6 +32,7 @@ import {
   getBeijingTodayStr,
   isConcludedNewsLead
 } from "./lib/leads.mjs";
+import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -317,9 +318,17 @@ const finalEvents = llmRes.events
       : { ...ev, recordType: "event", contentType: "event" };
   });
 
+// Resolve Google News RSS redirect links to direct target URLs (cached in data/url-cache.json)
+const urlResolveRes = await resolveGoogleNewsUrls(finalEvents, {
+  enableNetwork: true,
+  concurrency: 5,
+  timeoutMs: 8000
+});
+const resolvedFinalEvents = urlResolveRes.items;
+
 // Sort: official upcoming ascending -> leads (dated_social asc -> upcoming_lead -> industry_news) -> recent past desc
 const LEAD_KIND_ORDER = { dated_social: 0, upcoming_lead: 1, industry_news: 2 };
-finalEvents.sort((a, b) => {
+resolvedFinalEvents.sort((a, b) => {
   const aEnd = a.endDate || a.date;
   const bEnd = b.endDate || b.date;
   const aRank = a.recordType === "event" && aEnd ? (aEnd >= todayStr ? 0 : 2) : 1;
@@ -347,28 +356,28 @@ finalEvents.sort((a, b) => {
   return (b.overallScore || 0) - (a.overallScore || 0);
 });
 
-const confirmedEventCount = finalEvents.filter((e) => e.recordType === "event").length;
-const leadRecordCount = finalEvents.filter((e) => e.recordType === "lead").length;
-const upcomingCount = finalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) >= todayStr).length;
-const recentPastCount = finalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) < todayStr).length;
-const socialLeadCount = finalEvents.filter(
+const confirmedEventCount = resolvedFinalEvents.filter((e) => e.recordType === "event").length;
+const leadRecordCount = resolvedFinalEvents.filter((e) => e.recordType === "lead").length;
+const upcomingCount = resolvedFinalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) >= todayStr).length;
+const recentPastCount = resolvedFinalEvents.filter((e) => e.recordType === "event" && (e.endDate || e.date) < todayStr).length;
+const socialLeadCount = resolvedFinalEvents.filter(
   (e) => e.recordType === "lead" || e.channel === "x" || e.channel === "xiaohongshu" || e.channel === "wechat" || e.channel === "news"
 ).length;
-const officialCount = finalEvents.filter((e) => e.trustLevel === "official").length;
+const officialCount = resolvedFinalEvents.filter((e) => e.trustLevel === "official").length;
 
 const byHub = Object.fromEntries(HUB_ZONES.map((z) => [z, 0]));
-for (const e of finalEvents) {
+for (const e of resolvedFinalEvents) {
   const z = HUB_ZONES.includes(e.hubZone) ? e.hubZone : "其他片区";
   byHub[z] = (byHub[z] || 0) + 1;
 }
 
 const byIntent = { knowledge: 0, collab: 0, both: 0 };
-for (const e of finalEvents) {
+for (const e of resolvedFinalEvents) {
   const k = e.primaryIntent === "knowledge" || e.primaryIntent === "collab" ? e.primaryIntent : "both";
   byIntent[k] = (byIntent[k] || 0) + 1;
 }
 
-const leadItems = finalEvents.filter((e) => e.recordType === "lead");
+const leadItems = resolvedFinalEvents.filter((e) => e.recordType === "lead");
 const byLeadKind = leadItems.reduce(
   (acc, e) => {
     const k =
@@ -392,6 +401,7 @@ const report = {
   durationMs: Date.now() - startTs,
   llmEnabled: Boolean(llmRes.stats.enabled),
   llmStats: llmRes.stats,
+  urlResolveStats: urlResolveRes.stats,
   totals: {
     rawFetched: rawCombined.length,
     inWindow: inWindow.length,
@@ -400,7 +410,7 @@ const report = {
     filteredByLlmSpam: llmRes.stats.filteredSpam || 0,
     filteredPostLlmWindow,
     filteredPostLlmScore,
-    finalDeduped: finalEvents.length,
+    finalDeduped: resolvedFinalEvents.length,
     events: confirmedEventCount,
     leads: leadRecordCount,
     datedSocial: byLeadKind.dated_social,
@@ -412,19 +422,19 @@ const report = {
     official: officialCount
   },
   bySource: Object.fromEntries(allResults.map((r) => [r.source, r.stats])),
-  byChannel: finalEvents.reduce((acc, e) => {
+  byChannel: resolvedFinalEvents.reduce((acc, e) => {
     acc[e.channel || "official"] = (acc[e.channel || "official"] || 0) + 1;
     return acc;
   }, {}),
   byLeadKind,
   byLeadPlatform,
-  byCategory: finalEvents.reduce((acc, e) => {
+  byCategory: resolvedFinalEvents.reduce((acc, e) => {
     acc[e.category] = (acc[e.category] || 0) + 1;
     return acc;
   }, {}),
   byHub,
   byIntent,
-  byDistrict: finalEvents.reduce((acc, e) => {
+  byDistrict: resolvedFinalEvents.reduce((acc, e) => {
     acc[e.district] = (acc[e.district] || 0) + 1;
     return acc;
   }, {})
@@ -434,7 +444,7 @@ const outDir = path.resolve(__dirname, "../data");
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(
   path.join(outDir, "events-live.json"),
-  JSON.stringify({ meta: report, events: finalEvents }, null, 2),
+  JSON.stringify({ meta: report, events: resolvedFinalEvents }, null, 2),
   "utf8"
 );
 fs.writeFileSync(path.join(outDir, "crawl-report.json"), JSON.stringify(report, null, 2), "utf8");
@@ -442,7 +452,7 @@ fs.writeFileSync(path.join(outDir, "crawl-report.json"), JSON.stringify(report, 
 console.log("\n✅ 采集完成！");
 console.log(JSON.stringify(report, null, 2));
 console.log("\n📋 近期活动与线索预览（前 20 条）：");
-for (const ev of finalEvents.slice(0, 20)) {
+for (const ev of resolvedFinalEvents.slice(0, 20)) {
   console.log(
     `  [${ev.date || `线索:${ev.publishedAt || "近期"}`}] [${ev.hubZone}] [${ev.category}] [知${ev.knowledgeScore}/合${ev.collabScore}] ${ev.title}  (${ev.sourceName})`
   );
