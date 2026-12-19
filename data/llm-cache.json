@@ -7290,5 +7290,92 @@
     "recommendReason": "千人级 AI 社区 meetup，嘉宾来自 WayToBot，适合了解 Grok Bot 生态与拓展人脉。",
     "_cachedAt": "2026-12-19T05:32:24.773Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2daffd5c01708972": {
+    "id": "tencent-salon-2631",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "滨江高新",
+    "organizer": "腾讯云开发者社区",
+    "knowledgeScore": 85,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "技术深度",
+      "架构实践",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "技术社群",
+      "生态合作"
+    ],
+    "audienceHint": "云架构师、后端技术负责人",
+    "recommendReason": "走进安恒信息的架构实战分享，技术密度高，适合云与安全方向架构师",
+    "_cachedAt": "2026-12-19T12:38:19.217Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "64e06874264b6b78": {
+    "id": "extra-platforms-2e23de3271",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "杭州网",
+    "knowledgeScore": 55,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI人才"
+    ],
+    "collabTags": [
+      "产业对接",
+      "人才生态"
+    ],
+    "audienceHint": "HR、AI从业者与产业观察者",
+    "recommendReason": "聚焦AI时代人才结构变化，适合关注组织与招聘趋势的从业者",
+    "_cachedAt": "2026-12-19T12:38:19.217Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "630085b0ee13bb9a": {
+    "id": "x-65a1c82bc4",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-24",
+    "hubZone": "云谷·西湖",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 35,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "AI营销",
+      "内容获客"
+    ],
+    "collabTags": [
+      "社群交流"
+    ],
+    "audienceHint": "做自媒体获客的AI创业者",
+    "recommendReason": "天目里免费小沙龙，聊AI营销与获客打法，适合早期团队碰头交流",
+    "_cachedAt": "2026-12-19T12:38:19.217Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3c414f6f6246bec9": {
+    "id": "x-33c7421da9",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "良渚",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 30,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "社群交流"
+    ],
+    "collabTags": [
+      "社群人脉",
+      "本地生态"
+    ],
+    "audienceHint": "良渚周边AI从业者与年轻家庭",
+    "recommendReason": "良渚本地AI社群每周固定聚会，氛围松弛，适合就近结识同行",
+    "_cachedAt": "2026-12-19T12:38:19.217Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
