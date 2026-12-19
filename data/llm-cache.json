@@ -7142,5 +7142,153 @@
     "recommendReason": "千人Grok Bot Meetup回顾，可观察杭州AI社区动员力",
     "_cachedAt": "2026-12-19T00:47:17.730Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "35e7ef34cc87e7ce": {
+    "id": "luma-evt-JjPJ97CoreDlYcE",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "EPIC Connector / articuler.ai / Lois Suen / Shiyin Hong / Zhang YiChi",
+    "knowledgeScore": 66,
+    "collabScore": 86,
+    "knowledgeTags": [
+      "行业洞察",
+      "跨境AI",
+      "创始人对谈"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "跨境资源"
+    ],
+    "audienceHint": "AI创业者与跨境从业者",
+    "recommendReason": "以“杭向硅谷”为轴连接中美AI创业者，圣诞节点适合拓展跨境合作与人脉。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f51a4c370c89e8e2": {
+    "id": "extra-platforms-eec474f176",
+    "isSpam": true,
+    "spamReason": "宇树生态伙伴大会实际落地成都锦江，本条为外地活动新闻转载，非杭州线下活动",
+    "date": null,
+    "hubZone": "滨江高新",
+    "organizer": "川观新闻",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不适用",
+    "recommendReason": "活动在成都举办，杭州读者无法线下参与，仅作行业动态参考。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "caff7466f684ed71": {
+    "id": "extra-platforms-9920f093dd",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "腾讯新闻",
+    "knowledgeScore": 72,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "具身智能",
+      "产业洞察",
+      "算力基础设施"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "具身智能企业与供应链方",
+    "recommendReason": "长三角具身智能开放合作大会落地临平算力小镇，产业与算力资源集中对接。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3253595aa79642ab": {
+    "id": "extra-platforms-b9dbc19051",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "36氪",
+    "knowledgeScore": 71,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "AI硬件",
+      "创业实操",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI硬件创业者与投资人",
+    "recommendReason": "36氪Builder社群杭州聚会，聊AI硬件产品落地与创业踩坑经验。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6f4138e6dad71649": {
+    "id": "wechat-78a11b2093",
+    "isSpam": true,
+    "spamReason": "商业论坛以奖项评选与赞助席位售卖为主，缺实质技术与产业对接内容，属评选榜单类活动",
+    "date": "2026-12-27",
+    "hubZone": "其他片区",
+    "organizer": "华商创新论坛组委会（rceo.cn）",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不推荐",
+    "recommendReason": "标题泛化、以颁奖与赞助为核心，对真实技术或合作诉求帮助有限。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "393eed4cf72485d2": {
+    "id": "x-cd69fcbb71",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-11-29",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 48,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "AI Agent",
+      "社区观察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社群"
+    ],
+    "audienceHint": "AI Agent开发者与爱好者",
+    "recommendReason": "千人规模Agent社区聚会，直观感受杭州AI开发者密度与社群活跃度。",
+    "_cachedAt": "2026-12-19T05:32:19.064Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "18cb8cf562567b22": {
+    "id": "x-029a61c34e",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-11-30",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 82,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "AI技术",
+      "行业洞察",
+      "社区交流"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "社区人脉"
+    ],
+    "audienceHint": "杭州 AI 从业者与爱好者",
+    "recommendReason": "千人级 AI 社区 meetup，嘉宾来自 WayToBot，适合了解 Grok Bot 生态与拓展人脉。",
+    "_cachedAt": "2026-12-19T05:32:24.773Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
