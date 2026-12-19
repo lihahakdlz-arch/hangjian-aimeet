@@ -7055,5 +7055,92 @@
     "recommendReason": "记录了杭州千人级AI Meetup的现场规模，可作社群运营与组局参考。",
     "_cachedAt": "2026-12-18T12:44:27.964Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c6cd89bb223fa258": {
+    "id": "extra-platforms-fbfb48bd9e",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "杭州网",
+    "knowledgeScore": 80,
+    "collabScore": 90,
+    "knowledgeTags": [
+      "产业洞察",
+      "具身智能",
+      "科技趋势"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "产业决策者与投资人",
+    "recommendReason": "百+独角兽与产业龙头同台，适合把脉趋势、对接临平产业资源",
+    "_cachedAt": "2026-12-19T00:47:17.730Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4024dca344adc291": {
+    "id": "news-c901686aae",
+    "isSpam": true,
+    "spamReason": "商业资讯汇总，非可报名线下活动",
+    "date": "2026-12-18",
+    "hubZone": "其他片区",
+    "organizer": "小食代",
+    "knowledgeScore": 15,
+    "collabScore": 5,
+    "knowledgeTags": [
+      "商业资讯"
+    ],
+    "collabTags": [],
+    "audienceHint": "不适合作为活动参加",
+    "recommendReason": "仅为行业资讯摘要，无真实线下活动可报名",
+    "_cachedAt": "2026-12-19T00:47:17.730Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "41c2aaf9264d627e": {
+    "id": "x-e8e69e4ee2",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 60,
+    "collabScore": 75,
+    "knowledgeTags": [
+      "AI实践",
+      "社区分享"
+    ],
+    "collabTags": [
+      "社区人脉",
+      "生态合作"
+    ],
+    "audienceHint": "杭州AI开发者与爱好者",
+    "recommendReason": "今日AI社区线下分享，有嘉宾与抽奖，适合拓人脉",
+    "_cachedAt": "2026-12-19T00:47:17.730Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "41f4c93ad34f8150": {
+    "id": "x-261db9cb61",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 68,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "AI社区",
+      "技术分享",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "社区人脉",
+      "生态合作"
+    ],
+    "audienceHint": "AI社区组织者与开发者",
+    "recommendReason": "千人Grok Bot Meetup回顾，可观察杭州AI社区动员力",
+    "_cachedAt": "2026-12-19T00:47:17.730Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
