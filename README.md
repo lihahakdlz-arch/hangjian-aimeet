@@ -18,6 +18,7 @@ GitHub Actions (.github/workflows/crawl-hangjian.yml)
   │    ├─ 11 路自动信源 + data/manual-events.json（人工/Issue 投喂）
   │    ├─ 48h 有效期单源兜底缓存（data/source-cache/，CI 持久化）
   │    ├─ 时间窗口与质量分过滤 + 去重 + 可选 LLM 精炼（data/llm-cache.json）及精炼后二次复核
+  │    ├─ 社媒线索结构化分层（crawler/lib/leads.mjs）+ Google News 中转链直链解码与 60 天缓存（crawler/lib/url-resolver.mjs、data/url-cache.json）
   │    └─ 输出 data/events-live.json 与 data/crawl-report.json
   ├─ Step 2: node crawler/build-bundle.mjs
   │    └─ 打包紧凑版 site/data-live.js（单一全局对象 window.__HANGJIAN_LIVE__）
@@ -46,7 +47,8 @@ GitHub Actions (.github/workflows/crawl-hangjian.yml)
   9. `xiaohongshu`：小红书（免登录公开线索发现 + 可选 14 天内本地实采 `data/xhs-events.json`）
   10. `wechat`：微信公众号（免登录公开线索发现 + 可选文章链接/RSS 订阅）
   11. `news`：科技资讯 RSS（InfoQ、量子位、极客公园及关键词发现）
-- **现行收录与过滤规则**：
+- **现行收录与分界规则**：
+  - **来源分界（零重合）**：**正式日程**仅收录活动行 / Luma / 联谱 / 官方社区等正式报名页活动；**社媒线索池**统一归集所有未过期的 X / 小红书 / 公众号活动与未定档线索，按「已定档社媒活动（显示正常活动日期、支持导出日历）→ 未定档预告与约局（显示明确发布日期）→ 行业与园区快讯（可折叠）」三层呈现，并自动过滤已落幕通稿；已过期活动统一归入**近期回顾**。
   - **费用规则**：**收费与免费活动均收录展示**（免费、收费、押金、待确认均保留，不因收费过滤活动，由用户自行判断参加）。
   - **范围与质量**：聚焦杭州线下活动，排除纯线上与非活动噪声；默认时间窗口为过去 2 天至未来 90 天（无明确日期线索保留近 25 天），综合分低于 48 分的条目予以过滤。
 
@@ -54,10 +56,10 @@ GitHub Actions (.github/workflows/crawl-hangjian.yml)
 
 | 目录 / 文件 | 说明 |
 | --- | --- |
-| `crawler/` | 现行多源采集引擎（`run.mjs`）、前端数据打包器（`build-bundle.mjs`）、信源配置（`config/sources.json`）与各信源适配器 |
-| `site/` | 现行 GitHub Pages 静态前端（`index.html`、`app.js`、`styles.css`、`data-live.js`） |
+| `crawler/` | 现行多源采集引擎（`run.mjs`）、线索分层（`lib/leads.mjs`）、Google News 直链解码（`lib/url-resolver.mjs` / `resolve-urls.mjs`）、打包器（`build-bundle.mjs`）与信源配置 |
+| `site/` | 现行 GitHub Pages 静态前端（极简顶栏、四 Tab 统一五段式详情抽屉与核实/转正闭环：`index.html`、`app.js`、`styles.css`、`data-live.js`） |
 | `.github/workflows/` | GitHub Actions 自动采集发布（`crawl-hangjian.yml`）、页面部署（`deploy-pages.yml`）与 Issue 投喂（`ingest-issue.yml`） |
-| `data/` | 现行采集数据：`events-live.json`、`crawl-report.json`、`manual-events.json`、`llm-cache.json`、`source-cache/` 等（旧版 `radar-live.json` 已归档） |
+| `data/` | 现行采集数据：`events-live.json`、`crawl-report.json`、`manual-events.json`、`llm-cache.json`、`url-cache.json`、`source-cache/` 等（旧版 `radar-live.json` 已归档） |
 | `运行说明.md` | 现行生产架构总览 + 早期演进日志与历史版本验收记录 |
 | `一键抓取并发布.ps1` | 本机手动执行采集、打包并推送发布到 GitHub Pages 的快捷脚本 |
 | `src/logo-reference/` | 品牌标识与早期辅助参考脚本（原 `src/cloud-data`、`src/gateway`、`src/free-host` 已归档） |
