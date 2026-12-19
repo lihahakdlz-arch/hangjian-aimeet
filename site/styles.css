@@ -200,23 +200,6 @@ button {
   border-left: 1px solid var(--hairline-strong);
 }
 
-.nav-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-link {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition: color 0.16s var(--ease);
-}
-
-.nav-link:hover {
-  color: var(--ink);
-}
-
 .nav-actions {
   display: inline-flex;
   align-items: center;
@@ -2560,7 +2543,6 @@ button {
     padding: 0 16px;
   }
 
-  .nav-links,
   .nav-meta,
   .brand-city {
     display: none;

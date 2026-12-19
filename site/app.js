@@ -3133,15 +3133,6 @@
       });
     }
 
-    // Top nav quick view jumps
-    document.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        const target = link.dataset.nav;
-        if (target === "schedule") setView("schedule");
-        else if (target === "ecosystem") setView("ecosystem");
-      });
-    });
-
     // Sliding segmented control
     document.querySelectorAll(".segmented-btn").forEach((btn) => {
       btn.addEventListener("click", () => setIntent(btn.dataset.intent || "all"));
