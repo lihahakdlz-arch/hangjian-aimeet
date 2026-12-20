@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-20T00:40:07.954Z",
+  "generatedAt": "2026-12-20T05:31:07.648Z",
   "beijingDate": "2026-12-20",
-  "durationMs": 94197,
+  "durationMs": 96328,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 77,
+    "cached": 78,
     "enriched": 2,
     "pruned": 0,
     "filteredSpam": 13,
@@ -22,13 +22,13 @@
     "failed": 0
   },
   "totals": {
-    "rawFetched": 269,
-    "inWindow": 88,
-    "filteredOnlineOrNoise": 5,
+    "rawFetched": 268,
+    "inWindow": 89,
+    "filteredOnlineOrNoise": 6,
     "filteredConcludedLeads": 0,
     "filteredByLlmSpam": 13,
     "filteredPostLlmWindow": 6,
-    "filteredPostLlmScore": 7,
+    "filteredPostLlmScore": 8,
     "finalDeduped": 53,
     "events": 29,
     "leads": 24,
@@ -51,7 +51,7 @@
     },
     "huodongxing": {
       "fetched": 0,
-      "rawFound": 170,
+      "rawFound": 209,
       "errors": []
     },
     "luma": {
@@ -63,8 +63,8 @@
       "errors": []
     },
     "hangzhou-hubs": {
-      "fetched": 8,
-      "rawScanned": 89,
+      "fetched": 9,
+      "rawScanned": 90,
       "errors": []
     },
     "extraPlatforms": {
@@ -75,8 +75,8 @@
         "mediaRss": 0,
         "expoAndLabs": 3,
         "jike": 0,
-        "embodiedHardware": 14,
-        "vcIndustry": 7,
+        "embodiedHardware": 15,
+        "vcIndustry": 6,
         "nicheCommunities": 6
       },
       "errors": []
@@ -95,11 +95,11 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 5,
+      "fetched": 4,
       "errors": []
     },
     "news": {
-      "fetched": 21,
+      "fetched": 20,
       "errors": [
         "DirectRSS \"极客公园\": HTTP 403"
       ]
@@ -121,8 +121,8 @@
   "byLeadPlatform": {
     "x": 7,
     "xiaohongshu": 9,
-    "community": 2,
-    "media": 6
+    "community": 3,
+    "media": 5
   },
   "byCategory": {
     "黑客松·Demo": 7,

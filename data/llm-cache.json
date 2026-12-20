@@ -7422,5 +7422,53 @@
     "recommendReason": "Grok Bot Meetup 杭州场的真实复盘，可观察 AI 社区线下运营与本地开发者网络。",
     "_cachedAt": "2026-12-20T00:40:07.693Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "927a5a59842fba06": {
+    "id": "extra-platforms-f95bb76495",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "红餐网",
+    "knowledgeScore": 68,
+    "collabScore": 92,
+    "knowledgeTags": [
+      "行业洞察",
+      "产业趋势",
+      "具身智能"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "产业创业者与投资人",
+    "recommendReason": "百家独角兽齐聚，适合把握产业趋势与对接合作资源。",
+    "_cachedAt": "2026-12-20T05:31:07.324Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9fae4c6a38658371": {
+    "id": "extra-platforms-df4ee9db5b",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "世界浙商网",
+    "knowledgeScore": 82,
+    "collabScore": 60,
+    "knowledgeTags": [
+      "学术前沿",
+      "转化医学",
+      "临床落地"
+    ],
+    "collabTags": [
+      "产业对接",
+      "产学研合作",
+      "医疗资源"
+    ],
+    "audienceHint": "医学科研与产业人士",
+    "recommendReason": "聚焦转化医学临床落地，适合医研与产业界交流合作。",
+    "_cachedAt": "2026-12-20T05:31:07.324Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
