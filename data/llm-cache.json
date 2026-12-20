@@ -7377,5 +7377,50 @@
     "recommendReason": "良渚本地AI社群每周固定聚会，氛围松弛，适合就近结识同行",
     "_cachedAt": "2026-12-19T12:38:19.217Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4f7f9ae0746bad17": {
+    "id": "hangzhou-hubs-6bb0d5dd87",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "云谷·西湖",
+    "organizer": "中国教育在线",
+    "knowledgeScore": 48,
+    "collabScore": 34,
+    "knowledgeTags": [
+      "教育创新",
+      "学术沙龙",
+      "研学资源"
+    ],
+    "collabTags": [
+      "校社资源",
+      "生态合作"
+    ],
+    "audienceHint": "基础教育从业者与家长",
+    "recommendReason": "家校社共育落地样本与研学资源平台成果发布，教育场景资源方可在现场对接。",
+    "_cachedAt": "2026-12-20T00:40:07.693Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cb5ae945af050f37": {
+    "id": "x-d1b93c3188",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 52,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "AI 社区",
+      "技术交流"
+    ],
+    "collabTags": [
+      "社区连接",
+      "人脉网络"
+    ],
+    "audienceHint": "AI 开发者与社群主理人",
+    "recommendReason": "Grok Bot Meetup 杭州场的真实复盘，可观察 AI 社区线下运营与本地开发者网络。",
+    "_cachedAt": "2026-12-20T00:40:07.693Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
