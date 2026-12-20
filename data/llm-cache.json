@@ -7470,5 +7470,94 @@
     "recommendReason": "聚焦转化医学临床落地，适合医研与产业界交流合作。",
     "_cachedAt": "2026-12-20T05:31:07.324Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2b7e5161fcf10aa5": {
+    "id": "extra-platforms-74be2979c2",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "亿欧",
+    "knowledgeScore": 74,
+    "collabScore": 48,
+    "knowledgeTags": [
+      "学术前沿",
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "眼科医生与医学研究者",
+    "recommendReason": "眼健康领域国际学术大会，可了解前沿诊疗技术与产学研医协同路径。",
+    "_cachedAt": "2026-12-20T12:42:04.302Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d5894d6063a14614": {
+    "id": "extra-platforms-41fb132222",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "钱江新城",
+    "organizer": "香港大学（世界浙商网报道）",
+    "knowledgeScore": 72,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者与高校人才",
+    "recommendReason": "浙港两地共谈AI人才培育与产业落地，适合找跨境资源与高校合作。",
+    "_cachedAt": "2026-12-20T12:42:04.302Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a7e0c6cd1a48b8f6": {
+    "id": "news-9faac95ddb",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-18",
+    "hubZone": "其他片区",
+    "organizer": "www.wzs.org.cn",
+    "knowledgeScore": 66,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "行业洞察",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "生物医药创业者与医院科研方",
+    "recommendReason": "聚焦产学研医协同，生物医药大健康专场适合对接临床资源与产业方。",
+    "_cachedAt": "2026-12-20T12:42:04.302Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9279c8540d2ae8fd": {
+    "id": "x-d6aa8bc8cc",
+    "isSpam": true,
+    "spamReason": "内容以AI起号、涨粉获取流量为主，属营销引流分享，缺乏技术深度与真实合作价值",
+    "date": "2026-11-29",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 20,
+    "collabScore": 35,
+    "knowledgeTags": [
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "自媒体流量运营者",
+    "recommendReason": "线下规模虽大，但以起号引流话术为主，干货与产业合作含金量有限。",
+    "_cachedAt": "2026-12-20T12:42:04.302Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
