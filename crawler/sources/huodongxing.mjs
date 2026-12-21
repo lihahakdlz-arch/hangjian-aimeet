@@ -149,10 +149,13 @@ export async function crawlHuodongxing(cfg) {
   const events = enriched
     .filter((it) => {
       const venue = (it.venue || "").trim();
+      const isPlaceholderVenue = /^(?:线上|线上活动|杭州|浙江省?杭州市?|全国|待定|详见|未知)$/i.test(venue);
+      const isSignupRevealedHangzhou = /杭州/.test(venue) && /报名后(?:可)?查看(?:详细)?地址|审核后通知|详见群/.test(venue);
       const hasConcreteVenue =
         venue.length >= 4 &&
-        !/^(?:线上|线上活动|杭州|浙江省?杭州市?|全国|待定|详见|未知)/i.test(venue) &&
-        /路|街|道|号|楼|层|园|中心|大厦|酒店|广场|空间|大学|学院|小镇|谷|港|城|区|厅|馆|室|店|村|基地/.test(venue);
+        !isPlaceholderVenue &&
+        (isSignupRevealedHangzhou ||
+          /路|街|道|号|楼|层|园|中心|大厦|酒店|广场|空间|大学|学院|小镇|谷|港|城|区|厅|馆|室|店|村|基地/.test(venue));
       const isOnlineOnly =
         it.isOnline ||
         /线上|直播|腾讯会议|飞书会议|zoom|webinar/i.test(venue) ||

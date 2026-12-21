@@ -59,10 +59,10 @@ const UPCOMING_OVERRIDE_RE =
   /开放报名|即日起.{0,6}报名|扫码报名|点击报名|报名通道|报名开启|免费报名|限\d+人|即将启幕|即将开启|即将举办|即将登陆|定档|招募|招人|招伙伴|找搭子|找合伙人|寻找.{0,8}伙伴|下个月|下周|本周末|本周[五六日天]|行前见面会|活动预告|诚邀|欢迎报名|欢迎参加|有没有想参加|coffee\s*chat|lu\.ma|luma\.com|call\s*for/i;
 
 const CONCLUDED_PRESS_RE =
-  /圆满落幕|顺利落幕|完美落幕|成功举办|顺利举办|圆满举办|顺利闭幕|圆满闭幕|完美收官|圆满收官|正式收官|已结束|活动回顾|精彩回顾|现场回顾|复盘总结|总结大会|正式揭牌|揭牌仪式|揭牌活动.{0,8}举行|挂牌成立|正式启用|正式开园|顺利召开|圆满召开|成功召开|在杭州召开|在杭州举行|在杭召开|在杭举行|在杭举办|在杭州举办|在(?:西湖|余杭|滨江|上城|拱墅|萧山|钱塘|临平|良渚)区?举行|首度落地.{0,12}举行|顺利启幕|对接会举办/;
+  /圆满落幕|顺利落幕|完美落幕|成功举办|顺利举办|圆满举办|顺利闭幕|圆满闭幕|完美收官|圆满收官|正式收官|已结束|结束了|活动回顾|精彩回顾|现场回顾|复盘总结|总结大会|正式揭牌|揭牌仪式|揭牌活动.{0,8}举行|挂牌成立|正式启用|正式开园|顺利召开|圆满召开|成功召开|在杭州召开|在杭州举行|在杭召开|在杭举行|在杭举办|在杭州举办|在(?:西湖|余杭|滨江|上城|拱墅|萧山|钱塘|临平|良渚)区?(?:.{0,8})?举行|首度落地.{0,12}举行|顺利启幕|在杭启幕|对接会举办|开业暨|亮相.{0,12}(?:大会|论坛|峰会|展会)|在杭共话|共话.{0,10}变革|落地启示|聚焦研学旅游/;
 
 const PAST_SOCIAL_RECAP_RE =
-  /^(?:去[了过]|参加[了过]|刚参加完|昨天去[了过]|周末去[了过]|打卡[了过]).{0,24}(?:活动|沙龙|峰会|大会|见面会|路演|聚会|线下)/;
+  /^(?:去[了过]|参加[了过]|刚参加完|昨天去[了过]|周末去[了过]|打卡[了过]).{0,24}(?:活动|沙龙|峰会|大会|见面会|路演|聚会|线下)|纪念片|纪录片|活动花絮|现场花絮|回顾视频|精彩瞬间|结束了|一起见证的一天|实际到场超过|很开心[，,]也很感动|杭州场分享[:：]|(?:活动|现场|大会|沙龙|Meetup|峰会).{0,6}(?:回顾|复盘|实录|笔记|启示)/i;
 
 const UPCOMING_LEAD_RE =
   /报名|预约|招募|招人|招伙伴|找搭子|找合伙人|寻找.{0,8}伙伴|约局|约聊|约咖啡|coffee\s*chat|小聚|线下局|线下活动|共创局|创业局|交流局|沙龙|工作坊|workshop|实战课|训练营|实战营|见面会|路演|黑客松|hackathon|meetup|demo\s*day|开放日|征集|邀约|诚邀|欢迎参加|有没有想参加|定档|即将|预告|行前|限\d+人|组队|call\s*for|rsvp|lu\.ma|luma\.com|线下AI学习|线下交流/i;
@@ -118,12 +118,14 @@ export function isConcludedNewsLead(item = {}) {
 
   const title = decodeHtml(item.title || "");
   const cleanSummary = decodeHtml(item.summary || "").replace(BOILERPLATE_SUMMARY_RE, " ").trim();
+  const reason = decodeHtml(item.recommendReason || "").trim();
   const combined = `${title} ${cleanSummary}`.trim();
 
+  if (PAST_SOCIAL_RECAP_RE.test(title) || PAST_SOCIAL_RECAP_RE.test(cleanSummary)) return true;
+  if (/(?:回顾|复盘|纪念片|已结束|实录)/.test(reason) && !UPCOMING_OVERRIDE_RE.test(title)) return true;
   if (UPCOMING_OVERRIDE_RE.test(combined)) return false;
   if (CONCLUDED_PRESS_RE.test(title)) return true;
   if (CONCLUDED_PRESS_RE.test(cleanSummary) && !UPCOMING_LEAD_RE.test(title)) return true;
-  if (PAST_SOCIAL_RECAP_RE.test(title)) return true;
   return false;
 }
 

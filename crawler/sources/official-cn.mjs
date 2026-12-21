@@ -38,9 +38,9 @@ export async function crawlOfficialCn(cfg) {
     }
   }
 
-  // 2. SegmentFault Events
+  // 2. SegmentFault Events (overseas CI runners occasionally time out; treat status 0 as soft skip)
   if (cfg.segmentfaultUrl) {
-    const res = await fetchText(cfg.segmentfaultUrl, { timeoutMs: 12000 });
+    const res = await fetchText(cfg.segmentfaultUrl, { timeoutMs: 18000, retries: 1 });
     if (res.ok) {
       const cards = [...res.text.matchAll(/<a[^>]+href="(\/e\/\d+)"[^>]*>([\s\S]*?)<\/a>/gi)];
       const seen = new Set();
@@ -66,7 +66,7 @@ export async function crawlOfficialCn(cfg) {
           })
         );
       }
-    } else {
+    } else if (res.status > 0) {
       errors.push(`SegmentFault: HTTP ${res.status}`);
     }
   }

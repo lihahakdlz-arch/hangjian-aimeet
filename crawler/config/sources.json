@@ -293,8 +293,7 @@
     "enabled": true,
     "directFeeds": [
       { "name": "InfoQ", "url": "https://www.infoq.cn/feed" },
-      { "name": "量子位", "url": "https://www.qbitai.com/feed" },
-      { "name": "极客公园", "url": "https://www.geekpark.net/rss" }
+      { "name": "量子位", "url": "https://www.qbitai.com/feed" }
     ],
     "queries": [
       "杭州 AI 工作坊 OR Workshop OR 黑客松 OR Demo Day when:30d",
