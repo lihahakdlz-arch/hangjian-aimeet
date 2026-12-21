@@ -7559,5 +7559,74 @@
     "recommendReason": "线下规模虽大，但以起号引流话术为主，干货与产业合作含金量有限。",
     "_cachedAt": "2026-12-20T12:42:04.302Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e8b76bc06211e7d7": {
+    "id": "tencent-salon-2605",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "腾讯云开发者社区",
+    "knowledgeScore": 84,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "开发者社群",
+      "生态合作"
+    ],
+    "audienceHint": "AI开发者与技术负责人",
+    "recommendReason": "腾讯云官方开发者沙龙，聚焦AI垂直场景的工程化落地，适合带着真实问题去对答案。",
+    "_cachedAt": "2026-12-21T01:09:19.808Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "bc59c5bc229238a3": {
+    "id": "waytoagi-e_bcd52e6de8",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "云谷·西湖",
+    "organizer": "云谷中心",
+    "knowledgeScore": 72,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者与投资从业者",
+    "recommendReason": "云谷AI源点嘉年华集开源、开发者与创业生态于一体，是杭州西部AI圈少有的高密度对接场。",
+    "_cachedAt": "2026-12-21T01:09:19.808Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "61978a6034f8797e": {
+    "id": "x-de7e543aac",
+    "isSpam": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 55,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI社区活跃开发者",
+    "recommendReason": "Grok Bot Meetup 杭州场曾聚千余人，属高热度AI社群线索，值得追踪下一场举办时间。",
+    "_cachedAt": "2026-12-21T01:09:19.808Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
