@@ -7652,5 +7652,153 @@
     "recommendReason": "腾讯云官方开发者沙龙，聚焦AI垂直落地实战，适合开发者交流落地经验。",
     "_cachedAt": "2026-12-21T05:55:30.654Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d8714551a39f4c90": {
+    "id": "manual-google-antigravity-hz-20261227",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "钱江新城",
+    "organizer": "培风社",
+    "knowledgeScore": 88,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "技术深度",
+      "实操工作坊",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "开发者社群",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "Agentic 编程一线开发者",
+    "recommendReason": "聚焦 Antigravity 工具链实操与 Agentic 编程，杭州开发者可现场上手并深度对谈。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "721f40c8a55ef2fd": {
+    "id": "extra-platforms-8e7f7d01c5",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "滨江高新",
+    "organizer": "17173（白马湖游戏科技创新大会组委会）",
+    "knowledgeScore": 62,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "行业洞察",
+      "游戏科技",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "路演/投融资",
+      "生态合作"
+    ],
+    "audienceHint": "游戏与AI交互创业者",
+    "recommendReason": "游戏科创大赛与产业大会同期开放报名，是接触游戏科技项目方与投资人的直接入口。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1c6bdfba34a821f0": {
+    "id": "extra-platforms-a2d717b861",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "ThinkInAI 星科社区",
+    "knowledgeScore": 58,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "主理人闭门",
+      "开发者社群"
+    ],
+    "audienceHint": "杭州 AI 实践者与主理人",
+    "recommendReason": "连续七期的 AI 极客夜话，形式轻、交流密度高，适合快速切入本地 AI 圈子。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "19366fcccf491380": {
+    "id": "extra-platforms-af390746ad",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "未来科技城",
+    "organizer": "杭州博士后科创沙龙（杭州网报道）",
+    "knowledgeScore": 60,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "学术前沿",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "路演/投融资",
+      "创始人/决策者"
+    ],
+    "audienceHint": "硬科技博士与早期项目",
+    "recommendReason": "博士后亲自上台打磨项目，是硬科技早期项目对接产业与资本的少见场域。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "34ba0779ef0599e4": {
+    "id": "lianpu-0240209872",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "其他片区",
+    "organizer": "米陌科技",
+    "knowledgeScore": 66,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "生态合作",
+      "产业对接"
+    ],
+    "audienceHint": "AI 出海与产品增长从业者",
+    "recommendReason": "一次讲清五条产品线并开放公测，可直接对接团队、摸清 AI 出海工具栈走向。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "032a56d0cbd270af": {
+    "id": "x-65a1c82bc4",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "以「免费小沙龙」为名的 AI 营销/自媒体获客引流局，地点仅写天目里无具体场馆，属私域变现与流量打法分享的引流活动",
+    "date": "2026-12-24",
+    "hubZone": "云谷·西湖",
+    "organizer": "X 杭州 AI 社区（个人号发起）",
+    "knowledgeScore": 25,
+    "collabScore": 40,
+    "knowledgeTags": [
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "谨慎，实为流量获客引流",
+    "recommendReason": "主题为自媒体获客与变现打法，缺实质技术内容与可信主办，建议谨慎参加。",
+    "isMarketingBait_dup": false,
+    "_cachedAt": "2026-12-21T12:52:43.677Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
