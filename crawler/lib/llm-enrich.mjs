@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { HUB_ZONES, toIsoDate } from "./normalize.mjs";
+import { HUB_ZONES, calibrateEventScores, toIsoDate } from "./normalize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_BASE_URL = "https://api.deepseek.com/v1";
@@ -114,9 +114,12 @@ function applyEnrichment(ev, item) {
 
   const next = { ...ev };
 
-  if (item.isSpam === true) {
+  if (item.isSpam === true || item.isMarketingBait === true) {
     next.llmSpam = true;
-    next.llmSpamReason = String(item.spamReason || "LLM识别为营销/水会/非线下目标活动").slice(0, 80);
+    next.llmSpamReason = String(
+      item.spamReason ||
+        (item.isMarketingBait ? "LLM识别为营销引流/卖课/招商活动" : "LLM识别为营销/水会/非线下目标活动")
+    ).slice(0, 80);
   }
 
   // Fill missing date if LLM extracted a valid ISO date (do NOT fabricate 09:00 start time)
@@ -163,15 +166,16 @@ function applyEnrichment(ev, item) {
 
   const hi = Math.max(next.knowledgeScore, next.collabScore);
   const lo = Math.min(next.knowledgeScore, next.collabScore);
-  next.overallScore = Math.max(0, Math.min(100, Math.round(hi * 0.65 + lo * 0.35)));
-  next.qualityScore = next.overallScore;
-  next.primaryIntent =
-    next.knowledgeScore - next.collabScore >= 10
-      ? "knowledge"
-      : next.collabScore - next.knowledgeScore >= 10
-      ? "collab"
-      : "both";
-  next.qualityTier = next.overallScore >= 76 ? "精选" : next.overallScore >= 60 ? "优质" : "常规";
+  const calibrated = calibrateEventScores({
+    ...next,
+    overallScore: Math.max(0, Math.min(100, Math.round(hi * 0.65 + lo * 0.35)))
+  });
+  next.knowledgeScore = calibrated.knowledgeScore;
+  next.collabScore = calibrated.collabScore;
+  next.overallScore = calibrated.overallScore;
+  next.qualityScore = calibrated.qualityScore;
+  next.primaryIntent = calibrated.primaryIntent;
+  next.qualityTier = calibrated.qualityTier;
   next.qualityHighlights = [...new Set([...next.knowledgeTags, ...next.collabTags])].slice(0, 3);
 
   if (item.audienceHint && typeof item.audienceHint === "string" && item.audienceHint.trim().length >= 4) {
@@ -208,7 +212,8 @@ async function callOpenAICompatibleBatch(batch, { baseUrl, apiKey, model, timeou
     "请严格分析输入的杭州线下活动列表，输出纯 JSON 对象：{\"results\":[...]}，不要输出任何额外文字或注释。",
     "每个结果对象必须包含以下字段：",
     "- id: 原样返回输入中的 id",
-    "- isSpam: boolean。若为以下任一情况必须判为 true：(1) 招商加盟、代理分销、财税卖课、私域割韭菜、副业变现引流、考证培训班、行业评选榜单；(2) 明显的焦虑贩卖或营销引流课（如「破解XX焦虑」「人人都能上手」等无真实技术/合作价值的引流标题）；(3) 纯线上直播/Webinar/线上分享会（尤其是地点仅写「杭州（详见活动行）」且无具体线下场馆地址、无真实主办方信息的挂名活动）。注意：正常收费工作坊、付费门票、早鸟票、AA制/茶水费聚会本身绝不是垃圾活动（免费与收费的优质杭州线下活动均需要收录），正常杭州线下创业/路演/主理人/产业对接/技术/学术活动一律 false",
+    "- isSpam: boolean（独立质量与反营销质检）。若为以下任一情况必须判为 true：(1) 变相卖课/引流课/训练营试听（如「7天免费听」「免费试听」「领航就业」「零基础转行」「高薪就业」「AI漫剧/短视频带货」「9.9元/1元体验课」「扫码领资料」「免费领课」「保底接单」）；(2) 招商加盟、代理商招募、经销商大会、财税筹划、保险/理财推介、私域变现引流、流量密码、起号变现、考证培训班、行业水榜评选；(3) 挂名线下实为纯线上直播/Webinar/卖课引流会（如地点仅写「杭州（详见活动行）」且无真实场馆与主办方）；(4) 纯新闻通稿（已结束/已落幕/已揭牌且无后续参与入口的报道）、往期活动回顾/纪念视频/复盘感想贴。注意：切勿误杀杭州真实的科技/开发者/硬件/开源/创始人/投资人/主理人线下活动——正常的收费实操工作坊、付费峰会早鸟票、AA制 Coffee Chat、黑客松、Demo Day 与产业对接会一律判为 false",
+    "- isMarketingBait: boolean（若属于上述(1)(2)(3)类营销引流/卖课/招商/水会，设为 true，否则 false）",
     "- spamReason: string（非垃圾填空字符串）",
     `- date: string 或 null。当原 date 为 null（未定日期的社媒线索）时，请结合今天 ${beijingDate}（${weekday}）与该条目的 publishedAt（若有），积极将标题/摘要中的相对日期或简写日期（如「今天」「明天」「后天」「本周六」「周日」「下周三」「12月18日」「12.19」）准确换算为精确的 YYYY-MM-DD（以便将真实近期活动升级到正式日程）；若完全无法推断则返回 null`,
     `- hubZone: 必须是以下 6 个之一：${HUB_ZONES.join("、")}`,

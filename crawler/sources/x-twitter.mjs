@@ -28,9 +28,13 @@ const EVENT_SIGNAL_RE =
 const CHATTER_NOISE_RE =
   /很好奇问一下|感觉有一点怪怪|牛逼，杭州氛围|直接把马斯克|堆了多少屎山|吓晕了|时间线全部都交给了|看着.*一步步走过来|入职|离职|裁员|股价|财报|校招|内推|招聘/;
 
+const LUMA_NON_EVENT_SLUGS = new Set(["home", "discover", "pricing", "signin", "signup", "create", "about", "help", "ios", "android"]);
+
 export function extractLumaSlugs(text = "") {
-  const matches = [...String(text).matchAll(/https?:\/\/(?:lu\.ma|luma\.com)\/([a-zA-Z0-9_-]{4,40})/gi)];
-  return [...new Set(matches.map((m) => m[1]))];
+  const matches = [
+    ...String(text).matchAll(/(?:https?:\/\/)?(?:www\.)?(?:lu\.ma|luma\.com)\/([a-zA-Z0-9_-]{4,40})/gi)
+  ];
+  return [...new Set(matches.map((m) => m[1]).filter((slug) => !LUMA_NON_EVENT_SLUGS.has(slug.toLowerCase())))];
 }
 
 export async function fetchTweetViaFxTwitter(tweetUrl) {
@@ -251,10 +255,10 @@ export async function crawlXTwitter(cfg) {
     }
   }
 
-  // Layer 1: Zero-login Google News site:x.com RSS discovery (5 queries via anti-429 queue)
+  // Layer 1: Zero-login Google News site:x.com RSS discovery (via anti-429 queue)
   const rssQueries = cfg.rssQueries || [
-    "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma when:45d",
-    "site:x.com Hangzhou AI Hackathon OR Meetup OR Demo OR lu.ma when:45d"
+    "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma OR luma.com when:45d",
+    "site:x.com Hangzhou AI Hackathon OR Meetup OR Demo OR lu.ma OR luma.com when:45d"
   ];
   const rssRes = await searchXViaGoogleRss(rssQueries);
   tweets.push(...rssRes.tweets);
@@ -263,7 +267,7 @@ export async function crawlXTwitter(cfg) {
 
   // Layer 1.5: Zero-auth X Syndication Timeline for watched handles (best-effort on clean IPs)
   if (Array.isArray(cfg.watchHandles) && cfg.watchHandles.length > 0) {
-    const synLists = await mapPool(cfg.watchHandles.slice(0, 8), 2, fetchSyndicationTimeline);
+    const synLists = await mapPool(cfg.watchHandles.slice(0, 12), 2, fetchSyndicationTimeline);
     const synTweets = synLists.flat();
     if (synTweets.length > 0) {
       tweets.push(...synTweets);

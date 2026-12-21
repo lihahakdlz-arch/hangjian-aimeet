@@ -55,7 +55,10 @@ function mapLumaEntry(entry, sourceName = "Luma · 杭州") {
 }
 
 export async function fetchLumaBySlug(slug, sourceName = "Luma") {
-  const clean = String(slug).replace(/^https?:\/\/(lu\.ma|luma\.com)\//i, "").replace(/[/?#].*$/, "").trim();
+  const clean = String(slug)
+    .replace(/^https?:\/\/(?:www\.)?(?:lu\.ma|luma\.com)\//i, "")
+    .replace(/[/?#].*$/, "")
+    .trim();
   if (!clean) return null;
   const res = await fetchJson(`https://api2.luma.com/url?url=${encodeURIComponent(clean)}`, { timeoutMs: 10000 });
   if (!res.ok || !res.data) return null;

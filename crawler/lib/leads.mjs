@@ -1,4 +1,5 @@
 import { decodeHtml, detectDistrict, detectHubZone, toIsoDate } from "./normalize.mjs";
+import { isSocialChatterNoise } from "../sources/_filters.mjs";
 
 export const SOCIAL_CHANNELS = new Set(["x", "xiaohongshu", "wechat"]);
 
@@ -76,10 +77,10 @@ const MEDIA_SUFFIX_RE =
 const BOILERPLATE_SUMMARY_RE =
   /小红书主理人「[^」]*」发布的最新杭州线下活动\/约局线索[^。]*。?|来自「[^」]*」的最新活动情报[^。]*。?|公众号\/社群发布的杭州\s*AI\s*活动通知[^。]*。?|点击直达[^。]*。?|点击原文[^。]*。?/g;
 
-const LEADING_EMOJI_RE = /^[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D\s•·\-—|｜:：]+/gu;
+const LEADING_EMOJI_RE = /^[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D\s•·\-—|｜:：!！]+/gu;
 const TRAILING_EMOJI_RE = /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D]+$/gu;
 const CHATTER_PREFIX_RE =
-  /^(?:RT\s+@[a-zA-Z0-9_]+[:：\s]*|转发[:：\s]*|转自[:：\s]*|(?:家人们|宝子们|姐妹们|兄弟们|快看|问一下|顺便问下)[，,！!：:\s]+)/i;
+  /^(?:RT\s+@[a-zA-Z0-9_]+[:：\s]*|转发[:：\s]*|转自[:：\s]*|全体起立[！!\s]*|终于也是要线下了[！!\s]*|真诚帮朋友\s*@\S+\s*推一把(?:他第一次办的)?[！!\s]*|(?:家人们|宝子们|姐妹们|兄弟们|快看|问一下|顺便问下)[，,！!：:\s]+)/i;
 
 export function detectLeadPlatform(item = {}) {
   const channel = String(item.channel || "").toLowerCase();
@@ -129,6 +130,26 @@ export function isConcludedNewsLead(item = {}) {
   return false;
 }
 
+/**
+ * Strict actionable Hangzhou offline event gate for leads:
+ * - Drops pure social chatter / praise / past check-ins (no invite/registration signal)
+ * - Drops concluded press releases & pure industry/park news without upcoming participation
+ */
+export function isNonActionableLead(item = {}, todayStr = getBeijingTodayStr()) {
+  if (isSocialChatterNoise(item.title, item.summary)) return true;
+
+  const hasDate = isValidIsoDate(item.date);
+  const effectiveEndDate = isValidIsoDate(item.endDate) ? item.endDate : hasDate ? item.date : null;
+  if (hasDate && effectiveEndDate >= todayStr && isSocialChannelItem(item)) {
+    return false;
+  }
+
+  if (isConcludedNewsLead(item)) return true;
+  const kind = classifyLeadKind(item);
+  if (kind === "industry_news") return true;
+  return false;
+}
+
 export function classifyLeadKind(item = {}, platformKey = null) {
   const pKey = platformKey || detectLeadPlatform(item).key;
   const title = decodeHtml(item.title || "");
@@ -168,10 +189,14 @@ export function cleanLeadTitle(rawTitle = "") {
 
   if (!t) return "";
 
+  // Strip leading noise emojis & chatter prefixes repeatedly in case they are stacked
+  for (let i = 0; i < 3; i++) {
+    const prev = t;
+    t = t.replace(LEADING_EMOJI_RE, "").replace(CHATTER_PREFIX_RE, "").trim();
+    if (t === prev) break;
+  }
+
   t = t
-    .replace(LEADING_EMOJI_RE, "")
-    .replace(CHATTER_PREFIX_RE, "")
-    .replace(LEADING_EMOJI_RE, "")
     .replace(MEDIA_SUFFIX_RE, "")
     .replace(TRAILING_EMOJI_RE, "")
     .replace(/\s*丨\s*/g, "｜")

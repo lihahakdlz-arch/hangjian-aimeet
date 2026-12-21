@@ -1,14 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectCoffeeChat } from "./lib/normalize.mjs";
+import { calibrateEventScores, deduplicateEvents, detectCoffeeChat, isNonHangzhouVenue } from "./lib/normalize.mjs";
 import {
   classifyRecordBucket,
   enrichLeadItem,
   getBeijingTodayStr,
-  isConcludedNewsLead
+  isNonActionableLead
 } from "./lib/leads.mjs";
 import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
+import { isMarketingBait } from "./sources/_filters.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
@@ -24,27 +25,47 @@ const { items: urlResolvedItems, stats: urlCacheStats } = await resolveGoogleNew
   enableNetwork: false
 });
 
-// Ensure every item carries up-to-date isCoffeeChat and honest timeKnown/startAt fields
-const allItems = urlResolvedItems.map((item) => {
-  const hasParsedTime = Boolean(item.timeText && /\d{1,2}:\d{2}/.test(item.timeText));
-  const looksFabricated09 =
-    typeof item.startAt === "string" && /T09:00:00\+08:00$/.test(item.startAt) && !hasParsedTime;
-  const timeKnown =
-    typeof item.timeKnown === "boolean"
-      ? item.timeKnown
-      : Boolean(hasParsedTime || (item.startAt && !looksFabricated09));
-  const startAt = timeKnown ? item.startAt || null : null;
+// Ensure every item carries up-to-date isCoffeeChat and honest timeKnown/startAt fields,
+// and immediately drop any non-Hangzhou or marketing/lead-gen bait even when rebuilding from existing data.
+let filteredMarketingBait = 0;
+let filteredNonHangzhou = 0;
+const preDedupItems = urlResolvedItems
+  .filter((item) => {
+    if (isNonHangzhouVenue(item.title, item.venue, item.summary)) {
+      filteredNonHangzhou++;
+      return false;
+    }
+    if (isMarketingBait(item.title, item.summary, item.organizer)) {
+      filteredMarketingBait++;
+      return false;
+    }
+    return true;
+  })
+  .map((item) => {
+    const hasParsedTime = Boolean(item.timeText && /\d{1,2}:\d{2}/.test(item.timeText));
+    const looksFabricated09 =
+      typeof item.startAt === "string" && /T09:00:00\+08:00$/.test(item.startAt) && !hasParsedTime;
+    const timeKnown =
+      typeof item.timeKnown === "boolean"
+        ? item.timeKnown
+        : Boolean(hasParsedTime || (item.startAt && !looksFabricated09));
+    const startAt = timeKnown ? item.startAt || null : null;
 
-  return {
-    ...item,
-    timeKnown,
-    startAt,
-    isCoffeeChat:
-      typeof item.isCoffeeChat === "boolean"
-        ? item.isCoffeeChat
-        : detectCoffeeChat(item.title, item.summary, item.tags, item.category)
-  };
-});
+    const calibrated = calibrateEventScores({ ...item, _scoreCalibrated: true });
+
+    return {
+      ...item,
+      ...calibrated,
+      timeKnown,
+      startAt,
+      isCoffeeChat:
+        typeof item.isCoffeeChat === "boolean"
+          ? item.isCoffeeChat
+          : detectCoffeeChat(item.title, item.summary, item.tags, item.category)
+    };
+  });
+
+const allItems = deduplicateEvents(preDedupItems);
 
 const todayStr = meta.beijingDate || getBeijingTodayStr();
 
@@ -61,7 +82,7 @@ for (const item of allItems) {
 
 const LEAD_KIND_ORDER = { dated_social: 0, upcoming_lead: 1, industry_news: 2 };
 const leads = rawLeads
-  .filter((item) => !isConcludedNewsLead(item))
+  .filter((item) => !isNonActionableLead(item, todayStr))
   .map((item) => enrichLeadItem(item, todayStr))
   .sort((a, b) => {
     const ka = LEAD_KIND_ORDER[a.leadKind] ?? 1;
@@ -102,6 +123,8 @@ const livePayload = {
     datedSocial: datedSocialCount,
     upcomingLeads: upcomingLeadCount,
     industryNews: industryNewsCount,
+    filteredNonHangzhou,
+    filteredMarketingBait,
     filteredConcludedLeads: filteredConcludedLeadCount,
     coffeeChats: coffeeChatCount
   },
@@ -127,5 +150,5 @@ fs.writeFileSync(outPath, bundleJs, "utf8");
 const kb = (Buffer.byteLength(bundleJs, "utf8") / 1024).toFixed(1);
 const resolvedUrlCount = urlCacheStats.cacheHits + urlCacheStats.decodedOffline;
 console.log(
-  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${leads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤已落幕/回顾 ${filteredConcludedLeadCount}），直链缓存命中: ${resolvedUrlCount}/${urlCacheStats.googleNewsUrls}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
+  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${leads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤营销引流 ${filteredMarketingBait} / 已落幕回顾 ${filteredConcludedLeadCount}），直链缓存命中: ${resolvedUrlCount}/${urlCacheStats.googleNewsUrls}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
 );

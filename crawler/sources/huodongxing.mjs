@@ -1,6 +1,6 @@
 import { fetchText, mapPool } from "../lib/http.mjs";
 import { decodeHtml, stripTags, normalizeEvent, toIsoDate } from "../lib/normalize.mjs";
-import { isBroadTargetEvent, FETCH_NOISE_RE, PAST_RECAP_RE } from "./_filters.mjs";
+import { isBroadTargetEvent, isMarketingBait, FETCH_NOISE_RE, PAST_RECAP_RE } from "./_filters.mjs";
 
 function parseListPage(html) {
   const items = [];
@@ -138,14 +138,20 @@ export async function crawlHuodongxing(cfg) {
       if (/线上路演|线上活动|在线直播|线上分享|在线分享|线上公开课|网络研讨会|直播课|线上训练营/.test(it.title)) return false;
       if (/202[0-5]/.test(it.title)) return false;
       if (FETCH_NOISE_RE.test(it.title) || PAST_RECAP_RE.test(it.title)) return false;
+      if (isMarketingBait(it.title, it.summary, it.organizer)) return false;
       return isBroadTargetEvent(it.title, "", it.tags || []);
     })
     .slice(0, 65);
+  const afterPreFilter = candidates.length;
+
   const enriched = await mapPool(candidates, 2, async (it) => {
     await new Promise((r) => setTimeout(r, 250));
     return enrichHdxDetail(it);
   });
+  const afterDetail = enriched.filter((it) => it.detailFetched).length;
 
+  let afterVenue = 0;
+  let afterMarketing = 0;
   const events = enriched
     .filter((it) => {
       const venue = (it.venue || "").trim();
@@ -156,12 +162,19 @@ export async function crawlHuodongxing(cfg) {
         !isPlaceholderVenue &&
         (isSignupRevealedHangzhou ||
           /路|街|道|号|楼|层|园|中心|大厦|酒店|广场|空间|大学|学院|小镇|谷|港|城|区|厅|馆|室|店|村|基地/.test(venue));
+      const listFallbackOk =
+        !it.detailFetched &&
+        Boolean(it.date) &&
+        Boolean(venue && /杭州|西湖|余杭|滨江|上城|拱墅|萧山|良渚|钱塘|临平/.test(venue));
       const isOnlineOnly =
         it.isOnline ||
         /线上|直播|腾讯会议|飞书会议|zoom|webinar/i.test(venue) ||
         /线上路演|线上活动|在线分享|网络研讨会|线上\s*\+\s*线下/.test(it.title);
-      if (isOnlineOnly || !hasConcreteVenue) return false;
+      if (isOnlineOnly || (!hasConcreteVenue && !listFallbackOk)) return false;
+      afterVenue++;
       if (FETCH_NOISE_RE.test(`${it.title} ${it.summary || ""}`)) return false;
+      if (isMarketingBait(it.title, it.summary, it.organizer)) return false;
+      afterMarketing++;
       return isBroadTargetEvent(it.title, it.summary || "", it.tags || []);
     })
     .map((it) =>
@@ -178,6 +191,14 @@ export async function crawlHuodongxing(cfg) {
   return {
     source: "huodongxing",
     events,
-    stats: { fetched: events.length, rawFound: rawMap.size, errors }
+    stats: {
+      rawFound: rawMap.size,
+      afterPreFilter,
+      afterDetail,
+      afterVenue,
+      afterMarketing,
+      fetched: events.length,
+      errors
+    }
   };
 }

@@ -295,13 +295,29 @@ export function isAiRelated(title = "", summary = "", tags = []) {
   return isTargetEvent(title, summary, tags);
 }
 
+const NON_HANGZHOU_HOST_RE =
+  /(?:在|落地|齐聚|相约)(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)|(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)(?:见|站|场|专场|举行|举办|启幕|开幕|线下)|香港科技园|Science\s*Park|深圳湾|中关村|张江/i;
+const EXPLICIT_HANGZHOU_VENUE_RE = /在杭州|杭州站|杭州场|杭州见/;
+
+export function isNonHangzhouVenue(title = "", venue = "", summary = "") {
+  const tv = `${title || ""} ${venue || ""}`;
+  if (EXPLICIT_HANGZHOU_VENUE_RE.test(tv)) return false;
+  if (NON_HANGZHOU_HOST_RE.test(tv)) return true;
+  if (summary && NON_HANGZHOU_HOST_RE.test(summary) && !EXPLICIT_HANGZHOU_VENUE_RE.test(`${tv} ${summary}`)) {
+    return true;
+  }
+  return false;
+}
+
 export function isHangzhouRelated(text = "") {
+  if (isNonHangzhouVenue(text, "", "")) return false;
   return /杭州|hangzhou|西湖|余杭|滨江|拱墅|上城|萧山|良渚|未来科技城|云谷|云栖|钱江新城|西溪|临平|钱塘|浙大|紫金港|玉泉|梦想小镇|玉鸟集|大屋顶|物联网街|白马湖/i.test(
     text
   );
 }
 
 export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
+  if (isNonHangzhouVenue(title, venue, summary)) return true;
   const tv = `${title} ${venue}`;
   if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
   if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
@@ -455,6 +471,67 @@ function buildRecommendReason(ev, kTags, cTags, primaryIntent, hubZone) {
   return `${parts.join("，")}。`;
 }
 
+export function calibrateEventScores(ev = {}) {
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${ev.organizer || ""} ${ev.venue || ""}`;
+  const hasDate = Boolean(ev.date);
+  const hasSpecificVenue = Boolean(ev.venue && !/详见|见报名页|见原文|待定|未知|^杭州市?区?$|^杭州$/.test(String(ev.venue).trim()));
+
+  const directSourceSig = `${ev.sourceId || ""} ${ev.sourceName || ""} ${ev.url || ""}`;
+  const isDirectOfficialSource =
+    /^(?:lianpu|luma|huodongxing|manual|official)$/i.test(String(ev.sourceId || "")) ||
+    /lianpu|lu\.ma|luma\.com|bonjour|modelscope|魔搭|gdg|tencent|腾讯云|huodongxing|活动行|agicamp|bagevent|百格/i.test(
+      directSourceSig
+    );
+  const isGenericNewsOrUnverified =
+    ev.channel === "news" || ev.sourceId === "news" || ev.trustLevel === "lead";
+  const isTraditionalCommercialForum =
+    /华商创新论坛|年度颁奖盛典|行业协会年会|商会年会|企业家年会|颁奖典礼|表彰大会/.test(hay) &&
+    !KNOW_HANDS_ON_RE.test(hay);
+
+  let knowledgeScore = Math.max(0, Math.min(100, Math.round(ev.knowledgeScore ?? 55)));
+  let collabScore = Math.max(0, Math.min(100, Math.round(ev.collabScore ?? 50)));
+  const hi = Math.max(knowledgeScore, collabScore);
+  const lo = Math.min(knowledgeScore, collabScore);
+  let overallScore = Math.max(0, Math.min(100, Math.round(ev.overallScore ?? (hi * 0.65 + lo * 0.35))));
+
+  if (isDirectOfficialSource && hasDate && hasSpecificVenue && !ev._scoreCalibrated) {
+    overallScore = Math.min(96, overallScore + 6);
+  } else {
+    overallScore = Math.min(96, overallScore);
+  }
+
+  let cap = 96;
+  if (!hasSpecificVenue || isGenericNewsOrUnverified) {
+    cap = Math.min(cap, 78);
+  }
+  if (isTraditionalCommercialForum) {
+    cap = Math.min(cap, 74);
+  }
+
+  if (overallScore > cap) {
+    overallScore = cap;
+  }
+  if (knowledgeScore > cap) knowledgeScore = cap;
+  if (collabScore > cap) collabScore = cap;
+
+  const primaryIntent =
+    knowledgeScore - collabScore >= 10
+      ? "knowledge"
+      : collabScore - knowledgeScore >= 10
+      ? "collab"
+      : "both";
+  const qualityTier = overallScore >= 76 ? "精选" : overallScore >= 60 ? "优质" : "常规";
+
+  return {
+    knowledgeScore,
+    collabScore,
+    overallScore,
+    qualityScore: overallScore,
+    primaryIntent,
+    qualityTier
+  };
+}
+
 export function computeDualScore(ev = {}) {
   const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${ev.organizer || ""} ${ev.venue || ""}`;
   const category = ev.category || detectCategory(ev.title, ev.summary, ev.tags);
@@ -546,18 +623,17 @@ export function computeDualScore(ev = {}) {
 
   const hi = Math.max(knowledgeScore, collabScore);
   const lo = Math.min(knowledgeScore, collabScore);
-  const overallScore = Math.max(0, Math.min(100, Math.round(hi * 0.65 + lo * 0.35)));
-
-  let primaryIntent = "both";
-  if (knowledgeScore - collabScore >= 10) {
-    primaryIntent = "knowledge";
-  } else if (collabScore - knowledgeScore >= 10) {
-    primaryIntent = "collab";
-  } else {
-    primaryIntent = "both";
-  }
-
-  const qualityTier = overallScore >= 76 ? "精选" : overallScore >= 60 ? "优质" : "常规";
+  const calibrated = calibrateEventScores({
+    ...ev,
+    knowledgeScore,
+    collabScore,
+    overallScore: Math.max(0, Math.min(100, Math.round(hi * 0.65 + lo * 0.35)))
+  });
+  knowledgeScore = calibrated.knowledgeScore;
+  collabScore = calibrated.collabScore;
+  const overallScore = calibrated.overallScore;
+  const primaryIntent = calibrated.primaryIntent;
+  const qualityTier = calibrated.qualityTier;
   const uniqKTags = [...new Set(knowledgeTags)].slice(0, 3);
   const uniqCTags = [...new Set(collabTags)].slice(0, 3);
   const audienceHint = buildAudienceHint(ev, uniqKTags, uniqCTags, primaryIntent);
@@ -637,6 +713,58 @@ export function extractEventDate(text = "", refDateStr = null) {
       return `${yr}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
     }
   }
+
+  return resolveRelativeEventDate(s, refDateStr);
+}
+
+const CN_DOW_MAP = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 };
+
+function addDaysIso(isoDate, deltaDays) {
+  const base = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(base.getTime())) return null;
+  base.setUTCDate(base.getUTCDate() + deltaDays);
+  return base.toISOString().slice(0, 10);
+}
+
+export function resolveRelativeEventDate(text = "", refDateStr = null) {
+  const s = String(text || "");
+  if (!s || !refDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(refDateStr)) return null;
+
+  const refDate = new Date(`${refDateStr}T00:00:00Z`);
+  if (Number.isNaN(refDate.getTime())) return null;
+  const isoDow = refDate.getUTCDay() === 0 ? 7 : refDate.getUTCDay(); // Mon=1 .. Sun=7
+
+  if (/大后天/.test(s)) return addDaysIso(refDateStr, 3);
+  if (/后天/.test(s)) return addDaysIso(refDateStr, 2);
+  if (/明天/.test(s)) return addDaysIso(refDateStr, 1);
+
+  const nextWeekDay = s.match(/下周([一二三四五六日天])/);
+  if (nextWeekDay) {
+    const targetDow = CN_DOW_MAP[nextWeekDay[1]];
+    if (targetDow) {
+      const daysToNextMonday = 8 - isoDow;
+      return addDaysIso(refDateStr, daysToNextMonday + (targetDow - 1));
+    }
+  }
+
+  if (/下周末/.test(s)) {
+    const daysToNextMonday = 8 - isoDow;
+    return addDaysIso(refDateStr, daysToNextMonday + 5); // Next Saturday
+  }
+
+  const thisWeekDay = s.match(/(?:本周|这周)([一二三四五六日天])/);
+  if (thisWeekDay) {
+    const targetDow = CN_DOW_MAP[thisWeekDay[1]];
+    if (targetDow) {
+      return addDaysIso(refDateStr, targetDow - isoDow);
+    }
+  }
+
+  if (/本周末|这周末/.test(s)) {
+    const delta = isoDow <= 6 ? 6 - isoDow : 0; // Saturday (or Sunday if already Sunday)
+    return addDaysIso(refDateStr, delta);
+  }
+
   return null;
 }
 
@@ -868,6 +996,54 @@ function isBoilerplateSummary(summary = "") {
   return !s || s.length < 15 || /来自「.*」的.*(?:活动情报|活动资讯)|点击原文核对|点击直达.*官方页面报名/.test(s);
 }
 
+function extractEntityTokens(title = "") {
+  const s = decodeHtml(title || "").toLowerCase();
+  const tokens = new Set();
+  for (const m of s.matchAll(/[a-z][a-z0-9]{4,}/g)) {
+    const w = m[0];
+    if (!/^(?:hangzhou|china|event|events|online|offline|meeting|community|hello|about|share|today|tomorrow)$/.test(w)) {
+      tokens.add(w);
+    }
+  }
+  const cnEntities = [
+    "开发者大会",
+    "圣诞峰会",
+    "黑客松",
+    "嘉年华",
+    "创造者大会",
+    "路演大会",
+    "源点嘉年华",
+    "启师傅",
+    "魔搭",
+    "云谷",
+    "良渚",
+    "反重力",
+    "轻创业",
+    "硬件"
+  ];
+  for (const kw of cnEntities) {
+    if (s.includes(kw)) tokens.add(kw);
+  }
+  return tokens;
+}
+
+function hasCrossFormEntityOverlap(titleA = "", titleB = "") {
+  const tokA = extractEntityTokens(titleA);
+  const tokB = extractEntityTokens(titleB);
+  if (tokA.size === 0 || tokB.size === 0) return false;
+  let shared = 0;
+  let hasDistinctBrand = false;
+  for (const t of tokA) {
+    if (tokB.has(t)) {
+      shared++;
+      if (/^[a-z][a-z0-9]{5,}$/.test(t) || /启师傅|魔搭|源点嘉年华|反重力/.test(t)) {
+        hasDistinctBrand = true;
+      }
+    }
+  }
+  return shared >= 2 && hasDistinctBrand;
+}
+
 export function deduplicateEvents(events) {
   const sorted = [...events].sort((a, b) => {
     const pa = getSourcePriority(a);
@@ -898,6 +1074,9 @@ export function deduplicateEvents(events) {
       const minCoreLen = Math.min(core.length, kcore.length);
       if (minCoreLen >= 8 && (core.includes(kcore) || kcore.includes(core))) return true;
       if (minCoreLen >= 6 && bigramJaccard(core, kcore) >= 0.55) return true;
+
+      // Cross-form same-event dedupe (e.g. dated official event + undated social preview sharing brand + event type)
+      if (diff === null && hasCrossFormEntityOverlap(k.title, ev.title)) return true;
 
       if (diff === 0) {
         const enA = (ev.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase());

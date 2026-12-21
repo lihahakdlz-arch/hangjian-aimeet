@@ -43,7 +43,7 @@ function parseLianpuTopic(html, topicName) {
       for (const row of metaRows) {
         if (!timeText && /\d{1,2}:\d{2}|月\d{1,2}日|全天/.test(row)) {
           timeText = row;
-        } else if (/免费|元|¥|￥|AA|收费|付费/.test(row) && row.length < 40) {
+        } else if (/免费|¥|￥|\d+(?:\.\d+)?\s*元|AA制?|收费|付费/.test(row) && row.length < 40) {
           feeText = row;
         } else if (!venue && row.length >= 2) {
           venue = row;

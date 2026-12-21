@@ -15,6 +15,7 @@ import { fetchExtraPlatforms } from "./sources/extra-platforms.mjs";
 import {
   CATEGORIES,
   HUB_ZONES,
+  calibrateEventScores,
   computeDualScore,
   deduplicateEvents,
   detectCategory,
@@ -30,9 +31,11 @@ import {
   classifyRecordBucket,
   enrichLeadItem,
   getBeijingTodayStr,
-  isConcludedNewsLead
+  isConcludedNewsLead,
+  isNonActionableLead
 } from "./lib/leads.mjs";
 import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
+import { isMarketingBait } from "./sources/_filters.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
@@ -269,9 +272,15 @@ const inWindowAll = rawCombined.filter((ev) => {
   return true;
 });
 
+let filteredMarketingBait = 0;
 const inWindow = inWindowAll.filter((ev) => {
   if (ev.mode === "线上" || ev.district === "线上") return false;
+  if (isMarketingBait(ev.title, ev.summary, ev.organizer)) {
+    filteredMarketingBait++;
+    return false;
+  }
   if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) return false;
+  if (ev.recordType === "lead" && isNonActionableLead(ev, todayStr)) return false;
   if (isConcludedNewsLead(ev)) return false;
   if (ev.sourceId !== "manual" && ev.sourceId !== "hangzhou-hubs" && !isTargetEvent(ev.title, ev.summary, ev.tags)) {
     return false;
@@ -301,21 +310,36 @@ const finalEvents = llmRes.events
         return false;
       }
     }
+    if (isMarketingBait(ev.title, ev.summary, ev.organizer)) {
+      filteredMarketingBait++;
+      return false;
+    }
+    if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) {
+      return false;
+    }
+    const bucket = classifyRecordBucket(ev, todayStr);
+    if (bucket === "lead" && isNonActionableLead(ev, todayStr)) {
+      filteredConcludedLeads++;
+      return false;
+    }
     if (isConcludedNewsLead(ev)) {
       filteredConcludedLeads++;
       return false;
     }
-    if ((ev.overallScore ?? 60) < 48) {
+    const minScore = ev.enrichedBy === "llm" ? 52 : 48;
+    if ((ev.overallScore ?? 60) < minScore) {
       filteredPostLlmScore++;
       return false;
     }
     return true;
   })
   .map((ev) => {
-    const recordType = classifyRecordBucket(ev, todayStr);
+    const calibrated = calibrateEventScores({ ...ev, _scoreCalibrated: true });
+    const nextEv = { ...ev, ...calibrated };
+    const recordType = classifyRecordBucket(nextEv, todayStr);
     return recordType === "lead"
-      ? enrichLeadItem(ev, todayStr)
-      : { ...ev, recordType: "event", contentType: "event" };
+      ? enrichLeadItem(nextEv, todayStr)
+      : { ...nextEv, recordType: "event", contentType: "event" };
   });
 
 // Resolve Google News RSS redirect links to direct target URLs (cached in data/url-cache.json)
@@ -406,6 +430,7 @@ const report = {
     rawFetched: rawCombined.length,
     inWindow: inWindow.length,
     filteredOnlineOrNoise,
+    filteredMarketingBait,
     filteredConcludedLeads,
     filteredByLlmSpam: llmRes.stats.filteredSpam || 0,
     filteredPostLlmWindow,

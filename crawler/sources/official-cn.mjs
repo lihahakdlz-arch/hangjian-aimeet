@@ -447,6 +447,82 @@ export async function crawlOfficialCn(cfg) {
     }
   }
 
+  // 12. GDG Hangzhou Official JSON API (gdg.community.dev chapter=615)
+  if (cfg.gdgHangzhouApiUrl) {
+    const res = await fetchJson(cfg.gdgHangzhouApiUrl, { timeoutMs: 12000 });
+    if (res.ok && Array.isArray(res.data?.results)) {
+      for (const item of res.data.results) {
+        const title = decodeHtml(item.title || "").trim();
+        if (!title) continue;
+        const startDate = toIsoDate(item.start_date);
+        if (!startDate) continue;
+        const endDate = toIsoDate(item.end_date) || startDate;
+
+        const venueName = decodeHtml(item.venue_name || "").trim();
+        const venueAddress = decodeHtml(item.venue_address || "").trim();
+        const venueCombined = [venueName, venueAddress].filter(Boolean).join(" · ");
+        const isVirtualOnly =
+          item.is_virtual_event === true ||
+          /^(?:virtual|online|线上|纯线上)$/i.test(venueName) ||
+          (/virtual|online|zoom|google\s*meet|腾讯会议|线上直播/i.test(`${title} ${venueCombined}`) &&
+            !venueAddress);
+        if (isVirtualOnly) continue;
+
+        let timeText = "";
+        if (item.start_date && /\d{2}:\d{2}/.test(item.start_date)) {
+          const sd = new Date(item.start_date);
+          if (!Number.isNaN(sd.getTime())) {
+            const bjStart = new Date(sd.getTime() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+            if (item.end_date && /\d{2}:\d{2}/.test(item.end_date)) {
+              const ed = new Date(item.end_date);
+              const bjEnd = !Number.isNaN(ed.getTime())
+                ? new Date(ed.getTime() + 8 * 3600 * 1000).toISOString().slice(11, 16)
+                : "";
+              timeText = bjEnd ? `${bjStart}-${bjEnd}` : bjStart;
+            } else {
+              timeText = bjStart;
+            }
+          }
+        }
+
+        const eventUrl = item.url
+          ? item.url.startsWith("http")
+            ? item.url
+            : `https://gdg.community.dev${item.url}`
+          : "https://gdg.community.dev/gdg-hangzhou/";
+
+        events.push(
+          normalizeEvent({
+            id: `gdg-hz-${item.id || startDate}`,
+            title,
+            summary:
+              decodeHtml(item.description_short || "").trim() ||
+              `GDG Hangzhou（谷歌开发者社区杭州）官方线下技术活动，点击前往 GDG 官网报名。`,
+            date: startDate,
+            endDate,
+            startAt: item.start_date || null,
+            endAt: item.end_date || null,
+            timeText,
+            venue: venueCombined || "杭州（详见 GDG Hangzhou 官网）",
+            organizer: "GDG Hangzhou",
+            feeText: "免费",
+            registrationStatus: "报名开放",
+            coverUrl: item.cropped_picture_url || item.picture?.url || "",
+            url: eventUrl,
+            sourceId: "official",
+            sourceName: "GDG Hangzhou",
+            channel: "official",
+            contentType: "event",
+            trustLevel: "official",
+            tags: ["GDG", "Google", "开发者", "AI"]
+          })
+        );
+      }
+    } else if (!res.ok) {
+      errors.push(`GDG Hangzhou: HTTP ${res.status}`);
+    }
+  }
+
   return {
     source: "official",
     events,

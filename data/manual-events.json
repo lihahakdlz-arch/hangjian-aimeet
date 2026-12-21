@@ -21,5 +21,28 @@
     "contentType": "event",
     "trustLevel": "official",
     "tags": ["AI硬件", "Workshop", "实操答疑", "3D打印", "Claude"]
+  },
+  {
+    "id": "manual-google-antigravity-hz-20261227",
+    "title": "谷歌 Antigravity（反重力）开发者大会·杭州站",
+    "summary": "由培风社主办的谷歌 Antigravity（反重力）开发者大会·杭州站，聚焦 Agentic 编程、Antigravity 工具链实践与杭州一线开发者深度交流。免费报名（需审核）。",
+    "date": "2026-12-27",
+    "endDate": "2026-12-27",
+    "timeText": "13:00-16:00",
+    "district": "上城区",
+    "venue": "杭州市上城区水墩北路1号 首章新所",
+    "mode": "线下",
+    "category": "实操工作坊",
+    "feeText": "免费（需审核）",
+    "feeType": "免费",
+    "registrationStatus": "免费需审核",
+    "organizer": "培风社",
+    "url": "https://luma.com/6ibdt82f",
+    "sourceId": "manual",
+    "sourceName": "Luma · 培风社",
+    "channel": "official",
+    "contentType": "event",
+    "trustLevel": "official",
+    "tags": ["Antigravity", "Google", "开发者大会", "培风社", "AI"]
   }
 ]
