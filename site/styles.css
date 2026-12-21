@@ -1168,6 +1168,46 @@ button {
   color: var(--ink);
 }
 
+.event-row--lead {
+  align-items: start;
+}
+
+.event-row--lead .event-date-col {
+  padding-top: 2px;
+}
+
+.event-row--lead .event-right-col {
+  padding-top: 4px;
+  gap: 10px;
+}
+
+.event-lead-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.event-lead-meta {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.event-lead-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Social Leads Intelligence Pool (Filter Bar + Two-Tier Layout) */
 .leads-filter-bar {
   display: flex;

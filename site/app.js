@@ -1580,89 +1580,91 @@
     platContainer.innerHTML = platPills.join("");
   }
 
-  function renderLeadCard(ev, idx = 0) {
+  function renderLeadRow(ev, idx = 0) {
     const tag = getIntentTagMeta(ev, false);
     const isDated = ev.leadKind === "dated_social" && Boolean(parseIsoDate(ev.date));
     const headline = ev.cleanTitle || ev.title;
     const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
     const safeUrl = safeExternalUrl(ev.url);
 
-    let headerMetaHtml = "";
-    let timeChipText = "";
-    let locChipText = "";
+    let dateLabel = "待定";
+    let dayBadge = "";
+    let dateSub = "活动日期待定";
+    let locText = "";
 
     if (isDated) {
       const today = dataset.todayBeijing || getTodayBeijing();
       const dDiff = diffDays(ev.date, today);
       const isOngoing = Boolean(ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
-      const dayBadge = isOngoing
+      dayBadge = isOngoing
         ? `<span class="date-micro-badge date-micro-badge--today">进行中</span>`
         : dDiff === 0
           ? `<span class="date-micro-badge date-micro-badge--today">今天</span>`
           : dDiff === 1
             ? `<span class="date-micro-badge">明天</span>`
             : "";
-      const eventDateLabel = formatSocialEventDate(ev);
+      dateLabel = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
+        ? `${formatDotDate(ev.date)}–${formatDotDate(ev.effectiveEndDate)}`
+        : formatDotDate(ev.date);
       const timeRange = getEventTimeRange(ev);
-      headerMetaHtml = `<span class="lead-event-date-pill">${escapeHtml(eventDateLabel)}</span>${dayBadge}`;
-      timeChipText = timeRange ? `${formatMonthDayCn(ev.date)} ${timeRange}` : eventDateLabel;
-      locChipText = ev.venue && !/详见|待定|待核实|^杭州$/.test(ev.venue)
-        ? (ev.venue.length > 22 ? `${ev.venue.slice(0, 21)}…` : ev.venue)
-        : (ev.locationHint || ev.hubZone || "杭州");
+      const timePart = ev.timeKnown === false ? "时间待定" : timeRange;
+      dateSub = `${getWeekdayCn(ev.date)}${timePart ? " · " + timePart : ""}`;
+      locText = ev.venue && !/详见|待定|待核实|^杭州$/.test(ev.venue)
+        ? ev.venue
+        : (ev.locationHint && ev.locationHint !== "杭州·地点待核实" ? ev.locationHint : ev.hubZone);
     } else {
-      const publishLabel = formatCalendarPublishDate(ev.publishedAt);
-      headerMetaHtml = `<span class="lead-freshness">${escapeHtml(publishLabel)}</span>`;
-      timeChipText = (!ev.timeHint || ev.timeHint === "时间待核实") ? "活动日期待定" : ev.timeHint;
-      locChipText = ev.locationHint || "杭州·地点待核实";
+      const pubIso = parseIsoDate(ev.publishedAt);
+      if (pubIso) {
+        dateLabel = formatDotDate(pubIso);
+        dayBadge = `<span class="date-micro-badge date-micro-badge--past">发布</span>`;
+      } else {
+        dateLabel = "待定";
+      }
+      const hint = ev.timeHint && ev.timeHint !== "时间待核实" ? ev.timeHint : "活动日期待定";
+      dateSub = hint;
+      locText = ev.locationHint && ev.locationHint !== "杭州·地点待核实"
+        ? ev.locationHint
+        : (ev.hubZone && ev.hubZone !== "其他片区" ? ev.hubZone : "杭州");
     }
+
+    const metaParts = [locText, ev.category].filter(Boolean).join(" · ");
 
     return `
       <article
-        class="lead-card${isDated ? " lead-card--dated" : ""}"
+        class="event-row event-row--lead${isDated ? " event-row--dated-social" : ""}"
         style="--stagger:${idx}"
         data-event-id="${escapeHtml(ev.id)}"
         tabindex="0"
         role="button"
         aria-label="查看社媒线索：${escapeHtml(headline)}"
       >
-        <div class="lead-card-head">
-          <div class="lead-source-group">
-            ${renderPlatformBadge(ev, false)}
-            ${headerMetaHtml}
+        <div class="event-date-col">
+          <span class="event-date-num"><span>${escapeHtml(dateLabel)}</span>${dayBadge}</span>
+          <span class="event-date-sub" title="${escapeHtml(dateSub)}">${escapeHtml(dateSub)}</span>
+        </div>
+
+        <div class="event-main-col">
+          <div class="event-lead-head">
+            ${renderPlatformBadge(ev, true)}
+            ${metaParts ? `<span class="event-lead-meta" title="${escapeHtml(metaParts)}">${escapeHtml(metaParts)}</span>` : ""}
           </div>
+          <h4 class="event-title">${escapeHtml(headline)}</h4>
+          ${summaryText ? `<p class="event-lead-desc">${escapeHtml(summaryText)}</p>` : ""}
+        </div>
+
+        <div class="event-right-col">
           <span class="${tag.cls}">${tag.label}</span>
-        </div>
-
-        <div class="lead-card-body">
-          <h4 class="lead-title">${escapeHtml(headline)}</h4>
-          ${summaryText ? `<p class="lead-desc">${escapeHtml(summaryText)}</p>` : ""}
-          <div class="lead-clues">
-            <span class="lead-clue-chip" title="${escapeHtml(timeChipText)}">
-              ${renderClockSvg()}
-              <span>${escapeHtml(timeChipText)}</span>
-            </span>
-            <span class="lead-clue-chip" title="${escapeHtml(locChipText)}">
-              ${renderPinSvg()}
-              <span>${escapeHtml(locChipText)}</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="lead-foot">
-          <span class="lead-category">${escapeHtml(ev.category)}</span>
-          <div class="lead-foot-actions">
-            ${safeUrl ? `
-              <a
-                href="${escapeHtml(safeUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="lead-ext-link"
-                data-stop-card="true"
-                aria-label="直达原帖：${escapeHtml(headline)}"
-              >直达原帖 ↗</a>
-            ` : ""}
-            ${renderChevronSvg("row-chevron")}
-          </div>
+          ${safeUrl ? `
+            <a
+              href="${escapeHtml(safeUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="news-ext-link"
+              data-stop-card="true"
+              aria-label="直达原帖：${escapeHtml(headline)}"
+            >原帖 ↗</a>
+          ` : ""}
+          ${renderChevronSvg("row-chevron")}
         </div>
       </article>
     `;
@@ -2083,8 +2085,8 @@
               </div>
               <span class="leads-tier-count">${datedSocialLeads.length} 条</span>
             </div>
-            <div class="leads-grid">
-              ${datedSocialLeads.map((ev, i) => renderLeadCard(ev, i)).join("")}
+            <div class="event-list">
+              ${datedSocialLeads.map((ev, i) => renderLeadRow(ev, i)).join("")}
             </div>
           </section>
         `
@@ -2100,8 +2102,8 @@
               </div>
               <span class="leads-tier-count">${upcomingLeads.length} 条</span>
             </div>
-            <div class="leads-grid">
-              ${upcomingLeads.map((ev, i) => renderLeadCard(ev, i)).join("")}
+            <div class="event-list">
+              ${upcomingLeads.map((ev, i) => renderLeadRow(ev, i)).join("")}
             </div>
           </section>
         `
@@ -2140,8 +2142,8 @@
               </div>
               <span class="leads-tier-count">${newsLeads.length} 条</span>
             </div>
-            <div class="news-list">
-              ${visibleNews.map(renderNewsRow).join("")}
+            <div class="event-list">
+              ${visibleNews.map((ev, i) => renderLeadRow(ev, i)).join("")}
             </div>
             ${toggleHtml}
           </section>
