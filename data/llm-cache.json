@@ -7628,5 +7628,29 @@
     "recommendReason": "Grok Bot Meetup 杭州场曾聚千余人，属高热度AI社群线索，值得追踪下一场举办时间。",
     "_cachedAt": "2026-12-21T01:09:19.808Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d00d7cdf2c311ef6": {
+    "id": "tencent-salon-2605",
+    "isSpam": false,
+    "spamReason": "",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "腾讯云开发者社区",
+    "knowledgeScore": 82,
+    "collabScore": 56,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "开发者生态",
+      "技术交流",
+      "生态合作"
+    ],
+    "audienceHint": "适合AI开发者与技术负责人",
+    "recommendReason": "腾讯云官方开发者沙龙，聚焦AI垂直落地实战，适合开发者交流落地经验。",
+    "_cachedAt": "2026-12-21T05:55:30.654Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
