@@ -90,10 +90,15 @@
       title: "我的收藏",
       subtitle: "保存在当前浏览器的关注清单，随时回看、导出日历或前往报名",
       defaultSort: "overall"
+    },
+    scoring: {
+      title: "打分原则",
+      subtitle: "每一场活动的综合推荐分如何计算、防通胀封顶与过滤红线",
+      defaultSort: "overall"
     }
   };
 
-  const VALID_VIEWS = new Set(["featured", "all", "past", "ecosystem", "saved"]);
+  const VALID_VIEWS = new Set(["featured", "all", "past", "ecosystem", "saved", "scoring"]);
   const VALID_TIME_FILTERS = new Set(["all", "this-week", "next-week", "tbd"]);
   const VALID_FEES = new Set(["all", "免费", "收费"]);
   const VALID_SORTS = new Set(["overall", "date", "knowledge", "collab"]);
@@ -1572,12 +1577,15 @@
 
     const isEcosystem = state.view === "ecosystem";
     const isPast = state.view === "past";
+    const isScoring = state.view === "scoring";
+    const searchPill = document.querySelector(".page-header-actions .search-pill");
 
-    if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem;
+    if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem || isScoring;
     if (ecoFilterBarEl) ecoFilterBarEl.hidden = !isEcosystem;
-    if (timeWrap) timeWrap.hidden = isEcosystem || isPast;
-    if (feeWrap) feeWrap.hidden = isEcosystem;
-    if (sortWrap) sortWrap.hidden = isEcosystem;
+    if (searchPill) searchPill.hidden = isScoring;
+    if (timeWrap) timeWrap.hidden = isEcosystem || isPast || isScoring;
+    if (feeWrap) feeWrap.hidden = isEcosystem || isScoring;
+    if (sortWrap) sortWrap.hidden = isEcosystem || isScoring;
 
     // Live sidebar counts
     const setText = (id, val) => {
@@ -1590,6 +1598,58 @@
     setText("count-ecosystem", dataset.circles.length);
     updateSavedCountUI();
     syncToolbarPopoversUI();
+
+    // Scoring Principles view
+    if (isScoring) {
+      if (resetBtn) resetBtn.hidden = true;
+      renderPagination(0, 1, 0, 0);
+      if (metaEl) metaEl.textContent = "双维评估 · 防通胀校准 · 每 4 小时自动同步";
+      root.innerHTML = `
+        <section class="scoring-grid" aria-label="综合评分模型">
+          <article class="scoring-card scoring-card--lead">
+            <div class="scoring-kicker">01 · 双维评分模型</div>
+            <h2 class="scoring-title">知识密度（知）× 合作机会（合）</h2>
+            <p class="scoring-desc">每场活动均从「内容含金量」与「人脉链接度」两个维度独立打分，再按权重合成综合推荐分（最高 96 分，不设虚高满分）。</p>
+            <ul class="scoring-list">
+              <li><strong>知识密度</strong>：考察一线实战拆解、代码/工作流演示、高校科研深度与技术壁垒。</li>
+              <li><strong>合作机会</strong>：考察创始人/决策者浓度、路演对接、闭门交流与小局深度社交。</li>
+            </ul>
+          </article>
+
+          <article class="scoring-card">
+            <div class="scoring-kicker">02 · 精选准入（85+ 分标准）</div>
+            <h2 class="scoring-title">什么活动能登上「本周精选」？</h2>
+            <p class="scoring-desc">精选页严格只收录<strong>已明确具体日期</strong>的近期高价值线下现场，优先呈现未来 14 天内最值得亲临的场次。</p>
+            <ul class="scoring-list">
+              <li>直达官方或主理人报名页（Luma、联谱、高校及大厂官方渠道等）优先加权；</li>
+              <li>具体时间、线下场地与费用清晰透明，可直接报名参加。</li>
+            </ul>
+          </article>
+
+          <article class="scoring-card">
+            <div class="scoring-kicker">03 · 防通胀封顶机制</div>
+            <h2 class="scoring-title">避免高分泛滥，拉开真实区分度</h2>
+            <p class="scoring-desc">针对不同信源完整度与活动形态设置硬性封顶，防止泛泛而谈的大会挤占高质量小局排位。</p>
+            <ul class="scoring-list">
+              <li>缺少具体场地或仅来自媒体报道的活动：综合分上限 <strong>≤ 78 分</strong>；</li>
+              <li>传统商业泛论坛 / 大型招商峰会：综合分上限 <strong>≤ 74 分</strong>；</li>
+              <li>日期待定的社媒招募/约局：不进精选，统一归入「全部活动 · 日期待定」。</li>
+            </ul>
+          </article>
+
+          <article class="scoring-card">
+            <div class="scoring-kicker">04 · 过滤红线与更新节奏</div>
+            <h2 class="scoring-title">自动拦截低质内容，每 4 小时刷新</h2>
+            <p class="scoring-desc">采用规则引擎 + 跨渠道实体去重，同一场活动在多平台出现时自动合并为一条并保留多源链接。</p>
+            <ul class="scoring-list">
+              <li><strong>自动剔除</strong>：非目标城市场次、试听课/卖课引流、招商加盟、纯行业新闻、已结束回顾帖；</li>
+              <li><strong>更新频率</strong>：每日 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 自动采集并下线过期活动。</li>
+            </ul>
+          </article>
+        </section>
+      `;
+      return;
+    }
 
     // Ecosystem view
     if (isEcosystem) {
