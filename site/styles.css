@@ -3113,149 +3113,90 @@ button {
 
 
 /* ==========================================================================
-   Unified Top Editorial Nav Bar (Replaces sparse left sidebar on > 640px)
-   Eliminates empty left column void; centers main editorial canvas cleanly
+   Balanced Editorial Left Sidebar (216px desktop / 192px split-pane)
+   Harmonized warm paper tone, hub quick-filter section, and sync card footer
    ========================================================================== */
-@media (min-width: 641px) {
-  .workbench-shell {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .sidebar {
-    position: sticky;
-    top: 0;
-    left: auto;
-    bottom: auto;
-    width: 100%;
-    height: 60px;
-    z-index: 45;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 0 36px;
-    background: var(--bg-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-right: none;
-    border-bottom: 1px solid var(--hairline);
-    transform: none !important;
-  }
-
-  .sidebar-head {
-    padding: 0;
-    margin: 0;
-    border-bottom: none;
-    flex-shrink: 0;
-  }
-
-  .sidebar-scroll {
-    flex: 1 1 auto;
-    overflow: visible;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .sidebar-section {
-    margin: 0;
-    padding: 0;
-  }
-
-  .sidebar-label {
-    display: none;
-  }
-
-  .sidebar-nav-list {
-    flex-direction: row;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .sidebar-nav-item {
-    width: auto;
-    padding: 7px 12px;
-    border-left: none;
-    border-radius: 4px;
-    gap: 7px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .sidebar-nav-item:hover {
-    background: var(--surface-subtle);
-  }
-
-  .sidebar-nav-item.is-active {
-    background: var(--surface);
-    color: var(--ink);
-    font-weight: 600;
-    border-left: none;
-    box-shadow: inset 0 -2px 0 var(--accent), var(--shadow-xs);
-  }
-
-  .sidebar-nav-icon {
-    width: 15px;
-    height: 15px;
-  }
-
-  .sidebar-footer {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 0;
-    border-top: none;
-    flex-shrink: 0;
-  }
-
-  .sidebar-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-  }
-
-  .sidebar-submit-btn {
-    width: auto;
-    padding: 6px 12px;
-    font-size: 13px;
-    white-space: nowrap;
-    order: 2;
-  }
-
-  .sidebar-meta-row {
-    order: 1;
-  }
-
-  .main-canvas {
-    margin-left: 0;
-    width: 100%;
-    flex: 1 1 auto;
-  }
-
-  .canvas-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 28px 36px 56px;
-  }
+:root,
+[data-theme="light"] {
+  --sidebar-w: 216px;
+  --sidebar-bg: #F5F3EC;
 }
 
-@media (min-width: 641px) and (max-width: 1020px) {
-  .sidebar {
-    padding: 0 20px;
-    gap: 12px;
-  }
-  .sidebar-nav-item {
-    padding: 6px 9px;
-    font-size: 13px;
-  }
-  .sidebar-nav-icon {
-    display: none;
-  }
-  .sidebar-updated {
-    display: none;
+[data-theme="dark"] {
+  --sidebar-w: 216px;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--hairline);
+}
+
+.sidebar-head {
+  padding: 24px 16px 16px;
+  margin: 0 8px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--hairline);
+  margin: 14px 14px 14px;
+}
+
+.sidebar-hub-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+  flex-shrink: 0;
+  margin: 0 5px 0 3px;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-hub-item.is-active .sidebar-hub-dot {
+  background: var(--accent);
+}
+
+.sidebar-sync-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+
+.sidebar-sync-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.sidebar-sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #15803D;
+  flex-shrink: 0;
+}
+
+.sidebar-sync-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sidebar-sync-slots {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 960px) and (min-width: 641px) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --sidebar-w: 192px;
   }
 }
