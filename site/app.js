@@ -103,7 +103,6 @@
     view: "featured",       // featured | all | past | ecosystem | saved
     timeFilter: "all",      // all | this-week | next-week | tbd
     fee: "all",             // all | 免费 | 收费
-    hub: "all",             // all | HUB_ZONES...
     category: "all",
     sort: "overall",        // overall | date | knowledge | collab
     sortPinned: false,
@@ -760,7 +759,6 @@
     }
 
     if (state.fee !== "all" && ev.feeType !== state.fee) return false;
-    if (state.hub !== "all" && ev.hubZone !== state.hub) return false;
     if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
 
     if (state.query) {
@@ -1555,43 +1553,7 @@
     });
   }
 
-  function renderSidebarHubs() {
-    const hubListEl = document.getElementById("sidebar-hub-list");
-    if (!hubListEl) return;
-
-    const isEco = state.view === "ecosystem";
-    const activeHub = isEco ? state.circleHub : state.hub;
-    const pool = isEco ? dataset.circles : getViewBaseList();
-    const counts = new Map();
-    for (const item of pool) {
-      const h = item.hubZone || "其他片区";
-      counts.set(h, (counts.get(h) || 0) + 1);
-    }
-
-    const visibleHubs = HUB_ZONES.filter((h) => (counts.get(h) || 0) > 0 || activeHub === h);
-    const rows = [
-      { key: "all", label: "全部片区", count: pool.length },
-      ...visibleHubs.map((h) => ({ key: h, label: h, count: counts.get(h) || 0 }))
-    ];
-
-    hubListEl.innerHTML = rows.map((r) => `
-      <button
-        type="button"
-        class="sidebar-nav-item sidebar-hub-item${activeHub === r.key ? " is-active" : ""}"
-        data-sidebar-hub="${escapeHtml(r.key)}"
-        aria-pressed="${activeHub === r.key ? "true" : "false"}"
-      >
-        <span class="sidebar-nav-left">
-          <span class="sidebar-hub-dot" aria-hidden="true"></span>
-          <span>${escapeHtml(r.label)}</span>
-        </span>
-        <span class="sidebar-nav-count">${r.count}</span>
-      </button>
-    `).join("");
-  }
-
   function renderDirectory() {
-    renderSidebarHubs();
     const root = document.getElementById("timeline-root");
     const metaEl = document.getElementById("results-meta");
     const resetBtn = document.getElementById("reset-filters");
@@ -2349,7 +2311,6 @@
     clearTimeout(searchDebounceTimer);
     state.timeFilter = "all";
     state.fee = "all";
-    state.hub = "all";
     state.category = "all";
     state.query = "";
     state.sortPinned = false;
@@ -2384,22 +2345,6 @@
     document.getElementById("sidebar-open-btn")?.addEventListener("click", () => setMobileSidebarOpen(true));
     document.getElementById("sidebar-close-btn")?.addEventListener("click", () => setMobileSidebarOpen(false));
     document.getElementById("sidebar-backdrop")?.addEventListener("click", () => setMobileSidebarOpen(false));
-
-    document.getElementById("sidebar-hub-list")?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-sidebar-hub]");
-      if (!btn) return;
-      const nextHub = btn.dataset.sidebarHub;
-      if (nextHub !== "all" && !HUB_ZONES.includes(nextHub)) return;
-      if (state.view === "ecosystem") {
-        state.circleHub = nextHub;
-      } else {
-        state.hub = nextHub;
-      }
-      state.page = 1;
-      setMobileSidebarOpen(false);
-      renderDirectory();
-      syncHashFromState();
-    });
 
     document.querySelectorAll("[data-brand-home]").forEach((el) => {
       el.addEventListener("click", (e) => {

@@ -3113,90 +3113,94 @@ button {
 
 
 /* ==========================================================================
-   Balanced Editorial Left Sidebar (216px desktop / 192px split-pane)
-   Harmonized warm paper tone, hub quick-filter section, and sync card footer
+   Unified Editorial Spread: Sticky Content-Hugging Left Rail + Main Canvas
+   Eliminates full-height empty sidebar strip & ultrawide screen-edge gap
    ========================================================================== */
-:root,
-[data-theme="light"] {
-  --sidebar-w: 216px;
-  --sidebar-bg: #F5F3EC;
+@media (min-width: 641px) {
+  .workbench-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 28px;
+    left: auto;
+    bottom: auto;
+    width: 184px;
+    height: auto;
+    background: transparent;
+    border-right: none;
+    padding: 0;
+    z-index: 30;
+    transform: none !important;
+  }
+
+  .sidebar-head {
+    padding: 2px 6px 18px;
+    margin: 0 0 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .sidebar-scroll {
+    flex: none;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .sidebar-section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .sidebar-label {
+    padding: 0 8px 8px;
+  }
+
+  .sidebar-nav-list {
+    gap: 3px;
+  }
+
+  .sidebar-nav-item {
+    padding: 9px 10px;
+    border-radius: 4px;
+  }
+
+  .sidebar-footer {
+    margin-top: 20px;
+    padding: 16px 4px 0;
+    border-top: 1px solid var(--hairline);
+    gap: 10px;
+  }
+
+  .sidebar-meta-row {
+    padding: 0 2px;
+  }
+
+  .main-canvas {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .canvas-inner {
+    max-width: none;
+    padding: 24px 0 52px;
+  }
 }
 
-[data-theme="dark"] {
-  --sidebar-w: 216px;
-}
-
-.sidebar {
-  background: var(--sidebar-bg);
-  border-right: 1px solid var(--hairline);
-}
-
-.sidebar-head {
-  padding: 24px 16px 16px;
-  margin: 0 8px 10px;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.sidebar-divider {
-  height: 1px;
-  background: var(--hairline);
-  margin: 14px 14px 14px;
-}
-
-.sidebar-hub-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--hairline-strong);
-  flex-shrink: 0;
-  margin: 0 5px 0 3px;
-  transition: background-color 0.15s ease;
-}
-
-.sidebar-hub-item.is-active .sidebar-hub-dot {
-  background: var(--accent);
-}
-
-.sidebar-sync-card {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  padding: 10px 11px;
-  margin-bottom: 10px;
-}
-
-.sidebar-sync-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 3px;
-}
-
-.sidebar-sync-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #15803D;
-  flex-shrink: 0;
-}
-
-.sidebar-sync-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.sidebar-sync-slots {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  letter-spacing: 0.01em;
-}
-
-@media (max-width: 960px) and (min-width: 641px) {
-  :root,
-  [data-theme="light"],
-  [data-theme="dark"] {
-    --sidebar-w: 192px;
+@media (min-width: 641px) and (max-width: 1080px) {
+  .workbench-shell {
+    padding: 0 20px;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .sidebar {
+    width: 168px;
   }
 }
