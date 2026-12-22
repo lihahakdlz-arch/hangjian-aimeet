@@ -91,11 +91,26 @@ async function enrichHdxDetail(item) {
   if (/线上活动|线上直播|直播间观看|腾讯会议|飞书会议|钉钉直播/i.test(item.venue || "")) {
     item.isOnline = true;
   }
-  // Start date/time from detail page
-  const dtMatch = html.match(/(202\d[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2})/);
-  if (dtMatch) {
-    item.date = toIsoDate(dtMatch[1]);
-    item.timeText = dtMatch[1];
+  // Start/end date from explicit event-time fields on detail page (NEVER match stray page render / crawl timestamps)
+  const explicitStart =
+    html.match(/eventStartTime["']?\s*[:=]\s*["'](202\d[-/.]\d{1,2}[-/.]\d{1,2}(?:\s+\d{1,2}:\d{2})?)["']/i) ||
+    html.match(/startTime["']?\s*[:=]\s*["'](202\d[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2})["']/i) ||
+    html.match(/class="[^"]*event-time[^"]*"[^>]*>([\s\S]{0,120})<\/(?:div|span|p)>/i);
+  if (explicitStart) {
+    const rawStr = stripTags(explicitStart[1] || "");
+    const dtM = rawStr.match(/(202\d[-/.]\d{1,2}[-/.]\d{1,2})(?:\s+(\d{1,2}:\d{2}))?/);
+    if (dtM) {
+      const parsedDate = toIsoDate(dtM[1]);
+      if (parsedDate && !item.date) item.date = parsedDate;
+      if (dtM[2] && !item.timeText) item.timeText = dtM[2];
+    }
+  }
+  // Never keep a crawl-moment timestamp in timeText
+  if (item.timeText && /^202\d[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2}$/.test(item.timeText.trim())) {
+    const tsMs = Date.parse(item.timeText.replace(/\./g, "-").replace(" ", "T") + ":00+08:00");
+    if (Number.isFinite(tsMs) && Math.abs(Date.now() - tsMs) < 30 * 60 * 1000) {
+      item.timeText = "";
+    }
   }
   // Organizer name (avoid matching comment media-heading)
   const orgMatch =

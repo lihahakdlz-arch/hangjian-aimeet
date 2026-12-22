@@ -42,7 +42,8 @@ import {
   calibrateWithTier,
   classifyPublishBucket,
   evaluateL1HardFilter,
-  resolveSourceTier
+  resolveSourceTier,
+  sanitizeEventTrustworthiness
 } from "./lib/pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -379,13 +380,15 @@ const finalEvents = llmRes.events
     return true;
   })
   .map((ev) => {
-    const calibrated = calibrateWithTier({ ...ev, _scoreCalibrated: true }, sourceTierMap);
-    const nextEv = { ...ev, ...calibrated, city: ev.city || cfg.city || "杭州" };
-    const publishBucket = classifyPublishBucket(nextEv, todayStr, sourceTierMap);
-    const recordType = classifyRecordBucket(nextEv, todayStr);
+    const guarded = sanitizeEventTrustworthiness(ev, { todayStr, nowMs: Date.now() });
+    const calibrated = calibrateWithTier({ ...guarded, _scoreCalibrated: true }, sourceTierMap);
+    const nextEv = { ...guarded, ...calibrated, city: guarded.city || cfg.city || "杭州" };
+    const finalGuarded = sanitizeEventTrustworthiness(nextEv, { todayStr, nowMs: Date.now() });
+    const publishBucket = classifyPublishBucket(finalGuarded, todayStr, sourceTierMap);
+    const recordType = classifyRecordBucket(finalGuarded, todayStr);
     const enriched = recordType === "lead"
-      ? enrichLeadItem(nextEv, todayStr)
-      : { ...nextEv, recordType: "event", contentType: "event" };
+      ? enrichLeadItem(finalGuarded, todayStr)
+      : { ...finalGuarded, recordType: "event", contentType: "event" };
     return { ...enriched, publishBucket };
   });
 

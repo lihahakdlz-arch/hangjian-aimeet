@@ -2,7 +2,8 @@ import {
   calibrateEventScores,
   isNonHangzhouVenue,
   isOnlineOrNoiseEvent,
-  isTargetEvent
+  isTargetEvent,
+  parseDateRangeFromTimeText
 } from "./normalize.mjs";
 import {
   isConcludedNewsLead,
@@ -278,4 +279,119 @@ export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
   }
 
   return "drop";
+}
+
+
+export const PLATFORM_ORGANIZER_RE =
+  /^(?:douban|豆瓣|豆瓣同城|活动行|活动行主办方|联谱|联谱收录主办方|luma|luma\s*主理人|eventbrite|x|twitter|小红书|公众号|全网情报|杭见采集|未知来源|主办方见原文|详见原文)$/i;
+
+export const SPECULATIVE_REASON_RE =
+  /适合带项目|主理人闭门|直连一线|高密度社交|深度合作对接/;
+
+/**
+ * Detect whether timeText is actually a stray crawl-moment timestamp:
+ * - within ±30 min of refMs, OR
+ * - a full `YYYY-MM-DD HH:MM` timestamp with an unrounded minute (not a multiple of 5, e.g. :43, :57)
+ */
+export function isLikelyCrawlTimestamp(timeText = "", refMs = Date.now()) {
+  const s = String(timeText || "").trim();
+  const m = s.match(/^(202\d)[-/.](\d{1,2})[-/.](\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+  if (!m) return false;
+  const minute = Number(m[5]);
+  if (minute % 5 !== 0) return true;
+  const iso = `${m[1]}-${String(m[2]).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}T${String(m[4]).padStart(2, "0")}:${m[5]}:00+08:00`;
+  const ts = Date.parse(iso);
+  return Number.isFinite(ts) && Math.abs(refMs - ts) <= 30 * 60 * 1000;
+}
+
+/**
+ * Validate event data trustworthiness (used in tests and post-crawl audits).
+ * Fails if:
+ * - completeness < 3 or tier === "D" contains speculative inference in recommendReason
+ * - organizer is a bare platform name (e.g. "Douban", "活动行")
+ * - explicit date inside timeText contradicts ev.date
+ */
+export function validateEventTrustworthiness(ev = {}, { nowMs = Date.now() } = {}) {
+  const errors = [];
+  const tier = ev.tier || resolveSourceTier(ev);
+  const comp = typeof ev.completeness === "number" ? ev.completeness : computeCompleteness(ev).score;
+
+  if ((comp < 3 || tier === "D") && SPECULATIVE_REASON_RE.test(String(ev.recommendReason || ""))) {
+    errors.push(`speculative_reason_on_low_trust: tier=${tier} completeness=${comp}`);
+  }
+
+  const org = String(ev.organizer || "").trim();
+  if (PLATFORM_ORGANIZER_RE.test(org)) {
+    errors.push(`platform_as_organizer: "${org}"`);
+  }
+
+  if (isLikelyCrawlTimestamp(ev.timeText, nowMs)) {
+    errors.push(`crawl_timestamp_in_timeText: "${ev.timeText}"`);
+  }
+
+  if (ev.date && ev.timeText) {
+    const parsed = parseDateRangeFromTimeText(ev.timeText, ev.date);
+    if (parsed.date && parsed.date !== ev.date) {
+      errors.push(`date_timeText_mismatch: date=${ev.date} vs timeText=${parsed.date}`);
+    }
+  }
+
+  return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Sanitize & reconcile date/timeText consistency and guard recommendReason / organizer.
+ */
+export function sanitizeEventTrustworthiness(ev = {}, { todayStr = null, nowMs = Date.now() } = {}) {
+  const next = { ...ev };
+
+  // 1. Strip stray crawl-moment timestamps from timeText (and clear tainted date if date came from that crawl timestamp)
+  if (isLikelyCrawlTimestamp(next.timeText, nowMs)) {
+    const taintedDate = parseDateRangeFromTimeText(next.timeText, next.date || todayStr).date;
+    const oldTimeText = next.timeText;
+    next.timeText = "";
+    next.timeKnown = false;
+    next.startAt = null;
+    if (next.sourceId === "huodongxing" && taintedDate && next.date === taintedDate) {
+      next.dateUnverifiedReason = `原时间(${oldTimeText})疑似抓取时刻，日期已置为待核实`;
+      next.date = null;
+      next.endDate = null;
+    }
+  }
+
+  // 2. Reconcile date & endDate with explicit date inside timeText
+  if (next.timeText) {
+    const parsed = parseDateRangeFromTimeText(next.timeText, next.date || todayStr);
+    if (parsed.date) {
+      if (!next.date || next.sourceId === "lianpu") {
+        next.date = parsed.date;
+        next.endDate = parsed.endDate || parsed.date;
+      } else if (next.date !== parsed.date) {
+        // Unresolvable contradiction: do NOT publish a wrong date; mark as unverified
+        next.dateUnverifiedReason = `日期(${next.date})与时间文本(${next.timeText})不一致`;
+        next.date = null;
+        next.endDate = null;
+        next.timeText = "";
+        next.timeKnown = false;
+        next.startAt = null;
+      } else if (parsed.endDate && (!next.endDate || next.endDate < parsed.endDate)) {
+        next.endDate = parsed.endDate;
+      }
+    }
+  }
+
+  // 3. Guard platform name masquerading as organizer
+  const org = String(next.organizer || "").trim();
+  if (!org || PLATFORM_ORGANIZER_RE.test(org)) {
+    next.organizer = "主办方待核实";
+  }
+
+  // 4. Guard speculative recommendReason when completeness < 3 or tier === "D"
+  const tier = next.tier || resolveSourceTier(next);
+  const comp = typeof next.completeness === "number" ? next.completeness : computeCompleteness(next).score;
+  if ((comp < 3 || tier === "D") && SPECULATIVE_REASON_RE.test(String(next.recommendReason || ""))) {
+    next.recommendReason = `${next.sourceName || "活动来源"}发布的线下活动信息，具体议程与参与方式请以原文为准。`;
+  }
+
+  return next;
 }

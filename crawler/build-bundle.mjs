@@ -10,7 +10,12 @@ import {
 } from "./lib/leads.mjs";
 import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 import { isMarketingBait } from "./sources/_filters.mjs";
-import { PIPELINE_RULES, calibrateWithTier, classifyPublishBucket } from "./lib/pipeline.mjs";
+import {
+  PIPELINE_RULES,
+  calibrateWithTier,
+  classifyPublishBucket,
+  sanitizeEventTrustworthiness
+} from "./lib/pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
@@ -55,18 +60,25 @@ const preDedupItems = urlResolvedItems
         : Boolean(hasParsedTime || (item.startAt && !looksFabricated09));
     const startAt = timeKnown ? item.startAt || null : null;
 
-    const calibrated = calibrateWithTier({ ...item, _scoreCalibrated: true });
+    const guarded = sanitizeEventTrustworthiness(item, {
+      todayStr: meta.beijingDate || getBeijingTodayStr(),
+      nowMs: meta.generatedAt ? Date.parse(meta.generatedAt) || Date.now() : Date.now()
+    });
+    const calibrated = calibrateWithTier({ ...guarded, _scoreCalibrated: true });
+    const finalItem = sanitizeEventTrustworthiness({ ...guarded, ...calibrated }, {
+      todayStr: meta.beijingDate || getBeijingTodayStr(),
+      nowMs: meta.generatedAt ? Date.parse(meta.generatedAt) || Date.now() : Date.now()
+    });
 
     return {
-      ...item,
-      ...calibrated,
-      city: item.city || "杭州",
+      ...finalItem,
+      city: finalItem.city || "杭州",
       timeKnown,
       startAt,
       isCoffeeChat:
-        typeof item.isCoffeeChat === "boolean"
-          ? item.isCoffeeChat
-          : detectCoffeeChat(item.title, item.summary, item.tags, item.category)
+        typeof finalItem.isCoffeeChat === "boolean"
+          ? finalItem.isCoffeeChat
+          : detectCoffeeChat(finalItem.title, finalItem.summary, finalItem.tags, finalItem.category)
     };
   });
 
@@ -125,16 +137,21 @@ const enrichedLeads = leads.map((e) => ({
   publishBucket: classifyPublishBucket(e, todayStr)
 }));
 
+const publishedFeaturedCount = [...enrichedEvents, ...enrichedLeads].filter(
+  (e) => e.publishBucket === "featured"
+).length;
+
 const livePayload = {
   generatedAt: meta.generatedAt || new Date().toISOString(),
   beijingDate: todayStr,
   rules: PIPELINE_RULES,
-  funnel: meta.funnel || {
-    rawFetched: meta.totals?.rawFetched || 0,
-    afterL1HardFilter: meta.totals?.inWindow || 0,
-    afterL3Dedup: meta.totals?.finalDeduped || 0,
+  funnel: {
+    ...(meta.funnel || {}),
+    rawFetched: meta.funnel?.rawFetched ?? meta.totals?.rawFetched ?? 0,
+    afterL1HardFilter: meta.funnel?.afterL1HardFilter ?? meta.totals?.inWindow ?? 0,
+    afterL3Dedup: meta.funnel?.afterL3Dedup ?? meta.totals?.finalDeduped ?? 0,
     finalPublished: enrichedEvents.length + enrichedLeads.length,
-    featuredCount: enrichedEvents.filter((e) => e.publishBucket === "featured").length
+    featuredCount: publishedFeaturedCount
   },
   totals: {
     ...(meta.totals || {}),

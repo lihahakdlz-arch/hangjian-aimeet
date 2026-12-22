@@ -458,8 +458,15 @@ function buildRecommendReason(ev, kTags, cTags, primaryIntent, hubZone) {
   const firstSegment = cleanedTitle.split(/[｜|·•：—]|\s+-\s+/)[0].trim();
   const titleCue = (firstSegment.length >= 4 ? firstSegment : cleanedTitle).slice(0, 20);
 
-  if (primaryIntent === "collab" && allTags.length > 0) {
-    parts.push(`围绕「${titleCue || ev.category}」切入${allTags.join("与")}，适合带项目现场交流`);
+  const isLowTrustOrSocial =
+    ev.trustLevel === "lead" ||
+    ev.tier === "D" ||
+    /^(?:x|xiaohongshu|wechat)$/i.test(String(ev.sourceId || ""));
+
+  if (isLowTrustOrSocial) {
+    parts.push(`围绕「${titleCue || ev.category}」展开交流，时间与报名详情请以原文为准`);
+  } else if (primaryIntent === "collab" && allTags.length > 0) {
+    parts.push(`围绕「${titleCue || ev.category}」切入${allTags.join("与")}，可现场交流与链接同行`);
   } else if (primaryIntent === "knowledge" && allTags.length > 0) {
     parts.push(`聚焦「${titleCue || ev.category}」的${allTags.join("与")}，内容贴近一线实践`);
   } else if (allTags.length > 0) {
@@ -660,19 +667,142 @@ export function computeQualityScore(ev = {}) {
   return computeDualScore(ev);
 }
 
-export function toIsoDate(input) {
-  if (!input) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(input)) return input;
-  const m = String(input).match(/(202\d)[年\-/.](\d{1,2})[月\-/.](\d{1,2})/);
-  if (m) {
-    return `${m[1]}-${String(m[2]).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
+function formatShanghaiIsoDate(d) {
+  if (!d || Number.isNaN(d.getTime())) return null;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(d);
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const day = parts.find((p) => p.type === "day")?.value;
+    if (y && m && day) return `${y}-${m}-${day}`;
+  } catch {
+    // Fallback to UTC+8 arithmetic
   }
-  const d = new Date(input);
-  if (!Number.isNaN(d.getTime())) {
-    const bj = new Date(d.getTime() + 8 * 3600 * 1000);
-    return bj.toISOString().slice(0, 10);
+  const bj = new Date(d.getTime() + 8 * 3600 * 1000);
+  return Number.isNaN(bj.getTime()) ? null : bj.toISOString().slice(0, 10);
+}
+
+function isValidCalendarDate(y, mo, da) {
+  if (mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, da));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === da;
+}
+
+const HAS_TIME_AND_TZ_RE =
+  /(?:T|\s)\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:Z|[+-]\d{2}:?\d{2}|GMT|UTC)\b/i;
+const RFC2822_DATE_RE =
+  /\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),\s+\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b/i;
+
+export function toIsoDate(input, refDateStr = null) {
+  if (input === null || input === undefined) return null;
+  if (input instanceof Date) {
+    return formatShanghaiIsoDate(input);
   }
+  const s = String(input).trim();
+  if (!s) return null;
+
+  // 1. Timestamps carrying time + timezone (Z, +08:00, GMT/UTC, RFC2822): convert to Asia/Shanghai first
+  if (HAS_TIME_AND_TZ_RE.test(s) || RFC2822_DATE_RE.test(s)) {
+    const d = new Date(s);
+    return Number.isNaN(d.getTime()) ? null : formatShanghaiIsoDate(d);
+  }
+
+  // 2. Pure YYYY-MM-DD
+  const pureIso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (pureIso) {
+    const y = Number(pureIso[1]);
+    const mo = Number(pureIso[2]);
+    const da = Number(pureIso[3]);
+    return isValidCalendarDate(y, mo, da) ? s : null;
+  }
+
+  // 3. Explicit year-month-day (Chinese or slash/dot/dash, with optional local time without tz)
+  const full = s.match(/(202\d)[年\-/.](\d{1,2})[月\-/.](\d{1,2})(?:日|号)?/);
+  if (full) {
+    const y = Number(full[1]);
+    const mo = Number(full[2]);
+    const da = Number(full[3]);
+    if (!isValidCalendarDate(y, mo, da)) return null;
+    return `${y}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
+  }
+
+  // 4. Chinese month-day without year (e.g. "12月27日")
+  const mdCn = s.match(/(?:^|[^\d])(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]/);
+  if (mdCn) {
+    const mo = Number(mdCn[1]);
+    const da = Number(mdCn[2]);
+    const nowBj = refDateStr && /^\d{4}-\d{2}-\d{2}$/.test(refDateStr)
+      ? new Date(`${refDateStr}T00:00:00+08:00`)
+      : new Date(Date.now() + 8 * 3600 * 1000);
+    const refYear = nowBj.getUTCFullYear();
+    const refMonth = nowBj.getUTCMonth() + 1;
+    let yr = refYear;
+    if (refMonth >= 11 && mo <= 2) yr = refYear + 1;
+    else if (refMonth <= 2 && mo >= 11) yr = refYear - 1;
+    if (!isValidCalendarDate(yr, mo, da)) return null;
+    return `${yr}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
+  }
+
+  // 5. English month name fallback (e.g. "Dec 27, 2026")
+  if (/[A-Za-z]{3}/.test(s)) {
+    const d = new Date(s);
+    if (!Number.isNaN(d.getTime())) {
+      return formatShanghaiIsoDate(d);
+    }
+  }
+
   return null;
+}
+
+/**
+ * Parse start/end ISO dates from human-readable time range text such as:
+ * - "12月22日 18:00 - 21:30" -> { date: "2026-12-22", endDate: "2026-12-22" }
+ * - "1月8日 00:00 - 1月10日 23:59" -> { date: "2027-01-08", endDate: "2027-01-10" }
+ * - "2026年12月26日 09:00 - 12月27日 18:00" -> { date: "2026-12-26", endDate: "2026-12-27" }
+ */
+export function parseDateRangeFromTimeText(timeText = "", refDateStr = null) {
+  const s = String(timeText || "").trim();
+  if (!s) return { date: null, endDate: null };
+
+  const nowBj = refDateStr && /^\d{4}-\d{2}-\d{2}$/.test(refDateStr)
+    ? new Date(`${refDateStr}T00:00:00+08:00`)
+    : new Date(Date.now() + 8 * 3600 * 1000);
+  const refYear = nowBj.getUTCFullYear();
+  const refMonth = nowBj.getUTCMonth() + 1;
+
+  const tokenRe = /(?:(202\d)[年\-/.])?(\d{1,2})(?:\s*月\s*|[./-])(\d{1,2})\s*[日号]?/g;
+  const dates = [];
+  for (const m of s.matchAll(tokenRe)) {
+    // Skip HH:MM falsely matched (none here since separator is 月/./-)
+    const explicitYear = m[1] ? Number(m[1]) : null;
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+    // Avoid matching bare "12.5" version numbers unless followed by 日/号 or preceded by year or paired with time
+    if (!explicitYear && !m[0].includes("月") && !/\d{1,2}:\d{2}|周[一二三四五六日天]|[-–~至]/.test(s)) continue;
+    let yr = explicitYear || refYear;
+    if (!explicitYear) {
+      if (refMonth >= 11 && mo <= 2) yr = refYear + 1;
+      else if (refMonth <= 2 && mo >= 11) yr = refYear - 1;
+    }
+    if (!isValidCalendarDate(yr, mo, da)) continue;
+    dates.push(`${yr}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`);
+  }
+
+  if (dates.length === 0) return { date: null, endDate: null };
+  const startDate = dates[0];
+  let endDate = dates.length >= 2 ? dates[dates.length - 1] : startDate;
+  if (endDate < startDate) {
+    // Handle Dec -> Jan wrap when end date had no explicit year
+    const bumped = `${Number(endDate.slice(0, 4)) + 1}${endDate.slice(4)}`;
+    if (bumped >= startDate) endDate = bumped;
+  }
+  return { date: startDate, endDate };
 }
 
 /**

@@ -1,5 +1,11 @@
 import { fetchText, mapPool } from "../lib/http.mjs";
-import { decodeHtml, stripTags, normalizeEvent, toIsoDate } from "../lib/normalize.mjs";
+import {
+  decodeHtml,
+  stripTags,
+  normalizeEvent,
+  toIsoDate,
+  parseDateRangeFromTimeText
+} from "../lib/normalize.mjs";
 
 function parseLianpuTopic(html, topicName) {
   const events = [];
@@ -50,10 +56,17 @@ function parseLianpuTopic(html, topicName) {
         }
       }
 
+      // Priority: derive start/end dates from card human-readable timeText first;
+      // only fall back to section <time dateTime> when card timeText lacks an explicit date.
+      const parsedRange = parseDateRangeFromTimeText(timeText, sectionDate);
+      const date = parsedRange.date || sectionDate;
+      const endDate = parsedRange.endDate || date;
+
       events.push({
         title,
         summary,
-        date: sectionDate,
+        date,
+        endDate,
         timeText,
         venue: venue || "杭州（详见联谱活动页）",
         feeText,

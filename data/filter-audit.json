@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-22T06:59:25.518Z",
+  "generatedAt": "2026-12-22T11:32:13.518Z",
   "beijingDate": "2026-12-22",
   "funnel": {
-    "rawFetched": 308,
-    "afterL1HardFilter": 41,
-    "afterL3Dedup": 36,
-    "afterLlmAndL4": 36,
-    "finalPublished": 36,
-    "droppedL1": 267,
+    "rawFetched": 312,
+    "afterL1HardFilter": 46,
+    "afterL3Dedup": 41,
+    "afterLlmAndL4": 41,
+    "finalPublished": 41,
+    "droppedL1": 266,
     "droppedDedup": 5,
     "droppedLlmSpam": 0,
-    "featuredCount": 10
+    "featuredCount": 12
   },
-  "droppedCount": 267,
+  "droppedCount": 266,
   "droppedByReason": {
-    "超出时间窗口": 228,
+    "超出时间窗口": 225,
     "纯线上活动": 12,
-    "纯行业新闻或非活动线索": 9,
+    "纯行业新闻或非活动线索": 10,
     "线索发布时间过久": 8,
     "初始评分过低(45)": 1,
     "初始评分过低(43)": 1,
-    "初始评分过低(46)": 1,
+    "初始评分过低(46)": 2,
     "已落幕新闻/回顾": 2,
     "社媒闲聊/打卡": 3,
     "已结束回顾": 2
@@ -29,27 +29,6 @@
     {
       "title": "一起玩硬件 · 杭州 AI 硬件 Workshop",
       "source": "主理人精选 · STACK ANYWAY",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "开始 AI 2027",
-      "source": "联谱 · 杭州 AI",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "让交付力 对接 AI 真实订单",
-      "source": "联谱 · 杭州 AI",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "别只收藏 AI 工具，来练一套组合用法",
-      "source": "联谱 · 杭州 AI",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -273,13 +252,6 @@
     },
     {
       "title": "Grok Bot Meetup · 第二场 | 杭州",
-      "source": "联谱 · 杭州 AI",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026 Elastic Meetup 杭州站",
       "source": "联谱 · 杭州 AI",
       "tier": "A",
       "stage": "L1",
@@ -1406,6 +1378,13 @@
       "reason": "初始评分过低(45)"
     },
     {
+      "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
+      "source": "魔搭社区 · 杭州 · 人民网-图片频道",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "Agent Builder Meetup x Agentic AI Hangzhou Meetup",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
@@ -1428,6 +1407,13 @@
     },
     {
       "title": "Pre CES MeetUp: CES 2027 行前见面会 · 杭州",
+      "source": "Luma · 杭州直达 · Luma",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "初始评分过低(46)"
+    },
+    {
+      "title": "Grok Bot Meetup Changzhou",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
       "stage": "L1",
@@ -1560,13 +1546,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "🔥 不得不说 @li9292 韭二老师的资源太强了！ 11 月 29 日杭州 Grok Bot Meetup 直接升级为 ⬇️ 💥 杭州 Grok",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "分享个好消息！昨天公布完麦田卡赞助方 FoloToy，今天同步一下咱们杭州线下分享会的账号赞助方：TWMac。 后天（12/19 周六）杭州现场的一等奖",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1614,6 +1593,20 @@
       "tier": "D",
       "stage": "L1",
       "reason": "已结束回顾"
+    },
+    {
+      "title": "🔥 不得不说 @li9292 韭二老师的资源太强了！ 11 月 29 日杭州 Grok Bot Meetup 直接升级为 ⬇️ 💥 杭州 Grok",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "浙江在线发表了《10万人观看的这场AI春晚，有何不同》：1月14日，杭州，西湖畔，明月楼。一个20多人的AI爱好者小群体，在一场由way to AGI组",
+      "source": "X · @WaytoAGI",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
     },
     {
       "title": "杭州OPC·AI轻创业主题沙龙（限30人免费）",

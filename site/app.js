@@ -664,16 +664,10 @@
       }
     }
 
-    // Build Featured pool: STRICTLY dated upcoming events only (never undated leads)
-    const datedUpcoming = allActive.filter((ev) => !ev.isUndated && !ev.isPast && Boolean(parseIsoDate(ev.date)));
-    const highScorePool = datedUpcoming.filter((ev) => ev.overallScore >= 72);
-    let featured = highScorePool.length >= 3
-      ? highScorePool.slice()
-      : datedUpcoming.slice();
-    featured.sort((a, b) => compareFeaturedSmart(a, b, todayBeijing));
-    if (highScorePool.length < 3) {
-      featured = featured.slice(0, 12);
-    }
+    // Build Featured pool from single source of truth: publishBucket === "featured"
+    const featured = allActive
+      .filter((ev) => !ev.isPast && ev.publishBucket === "featured")
+      .sort((a, b) => compareFeaturedSmart(a, b, todayBeijing));
 
     const rawCircles = Array.isArray(safeRaw.circles) ? safeRaw.circles : [];
     const circlesById = new Map();
@@ -1657,7 +1651,7 @@
 
           <article class="scoring-card">
             <div class="scoring-kicker">02 · L5 精选准入</div>
-            <h2 class="scoring-title">什么活动能登上「本周精选」？</h2>
+            <h2 class="scoring-title">什么活动能登上「近期精选」？</h2>
             <p class="scoring-desc">精选严格只收录<strong>已明确具体日期、未结束</strong>的高价值线下现场，优先呈现未来 14 天。</p>
             <ul class="scoring-list">
               <li>信息完整度 ≥ <strong>${featComp}/5</strong>，综合评分 ≥ <strong>${featScore} 分</strong>；</li>
@@ -1761,7 +1755,7 @@
       if (state.view === "saved" && baseList.length === 0) {
         root.innerHTML = renderEmptyState(
           "还没有收藏任何活动",
-          "在「精选」或「全部活动」中点击书签图标，即可把想去的现场存到这里。",
+          "在「近期精选」或「全部活动」中点击书签图标，即可把想去的现场存到这里。",
           "去逛逛精选活动",
           "go-featured"
         );
