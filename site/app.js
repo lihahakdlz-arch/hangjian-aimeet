@@ -68,7 +68,7 @@
   const VIEW_META = {
     featured: {
       title: "精选活动",
-      subtitle: "按综合价值评分筛选，优先呈现近期最值得亲临的杭州线下现场",
+      subtitle: "按综合价值评分筛选，优先呈现近期最值得亲临的线下现场",
       defaultSort: "overall"
     },
     all: {
@@ -78,12 +78,12 @@
     },
     past: {
       title: "近期回顾",
-      subtitle: "近期已结束的杭州线下活动档案，点击可查复盘与主办方信息",
+      subtitle: "近期已结束的线下活动档案，点击可查复盘与主办方信息",
       defaultSort: "date"
     },
     ecosystem: {
       title: "生态名录",
-      subtitle: "直连杭州本地生态合作方、同频共创人与活跃社区主理人",
+      subtitle: "直连生态合作方、同频共创人与活跃社区主理人",
       defaultSort: "overall"
     },
     saved: {
@@ -1616,7 +1616,7 @@
 
       if (metaEl) {
         const pageNote = totalItems > PAGE_SIZE ? ` · 第 ${state.page}/${totalPages} 页` : "";
-        metaEl.textContent = `共 ${totalItems} 家杭州生态合作方与同频圈子${pageNote}`;
+        metaEl.textContent = `共 ${totalItems} 家生态合作方与同频圈子${pageNote}`;
       }
 
       if (totalItems === 0) {
@@ -1632,7 +1632,7 @@
       renderPagination(totalItems, totalPages, startIdx, endIdx);
       const pageItems = filteredCircles.slice(startIdx, endIdx);
       root.innerHTML = `
-        <section class="list-section" aria-label="杭州生态名录">
+        <section class="list-section" aria-label="生态名录">
           <div class="circles-grid">
             ${pageItems.map((c, i) => renderCircleCard(c, i)).join("")}
           </div>
@@ -1662,7 +1662,7 @@
       if (state.view === "saved" && baseList.length === 0) {
         root.innerHTML = renderEmptyState(
           "还没有收藏任何活动",
-          "在「精选」或「全部活动」中点击书签图标，即可把想去的杭州现场存到这里。",
+          "在「精选」或「全部活动」中点击书签图标，即可把想去的现场存到这里。",
           "去逛逛精选活动",
           "go-featured"
         );
@@ -2087,7 +2087,7 @@
 
       <div class="sheet-source">
         <span>渠道：${escapeHtml(c.platform)}</span>
-        <span>AIMEET 杭州生态名录</span>
+        <span>AIMEET 生态名录</span>
       </div>
     `;
 

@@ -2476,6 +2476,14 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  color: var(--ink);
+}
+
+.brand-wordmark-svg {
+  display: block;
+  height: 19px;
+  width: auto;
+  color: var(--ink);
 }
 
 .brand-wordmark {
