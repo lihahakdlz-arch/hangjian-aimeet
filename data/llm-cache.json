@@ -8111,5 +8111,438 @@
     "recommendReason": "主办方与场地信息缺失，报名后通知，可信度低。",
     "_cachedAt": "2026-12-22T08:45:24.181Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ee939ec0d5e3fe47": {
+    "id": "lianpu-b1c9689c61",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "其他片区",
+    "organizer": "蚂上加速器 / DuoDuoLand / 西湖创谷",
+    "knowledgeScore": 62,
+    "collabScore": 90,
+    "knowledgeTags": [
+      "行业洞察",
+      "创业经验",
+      "前沿信号"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "主理人闭门",
+      "生态合作"
+    ],
+    "audienceHint": "30岁以下AI创业者与学者",
+    "recommendReason": "圣诞夜小桌饭局，聚合30岁以下AI创始人与研究者，谈前沿也谈踩坑。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "0642e2602f45bba4": {
+    "id": "lianpu-cf939db627",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "云谷·西湖",
+    "organizer": "AURA AI / 初隅linkup创业链接力社群 / 文三数字生活街区",
+    "knowledgeScore": 55,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "行业洞察",
+      "创业路径"
+    ],
+    "collabTags": [
+      "路演/投融资",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "想做AI小团队创业的人",
+    "recommendReason": "六位一线操盘者讲轻创业真实路径，现场能直接对接资源与同伴。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d1d467a2198113a5": {
+    "id": "lianpu-710981516e",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "滨江高新",
+    "organizer": "FDE 教练社区",
+    "knowledgeScore": 85,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "做AI交付与驻场实施的工程师",
+    "recommendReason": "FDE驻场入企的实战复盘与避坑清单，做AI落地交付的人可直接抄作业。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "db45e435bc302c8f": {
+    "id": "lianpu-e4c3e85a27",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-29",
+    "hubZone": "滨江高新",
+    "organizer": "同频岛OPC圈子岛主方园",
+    "knowledgeScore": 60,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "行业洞察",
+      "实操工作坊"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "电商创业者与运营负责人",
+    "recommendReason": "围坐聊AI在内容与运营里的真实转型和踩坑，不吹案例只讲落地。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "07d15e274c05ad40": {
+    "id": "lianpu-3b39b47fd5",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-08",
+    "hubZone": "未来科技城",
+    "organizer": "与光同尘 / 喜牛文化 / LinkLike 科创社区",
+    "knowledgeScore": 88,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者",
+      "路演/投融资"
+    ],
+    "audienceHint": "AI内容与游戏出海创作者",
+    "recommendReason": "72小时跨专业组队做AI互动影游并验证海外市场，产出可直接续项目。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2297ec5426b2e9a9": {
+    "id": "lianpu-1beaea90ca",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-23",
+    "hubZone": "云谷·西湖",
+    "organizer": "知乎盐沙龙 × 西湖大学",
+    "knowledgeScore": 92,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "学术前沿",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI4S方向研究者与算法工程师",
+    "recommendReason": "知乎与西湖大学同台聊AI4S与世界模型，学术浓度高、前沿信号密集。",
+    "_cachedAt": "2026-12-22T12:38:59.383Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d483045bcf29c435": {
+    "id": "lianpu-caa6f8d494",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-26",
+    "hubZone": "其他片区",
+    "organizer": "杭州启研生命科技有限公司",
+    "knowledgeScore": 72,
+    "collabScore": 58,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI科研",
+      "工具方法"
+    ],
+    "collabTags": [
+      "同行交流",
+      "科研社群",
+      "生态合作"
+    ],
+    "audienceHint": "科研人员与AI工具爱好者",
+    "recommendReason": "有真实场馆与连续期次，适合科研人现场上手AI工具并交流方法。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "fb559f8af495fda2": {
+    "id": "lianpu-89c32eaba5",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "其他片区",
+    "organizer": "杭州天基星算智能科技有限公司",
+    "knowledgeScore": 55,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "行业洞察",
+      "交付落地",
+      "AI生态"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "项目合作"
+    ],
+    "audienceHint": "AI交付团队与项目方",
+    "recommendReason": "以真实订单对接交付团队，适合找项目合作与生态伙伴。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f5ebfc041814a884": {
+    "id": "lianpu-0e07c99f15",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "滨江高新",
+    "organizer": "同频岛OPC圈子岛主方园",
+    "knowledgeScore": 72,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI工具",
+      "效率提升"
+    ],
+    "collabTags": [
+      "同行交流",
+      "主理人社群",
+      "技能互助"
+    ],
+    "audienceHint": "想提升AI效率的职场人",
+    "recommendReason": "线下小班练AI工具组合，比收藏教程更易形成可复用工作流。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "58e231ae3b1bd7a5": {
+    "id": "lianpu-071ef46502",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-26",
+    "hubZone": "其他片区",
+    "organizer": "AI未来组织发展论坛组委会 / 新零售联盟",
+    "knowledgeScore": 78,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "行业洞察",
+      "落地方法论",
+      "产业协同"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "企业决策者"
+    ],
+    "audienceHint": "企业AI负责人与从业者",
+    "recommendReason": "聚焦企业AI从宣言到交付，适合找落地方法与产业协同伙伴。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e845b8b9c0bc6c19": {
+    "id": "lianpu-cba74549f1",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "云谷·西湖",
+    "organizer": "上桌！",
+    "knowledgeScore": 76,
+    "collabScore": 48,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI剪辑",
+      "小班跟练"
+    ],
+    "collabTags": [
+      "同行交流",
+      "技能社群",
+      "内容创作者"
+    ],
+    "audienceHint": "内容创作者与剪辑新手",
+    "recommendReason": "4小时小班跟练AI自动剪辑，现场带走成品，适合快速上手。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e601d38d38e4a6d0": {
+    "id": "lianpu-0ae823af2e",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-03",
+    "hubZone": "云谷·西湖",
+    "organizer": "上桌！",
+    "knowledgeScore": 76,
+    "collabScore": 48,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI剪辑",
+      "小班跟练"
+    ],
+    "collabTags": [
+      "同行交流",
+      "技能社群",
+      "内容创作者"
+    ],
+    "audienceHint": "内容创作者与剪辑新手",
+    "recommendReason": "4小时小班跟练AI自动剪辑，现场带走成品，适合快速上手。",
+    "_cachedAt": "2026-12-22T12:39:24.212Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d23e7f2a677f172f": {
+    "id": "lianpu-ab2ae7bf3c",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-20",
+    "hubZone": "良渚",
+    "organizer": "启师傅AI客厅 / 良渚街道",
+    "knowledgeScore": 74,
+    "collabScore": 80,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI创作",
+      "创业增长"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "产业对接"
+    ],
+    "audienceHint": "AI创业者与内容创作者",
+    "recommendReason": "良渚本土AI创造者大会，一次看齐创业、增长与创作三条主线，适合现场找人。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a1c17734b68f5089": {
+    "id": "lianpu-53bc2e0945",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-24",
+    "hubZone": "其他片区",
+    "organizer": "满天星OPC社区",
+    "knowledgeScore": 70,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "行业洞察",
+      "项目交付",
+      "技术深度"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "主理人闭门",
+      "生态合作"
+    ],
+    "audienceHint": "想做AI交付的小团队",
+    "recommendReason": "从业务转型与小团队视角拆解FDE交付与市场机会，人数可控、聊得深。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f6fd6543f84cb812": {
+    "id": "lianpu-36f34a698a",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "以「MaaS渠道政策解读」为名的渠道商/代理商招募会，实质为分销政策宣讲与招商",
+    "date": "2026-12-21",
+    "hubZone": "其他片区",
+    "organizer": "阿里云 / 千熵文化",
+    "knowledgeScore": 30,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "渠道政策"
+    ],
+    "collabTags": [
+      "代理商招募"
+    ],
+    "audienceHint": "渠道代理商与销售人员",
+    "recommendReason": "以渠道政策与分销招募为主，非技术干货或创始人协作场景。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "0dfc608215d67440": {
+    "id": "lianpu-0240209872",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-23",
+    "hubZone": "其他片区",
+    "organizer": "米陌科技",
+    "knowledgeScore": 66,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "产品发布",
+      "AI应用",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者",
+      "产业对接"
+    ],
+    "audienceHint": "关注AI出海工具者",
+    "recommendReason": "一次讲清GlobalLead AI等三款产品的更新与公测入口，可现场对接团队。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9c870689b9700f04": {
+    "id": "hdx-7497440904900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "万科杭州产城 × 微软加速器",
+    "knowledgeScore": 68,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "黑客松",
+      "实操工作坊",
+      "技术深度"
+    ],
+    "collabTags": [
+      "生态合作",
+      "创始人/决策者",
+      "路演/投融资"
+    ],
+    "audienceHint": "开发者与AI创业团队",
+    "recommendReason": "产业方联合微软加速器的黑客松，适合组队验证想法并对接孵化资源。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "09df547c0388df78": {
+    "id": "xiaohongshu-afe00ccc93",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "媒体新闻通稿式赛事报道，仅写「杭州（详见原文）」无真实场馆，无后续参与入口",
+    "date": "2026-12-22",
+    "hubZone": "其他片区",
+    "organizer": "新浪新闻_手机新浪网",
+    "knowledgeScore": 10,
+    "collabScore": 15,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "无实际参与价值",
+    "recommendReason": "属已举办赛事的通稿转载，无报名或到场入口，不宜列入日程。",
+    "_cachedAt": "2026-12-22T12:39:37.382Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
