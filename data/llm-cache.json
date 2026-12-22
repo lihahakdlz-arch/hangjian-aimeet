@@ -7800,5 +7800,22 @@
     "isMarketingBait_dup": false,
     "_cachedAt": "2026-12-21T12:52:43.677Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1c7cdc3f18282821": {
+    "id": "news-41fb132222",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "纯新闻通稿，论坛已于2026-12-20举行，无后续参与入口，属已结束活动报道。",
+    "date": "2026-12-20",
+    "hubZone": "其他片区",
+    "organizer": "香港大学",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "已结束报道，无参与入口",
+    "recommendReason": "已结束的论坛报道，无报名或后续参与入口，不建议作为活动前往。",
+    "_cachedAt": "2026-12-22T00:48:41.917Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
