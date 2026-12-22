@@ -8544,5 +8544,27 @@
     "recommendReason": "属已举办赛事的通稿转载，无报名或到场入口，不宜列入日程。",
     "_cachedAt": "2026-12-22T12:39:37.382Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6e3556c5461b0967": {
+    "id": "news-b157006d44",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "纯新闻通稿：大会已于2026-12-22召开，无具体场馆、主办方及后续报名/参与入口",
+    "date": "2026-12-22",
+    "hubZone": "其他片区",
+    "organizer": "低空经济资源网",
+    "knowledgeScore": 30,
+    "collabScore": 5,
+    "knowledgeTags": [
+      "低空经济",
+      "行业资讯"
+    ],
+    "collabTags": [
+      "产业资讯"
+    ],
+    "audienceHint": "关注低空经济的从业者",
+    "recommendReason": "仅为已结束大会的新闻通稿，无后续参与入口与具体场馆，不建议专程前往。",
+    "_cachedAt": "2026-12-22T16:38:54.438Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
