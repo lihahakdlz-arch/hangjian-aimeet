@@ -4,6 +4,7 @@
   "windowDaysFuture": 90,
   "lianpu": {
     "enabled": true,
+    "tier": "A",
     "topics": [
       { "name": "联谱 · 杭州 AI", "url": "https://lianpu.com/topics/hangzhou-ai" },
       { "name": "联谱 · 杭州 OPC", "url": "https://lianpu.com/topics/hangzhou-opc" }
@@ -13,6 +14,7 @@
   },
   "huodongxing": {
     "enabled": true,
+    "tier": "A",
     "city": "杭州",
     "keywords": [
       "AI",
@@ -46,44 +48,30 @@
   },
   "waytoagi": {
     "enabled": true,
+    "tier": "B",
     "url": "https://events.waytoagi.com/"
+  },
+  "modelscope": {
+    "enabled": true,
+    "tier": "A",
+    "apiUrl": "https://modelscope.cn/api/v1/activities?PageNumber=1&PageSize=30"
   },
   "luma": {
     "enabled": true,
+    "tier": "A",
     "geo": {
       "latitude": 30.2741,
       "longitude": 120.1551,
       "limit": 50
     },
     "calendarSlugs": [
+      "ai-builders",
+      "ai-hardware",
       "dify-event",
       "dreamina",
-      "cursor-hangzhou",
-      "hangzhou-ai",
       "waytoagi",
-      "ai-builders",
-      "cursor",
       "trae",
-      "vibecoding",
-      "stack-anyway",
-      "ai-hardware",
-      "datawhale",
-      "modelscope",
-      "hangzhou-builders",
-      "hangzhou-tech",
-      "hangzhou-founders",
-      "hangzhou-startup",
-      "liangzhu",
-      "zju-founders",
-      "china-builders",
-      "indie-hackers-hangzhou",
-      "hangzhou-vibecoding",
-      "hangzhou-hardware",
-      "hangzhou-indie",
-      "claude-hangzhou",
-      "antigravity-hangzhou",
-      "opc-hangzhou",
-      "bonjour-hangzhou"
+      "vibecoding"
     ],
     "knownEventSlugs": [
       "aichristmas2026",
@@ -92,6 +80,7 @@
   },
   "hangzhouHubs": {
     "enabled": true,
+    "tier": "C",
     "note": "杭州高校与六大创新片区专项采集：浙大校友/创新院、良渚文化村/玉鸟集、未来科技城/梦想小镇、云谷/云栖小镇、滨江高新/物联网街、钱江新城商界",
     "maxPubAgeDays": 35,
     "maxItems": 45,
@@ -179,6 +168,7 @@
   },
   "extraPlatforms": {
     "enabled": true,
+    "tier": "B",
     "note": "经实测 HTTP 200 无拦截的增量高价值平台：稀土掘金活动 API、Eventbrite 杭州、钛媒体/创业邦 RSS、杭州国际会展与科研院所、即刻杭州圈子、具身智能/AI硬件/开源、杭州创投/产融对接、年轻创作者/独立开发社区（电鸭/V2EX/Bonjour/DoraHacks/天目里大屋顶/豆瓣同城）",
     "maxItems": 80,
     "juejin": {
@@ -326,6 +316,7 @@
   },
   "officialCn": {
     "enabled": true,
+    "tier": "A",
     "traeForumCategoryJson": "https://forum.trae.cn/c/6-category/6.json",
     "tencentSalonUrl": "https://cloud.tencent.com/developer/salon/activities?city=1098",
     "segmentfaultUrl": "https://segmentfault.com/events",
@@ -342,6 +333,7 @@
   },
   "newsRss": {
     "enabled": true,
+    "tier": "C",
     "directFeeds": [
       { "name": "InfoQ", "url": "https://www.infoq.cn/feed" },
       { "name": "量子位", "url": "https://www.qbitai.com/feed" }
@@ -357,6 +349,7 @@
   },
   "xTwitter": {
     "enabled": true,
+    "tier": "D",
     "note": "全自动 0 Token 采集：1) 精准 site:x.com 公开检索（防限流队列）+ 自动提取 lu.ma；2) 官方公开 Syndication 时间线（免登录追踪主理人）；3) 可选 X_AUTH_TOKEN 升级实时 GraphQL",
     "rssQueries": [
       "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma OR luma.com when:45d",
@@ -386,6 +379,7 @@
   },
   "xiaohongshu": {
     "enabled": true,
+    "tier": "D",
     "note": "三层采集：1) seedNoteUrls 支持小红书笔记/分享短链直采；2) rssFeeds 支持接入 RSSHub 小红书博主/关键词订阅；3) 免登录公开线索发现（主理人/OPC/Demo/创业/园区线下活动）",
     "rssQueries": [
       "杭州 AI 工作坊 OR Workshop OR AI硬件 OR 实操 OR 动手 线下 when:45d",
@@ -399,6 +393,7 @@
   },
   "wechatMp": {
     "enabled": true,
+    "tier": "D",
     "note": "三层采集：1) seedArticleUrls 直接解析 mp.weixin.qq.com/s/... 文章并提取活动真实日期与场地；2) rssFeeds 支持接入 WeWe-RSS / WeChat2RSS / RSSHub 公众号订阅；3) 免登录公开线索发现（公众号/社群报名通知）",
     "rssQueries": [
       "杭州 AI 活动 OR 沙龙 OR 工作坊 OR 训练营 报名 when:30d",

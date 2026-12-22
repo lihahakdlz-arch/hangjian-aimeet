@@ -66,13 +66,16 @@ jobs:
               `- **总计**：原始抓取 \`${t.rawFetched ?? 0}\` → 过滤噪声/线上 \`${t.filteredOnlineOrNoise ?? 0}\` → LLM 拦截垃圾 \`${t.filteredByLlmSpam ?? 0}\` → 去重入库 **${t.finalDeduped ?? 0}**（正式活动 **${t.events ?? 0}**，近期将办 **${t.upcoming ?? 0}**，社媒线索 **${t.leads ?? 0}**）`,
               `- **LLM 精炼**：${r.llmEnabled ? `开启 (\`${llm.model || "default"}\`) — 新精炼 \`${llm.enriched ?? 0}\` / 缓存命中 \`${llm.cached ?? 0}\` / 拦截 \`${llm.filteredSpam ?? 0}\` / 报错 \`${(llm.errors || []).length}\`` : "规则模式 (未配置 LLM_API_KEY)"}`,
               "",
-              "| 信源 | 抓取数 | 状态 | 错误数 |",
-              "| --- | ---: | --- | ---: |"
+              "| 信源 | 分级 | 抓取数 | 连续零产出 | 状态 | 错误数 |",
+              "| --- | :---: | ---: | ---: | --- | ---: |"
             ];
             for (const [name, st] of Object.entries(r.bySource || {})) {
               const errs = Array.isArray(st?.errors) ? st.errors : [];
+              const zeroRuns = st?.consecutiveZeroRuns ?? 0;
               const status = st?.disabled
                 ? "⚪ 已禁用"
+                : st?.healthAlert
+                ? `🔴 连续 ${zeroRuns} 次零产出`
                 : st?.cacheSkippedStale
                 ? `🟠 缓存过期跳过(${st?.cacheAgeHours ?? ">48"}h)`
                 : st?.fromCache
@@ -80,7 +83,12 @@ jobs:
                 : errs.length > 0
                 ? "⚠️ 部分异常"
                 : "✅ 正常";
-              lines.push(`| \`${name}\` | ${st?.fetched ?? 0} | ${status} | ${errs.length} |`);
+              lines.push(`| \`${name}\` | ${st?.tier || "-"} | ${st?.fetched ?? 0} | ${zeroRuns} | ${status} | ${errs.length} |`);
+            }
+            if (r.funnel) {
+              lines.push("");
+              lines.push("### L0–L5 筛选漏斗");
+              lines.push(`- 原始抓取 \`${r.funnel.rawFetched}\` → L1 硬过滤后 \`${r.funnel.afterL1HardFilter}\` → L3 去重后 \`${r.funnel.afterL3Dedup}\` → 最终入库 **${r.funnel.finalPublished}**（精选 **${r.funnel.featuredCount ?? 0}**）`);
             }
             lines.push("");
             if (fs.existsSync("data/xhs-events.json")) {
@@ -97,7 +105,7 @@ jobs:
         run: |
           git config user.name "hangjian-bot"
           git config user.email "bot@hangjian.local"
-          git add data/events-live.json data/crawl-report.json site/data-live.js
+          git add data/events-live.json data/crawl-report.json data/filter-audit.json site/data-live.js
           if [ -f data/llm-cache.json ]; then git add data/llm-cache.json; fi
           if [ -f data/url-cache.json ]; then git add data/url-cache.json; fi
           if ! git diff --cached --quiet; then

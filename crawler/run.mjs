@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { crawlLianpu } from "./sources/lianpu.mjs";
 import { crawlWaytoAGI } from "./sources/waytoagi.mjs";
 import { crawlHuodongxing } from "./sources/huodongxing.mjs";
+import { crawlModelScope } from "./sources/modelscope.mjs";
 import { crawlLuma } from "./sources/luma.mjs";
 import { crawlOfficialCn } from "./sources/official-cn.mjs";
 import { crawlNewsRss } from "./sources/news-rss.mjs";
@@ -36,13 +37,51 @@ import {
 } from "./lib/leads.mjs";
 import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 import { isMarketingBait } from "./sources/_filters.mjs";
+import {
+  PIPELINE_RULES,
+  calibrateWithTier,
+  classifyPublishBucket,
+  evaluateL1HardFilter,
+  resolveSourceTier
+} from "./lib/pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = path.join(__dirname, "config", "sources.json");
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
 
 const startTs = Date.now();
-console.log("🚀 杭见 多源采集引擎启动（11 源：官方平台 + 杭州园区高校枢纽 + 掘金/Eventbrite/创投会展 + X + 小红书 + 公众号 + 资讯）...");
+console.log("🚀 AIMEET 多源采集引擎启动（12 源：官方平台 + 魔搭 API + 园区高校 + 掘金/创投会展 + X + 小红书 + 公众号 + 资讯）...");
+
+const sourceTierMap = {
+  manual: "A",
+  lianpu: cfg.lianpu?.tier || "A",
+  huodongxing: cfg.huodongxing?.tier || "A",
+  modelscope: cfg.modelscope?.tier || "A",
+  luma: cfg.luma?.tier || "A",
+  official: cfg.officialCn?.tier || "A",
+  waytoagi: cfg.waytoagi?.tier || "B",
+  extraPlatforms: cfg.extraPlatforms?.tier || "B",
+  "extra-platforms": cfg.extraPlatforms?.tier || "B",
+  "hangzhou-hubs": cfg.hangzhouHubs?.tier || "C",
+  news: cfg.newsRss?.tier || "C",
+  x: cfg.xTwitter?.tier || "D",
+  xiaohongshu: cfg.xiaohongshu?.tier || "D",
+  wechat: cfg.wechatMp?.tier || "D"
+};
+
+// Load previous report to track consecutive zero-yield runs per source
+const prevReportPath = path.resolve(__dirname, "../data/crawl-report.json");
+let prevZeroRuns = {};
+if (fs.existsSync(prevReportPath)) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(prevReportPath, "utf8"));
+    for (const [k, st] of Object.entries(prev?.bySource || {})) {
+      if (typeof st?.consecutiveZeroRuns === "number") prevZeroRuns[k] = st.consecutiveZeroRuns;
+    }
+  } catch {
+    // ignore
+  }
+}
 
 // Load optional manual / poster-ingested events
 function loadManualEvents() {
@@ -140,6 +179,7 @@ const [
   lianpuRes,
   waytoagiRes,
   hdxRes,
+  modelscopeRes,
   lumaRes,
   officialRes,
   hubsRes,
@@ -151,6 +191,7 @@ const [
   crawlLianpu(cfg.lianpu),
   crawlWaytoAGI(cfg.waytoagi),
   crawlHuodongxing(cfg.huodongxing),
+  crawlModelScope(cfg.modelscope),
   crawlLuma(cfg.luma, xRes.discoveredLumaSlugs || []),
   crawlOfficialCn(cfg.officialCn),
   runHangzhouHubs(cfg.hangzhouHubs),
@@ -165,6 +206,7 @@ const rawResults = [
   lianpuRes,
   waytoagiRes,
   hdxRes,
+  modelscopeRes,
   lumaRes,
   officialRes,
   hubsRes,
@@ -258,37 +300,40 @@ const minMs = todayMs - (cfg.windowDaysPast ?? 2) * 86400000;
 const maxMs = todayMs + (cfg.windowDaysFuture ?? 90) * 86400000;
 const minLeadMs = todayMs - 25 * 86400000;
 
-const inWindowAll = rawCombined.filter((ev) => {
-  if (ev.date) {
-    const ms = new Date(`${ev.date}T00:00:00+08:00`).getTime();
-    if (Number.isNaN(ms)) return true;
-    return ms >= minMs && ms <= maxMs;
-  }
-  if (ev.publishedAt) {
-    const ms = new Date(`${ev.publishedAt}T00:00:00+08:00`).getTime();
-    if (Number.isNaN(ms)) return true;
-    return ms >= minLeadMs && ms <= todayMs + 2 * 86400000;
-  }
-  return true;
-});
-
+// L0–L1: Hard Filter with auditable reject log
+const auditDropped = [];
+const l1Ctx = { todayStr, todayMs, minMs, maxMs, minLeadMs };
 let filteredMarketingBait = 0;
-const inWindow = inWindowAll.filter((ev) => {
-  if (ev.mode === "线上" || ev.district === "线上") return false;
-  if (isMarketingBait(ev.title, ev.summary, ev.organizer)) {
-    filteredMarketingBait++;
-    return false;
-  }
-  if (isOnlineOrNoiseEvent(ev.title, ev.venue, ev.summary)) return false;
-  if (ev.recordType === "lead" && isNonActionableLead(ev, todayStr)) return false;
-  if (isConcludedNewsLead(ev)) return false;
-  if (ev.sourceId !== "manual" && ev.sourceId !== "hangzhou-hubs" && !isTargetEvent(ev.title, ev.summary, ev.tags)) {
-    return false;
-  }
-  if ((ev.overallScore ?? 60) < 48) return false;
-  return true;
-});
-const filteredOnlineOrNoise = inWindowAll.length - inWindow.length;
+
+const inWindow = rawCombined
+  .map((ev) => ({ ...ev, city: ev.city || cfg.city || "杭州", tier: resolveSourceTier(ev, sourceTierMap) }))
+  .filter((ev) => {
+    const l1 = evaluateL1HardFilter(ev, l1Ctx);
+    if (!l1.pass) {
+      if (l1.reason === "营销引流/卖课") filteredMarketingBait++;
+      auditDropped.push({
+        title: (ev.title || "").slice(0, 80),
+        source: ev.sourceName || ev.sourceId || "unknown",
+        tier: ev.tier,
+        stage: "L1",
+        reason: l1.reason
+      });
+      return false;
+    }
+    if ((ev.overallScore ?? 60) < 48) {
+      auditDropped.push({
+        title: (ev.title || "").slice(0, 80),
+        source: ev.sourceName || ev.sourceId || "unknown",
+        tier: ev.tier,
+        stage: "L1",
+        reason: `初始评分过低(${ev.overallScore ?? 0})`
+      });
+      return false;
+    }
+    return true;
+  });
+const inWindowAll = rawCombined;
+const filteredOnlineOrNoise = rawCombined.length - inWindow.length;
 
 const deduped = deduplicateEvents(inWindow);
 
@@ -334,12 +379,14 @@ const finalEvents = llmRes.events
     return true;
   })
   .map((ev) => {
-    const calibrated = calibrateEventScores({ ...ev, _scoreCalibrated: true });
-    const nextEv = { ...ev, ...calibrated };
+    const calibrated = calibrateWithTier({ ...ev, _scoreCalibrated: true }, sourceTierMap);
+    const nextEv = { ...ev, ...calibrated, city: ev.city || cfg.city || "杭州" };
+    const publishBucket = classifyPublishBucket(nextEv, todayStr, sourceTierMap);
     const recordType = classifyRecordBucket(nextEv, todayStr);
-    return recordType === "lead"
+    const enriched = recordType === "lead"
       ? enrichLeadItem(nextEv, todayStr)
       : { ...nextEv, recordType: "event", contentType: "event" };
+    return { ...enriched, publishBucket };
   });
 
 // Resolve Google News RSS redirect links to direct target URLs (cached in data/url-cache.json)
@@ -419,6 +466,36 @@ const byLeadPlatform = leadItems.reduce((acc, e) => {
   return acc;
 }, {});
 
+const bySourceWithHealth = Object.fromEntries(
+  allResults.map((r) => {
+    const fetchedCount = r.events?.length || 0;
+    const isZero = !r.stats?.disabled && fetchedCount === 0;
+    const consecutiveZeroRuns = isZero ? (prevZeroRuns[r.source] || 0) + 1 : 0;
+    const healthAlert = consecutiveZeroRuns >= PIPELINE_RULES.staleZeroRunAlertThreshold;
+    return [
+      r.source,
+      {
+        ...r.stats,
+        tier: sourceTierMap[r.source] || "C",
+        consecutiveZeroRuns,
+        healthAlert
+      }
+    ];
+  })
+);
+
+const funnel = {
+  rawFetched: rawCombined.length,
+  afterL1HardFilter: inWindow.length,
+  afterL3Dedup: deduped.length,
+  afterLlmAndL4: finalEvents.length,
+  finalPublished: resolvedFinalEvents.length,
+  droppedL1: auditDropped.length,
+  droppedDedup: Math.max(0, inWindow.length - deduped.length),
+  droppedLlmSpam: llmRes.stats.filteredSpam || 0,
+  featuredCount: resolvedFinalEvents.filter((e) => e.publishBucket === "featured").length
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   beijingDate: todayStr,
@@ -426,6 +503,7 @@ const report = {
   llmEnabled: Boolean(llmRes.stats.enabled),
   llmStats: llmRes.stats,
   urlResolveStats: urlResolveRes.stats,
+  funnel,
   totals: {
     rawFetched: rawCombined.length,
     inWindow: inWindow.length,
@@ -446,7 +524,7 @@ const report = {
     socialLeads: socialLeadCount,
     official: officialCount
   },
-  bySource: Object.fromEntries(allResults.map((r) => [r.source, r.stats])),
+  bySource: bySourceWithHealth,
   byChannel: resolvedFinalEvents.reduce((acc, e) => {
     acc[e.channel || "official"] = (acc[e.channel || "official"] || 0) + 1;
     return acc;
@@ -473,6 +551,25 @@ fs.writeFileSync(
   "utf8"
 );
 fs.writeFileSync(path.join(outDir, "crawl-report.json"), JSON.stringify(report, null, 2), "utf8");
+fs.writeFileSync(
+  path.join(outDir, "filter-audit.json"),
+  JSON.stringify(
+    {
+      generatedAt: report.generatedAt,
+      beijingDate: todayStr,
+      funnel,
+      droppedCount: auditDropped.length,
+      droppedByReason: auditDropped.reduce((acc, d) => {
+        acc[d.reason] = (acc[d.reason] || 0) + 1;
+        return acc;
+      }, {}),
+      dropped: auditDropped
+    },
+    null,
+    2
+  ),
+  "utf8"
+);
 
 console.log("\n✅ 采集完成！");
 console.log(JSON.stringify(report, null, 2));

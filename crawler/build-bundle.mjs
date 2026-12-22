@@ -10,6 +10,7 @@ import {
 } from "./lib/leads.mjs";
 import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 import { isMarketingBait } from "./sources/_filters.mjs";
+import { PIPELINE_RULES, calibrateWithTier, classifyPublishBucket } from "./lib/pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.resolve(__dirname, "../data/events-live.json");
@@ -39,6 +40,9 @@ const preDedupItems = urlResolvedItems
       filteredMarketingBait++;
       return false;
     }
+    if (/心理疗愈|音乐治疗|正念冥想|颂钵|芳香疗法|瑜伽|塔罗/.test(`${item.title || ""} ${item.summary || ""}`)) {
+      return false;
+    }
     return true;
   })
   .map((item) => {
@@ -51,11 +55,12 @@ const preDedupItems = urlResolvedItems
         : Boolean(hasParsedTime || (item.startAt && !looksFabricated09));
     const startAt = timeKnown ? item.startAt || null : null;
 
-    const calibrated = calibrateEventScores({ ...item, _scoreCalibrated: true });
+    const calibrated = calibrateWithTier({ ...item, _scoreCalibrated: true });
 
     return {
       ...item,
       ...calibrated,
+      city: item.city || "杭州",
       timeKnown,
       startAt,
       isCoffeeChat:
@@ -111,15 +116,32 @@ const upcomingLeadCount = leads.filter((item) => item.leadKind === "upcoming_lea
 const industryNewsCount = leads.filter((item) => item.leadKind === "industry_news").length;
 const coffeeChatCount = [...events, ...leads].filter((item) => item.isCoffeeChat).length;
 
+const enrichedEvents = events.map((e) => ({
+  ...e,
+  publishBucket: classifyPublishBucket(e, todayStr)
+}));
+const enrichedLeads = leads.map((e) => ({
+  ...e,
+  publishBucket: classifyPublishBucket(e, todayStr)
+}));
+
 const livePayload = {
   generatedAt: meta.generatedAt || new Date().toISOString(),
   beijingDate: todayStr,
+  rules: PIPELINE_RULES,
+  funnel: meta.funnel || {
+    rawFetched: meta.totals?.rawFetched || 0,
+    afterL1HardFilter: meta.totals?.inWindow || 0,
+    afterL3Dedup: meta.totals?.finalDeduped || 0,
+    finalPublished: enrichedEvents.length + enrichedLeads.length,
+    featuredCount: enrichedEvents.filter((e) => e.publishBucket === "featured").length
+  },
   totals: {
     ...(meta.totals || {}),
-    events: events.length,
+    events: enrichedEvents.length,
     upcoming: upcomingEventsCount,
     recentPast: pastEventsCount,
-    leads: leads.length,
+    leads: enrichedLeads.length,
     datedSocial: datedSocialCount,
     upcomingLeads: upcomingLeadCount,
     industryNews: industryNewsCount,
@@ -132,8 +154,8 @@ const livePayload = {
   byCategory: meta.byCategory || {},
   byIntent: meta.byIntent || {},
   llmEnabled: Boolean(meta.llmEnabled),
-  events,
-  leads,
+  events: enrichedEvents,
+  leads: enrichedLeads,
   circles
 };
 

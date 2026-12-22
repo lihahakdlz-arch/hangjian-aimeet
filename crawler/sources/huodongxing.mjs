@@ -4,8 +4,12 @@ import { isBroadTargetEvent, isMarketingBait, FETCH_NOISE_RE, PAST_RECAP_RE } fr
 
 function parseListPage(html) {
   const items = [];
-  const blocks = html.split('<div class="search-tab-content-item').slice(1);
-  for (const b of blocks) {
+  // Each card has an outer `search-tab-content-item flex` and an inner `search-tab-content-item-right`.
+  // Splitting on `search-tab-content-item flex` keeps each full card intact (avoiding double-split).
+  const blocks = html.split(/<div[^>]+class="[^"]*search-tab-content-item\s+flex[^"]*"[^>]*>/i).slice(1);
+  const fallbackBlocks = blocks.length > 0 ? blocks : html.split('<div class="search-tab-content-item-right').slice(1);
+
+  for (const b of fallbackBlocks) {
     const idMatch = b.match(/href="(\/event\/(\d+)[^"]*)"/i);
     if (!idMatch) continue;
     const eventId = idMatch[2];
@@ -15,38 +19,56 @@ function parseListPage(html) {
     const coverUrl = imgMatch ? decodeHtml(imgMatch[1]) : "";
 
     const titleMatch = b.match(/<a[^>]+class="item-title"[^>]*>([\s\S]*?)<\/a>/i);
-    const title = titleMatch ? stripTags(titleMatch[1]) : "";
+    const title = titleMatch ? stripTags(titleMatch[1]).trim() : "";
     if (!title) continue;
 
     // Extract time, address, price from text inside card
-    const cardText = stripTags(b.slice(0, 2200));
-    const dateMatch = cardText.match(/(202\d[-/.年]\d{1,2}[-/.月]\d{1,2}|\d{1,2}月\d{1,2}日)/);
-    let date = dateMatch ? toIsoDate(dateMatch[1]) : null;
-    if (!date && dateMatch && /(\d{1,2})月(\d{1,2})日/.test(dateMatch[1])) {
-      const m = dateMatch[1].match(/(\d{1,2})月(\d{1,2})日/);
-      const now = new Date();
-      let yr = now.getFullYear();
-      const month = Number(m[1]);
-      if (now.getMonth() + 1 >= 11 && month <= 2) yr += 1;
-      date = `${yr}-${String(month).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}`;
+    const cardText = stripTags(b.slice(0, 2600)).replace(/\s+/g, " ");
+    const dateRangeMatch = cardText.match(/(202\d[-/.年]\d{1,2}[-/.月]\d{1,2})(?:\s*[-–~至]\s*(202\d[-/.年]\d{1,2}[-/.月]\d{1,2}))?/);
+    let date = dateRangeMatch ? toIsoDate(dateRangeMatch[1]) : null;
+    const endDate = dateRangeMatch && dateRangeMatch[2] ? toIsoDate(dateRangeMatch[2]) : date;
+    if (!date) {
+      const mdMatch = cardText.match(/(\d{1,2})月(\d{1,2})日/);
+      if (mdMatch) {
+        const now = new Date();
+        let yr = now.getFullYear();
+        const month = Number(mdMatch[1]);
+        if (now.getMonth() + 1 >= 11 && month <= 2) yr += 1;
+        date = `${yr}-${String(month).padStart(2, "0")}-${String(mdMatch[2]).padStart(2, "0")}`;
+      }
     }
 
     const timeRange = cardText.match(/\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\s+\d{1,2}:\d{2}/) || cardText.match(/\d{1,2}:\d{2}/);
     const feeMatch = cardText.match(/免费|¥\s*\d+(?:\.\d+)?起?|￥\s*\d+(?:\.\d+)?起?|\d+元起?/);
     const feeText = feeMatch ? feeMatch[0] : "待确认";
 
-    // Address extraction
+    // Address extraction: try explicit class first, then parse Hangzhou/online token directly from card text
     const addrMatch = b.match(/<span[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/span>/i) ||
       b.match(/<div[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/div>/i) ||
       b.match(/<p[^>]*class="[^"]*item-dress[^"]*"[^>]*>([\s\S]*?)<\/p>/i);
-    const venue = addrMatch ? stripTags(addrMatch[1]) : "";
+    let venue = addrMatch ? stripTags(addrMatch[1]).trim() : "";
+    if (!venue) {
+      if (/线上活动|在线直播/.test(cardText)) {
+        venue = "线上活动";
+      } else {
+        const afterDate = dateRangeMatch ? cardText.slice(cardText.indexOf(dateRangeMatch[0]) + dateRangeMatch[0].length) : cardText;
+        const hzAddr = afterDate.match(/((?:浙江)?杭州[^\s|]{2,40})/);
+        if (hzAddr) {
+          venue = hzAddr[1].replace(/立即报名.*$/, "").trim();
+        }
+      }
+    }
+
+    const isOnlineList = /线上活动|在线直播|直播间观看|腾讯会议|飞书会议|钉钉直播/.test(cardText);
 
     items.push({
       id: `hdx-${eventId}`,
       title,
       date,
+      endDate: endDate || date,
       timeText: timeRange ? timeRange[0] : "",
       venue,
+      isOnlineList,
       feeText,
       coverUrl,
       url
@@ -132,14 +154,20 @@ export async function crawlHuodongxing(cfg) {
     }
   });
 
-  // Pre-filter broad tech/startup/business & non-online & non-outdated-year before detail fetch
+  // Pre-filter broad tech/startup/business & non-online & non-outdated-year BEFORE detail fetch
   const candidates = [...rawMap.values()]
     .filter((it) => {
+      if (it.isOnlineList) return false;
       if (/线上路演|线上活动|在线直播|线上分享|在线分享|线上公开课|网络研讨会|直播课|线上训练营/.test(it.title)) return false;
       if (/202[0-5]/.test(it.title)) return false;
       if (FETCH_NOISE_RE.test(it.title) || PAST_RECAP_RE.test(it.title)) return false;
       if (isMarketingBait(it.title, it.summary, it.organizer)) return false;
       return isBroadTargetEvent(it.title, "", it.tags || []);
+    })
+    .sort((a, b) => {
+      const aHz = /杭州/.test(`${a.venue || ""} ${a.title || ""}`) ? 1 : 0;
+      const bHz = /杭州/.test(`${b.venue || ""} ${b.title || ""}`) ? 1 : 0;
+      return bHz - aHz;
     })
     .slice(0, 65);
   const afterPreFilter = candidates.length;
