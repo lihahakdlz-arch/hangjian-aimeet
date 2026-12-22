@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-22T06:59:25.518Z",
+  "generatedAt": "2026-12-22T08:45:24.198Z",
   "beijingDate": "2026-12-22",
   "funnel": {
-    "rawFetched": 308,
-    "afterL1HardFilter": 41,
-    "afterL3Dedup": 36,
-    "afterLlmAndL4": 36,
-    "finalPublished": 36,
-    "droppedL1": 267,
+    "rawFetched": 302,
+    "afterL1HardFilter": 38,
+    "afterL3Dedup": 33,
+    "afterLlmAndL4": 25,
+    "finalPublished": 25,
+    "droppedL1": 264,
     "droppedDedup": 5,
-    "droppedLlmSpam": 0,
+    "droppedLlmSpam": 8,
     "featuredCount": 10
   },
-  "droppedCount": 267,
+  "droppedCount": 264,
   "droppedByReason": {
-    "超出时间窗口": 228,
-    "纯线上活动": 12,
-    "纯行业新闻或非活动线索": 9,
+    "超出时间窗口": 224,
+    "纯线上活动": 11,
+    "纯行业新闻或非活动线索": 10,
     "线索发布时间过久": 8,
     "初始评分过低(45)": 1,
     "初始评分过低(43)": 1,
-    "初始评分过低(46)": 1,
+    "初始评分过低(46)": 2,
     "已落幕新闻/回顾": 2,
     "社媒闲聊/打卡": 3,
     "已结束回顾": 2
@@ -671,7 +671,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI for Finance AI金融｜解锁智能金融新范式，GAIC AI金融论坛重磅启幕",
+      "title": "GAIC 全球人工智能大会项目路演（杭州站）",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -685,7 +685,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "2026 GAIC 全球人工智能大会 —— （杭州）良渚峰会",
+      "title": "GAIC 杭州全球人工智能大会———钱塘论智，生态协同",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -713,14 +713,14 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
+      "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agent 数字员工驱动组织新生与业务增长",
+      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -902,48 +902,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "物理AI（机器人）产业对接大会——连接机器人产业链",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州2027秋季创业营-加入中国一线的创业者社区:前沿创新项目AI机器人AI芯片/基础模型/推理模型",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州前沿创新项目AI机器人AI芯片/基础模型/推理模型2027秋季创业营-加入中国一线的创业者社区",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026具身移动机器人暨轮式人形机器人年会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "第九届中国机器人峰会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Ai超级个体国际科技创业 智能机器人 资源",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "AI机器人极速开发夏令营",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -993,21 +951,84 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
+      "title": "物理AI（机器人）产业对接大会——连接机器人产业链",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "第四届 AI变现实操工作坊",
+      "title": "杭州2027秋季创业营-加入中国一线的创业者社区:前沿创新项目AI机器人AI芯片/基础模型/推理模型",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
-      "reason": "纯线上活动"
+      "reason": "超出时间窗口"
     },
     {
-      "title": "WorkBuddy AI办公实操工作坊！",
+      "title": "杭州前沿创新项目AI机器人AI芯片/基础模型/推理模型2027秋季创业营-加入中国一线的创业者社区",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026具身移动机器人暨轮式人形机器人年会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "第九届中国机器人峰会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Ai超级个体国际科技创业 智能机器人 资源",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "今天14:00丨聚力欧美 赢战全球— 2026双平台全品类招商城市巡回Workshop（杭州站）",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "大模型全流程开发与端侧部署workshop",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "【AI + 硬件专场】解析智能硬件市场趋势与交互新可能 | 2026 网易创新企业大会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "科学家TALK:解码智能硬件的科学基因",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "云谷开源周 | GOAI AI Video Open Lab",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "PG 赋能・开源共筑・智创未来 ——PostgreSQL中文社区走进浙江大学",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1121,69 +1142,6 @@
     {
       "title": "腾讯云游戏开发者技术沙龙 游戏加速（杭州站）",
       "source": "腾讯云开发者沙龙",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州举办“当AI拿起导筒”技术论坛：共探微短剧智能创作的生成边界、审美标尺与工业化突围之路",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州举办观点论坛：OPC的“危与机”——产业想象、组织边界与社会追问",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州在CNCC 2026举办“智能体时代的人-机-环融合与协同进化”技术论坛",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州举办观点论坛：AI赋能临床医疗如何走好最后一公里",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州举办技术论坛：基模与Agent——智能系统的边界之争、评估之变与进化之路",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州第二十六届学术委员会第二次会议暨换届选举会议顺利举办",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "CCF YOCSEF杭州举办技术论坛：多模态医学大模型大一统，产学研医共同探讨国际化发展之路",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "端侧智能迎来“能力密度”革命，业界共研协同智能新生态",
-      "source": "CCF YOCSEF 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "共话智能协同，驱动医学跃迁——CCF YOCSEF在CNCC举办“智能协同进化：大小模型如何驱动数字医学与生命科学的融合跃迁？”技术论坛",
-      "source": "CCF YOCSEF 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -1406,6 +1364,13 @@
       "reason": "初始评分过低(45)"
     },
     {
+      "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
+      "source": "魔搭社区 · 杭州 · 人民网-图片频道",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "Agent Builder Meetup x Agentic AI Hangzhou Meetup",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
@@ -1428,6 +1393,13 @@
     },
     {
       "title": "Pre CES MeetUp: CES 2027 行前见面会 · 杭州",
+      "source": "Luma · 杭州直达 · Luma",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "初始评分过低(46)"
+    },
+    {
+      "title": "Grok Bot Meetup Changzhou",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
       "stage": "L1",
@@ -1840,7 +1812,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "年度重磅！2026低空装备产业创新发展大会12月16日与您相约杭州",
+      "title": "2026低空装备产业创新发展大会在浙江杭州召开",
       "source": "全网情报 · 低空经济资源网",
       "tier": "C",
       "stage": "L1",
@@ -1863,6 +1835,13 @@
     {
       "title": "2026低空装备产业创新发展大会在浙江杭州举办",
       "source": "全网情报 · 中国新闻网",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "年度重磅！2026低空装备产业创新发展大会12月16日与您相约杭州",
+      "source": "全网情报 · 低空经济资源网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
