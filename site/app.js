@@ -105,7 +105,8 @@
   const VALID_ROLES = new Set(["all", "ecosystem", "peer", "host"]);
 
   const state = {
-    view: "featured",       // featured | all | past | ecosystem | saved
+    view: "featured",       // featured | all | past | ecosystem | saved | scoring
+    city: "all",            // multi-city reservation (no switcher UI when only 1 city)
     timeFilter: "all",      // all | this-week | next-week | tbd
     fee: "all",             // all | 免费 | 收费
     category: "all",
@@ -129,6 +130,8 @@
     staleDays: 0,
     weekBuckets: [],
     generatedAt: "",
+    rules: null,
+    funnel: null,
     allItems: [],
     allActive: [],
     featured: [],
@@ -548,6 +551,8 @@
     const staleDays = dataDate && parseIsoDate(dataDate) ? diffDays(todayBeijing, dataDate) : 0;
     const weekBuckets = getWeekBuckets(todayBeijing);
     const generatedAt = safeRaw.generatedAt || meta.generatedAt || "";
+    const rules = safeRaw.rules || null;
+    const funnel = safeRaw.funnel || meta.funnel || null;
 
     const merged = [];
     const seen = new Set();
@@ -600,6 +605,7 @@
           organizer: item.organizer || item.sourceName || "杭州本地社群",
           venue: item.venue || `${hubZone}（详见原文）`,
           sourceName: item.sourceName || "杭见采集",
+          city: item.city || "杭州",
           tags: Array.isArray(item.tags) ? item.tags : [],
           effectiveEndDate: validEnd,
           sourceBadgeKey: badge.key,
@@ -726,6 +732,8 @@
       staleDays,
       weekBuckets,
       generatedAt,
+      rules,
+      funnel,
       allItems: merged,
       allActive,
       featured,
@@ -763,6 +771,7 @@
       }
     }
 
+    if (state.city !== "all" && (ev.city || "杭州") !== state.city) return false;
     if (state.fee !== "all" && ev.feeType !== state.fee) return false;
     if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
 
@@ -1155,14 +1164,10 @@
      Card & Row Renderers (AIHOT Bento Top-3 + Expanded Full-Info Rows)
      ------------------------------------------------------------------------ */
   function renderSourceInline(ev) {
-    const key = PLATFORM_LABELS[ev.sourceBadgeKey] ? ev.sourceBadgeKey : "community";
-    const label = ev.sourceBadgeLabel || PLATFORM_LABELS[key] || "本地社群";
-    return `
-      <span class="source-inline">
-        <span class="source-dot source-dot--${escapeHtml(key)}" aria-hidden="true"></span>
-        <span>${escapeHtml(label)}</span>
-      </span>
-    `;
+    const tierLabel = ev.tierLabel || (ev.tier === "A" ? "官方" : ev.tier === "B" ? "社区" : ev.tier === "D" ? "社媒" : "媒体");
+    const altCount = Array.isArray(ev.altSources) ? ev.altSources.length : 0;
+    const multiText = altCount > 0 ? ` · ${altCount + 1}个来源` : "";
+    return `<span class="source-inline-text">${escapeHtml(tierLabel)}${escapeHtml(multiText)}</span>`;
   }
 
   function renderScoreNumeral(score, isRow = false) {
@@ -1232,6 +1237,7 @@
             <div class="ed-facts">
               <div class="ed-fact-line">${escapeHtml(timeLine)}</div>
               <div class="ed-fact-line" title="${escapeHtml(locText)} · ${escapeHtml(feeText)}">地点：${escapeHtml(locText)} · ${escapeHtml(feeText)}</div>
+              <div class="ed-fact-line ed-fact-source">${renderSourceInline(ev)}</div>
             </div>
           </div>
         </div>
@@ -1599,51 +1605,84 @@
     updateSavedCountUI();
     syncToolbarPopoversUI();
 
-    // Scoring Principles view
+    // Scoring Principles view (synced with crawler PIPELINE_RULES & live funnel)
     if (isScoring) {
       if (resetBtn) resetBtn.hidden = true;
       renderPagination(0, 1, 0, 0);
-      if (metaEl) metaEl.textContent = "双维评估 · 防通胀校准 · 每 4 小时自动同步";
+      const r = dataset.rules || {};
+      const f = dataset.funnel || {};
+      const featScore = r.featuredMinScore ?? 75;
+      const featComp = r.featuredMinCompleteness ?? 4;
+      const allComp = r.allMinCompleteness ?? 2;
+      const tierDCap = r.tierDLowCompletenessCap ?? 70;
+      const missingVenueCap = r.missingVenueCap ?? 78;
+      const forumCap = r.traditionalForumCap ?? 74;
+      const maxScore = r.maxScore ?? 96;
+      const syncSlots = Array.isArray(r.syncHoursBj) && r.syncHoursBj.length
+        ? r.syncHoursBj.join(" / ")
+        : "00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00";
+
+      if (metaEl) metaEl.textContent = "规则与采集引擎实时同步 · 每 4 小时更新";
+
+      const funnelHtml = f.rawFetched
+        ? `
+          <div class="scoring-funnel">
+            <div class="funnel-step"><span class="funnel-num">${f.rawFetched}</span><span class="funnel-label">原始抓取</span></div>
+            <span class="funnel-arrow" aria-hidden="true">→</span>
+            <div class="funnel-step"><span class="funnel-num">${f.afterL1HardFilter ?? 0}</span><span class="funnel-label">L1 硬过滤后</span></div>
+            <span class="funnel-arrow" aria-hidden="true">→</span>
+            <div class="funnel-step"><span class="funnel-num">${f.afterL3Dedup ?? 0}</span><span class="funnel-label">L3 去重合并后</span></div>
+            <span class="funnel-arrow" aria-hidden="true">→</span>
+            <div class="funnel-step funnel-step--final"><span class="funnel-num">${f.finalPublished ?? 0}</span><span class="funnel-label">最终入库（精选 ${f.featuredCount ?? 0}）</span></div>
+          </div>
+        `
+        : "";
+
       root.innerHTML = `
+        <section class="scoring-funnel-wrap" aria-label="本次采集漏斗">
+          <div class="scoring-kicker">本次采集漏斗</div>
+          ${funnelHtml || `<p class="scoring-desc">等待下一次自动采集生成漏斗统计。</p>`}
+        </section>
+
         <section class="scoring-grid" aria-label="综合评分模型">
           <article class="scoring-card scoring-card--lead">
-            <div class="scoring-kicker">01 · 双维评分模型</div>
-            <h2 class="scoring-title">知识密度（知）× 合作机会（合）</h2>
-            <p class="scoring-desc">每场活动均从「内容含金量」与「人脉链接度」两个维度独立打分，再按权重合成综合推荐分（最高 96 分，不设虚高满分）。</p>
+            <div class="scoring-kicker">01 · L0 信源分级与 L2 完整度</div>
+            <h2 class="scoring-title">官方 / 社区 / 媒体 / 社媒（0–5 分）</h2>
+            <p class="scoring-desc">每个信源按可信度分四级（A 官方报名页 · B 社区组织者 · C 媒体 RSS · D 社媒），并核查 5 项关键信息：日期、时间段、具体场地、费用、直达报名链接。</p>
             <ul class="scoring-list">
-              <li><strong>知识密度</strong>：考察一线实战拆解、代码/工作流演示、高校科研深度与技术壁垒。</li>
-              <li><strong>合作机会</strong>：考察创始人/决策者浓度、路演对接、闭门交流与小局深度社交。</li>
+              <li><strong>完整度 ≥ ${allComp}/5</strong>：才可进入「全部活动」正式流；</li>
+              <li>多源同场自动合并并保留全部来源链接，以最高分级源为主链接。</li>
             </ul>
           </article>
 
           <article class="scoring-card">
-            <div class="scoring-kicker">02 · 精选准入（85+ 分标准）</div>
+            <div class="scoring-kicker">02 · L5 精选准入</div>
             <h2 class="scoring-title">什么活动能登上「本周精选」？</h2>
-            <p class="scoring-desc">精选页严格只收录<strong>已明确具体日期</strong>的近期高价值线下现场，优先呈现未来 14 天内最值得亲临的场次。</p>
+            <p class="scoring-desc">精选严格只收录<strong>已明确具体日期、未结束</strong>的高价值线下现场，优先呈现未来 14 天。</p>
             <ul class="scoring-list">
-              <li>直达官方或主理人报名页（Luma、联谱、高校及大厂官方渠道等）优先加权；</li>
-              <li>具体时间、线下场地与费用清晰透明，可直接报名参加。</li>
+              <li>信息完整度 ≥ <strong>${featComp}/5</strong>，综合评分 ≥ <strong>${featScore} 分</strong>；</li>
+              <li>信源为官方/社区（A/B），或被 A/B 源交叉验证。</li>
             </ul>
           </article>
 
           <article class="scoring-card">
-            <div class="scoring-kicker">03 · 防通胀封顶机制</div>
-            <h2 class="scoring-title">避免高分泛滥，拉开真实区分度</h2>
-            <p class="scoring-desc">针对不同信源完整度与活动形态设置硬性封顶，防止泛泛而谈的大会挤占高质量小局排位。</p>
+            <div class="scoring-kicker">03 · L4 防通胀封顶机制</div>
+            <h2 class="scoring-title">最高 ${maxScore} 分，拉开真实区分度</h2>
+            <p class="scoring-desc">针对信源可信度与信息缺项设置硬性上限，避免泛论坛与缺信息帖挤占排位。</p>
             <ul class="scoring-list">
-              <li>缺少具体场地或仅来自媒体报道的活动：综合分上限 <strong>≤ 78 分</strong>；</li>
-              <li>传统商业泛论坛 / 大型招商峰会：综合分上限 <strong>≤ 74 分</strong>；</li>
-              <li>日期待定的社媒招募/约局：不进精选，统一归入「全部活动 · 日期待定」。</li>
+              <li>缺少具体场地或媒体报道源（C）：上限 <strong>≤ ${missingVenueCap} 分</strong>；</li>
+              <li>传统商业泛论坛 / 大型招商峰会：上限 <strong>≤ ${forumCap} 分</strong>；</li>
+              <li>社媒源（D）且完整度 &lt; 3/5：上限 <strong>≤ ${tierDCap} 分</strong>；仅官方源 5/5 可超 90 分。</li>
             </ul>
           </article>
 
           <article class="scoring-card">
-            <div class="scoring-kicker">04 · 过滤红线与更新节奏</div>
+            <div class="scoring-kicker">04 · L1 过滤红线与更新节奏</div>
             <h2 class="scoring-title">自动拦截低质内容，每 4 小时刷新</h2>
-            <p class="scoring-desc">采用规则引擎 + 跨渠道实体去重，同一场活动在多平台出现时自动合并为一条并保留多源链接。</p>
+            <p class="scoring-desc">全部剔除记录写入审计日志 <code>data/filter-audit.json</code>，每条均可追溯拦截层级与原因。</p>
             <ul class="scoring-list">
-              <li><strong>自动剔除</strong>：非目标城市场次、试听课/卖课引流、招商加盟、纯行业新闻、已结束回顾帖；</li>
-              <li><strong>更新频率</strong>：每日 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 自动采集并下线过期活动。</li>
+              <li><strong>硬性剔除</strong>：非目标城市、纯线上、卖课引流、闲聊打卡、已结束回顾、纯行业新闻；</li>
+              <li><strong>自动同步</strong>：每日 ${escapeHtml(syncSlots)}（北京时间）。</li>
             </ul>
           </article>
         </section>
@@ -1750,7 +1789,7 @@
         const top3 = filtered.slice(0, Math.min(3, totalItems));
         const rest = filtered.slice(top3.length);
         const bentoHtml = `
-          <section class="featured-bento" aria-label="精选 Top ${top3.length}">
+          <section class="featured-bento featured-bento--n${top3.length}" aria-label="精选 Top ${top3.length}">
             ${top3.map((ev, i) => renderBentoCard(ev, i)).join("")}
           </section>
         `;
@@ -1788,7 +1827,7 @@
       const buckets = dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets();
       const groupDefs = [
         ...buckets.map((b) => ({ key: b.key, title: b.title, range: b.range, items: [] })),
-        { key: "tbd", title: "长期约局 · 日期待定", range: "点击卡片核实时间或提交定档", items: [] }
+        { key: "tbd", title: "长期约局 · 日期待定", range: "来自社媒，时间地点待核实", items: [] }
       ];
       const byKey = new Map(groupDefs.map((g) => [g.key, g]));
 
@@ -2041,9 +2080,41 @@
       ` : ""}
 
       <div class="sheet-source">
-        <span>来源：${escapeHtml(sourceDisplay)}</span>
+        <span>来源：${escapeHtml(sourceDisplay)}${ev.tierLabel ? `（${escapeHtml(ev.tierLabel)}）` : ""}</span>
         <span>${ev.enrichedBy === "llm" ? "AI 核验" : "规则引擎评分"}</span>
       </div>
+
+      ${(typeof ev.completeness === "number" || ev.scoreCapped) ? `
+        <div class="sheet-audit-box">
+          ${typeof ev.completeness === "number" ? `
+            <div class="sheet-audit-line">
+              <strong>信息完整度 ${ev.completeness}/${ev.completenessMax || 5}</strong>
+              ${Array.isArray(ev.completenessMissing) && ev.completenessMissing.length
+                ? `：缺 ${escapeHtml(ev.completenessMissing.join("、"))}`
+                : "：核心要素齐全"}
+            </div>
+          ` : ""}
+          ${ev.scoreCapped && Array.isArray(ev.scoreCapReasons) && ev.scoreCapReasons.length ? `
+            <div class="sheet-audit-line sheet-audit-line--warn">
+              已触发防通胀封顶：${escapeHtml(ev.scoreCapReasons.join("；"))}
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
+
+      ${Array.isArray(ev.altSources) && ev.altSources.length > 0 ? `
+        <div class="sheet-alt-sources">
+          <h3 class="sheet-block-title">其他来源（共 ${ev.altSources.length + 1} 个来源）</h3>
+          <ul class="sheet-alt-list">
+            ${ev.altSources.map((a) => {
+              const u = safeExternalUrl(a.url);
+              return u
+                ? `<li><a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.sourceName || "其他来源")} ↗</a></li>`
+                : "";
+            }).join("")}
+          </ul>
+        </div>
+      ` : ""}
     `;
 
     const safeUrl = safeExternalUrl(ev.url);

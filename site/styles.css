@@ -3295,3 +3295,113 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Stage B: Source Transparency, Funnel Bar, Adaptive Top-N Grid, Drawer Audit */
+.source-inline-text {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.category-pill-count {
+  color: var(--ink-2);
+}
+
+.sheet-footer .btn,
+.sheet-footer a.btn {
+  white-space: nowrap;
+}
+
+.ed-fact-source {
+  color: var(--ink-3);
+}
+
+.featured-bento--n2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scoring-funnel-wrap {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--accent);
+  border-radius: 2px;
+  padding: 18px 22px;
+  margin-top: 18px;
+}
+
+.scoring-funnel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.funnel-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.funnel-num {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.funnel-step--final .funnel-num {
+  color: var(--accent);
+}
+
+.funnel-label {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.funnel-arrow {
+  color: var(--ink-3);
+  font-size: 16px;
+}
+
+.sheet-audit-box {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-audit-line {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.sheet-audit-line strong {
+  color: var(--ink);
+}
+
+.sheet-audit-line--warn {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.sheet-alt-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.sheet-alt-list a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
