@@ -1681,7 +1681,9 @@
       renderPagination(0, 1, 0, 0);
       if (metaEl) {
         const md = dataset.beijingDate ? formatMonthDayCn(dataset.beijingDate) : "";
-        metaEl.textContent = `${md ? md + "更新 · " : ""}按${SORT_LABELS[state.sort]}排序`;
+        const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
+        const stamp = md ? `${md}${hhmm ? " " + hhmm : ""}更新 · ` : "";
+        metaEl.textContent = `${stamp}按${SORT_LABELS[state.sort]}排序`;
       }
 
       if (totalItems >= 2) {
@@ -1752,8 +1754,10 @@
 
       if (metaEl) {
         const md = dataset.beijingDate ? formatMonthDayCn(dataset.beijingDate) : "";
+        const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
+        const stamp = md ? `${md}${hhmm ? " " + hhmm : ""}更新 · ` : "";
         const pageNote = usePagination ? ` · 第 ${state.page}/${totalPages} 页` : "";
-        metaEl.textContent = `${md ? md + "更新 · " : ""}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}排序${pageNote}`;
+        metaEl.textContent = `${stamp}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}排序${pageNote}`;
       }
 
       if (usePagination) {
@@ -2601,6 +2605,25 @@
     });
   }
 
+  function formatBeijingTimeHHMM(isoStr) {
+    if (!isoStr || typeof isoStr !== "string") return "";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return "";
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Shanghai",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(d);
+      const hh = parts.find((p) => p.type === "hour")?.value || "";
+      const mm = parts.find((p) => p.type === "minute")?.value || "";
+      return hh && mm ? `${hh === "24" ? "00" : hh}:${mm}` : "";
+    } catch {
+      return "";
+    }
+  }
+
   function hydrateMeta() {
     const navMeta = document.getElementById("nav-meta");
     const footerMeta = document.getElementById("footer-meta");
@@ -2608,8 +2631,16 @@
     const freshnessText = document.getElementById("freshness-text");
 
     const shortDate = dataset.beijingDate ? dataset.beijingDate.slice(5) : "--";
-    if (navMeta) navMeta.textContent = `更新于 ${shortDate}`;
-    if (footerMeta) footerMeta.textContent = `更新于 ${dataset.beijingDate} · 支持一键导出 .ics 日历 · 每日自动同步`;
+    const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
+    const shortStamp = hhmm ? `${shortDate} ${hhmm}` : shortDate;
+    const fullStamp = hhmm ? `${dataset.beijingDate} ${hhmm}` : dataset.beijingDate;
+    if (navMeta) {
+      navMeta.textContent = `更新于 ${shortStamp}`;
+      navMeta.title = "每 4 小时自动同步（00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00）";
+    }
+    if (footerMeta) {
+      footerMeta.textContent = `更新于 ${fullStamp} · 每 4 小时自动同步（00/04/08/12/16/20点）· 支持一键导出 .ics 日历`;
+    }
 
     if (freshnessBanner && freshnessText) {
       if (dataset.dataDate && dataset.staleDays > 2) {
