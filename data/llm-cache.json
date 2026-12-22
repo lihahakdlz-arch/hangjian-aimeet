@@ -7817,5 +7817,299 @@
     "recommendReason": "已结束的论坛报道，无报名或后续参与入口，不建议作为活动前往。",
     "_cachedAt": "2026-12-22T00:48:41.917Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9cf8f4b5a32ac273": {
+    "id": "lianpu-710981516e",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-26",
+    "hubZone": "滨江高新",
+    "organizer": "FDE 教练社区",
+    "knowledgeScore": 80,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "主理人闭门"
+    ],
+    "audienceHint": "FDE、AI交付工程师与解决方案同学",
+    "recommendReason": "FDE 驻场入企的踩坑经验现场复盘，做 AI 交付的人少有的同业碰头。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "94d5462822038616": {
+    "id": "hdx-6891847890100",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "滨江高新",
+    "organizer": "杭州人工智能产业园 / AI Agent 超级工场",
+    "knowledgeScore": 62,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI Agent 创业者与园区生态方",
+    "recommendReason": "Agent 落地沙龙叠加超级工场二期揭幕，滨江 AI 生态一次看全。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a7983feee6fb7235": {
+    "id": "lianpu-3b39b47fd5",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-07",
+    "hubZone": "未来科技城",
+    "organizer": "与光同尘 / 喜牛文化 / LinkLike 科创社区",
+    "knowledgeScore": 78,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度"
+    ],
+    "collabTags": [
+      "路演/投融资",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "AI 内容创作者、游戏与出海团队",
+    "recommendReason": "72 小时跨专业组队做出海互动影游 Demo，协作与验证密度极高。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "affacd28526af98a": {
+    "id": "lianpu-caa6f8d494",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-25",
+    "hubZone": "钱江新城",
+    "organizer": "杭州启研生命科技有限公司",
+    "knowledgeScore": 58,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "实操工作坊",
+      "学术前沿"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "科研人员与实验室工具链用户",
+    "recommendReason": "科研场景 AI 工具现场跟练，免费且线上线下同步，适合先试后选。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4e9bbae3834ce3d3": {
+    "id": "lianpu-071ef46502",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-25",
+    "hubZone": "其他片区",
+    "organizer": "AI未来组织发展论坛组委会 / 新零售联盟",
+    "knowledgeScore": 64,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者"
+    ],
+    "audienceHint": "企业 AI 落地负责人与决策层",
+    "recommendReason": "聚焦 AI 从宣言走向交付的组织难题，适合决策者对齐落地方法论。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3eb475214413ecdd": {
+    "id": "hdx-3891141768211",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "两天一夜闭门训练营式卖课，场馆仅写「杭州酒店」、主办方为活动行泛称，无真实主体与议程，典型引流成交局。",
+    "date": "2026-12-23",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方（主体不明）",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "实操工作坊"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "信息不透明的高价训练营，建议改去同期公开议程的产业论坛。",
+    "_cachedAt": "2026-12-22T08:44:47.710Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6d503d0289016cad": {
+    "id": "lianpu-cba74549f1",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-26",
+    "hubZone": "云谷·西湖",
+    "organizer": "上桌！",
+    "knowledgeScore": 85,
+    "collabScore": 50,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI剪辑",
+      "小班跟练"
+    ],
+    "collabTags": [
+      "创作者交流",
+      "同好协作"
+    ],
+    "audienceHint": "AI内容创作者与剪辑爱好者",
+    "recommendReason": "4小时小班跟练，现场产出可带走的AI剪辑成品，上手快。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "82455ec98bc26910": {
+    "id": "lianpu-0ae823af2e",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-02",
+    "hubZone": "云谷·西湖",
+    "organizer": "上桌！",
+    "knowledgeScore": 85,
+    "collabScore": 50,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI剪辑",
+      "小班跟练"
+    ],
+    "collabTags": [
+      "创作者交流",
+      "同好协作"
+    ],
+    "audienceHint": "AI内容创作者与剪辑爱好者",
+    "recommendReason": "延续小班实操形式，适合想系统掌握AI自动剪辑流程的人。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1a8d0734ea1e1582": {
+    "id": "hdx-8892616583200",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "办公场地小型『峰会』，主办方与议程均模糊，疑似AI营销引流会",
+    "date": "2026-12-25",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 20,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "泛AI",
+      "信息模糊"
+    ],
+    "collabTags": [
+      "引流会"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "主办与议程缺失，办公场地办『峰会』，营销引流风险高。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "aedaf1f3ff842b80": {
+    "id": "hdx-5891589788300",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "『全域增长』包装重，主办方与议程模糊，疑似招商/营销水会",
+    "date": "2026-12-28",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 20,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "增长营销",
+      "泛AI"
+    ],
+    "collabTags": [
+      "营销水会"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "标题重营销包装，缺少具体议程与主办信息，谨慎参与。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2fe14606c9685764": {
+    "id": "hdx-3892737869800",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 60,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "人才培育",
+      "产业对接"
+    ],
+    "collabTags": [
+      "产业对接",
+      "政企交流"
+    ],
+    "audienceHint": "AI从业者与转型人才",
+    "recommendReason": "萧山园区办AI人才培育专题，适合了解产业人才政策与资源对接。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "fce5f843da18832b": {
+    "id": "hdx-2874904380500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-22",
+    "hubZone": "良渚",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 65,
+    "collabScore": 65,
+    "knowledgeTags": [
+      "金融科技",
+      "行业论坛"
+    ],
+    "collabTags": [
+      "金融科技",
+      "产业交流"
+    ],
+    "audienceHint": "金融科技与投资从业者",
+    "recommendReason": "聚焦AI金融新范式，良渚专场适合金融科技同行碰面交流。",
+    "_cachedAt": "2026-12-22T08:45:09.847Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "346dcbbaee438555": {
+    "id": "hdx-3891609642900",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "地点与主办方均模糊，仅报名审核后通知，疑似线上引流或非真实线下活动",
+    "date": "2027-01-15",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 20,
+    "collabScore": 15,
+    "knowledgeTags": [
+      "Agent"
+    ],
+    "collabTags": [],
+    "audienceHint": "不建议专程报名参加",
+    "recommendReason": "主办方与场地信息缺失，报名后通知，可信度低。",
+    "_cachedAt": "2026-12-22T08:45:24.181Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

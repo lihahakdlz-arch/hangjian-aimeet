@@ -5,12 +5,13 @@
     "durationMs": 120970,
     "llmEnabled": false,
     "llmStats": {
-      "enabled": false,
-      "baseUrl": null,
-      "model": null,
-      "cached": 0,
-      "enriched": 0,
-      "filteredSpam": 0,
+      "enabled": true,
+      "baseUrl": "https://api.hoperun-token.cn/v1",
+      "model": "deepseek-v4.1-flash-1017",
+      "cached": 20,
+      "enriched": 13,
+      "pruned": 0,
+      "filteredSpam": 8,
       "errors": []
     },
     "urlResolveStats": {
@@ -38,7 +39,7 @@
       "filteredOnlineOrNoise": 266,
       "filteredMarketingBait": 0,
       "filteredConcludedLeads": 0,
-      "filteredByLlmSpam": 0,
+      "filteredByLlmSpam": 8,
       "filteredPostLlmWindow": 0,
       "filteredPostLlmScore": 0,
       "finalDeduped": 41,
@@ -98,8 +99,10 @@
         "healthAlert": false
       },
       "official": {
-        "fetched": 38,
-        "errors": [],
+        "fetched": 29,
+        "errors": [
+          "CCF-YOCSEF: HTTP 403"
+        ],
         "tier": "A",
         "consecutiveZeroRuns": 0,
         "healthAlert": false
@@ -156,7 +159,7 @@
         "healthAlert": false
       },
       "news": {
-        "fetched": 22,
+        "fetched": 23,
         "errors": [],
         "tier": "C",
         "consecutiveZeroRuns": 0,
@@ -365,9 +368,9 @@
       "date": "2026-12-22",
       "endDate": "2026-12-22",
       "publishedAt": null,
-      "timeText": "",
-      "timeKnown": false,
-      "startAt": null,
+      "timeText": "2026-12-22 16:43",
+      "timeKnown": true,
+      "startAt": "2026-12-22T16:43:00+08:00",
       "city": "杭州",
       "district": "滨江区",
       "hubZone": "滨江高新",
@@ -391,18 +394,19 @@
         "人工智能",
         "Agent"
       ],
-      "knowledgeScore": 67,
+      "knowledgeScore": 62,
       "knowledgeTags": [
+        "行业洞察",
         "技术深度"
       ],
-      "collabScore": 79,
+      "collabScore": 78,
       "collabTags": [
-        "主理人闭门",
+        "创始人/决策者",
         "生态合作"
       ],
-      "overallScore": 81,
+      "overallScore": 78,
       "primaryIntent": "collab",
-      "qualityScore": 81,
+      "qualityScore": 78,
       "qualityTier": "精选",
       "qualityHighlights": [
         "技术深度",
@@ -480,12 +484,13 @@
       "qualityTier": "优质",
       "qualityHighlights": [
         "行业洞察",
-        "产业对接"
+        "技术深度",
+        "创始人/决策者"
       ],
-      "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
-      "recommendReason": "落地浙江杭州杭州国际博览中心，兼顾行业洞察与产业对接，围绕「GAIC 杭州全球人工智能大会」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-22T06:58:22.811Z",
+      "audienceHint": "AI Agent 创业者与园区生态方",
+      "recommendReason": "Agent 落地沙龙叠加超级工场二期揭幕，滨江 AI 生态一次看全。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-22T08:43:46.033Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -612,21 +617,26 @@
         "活动推荐",
         "青年共创"
       ],
-      "knowledgeScore": 61,
+      "knowledgeScore": 76,
       "knowledgeTags": [
-        "行业洞察"
+        "行业洞察",
+        "落地实操",
+        "案例拆解"
       ],
-      "collabScore": 68,
+      "collabScore": 78,
       "collabTags": [
-        "路演/投融资"
+        "产业对接",
+        "创始人/决策者",
+        "生态合作"
       ],
-      "overallScore": 66,
+      "overallScore": 77,
       "primaryIntent": "both",
-      "qualityScore": 66,
-      "qualityTier": "优质",
+      "qualityScore": 77,
+      "qualityTier": "精选",
       "qualityHighlights": [
         "行业洞察",
-        "路演/投融资"
+        "落地实操",
+        "案例拆解"
       ],
       "audienceHint": "热衷组队共创与现场出 Demo 的 AI Builder",
       "recommendReason": "试点怎么选、投入多少、上线后到底有没有帮到一线？",
@@ -727,21 +737,21 @@
       "publishBucket": "featured"
     },
     {
-      "id": "hdx-3891141768211",
-      "title": "【AI中国行】2026企业AI落地实战营（两天一夜·闭门实战）",
+      "id": "hdx-2874904380500",
+      "title": "AI for Finance AI金融｜解锁智能金融新范式，GAIC AI金融论坛重磅启幕",
       "summary": "",
-      "date": "2026-12-23",
-      "endDate": "2026-12-24",
+      "date": "2026-12-22",
+      "endDate": "2027-03-27",
       "publishedAt": null,
-      "timeText": "",
-      "timeKnown": false,
-      "startAt": null,
+      "timeText": "2026-12-22 16:43",
+      "timeKnown": true,
+      "startAt": "2026-12-22T16:43:00+08:00",
       "city": "杭州",
-      "district": "杭州市区",
-      "hubZone": "其他片区",
-      "venue": "浙江杭州杭州酒店",
+      "district": "良渚",
+      "hubZone": "良渚",
+      "venue": "浙江杭州余杭区良渚街道金家渡路112号",
       "mode": "线下",
-      "category": "创始人·主理人局",
+      "category": "跨界与学术沙龙",
       "feeText": "待确认",
       "feeType": "待确认",
       "registrationStatus": "报名开放",
@@ -753,43 +763,45 @@
       "channel": "official",
       "recordType": "event",
       "contentType": "event",
-      "isCoffeeChat": true,
+      "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
         "AI"
       ],
-      "knowledgeScore": 72,
+      "knowledgeScore": 65,
       "knowledgeTags": [
-        "实操工作坊"
+        "金融科技",
+        "行业论坛"
       ],
       "collabScore": 65,
       "collabTags": [
-        "主理人闭门"
+        "金融科技",
+        "产业交流"
       ],
-      "overallScore": 76,
+      "overallScore": 71,
       "primaryIntent": "both",
-      "qualityScore": 76,
-      "qualityTier": "精选",
+      "qualityScore": 71,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "实操工作坊",
-        "主理人闭门"
+        "金融科技",
+        "行业论坛",
+        "产业交流"
       ],
-      "audienceHint": "创始人、社群主理人与一线业务决策者",
-      "recommendReason": "落地浙江杭州杭州酒店，兼顾实操工作坊与主理人闭门，围绕「2026企业AI落地实战营」展开深度交流。",
-      "enrichedBy": "rules",
-      "crawledAt": "2026-12-22T06:58:22.811Z",
+      "audienceHint": "金融科技与投资从业者",
+      "recommendReason": "聚焦AI金融新范式，良渚专场适合金融科技同行碰面交流。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-22T08:43:46.033Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
-      "completeness": 3,
+      "completeness": 4,
       "completenessMax": 5,
       "completenessMissing": [
-        "时间段",
         "费用"
       ],
       "completenessFields": {
         "date": true,
-        "time": false,
+        "time": true,
         "venue": true,
         "fee": false,
         "url": true
@@ -898,20 +910,15 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 66,
+      "knowledgeScore": 75,
       "knowledgeTags": [
-        "行业洞察"
-      ],
-      "collabScore": 65,
-      "collabTags": [
-        "生态合作"
-      ],
-      "overallScore": 72,
-      "primaryIntent": "both",
-      "qualityScore": 72,
-      "qualityTier": "优质",
-      "qualityHighlights": [
+        "技术深度",
         "行业洞察",
+        "交付实践"
+      ],
+      "collabScore": 62,
+      "collabTags": [
+        "创始人/决策者",
         "生态合作"
       ],
       "audienceHint": "兼顾技术视野与同城人脉的杭州科技从业者",
@@ -934,7 +941,7 @@
       "scoreCap": 96,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "all"
+      "publishBucket": "featured"
     },
     {
       "id": "luma-evt-iRt7SL3MbvpwBtM",
@@ -969,11 +976,17 @@
         "Luma",
         "AI"
       ],
-      "knowledgeScore": 52,
-      "knowledgeTags": [],
-      "collabScore": 50,
-      "collabTags": [],
-      "overallScore": 57,
+      "knowledgeScore": 65,
+      "knowledgeTags": [
+        "行业洞察",
+        "跨境支付"
+      ],
+      "collabScore": 70,
+      "collabTags": [
+        "产业对接",
+        "创始人/决策者"
+      ],
+      "overallScore": 74,
       "primaryIntent": "both",
       "qualityScore": 57,
       "qualityTier": "常规",
@@ -1177,20 +1190,24 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 81,
+      "knowledgeScore": 64,
       "knowledgeTags": [
-        "学术前沿",
-        "行业洞察"
+        "行业洞察",
+        "技术深度"
       ],
-      "collabScore": 53,
-      "collabTags": [],
-      "overallScore": 77,
-      "primaryIntent": "knowledge",
-      "qualityScore": 77,
-      "qualityTier": "精选",
+      "collabScore": 72,
+      "collabTags": [
+        "产业对接",
+        "创始人/决策者"
+      ],
+      "overallScore": 75,
+      "primaryIntent": "both",
+      "qualityScore": 75,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "学术前沿",
-        "行业洞察"
+        "行业洞察",
+        "技术深度",
+        "产业对接"
       ],
       "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
       "recommendReason": "探讨企业 AI 如何从宣言走向交付，聚焦 AI 前沿趋势、落地方法论及产业协同。",
@@ -1255,25 +1272,25 @@
         "杭州",
         "X"
       ],
-      "knowledgeScore": 94,
+      "knowledgeScore": 88,
       "knowledgeTags": [
-        "实操工作坊",
         "技术深度",
+        "实操工作坊",
         "行业洞察"
       ],
-      "collabScore": 83,
+      "collabScore": 74,
       "collabTags": [
+        "开发者社群",
         "生态合作",
-        "产业对接",
-        "主理人闭门"
+        "创始人/决策者"
       ],
-      "overallScore": 91,
+      "overallScore": 89,
       "primaryIntent": "knowledge",
-      "qualityScore": 91,
+      "qualityScore": 89,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "实操工作坊",
         "技术深度",
+        "实操工作坊",
         "行业洞察"
       ],
       "audienceHint": "关注前沿技术与一线落地的开发者与从业者",
@@ -1806,18 +1823,25 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 77,
+      "knowledgeScore": 85,
       "knowledgeTags": [
-        "实操工作坊"
+        "实操工作坊",
+        "AI剪辑",
+        "小班跟练"
       ],
-      "collabScore": 53,
-      "collabTags": [],
-      "overallScore": 75,
+      "collabScore": 50,
+      "collabTags": [
+        "创作者交流",
+        "同好协作"
+      ],
+      "overallScore": 79,
       "primaryIntent": "knowledge",
-      "qualityScore": 75,
-      "qualityTier": "优质",
+      "qualityScore": 79,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "实操工作坊"
+        "实操工作坊",
+        "AI剪辑",
+        "小班跟练"
       ],
       "audienceHint": "希望动手出原型的开发者与 AI 产品实践者",
       "recommendReason": "4 小时小班实操，跟着蒋凯老师带走 AI 自动剪辑成品。",
@@ -1876,20 +1900,25 @@
         "AI",
         "杭州"
       ],
-      "knowledgeScore": 57,
-      "knowledgeTags": [],
-      "collabScore": 87,
+      "knowledgeScore": 78,
+      "knowledgeTags": [
+        "实操工作坊",
+        "技术深度"
+      ],
+      "collabScore": 88,
       "collabTags": [
         "路演/投融资",
-        "生态合作"
+        "生态合作",
+        "创始人/决策者"
       ],
-      "overallScore": 83,
+      "overallScore": 90,
       "primaryIntent": "collab",
-      "qualityScore": 83,
+      "qualityScore": 90,
       "qualityTier": "精选",
       "qualityHighlights": [
-        "路演/投融资",
-        "生态合作"
+        "实操工作坊",
+        "技术深度",
+        "路演/投融资"
       ],
       "audienceHint": "计划拓展海外市场的创业者、品牌与出海团队",
       "recommendReason": "72 小时跨专业组队，创作并验证面向海外市场的 AI 互动影游作品。",
@@ -2145,16 +2174,9 @@
       "scoreCap": 70,
       "scoreCapped": false,
       "scoreCapReasons": [
-        "缺具体场地（≤78）",
-        "社媒源且完整度 2/5（≤70）"
+        "仅官方源且信息完整 5/5 可超 90"
       ],
-      "leadKind": "dated_social",
-      "platformKey": "x",
-      "platformLabel": "X",
-      "cleanTitle": "下周四，杭州天目里，免费小沙龙 讲讲 AI 营销/自媒体获客 感兴趣的 dd！",
-      "timeHint": "2026-12-24",
-      "locationHint": "云谷·西湖",
-      "publishBucket": "all"
+      "publishBucket": "featured"
     },
     {
       "id": "extra-platforms-8e7f7d01c5",
@@ -2191,24 +2213,26 @@
         "开源",
         "杭州"
       ],
-      "knowledgeScore": 78,
+      "knowledgeScore": 62,
       "knowledgeTags": [
-        "技术深度",
-        "硬件/具身",
-        "开源共学"
+        "行业洞察",
+        "游戏科技",
+        "技术深度"
       ],
-      "collabScore": 67,
+      "collabScore": 78,
       "collabTags": [
-        "路演/投融资"
+        "产业对接",
+        "路演/投融资",
+        "生态合作"
       ],
-      "overallScore": 78,
-      "primaryIntent": "knowledge",
-      "qualityScore": 78,
-      "qualityTier": "精选",
+      "overallScore": 72,
+      "primaryIntent": "collab",
+      "qualityScore": 72,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "技术深度",
-        "硬件/具身",
-        "开源共学"
+        "行业洞察",
+        "游戏科技",
+        "技术深度"
       ],
       "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
       "recommendReason": "由17173发起（滨江高新），围绕「白马湖游戏科技创新大会暨游戏科创大赛即将」展开交流，时间与报名详情请以原文为准。",
@@ -2247,9 +2271,9 @@
       "publishBucket": "drop"
     },
     {
-      "id": "xhs-6b18aec8000000002901160f",
-      "title": "懂代码缺流量？杭州AI/OPC线下局找合伙人",
-      "summary": "面向杭州独立开发者、技术极客与流量操盘手的线下合作对接局。",
+      "id": "xhs-6b18e4260000000013009410",
+      "title": "寻找AI技术伙伴，这次不只是来听分享",
+      "summary": "小红书主理人「轻创opc×AI-小智」发布的最新杭州线下活动/约局线索（5小时前），点击直达小红书原帖查看详情与报名。",
       "date": null,
       "endDate": null,
       "publishedAt": "2026-12-09",
@@ -2264,12 +2288,12 @@
       "category": "创始人·主理人局",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "小红书约局",
-      "organizer": "扶摇可接",
+      "registrationStatus": "小红书线索",
+      "organizer": "轻创opc×AI-小智",
       "coverUrl": "",
-      "url": "https://www.xiaohongshu.com/explore/6b18aec8000000002901160f?xsec_token=ABdUXynD4BcWI8_gK6j3UGvU1pOMyRxbuvuJcLYvnsYPA=&xsec_source=pc_search",
+      "url": "https://www.xiaohongshu.com/explore/6b18e4260000000013009410",
       "sourceId": "xiaohongshu",
-      "sourceName": "小红书 · 扶摇可接（小红书）",
+      "sourceName": "小红书 · 轻创opc×AI-小智（小红书）",
       "channel": "xiaohongshu",
       "recordType": "lead",
       "contentType": "lead",
@@ -2277,27 +2301,15 @@
       "trustLevel": "lead",
       "tags": [
         "小红书",
-        "独立开发",
         "OPC"
       ],
-      "knowledgeScore": 70,
+      "knowledgeScore": 45,
       "knowledgeTags": [
-        "实操工作坊",
-        "技术深度"
+        "AI技术"
       ],
       "collabScore": 70,
       "collabTags": [
-        "创始人/决策者",
-        "主理人闭门",
-        "生态合作"
-      ],
-      "overallScore": 70,
-      "primaryIntent": "both",
-      "qualityScore": 70,
-      "qualityTier": "精选",
-      "qualityHighlights": [
-        "实操工作坊",
-        "技术深度",
+        "技术合伙",
         "创始人/决策者"
       ],
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
@@ -2331,7 +2343,7 @@
       "leadKind": "upcoming_lead",
       "platformKey": "xiaohongshu",
       "platformLabel": "小红书",
-      "cleanTitle": "懂代码缺流量？杭州AI/OPC线下局找合伙人",
+      "cleanTitle": "寻找AI技术伙伴，这次不只是来听分享",
       "timeHint": "时间待核实",
       "locationHint": "杭州·地点待核实",
       "publishBucket": "lead"
@@ -2372,20 +2384,22 @@
       ],
       "knowledgeScore": 58,
       "knowledgeTags": [
+        "技术深度",
         "行业洞察"
       ],
-      "collabScore": 74,
+      "collabScore": 72,
       "collabTags": [
+        "生态合作",
         "主理人闭门",
-        "生态合作"
+        "开发者社群"
       ],
-      "overallScore": 68,
+      "overallScore": 67,
       "primaryIntent": "collab",
-      "qualityScore": 68,
+      "qualityScore": 67,
       "qualityTier": "优质",
       "qualityHighlights": [
+        "技术深度",
         "行业洞察",
-        "主理人闭门",
         "生态合作"
       ],
       "audienceHint": "寻求项目合作与同城链接的创业者与决策者",
@@ -2526,12 +2540,12 @@
       "category": "创始人·主理人局",
       "feeText": "待确认",
       "feeType": "待确认",
-      "registrationStatus": "小红书线索",
-      "organizer": "轻创opc×AI-小智",
+      "registrationStatus": "小红书约局",
+      "organizer": "扶摇可接",
       "coverUrl": "",
-      "url": "https://www.xiaohongshu.com/explore/6b18e4260000000013009410",
+      "url": "https://www.xiaohongshu.com/explore/6b18aec8000000002901160f?xsec_token=ABdUXynD4BcWI8_gK6j3UGvU1pOMyRxbuvuJcLYvnsYPA=&xsec_source=pc_search",
       "sourceId": "xiaohongshu",
-      "sourceName": "小红书 · 轻创opc×AI-小智（小红书）",
+      "sourceName": "小红书 · 扶摇可接（小红书）",
       "channel": "xiaohongshu",
       "recordType": "lead",
       "contentType": "lead",
@@ -2539,22 +2553,27 @@
       "trustLevel": "lead",
       "tags": [
         "小红书",
+        "独立开发",
         "OPC"
       ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
+      "knowledgeScore": 45,
+      "knowledgeTags": [
+        "独立开发",
+        "产品增长"
+      ],
       "collabScore": 70,
       "collabTags": [
-        "主理人闭门",
+        "创始人/决策者",
         "生态合作"
       ],
-      "overallScore": 65,
+      "overallScore": 66,
       "primaryIntent": "collab",
-      "qualityScore": 65,
+      "qualityScore": 66,
       "qualityTier": "优质",
       "qualityHighlights": [
-        "主理人闭门",
-        "生态合作"
+        "独立开发",
+        "产品增长",
+        "创始人/决策者"
       ],
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "小红书主理人「轻创opc×AI-小智」发布的最新杭州线下活动/约局线索（5小时前），详情与报名。",
@@ -2587,7 +2606,7 @@
       "leadKind": "upcoming_lead",
       "platformKey": "xiaohongshu",
       "platformLabel": "小红书",
-      "cleanTitle": "寻找AI技术伙伴，这次不只是来听分享",
+      "cleanTitle": "懂代码缺流量？杭州AI/OPC线下局找合伙人",
       "timeHint": "时间待核实",
       "locationHint": "杭州·地点待核实",
       "publishBucket": "lead"
@@ -2704,18 +2723,25 @@
         "西湖大学",
         "杭州"
       ],
-      "knowledgeScore": 64,
+      "knowledgeScore": 60,
       "knowledgeTags": [
-        "学术前沿"
+        "学术前沿",
+        "技术深度"
       ],
-      "collabScore": 47,
-      "collabTags": [],
-      "overallScore": 58,
-      "primaryIntent": "knowledge",
-      "qualityScore": 58,
-      "qualityTier": "常规",
+      "collabScore": 66,
+      "collabTags": [
+        "产业对接",
+        "路演/投融资",
+        "创始人/决策者"
+      ],
+      "overallScore": 64,
+      "primaryIntent": "both",
+      "qualityScore": 64,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "学术前沿"
+        "学术前沿",
+        "技术深度",
+        "产业对接"
       ],
       "audienceHint": "高校研究者、产学研专家与前沿技术探索者",
       "recommendReason": "由杭州网发起，围绕「“杭州博士后科创沙龙” 让博士后上台，让」展开交流，时间与报名详情请以原文为准。",
@@ -2754,19 +2780,19 @@
       "publishBucket": "drop"
     },
     {
-      "id": "extra-platforms-449a18ffce",
-      "title": "杭州线下圆桌：聊聊 AI 时代的轻创业与个体落地",
-      "summary": "杭州线下圆桌：聊聊 AI 时代的轻创业与个体落地 Douban",
+      "id": "xhs-6b1807a9000000002a0051ec",
+      "title": "杭州活动｜找OPC搭子聊AI与短视频获客（Coffee Chat）",
+      "summary": "杭州本地主理人发起的 OPC × AI 获客 Coffee Chat 小型约局。",
       "date": null,
       "endDate": null,
-      "publishedAt": "2026-12-11",
+      "publishedAt": "2026-12-09",
       "timeText": "",
       "timeKnown": false,
       "startAt": null,
       "city": "杭州",
       "district": "杭州市区",
       "hubZone": "其他片区",
-      "venue": "杭州（详见原文）",
+      "venue": "杭州（详见小红书原帖）",
       "mode": "线下",
       "category": "跨界与学术沙龙",
       "feeText": "待确认",
@@ -2774,31 +2800,39 @@
       "registrationStatus": "青年社区线索",
       "organizer": "主办方待核实",
       "coverUrl": "",
-      "url": "https://www.douban.com/event/38225969/",
-      "sourceId": "extra-platforms",
-      "sourceName": "豆瓣同城 · 杭州 · Douban",
-      "channel": "niche",
+      "url": "https://www.xiaohongshu.com/explore/6b1807a9000000002a0051ec?xsec_token=ABdUXynD4BcWI8_gK6j3UGvQu8sueDfpvsyQBal-36YXk=&xsec_source=pc_search",
+      "sourceId": "xiaohongshu",
+      "sourceName": "小红书 · 念念不肉（小红书）",
+      "channel": "xiaohongshu",
       "recordType": "lead",
       "contentType": "lead",
-      "isCoffeeChat": false,
+      "isCoffeeChat": true,
       "trustLevel": "lead",
       "tags": [
-        "豆瓣同城",
-        "青年沙龙",
-        "杭州"
+        "小红书",
+        "OPC",
+        "Coffee Chat"
       ],
-      "knowledgeScore": 47,
-      "knowledgeTags": [],
-      "collabScore": 62,
+      "knowledgeScore": 50,
+      "knowledgeTags": [
+        "AI获客",
+        "短视频",
+        "实操分享"
+      ],
+      "collabScore": 70,
       "collabTags": [
-        "主理人闭门"
+        "主理人闭门",
+        "小局社交",
+        "OPC搭档"
       ],
-      "overallScore": 57,
+      "overallScore": 64,
       "primaryIntent": "collab",
-      "qualityScore": 57,
-      "qualityTier": "常规",
+      "qualityScore": 64,
+      "qualityTier": "优质",
       "qualityHighlights": [
-        "主理人闭门"
+        "AI获客",
+        "短视频",
+        "实操分享"
       ],
       "audienceHint": "OPC 超级个体、独立开发者与轻创业实践者",
       "recommendReason": "由Douban发起，围绕「杭州线下圆桌」展开交流，时间与报名详情请以原文为准。",
@@ -2806,35 +2840,34 @@
       "crawledAt": "2026-12-22T11:32:11.170Z",
       "tier": "B",
       "altSources": [],
-      "tierLabel": "社区",
-      "completeness": 0,
+      "tierLabel": "社媒",
+      "completeness": 2,
       "completenessMax": 5,
       "completenessMissing": [
         "日期",
         "时间段",
-        "具体场地",
-        "费用",
-        "直达报名链接"
+        "具体场地"
       ],
       "completenessFields": {
         "date": false,
         "time": false,
         "venue": false,
-        "fee": false,
-        "url": false
+        "fee": true,
+        "url": true
       },
-      "scoreCap": 78,
+      "scoreCap": 70,
       "scoreCapped": false,
       "scoreCapReasons": [
-        "缺具体场地（≤78）"
+        "缺具体场地（≤78）",
+        "社媒源且完整度 2/5（≤70）"
       ],
       "leadKind": "upcoming_lead",
-      "platformKey": "community",
-      "platformLabel": "本地社群",
-      "cleanTitle": "杭州线下圆桌：聊聊 AI 时代的轻创业与个体落地",
+      "platformKey": "xiaohongshu",
+      "platformLabel": "小红书",
+      "cleanTitle": "杭州活动｜找OPC搭子聊AI与短视频获客（Coffee Chat）",
       "timeHint": "时间待核实",
       "locationHint": "杭州·地点待核实",
-      "publishBucket": "drop"
+      "publishBucket": "all"
     },
     {
       "id": "lianpu-36f34a698a",
@@ -3159,20 +3192,26 @@
         "AI工具",
         "启师傅AI客厅"
       ],
-      "knowledgeScore": 52,
-      "knowledgeTags": [],
+      "knowledgeScore": 74,
+      "knowledgeTags": [
+        "实操工作坊",
+        "独立开发",
+        "行业洞察"
+      ],
       "collabScore": 78,
       "collabTags": [
-        "路演/投融资",
-        "生态合作"
+        "创始人/决策者",
+        "生态合作",
+        "主理人闭门"
       ],
-      "overallScore": 72,
+      "overallScore": 78,
       "primaryIntent": "collab",
-      "qualityScore": 72,
-      "qualityTier": "优质",
+      "qualityScore": 78,
+      "qualityTier": "精选",
       "qualityHighlights": [
-        "路演/投融资",
-        "生态合作"
+        "实操工作坊",
+        "独立开发",
+        "行业洞察"
       ],
       "audienceHint": "一线 AI 创业者、独立开发者与早期投资人",
       "recommendReason": "由开始AI在良渚举办，围绕「第一届「开始AI」创造者大会丨启师傅AI」切入路演/投融资与生态合作，可现场交流与链接同行。",
@@ -3196,7 +3235,7 @@
         "url": true
       },
       "scoreCap": 78,
-      "scoreCapped": false,
+      "scoreCapped": true,
       "scoreCapReasons": [
         "缺具体场地（≤78）"
       ],
