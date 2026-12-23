@@ -8566,5 +8566,74 @@
     "recommendReason": "仅为已结束大会的新闻通稿，无后续参与入口与具体场馆，不建议专程前往。",
     "_cachedAt": "2026-12-22T16:38:54.438Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1e2300cfd007a198": {
+    "id": "lianpu-00b614ef08",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "「AI 全域增长峰会」实为增长/私域流量营销培训品牌（灵溪实战派）引流峰会，摘要只有口号式宣传，无议程、无讲师、无对接环节，典型流量水会。",
+    "date": "2026-12-28",
+    "hubZone": "其他片区",
+    "organizer": "GAIC 全球人工智能大会 / 灵溪实战派",
+    "knowledgeScore": 20,
+    "collabScore": 30,
+    "knowledgeTags": [
+      "增长营销",
+      "行业水会"
+    ],
+    "collabTags": [
+      "引流场"
+    ],
+    "audienceHint": "不建议技术创业者前往",
+    "recommendReason": "标题冠以「全球大会」，实为增长培训引流场，缺乏可验证的技术议程与对接价值，谨慎报名。",
+    "_cachedAt": "2026-12-23T15:24:56.484Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d1510bb105107999": {
+    "id": "lianpu-9752d023b1",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-01",
+    "hubZone": "云谷·西湖",
+    "organizer": "SeedPlayer / AI Hangzhou城市客厅",
+    "knowledgeScore": 62,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "AI 游戏",
+      "产品体验",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "创作者招募",
+      "生态合作",
+      "开发者社群"
+    ],
+    "audienceHint": "AI 游戏开发者与独立创作者",
+    "recommendReason": "50+ AI 游戏现场可玩，同步开放创作者招募，是元旦杭州最密集的 AI 互动产品现场。",
+    "_cachedAt": "2026-12-23T15:24:56.484Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b77c0d15f40aea8b": {
+    "id": "x-e5180d887e",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "社媒复盘炫耀贴，仅播报往期 Grok Bot 杭州 Meetup 人数记录，无场馆、无报名入口、无后续参与方式，非可参加活动。",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "社媒情报",
+      "AI 社群"
+    ],
+    "collabTags": [
+      "社群人脉"
+    ],
+    "audienceHint": "仅关注社群动态者",
+    "recommendReason": "内容只是往期聚会的社媒战报，无日期无入口；建议追踪该社区下一场线下 Meetup。",
+    "_cachedAt": "2026-12-23T15:24:56.484Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
