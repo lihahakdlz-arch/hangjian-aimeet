@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-23T15:24:56.501Z",
-  "beijingDate": "2026-12-23",
-  "durationMs": 117394,
+  "generatedAt": "2026-12-23T21:00:39.520Z",
+  "beijingDate": "2026-12-24",
+  "durationMs": 103801,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 28,
-    "enriched": 3,
+    "cached": 27,
+    "enriched": 0,
     "pruned": 0,
-    "filteredSpam": 11,
+    "filteredSpam": 7,
     "errors": []
   },
   "urlResolveStats": {
@@ -22,23 +22,23 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 292,
-    "afterL1HardFilter": 37,
-    "afterL3Dedup": 31,
+    "rawFetched": 290,
+    "afterL1HardFilter": 32,
+    "afterL3Dedup": 27,
     "afterLlmAndL4": 20,
     "finalPublished": 20,
-    "droppedL1": 255,
-    "droppedDedup": 6,
-    "droppedLlmSpam": 11,
-    "featuredCount": 10
+    "droppedL1": 258,
+    "droppedDedup": 5,
+    "droppedLlmSpam": 7,
+    "featuredCount": 8
   },
   "totals": {
-    "rawFetched": 292,
-    "inWindow": 37,
-    "filteredOnlineOrNoise": 255,
+    "rawFetched": 290,
+    "inWindow": 32,
+    "filteredOnlineOrNoise": 258,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 11,
+    "filteredByLlmSpam": 7,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
     "finalDeduped": 20,
@@ -47,8 +47,8 @@
     "datedSocial": 0,
     "upcomingLeads": 3,
     "industryNews": 0,
-    "upcoming": 15,
-    "recentPast": 2,
+    "upcoming": 13,
+    "recentPast": 4,
     "socialLeads": 3,
     "official": 18
   },
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 152,
-      "afterPreFilter": 60,
-      "afterDetail": 60,
-      "afterVenue": 54,
-      "afterMarketing": 54,
-      "fetched": 54,
+      "rawFound": 162,
+      "afterPreFilter": 65,
+      "afterDetail": 65,
+      "afterVenue": 59,
+      "afterMarketing": 59,
+      "fetched": 59,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -97,8 +97,7 @@
     "official": {
       "fetched": 29,
       "errors": [
-        "CCF-YOCSEF: HTTP 403",
-        "AliyunTrainingCamp: HTTP 0"
+        "CCF-YOCSEF: HTTP 403"
       ],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -106,21 +105,21 @@
     },
     "hangzhou-hubs": {
       "fetched": 2,
-      "rawScanned": 38,
+      "rawScanned": 36,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 27,
+      "fetched": 26,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
         "expoAndLabs": 1,
         "jike": 0,
-        "embodiedHardware": 7,
+        "embodiedHardware": 6,
         "vcIndustry": 0,
         "nicheCommunities": 13
       },
@@ -131,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 23,
+      "fetched": 21,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -139,9 +138,9 @@
       "healthAlert": false
     },
     "xiaohongshu": {
-      "mode": "登录态实采(13/40) + 公开线索发现(0 Token)",
-      "fetched": 17,
-      "localStaleFiltered": 27,
+      "mode": "登录态实采(10/40) + 公开线索发现(0 Token)",
+      "fetched": 14,
+      "localStaleFiltered": 30,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -149,7 +148,7 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 5,
+      "fetched": 4,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -195,12 +194,12 @@
     "both": 7
   },
   "byDistrict": {
-    "西湖区": 5,
-    "钱塘区": 1,
     "杭州市区": 6,
     "萧山区": 2,
     "上城区": 1,
     "滨江区": 3,
-    "余杭区": 2
+    "西湖区": 5,
+    "余杭区": 2,
+    "钱塘区": 1
   }
 }
