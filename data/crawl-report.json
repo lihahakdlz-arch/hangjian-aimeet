@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T20:31:50.069Z",
+  "generatedAt": "2026-12-23T00:30:17.112Z",
   "beijingDate": "2026-12-23",
-  "durationMs": 114168,
+  "durationMs": 103916,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
@@ -22,20 +22,20 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 286,
+    "rawFetched": 296,
     "afterL1HardFilter": 34,
     "afterL3Dedup": 29,
     "afterLlmAndL4": 20,
     "finalPublished": 20,
-    "droppedL1": 252,
+    "droppedL1": 262,
     "droppedDedup": 5,
     "droppedLlmSpam": 9,
     "featuredCount": 9
   },
   "totals": {
-    "rawFetched": 286,
+    "rawFetched": 296,
     "inWindow": 34,
-    "filteredOnlineOrNoise": 252,
+    "filteredOnlineOrNoise": 262,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
     "filteredByLlmSpam": 9,
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 153,
-      "afterPreFilter": 54,
-      "afterDetail": 54,
-      "afterVenue": 47,
-      "afterMarketing": 47,
-      "fetched": 47,
+      "rawFound": 209,
+      "afterPreFilter": 65,
+      "afterDetail": 65,
+      "afterVenue": 59,
+      "afterMarketing": 59,
+      "fetched": 59,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -105,7 +105,7 @@
     },
     "hangzhou-hubs": {
       "fetched": 2,
-      "rawScanned": 38,
+      "rawScanned": 40,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -130,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 24,
+      "fetched": 23,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -155,7 +155,7 @@
       "healthAlert": false
     },
     "news": {
-      "fetched": 22,
+      "fetched": 21,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
