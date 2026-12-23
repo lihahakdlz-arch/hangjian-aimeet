@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T00:30:17.112Z",
+  "generatedAt": "2026-12-23T04:42:07.461Z",
   "beijingDate": "2026-12-23",
-  "durationMs": 103916,
+  "durationMs": 107067,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
@@ -68,7 +68,7 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 209,
+      "rawFound": 211,
       "afterPreFilter": 65,
       "afterDetail": 65,
       "afterVenue": 59,
@@ -105,7 +105,7 @@
     },
     "hangzhou-hubs": {
       "fetched": 2,
-      "rawScanned": 40,
+      "rawScanned": 39,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -130,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 23,
+      "fetched": 22,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -155,7 +155,7 @@
       "healthAlert": false
     },
     "news": {
-      "fetched": 21,
+      "fetched": 22,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
