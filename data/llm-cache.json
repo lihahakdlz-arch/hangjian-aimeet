@@ -8761,5 +8761,76 @@
     "recommendReason": "以AI名义包装股票期货推介，与科技创业生态无关，风险较高",
     "_cachedAt": "2026-12-24T15:18:38.252Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "abb6b49c3e415a69": {
+    "id": "hdx-8884831976300",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 78,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "行业洞察",
+      "硬件/具身"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "算力/基础设施从业者与投资人",
+    "recommendReason": "GAIC算力专场落在国博实体场馆，聚焦算力供给与集群调度，是判断明年基础设施走向的关键窗口。",
+    "_cachedAt": "2026-12-24T20:59:44.291Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d22fc7b200198f2a": {
+    "id": "hdx-5890614690100",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 70,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者、大厂生态与政府招商",
+    "recommendReason": "全球AI大会主论坛，决策者密度最高，适合一次性对接生态伙伴与政策资源。",
+    "_cachedAt": "2026-12-24T20:59:44.291Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "a0b9f07828b56091": {
+    "id": "hdx-2874904380500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "良渚",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 68,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者"
+    ],
+    "audienceHint": "金融科技与风控算法团队",
+    "recommendReason": "垂直切入智能金融落地场景，适合银行、券商科技部门找方案与同行交流。",
+    "_cachedAt": "2026-12-24T20:59:44.291Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-24T15:18:38.268Z",
-  "beijingDate": "2026-12-24",
-  "durationMs": 114894,
+  "generatedAt": "2026-12-24T20:59:44.482Z",
+  "beijingDate": "2026-12-25",
+  "durationMs": 111075,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 25,
-    "enriched": 5,
+    "cached": 24,
+    "enriched": 3,
     "pruned": 0,
-    "filteredSpam": 10,
+    "filteredSpam": 6,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 20,
+    "totalItems": 21,
     "googleNewsUrls": 3,
     "cacheHits": 3,
     "decodedOffline": 0,
@@ -22,35 +22,35 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 271,
-    "afterL1HardFilter": 35,
-    "afterL3Dedup": 30,
-    "afterLlmAndL4": 20,
-    "finalPublished": 20,
-    "droppedL1": 236,
+    "rawFetched": 261,
+    "afterL1HardFilter": 32,
+    "afterL3Dedup": 27,
+    "afterLlmAndL4": 21,
+    "finalPublished": 21,
+    "droppedL1": 229,
     "droppedDedup": 5,
-    "droppedLlmSpam": 10,
-    "featuredCount": 9
+    "droppedLlmSpam": 6,
+    "featuredCount": 8
   },
   "totals": {
-    "rawFetched": 271,
-    "inWindow": 35,
-    "filteredOnlineOrNoise": 236,
+    "rawFetched": 261,
+    "inWindow": 32,
+    "filteredOnlineOrNoise": 229,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 10,
+    "filteredByLlmSpam": 6,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
-    "finalDeduped": 20,
-    "events": 18,
+    "finalDeduped": 21,
+    "events": 19,
     "leads": 2,
     "datedSocial": 0,
     "upcomingLeads": 2,
     "industryNews": 0,
-    "upcoming": 14,
-    "recentPast": 4,
+    "upcoming": 16,
+    "recentPast": 3,
     "socialLeads": 2,
-    "official": 18
+    "official": 19
   },
   "bySource": {
     "lianpu": {
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 151,
-      "afterPreFilter": 51,
-      "afterDetail": 51,
-      "afterVenue": 45,
-      "afterMarketing": 45,
-      "fetched": 45,
+      "rawFound": 122,
+      "afterPreFilter": 43,
+      "afterDetail": 43,
+      "afterVenue": 36,
+      "afterMarketing": 36,
+      "fetched": 36,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -97,23 +97,22 @@
     "official": {
       "fetched": 29,
       "errors": [
-        "CCF-YOCSEF: HTTP 403",
-        "AliyunTrainingCamp: HTTP 0"
+        "CCF-YOCSEF: HTTP 403"
       ],
       "tier": "A",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "hangzhou-hubs": {
-      "fetched": 2,
-      "rawScanned": 34,
+      "fetched": 3,
+      "rawScanned": 35,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 23,
+      "fetched": 24,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
@@ -122,7 +121,7 @@
         "jike": 0,
         "embodiedHardware": 6,
         "vcIndustry": 0,
-        "nicheCommunities": 10
+        "nicheCommunities": 11
       },
       "errors": [],
       "tier": "B",
@@ -131,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 22,
+      "fetched": 20,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -149,14 +148,14 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 2,
+      "fetched": 3,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "news": {
-      "fetched": 23,
+      "fetched": 21,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -164,7 +163,7 @@
     }
   },
   "byChannel": {
-    "official": 18,
+    "official": 19,
     "niche": 2
   },
   "byLeadKind": {
@@ -176,31 +175,32 @@
     "community": 2
   },
   "byCategory": {
-    "跨界与学术沙龙": 10,
+    "跨界与学术沙龙": 11,
     "实操工作坊": 5,
     "黑客松·Demo": 2,
-    "创始人·主理人局": 3
+    "产业与商业峰会": 2,
+    "创始人·主理人局": 1
   },
   "byHub": {
-    "良渚": 1,
+    "良渚": 2,
     "未来科技城": 2,
     "云谷·西湖": 5,
-    "滨江高新": 3,
-    "钱江新城": 3,
-    "其他片区": 6
+    "滨江高新": 2,
+    "钱江新城": 5,
+    "其他片区": 5
   },
   "byIntent": {
     "knowledge": 7,
-    "collab": 7,
-    "both": 6
+    "collab": 6,
+    "both": 8
   },
   "byDistrict": {
-    "杭州市区": 5,
-    "萧山区": 2,
+    "萧山区": 4,
+    "杭州市区": 4,
     "上城区": 1,
-    "滨江区": 3,
+    "滨江区": 2,
     "西湖区": 5,
-    "良渚": 1,
+    "良渚": 2,
     "余杭区": 2,
     "钱塘区": 1
   }
