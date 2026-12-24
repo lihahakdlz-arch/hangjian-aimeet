@@ -8659,5 +8659,107 @@
     "recommendReason": "在真实场馆实操搭建外贸AI智能体，兼顾落地方法与产业交流。",
     "_cachedAt": "2026-12-24T04:16:15.534Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c49b300f38007a28": {
+    "id": "hdx-7893004354100",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "企业自办「获客实战工作坊」，实为AI获客工具/课程的销售转化场，属引流课性质",
+    "date": "2027-01-16",
+    "hubZone": "云谷·西湖",
+    "organizer": "光年AI",
+    "knowledgeScore": 25,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "获客营销"
+    ],
+    "collabTags": [
+      "销售转化"
+    ],
+    "audienceHint": "谨慎，适合比价工具者",
+    "recommendReason": "场地即主办方办公室，内容围绕其获客产品转化，非中立干货分享",
+    "_cachedAt": "2026-12-24T15:18:38.252Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d752d421a26f02a0": {
+    "id": "lianpu-22096f4e10",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-30",
+    "hubZone": "良渚",
+    "organizer": "酷文文化传播有限公司",
+    "knowledgeScore": 68,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "行业洞察",
+      "数字文化",
+      "AI应用"
+    ],
+    "collabTags": [
+      "生态合作",
+      "产业对接"
+    ],
+    "audienceHint": "数字文创与AI从业者",
+    "recommendReason": "良渚数字文化社区内探讨AI与数字文化融合，适合找内容与场景合作方",
+    "_cachedAt": "2026-12-24T15:18:38.252Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "032063fb63da9d41": {
+    "id": "hdx-2893045602811",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "「如何用AI重新做一遍你的生意」典型引流课话术，主办方仅写活动行主办方、无真实机构与议程",
+    "date": "2027-01-02",
+    "hubZone": "云谷·西湖",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "引流课"
+    ],
+    "collabTags": [],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "标题即卖课钩子，主办与议程信息缺失，干货与对接价值难判断",
+    "_cachedAt": "2026-12-24T15:18:38.252Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ec8f78857e0c7805": {
+    "id": "hdx-7893047125911",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "同一标题在一周内重复开场的引流型沙龙，主办方模糊、无具体议程，属招生转化场",
+    "date": "2027-01-09",
+    "hubZone": "云谷·西湖",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "引流课"
+    ],
+    "collabTags": [],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "系列化重复开场、信息不透明，更像课程招生而非真实行业交流",
+    "_cachedAt": "2026-12-24T15:18:38.252Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "fd501825b760150b": {
+    "id": "hdx-3892161353900",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "股票期货量化AI属荐股理财推介，办公室小场地开讲，实为投资理财引流转化",
+    "date": "2026-12-27",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 10,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "理财推介"
+    ],
+    "collabTags": [],
+    "audienceHint": "不适合科技从业者",
+    "recommendReason": "以AI名义包装股票期货推介，与科技创业生态无关，风险较高",
+    "_cachedAt": "2026-12-24T15:18:38.252Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

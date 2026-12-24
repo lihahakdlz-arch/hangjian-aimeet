@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-24T04:16:15.551Z",
+  "generatedAt": "2026-12-24T15:18:38.268Z",
   "beijingDate": "2026-12-24",
   "funnel": {
-    "rawFetched": 288,
-    "afterL1HardFilter": 33,
-    "afterL3Dedup": 28,
-    "afterLlmAndL4": 21,
-    "finalPublished": 21,
-    "droppedL1": 255,
+    "rawFetched": 271,
+    "afterL1HardFilter": 35,
+    "afterL3Dedup": 30,
+    "afterLlmAndL4": 20,
+    "finalPublished": 20,
+    "droppedL1": 236,
     "droppedDedup": 5,
-    "droppedLlmSpam": 7,
-    "featuredCount": 8
+    "droppedLlmSpam": 10,
+    "featuredCount": 9
   },
-  "droppedCount": 255,
+  "droppedCount": 236,
   "droppedByReason": {
-    "超出时间窗口": 220,
-    "纯线上活动": 10,
+    "超出时间窗口": 204,
+    "纯线上活动": 9,
     "纯行业新闻或非活动线索": 9,
-    "线索发布时间过久": 8,
+    "线索发布时间过久": 7,
     "初始评分过低(43)": 1,
     "初始评分过低(46)": 2,
-    "已落幕新闻/回顾": 2,
+    "已落幕新闻/回顾": 1,
     "社媒闲聊/打卡": 3
   },
   "dropped": [
@@ -264,13 +264,6 @@
     },
     {
       "title": "36Kr AI Builder Meet Up",
-      "source": "联谱 · 杭州 AI",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Grok Bot Meetup · 第二场 | 杭州",
       "source": "联谱 · 杭州 AI",
       "tier": "A",
       "stage": "L1",
@@ -690,13 +683,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "2026 GAIC 全球人工智能大会 —— （杭州）良渚峰会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "如何优雅的使用世界一流大模型",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -711,20 +697,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Agent 数字员工驱动组织新生与业务增长",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -733,6 +705,20 @@
     },
     {
       "title": "《FDE 架构设计之 Agent Swarm 架构设计》",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -754,6 +740,34 @@
     },
     {
       "title": "Codex/AI智能体 IP短视频增长实战营",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -789,160 +803,6 @@
     },
     {
       "title": "百城千县黑客松计划（杭州交流会）",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "类脑启智·具身未来——2026电子信息制造行业具身智能解决方案联合发布会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026第二届具身智能产业数字化峰会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026中国具身智能机器人产业大会暨展览会 · 杭州",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "山南投融汇x智元机器人「具身智能」机构日",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026全球人工智能大会·具身智能产业博览会 盛大启幕",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026 AI Partner-AI+产业大会 杭州分会场暨 “幸会杭州 机汇富春”具身智能产业链对",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "香港科大学公开课 | 4月18日杭州站：《机器人与具身智能——从技术突破到产业变革》",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026中国具身智能机器人产业大会暨展览会(杭州)-AI引领，智驱科技未来",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "物理AI（机器人）产业对接大会——连接机器人产业链",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州2027秋季创业营-加入中国一线的创业者社区:前沿创新项目AI机器人AI芯片/基础模型/推理模型",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州前沿创新项目AI机器人AI芯片/基础模型/推理模型2027秋季创业营-加入中国一线的创业者社区",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026具身移动机器人暨轮式人形机器人年会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "第九届中国机器人峰会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Ai超级个体国际科技创业 智能机器人 资源",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -998,28 +858,49 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
+      "title": "Xmind WORKSHOP | 一起种颗问号种子",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "第四届 AI变现实操工作坊",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "纯线上活动"
-    },
-    {
-      "title": "WorkBuddy AI办公实操工作坊！",
+      "title": "AI 硬件出海第一站：闭门会聊透CES参展",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "8.19 杭州【AI 实战工作坊】",
+      "title": "【AI + 硬件专场】解析智能硬件市场趋势与交互新可能 | 2026 网易创新企业大会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "AI硬件沙龙：“硬件搭台、软件唱戏”",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州最火机器人/ai硬件沙龙：技术、市场与全域营销！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "AI硬件沙龙：“硬件搭台、软件唱戏”-6月机器人主题月",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "BEYOND Expo-AI+智能硬件融合创新峰会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1306,18 +1187,18 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "面向全国！杭州市“AI+制造”创新应用大赛报名启动",
-      "source": "具身硬件 · 凤凰网",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "纯行业新闻或非活动线索"
-    },
-    {
       "title": "火热报名中：求是缘半导体联盟2026峰会暨年会|11月28-29日 杭州",
       "source": "具身硬件 · 电子工程专辑EE Times China",
       "tier": "B",
       "stage": "L1",
       "reason": "线索发布时间过久"
+    },
+    {
+      "title": "面向全国！杭州市“AI+制造”创新应用大赛报名启动",
+      "source": "具身硬件 · 凤凰网",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "2026白马湖游戏科技创新大会暨游戏科创大赛即将启幕 两场专业活动即日起开放报名",
@@ -1355,13 +1236,6 @@
       "reason": "纯行业新闻或非活动线索"
     },
     {
-      "title": "Agentic Data Stack Meetup-Hangzhou",
-      "source": "Luma · 杭州直达 · Luma",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "线索发布时间过久"
-    },
-    {
       "title": "Grok Bot Meetup Hangzhou",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
@@ -1369,14 +1243,21 @@
       "reason": "初始评分过低(43)"
     },
     {
-      "title": "Grok Bot Meetup Changzhou",
+      "title": "Agentic Data Stack Meetup-Hangzhou",
+      "source": "Luma · 杭州直达 · Luma",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "线索发布时间过久"
+    },
+    {
+      "title": "Pre CES MeetUp: CES 2027 行前见面会 · 杭州",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
       "stage": "L1",
       "reason": "初始评分过低(46)"
     },
     {
-      "title": "Pre CES MeetUp: CES 2027 行前见面会 · 杭州",
+      "title": "Grok Bot Meetup Changzhou",
       "source": "Luma · 杭州直达 · Luma",
       "tier": "B",
       "stage": "L1",
@@ -1388,13 +1269,6 @@
       "tier": "B",
       "stage": "L1",
       "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来已来，迎你出招！这场卓越人才论坛在杭共话AI时代人才变革",
-      "source": "高校与学术 · 浙大/西湖大学/之江实验室 · 杭州网",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "已落幕新闻/回顾"
     },
     {
       "title": "香港大学卓越人才论坛杭州站举行 携手浙江科技产业新力量 共探AI时代人才培育与产业创新",
@@ -1432,13 +1306,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agentic Data Stack 杭州站 × Bonjour！ 11 月 28 日，Agentic Data Stack 首场 MeetUp 在杭州",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "杭州的Grok @bot 社区活动 有1000+人 Chinese AI community is 牛逼 @elonmusk",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1460,6 +1327,13 @@
       "reason": "纯行业新闻或非活动线索"
     },
     {
+      "title": "麦田有自己的身子了🫰 FoloToy 寄来 6 台 AI Passport，我全刷成了「麦田卡 · 官方定制版」。 开机三步：连 Wi-Fi，填麦田地",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "🚀 SpaceXSI 社区大使负责人也给杭州活动点赞了！ 这次筹办也是我通过 Bot 密切和 @benln 沟通筹办的事项等等 全程 Bot 作为我的",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1467,11 +1341,18 @@
       "reason": "社媒闲聊/打卡"
     },
     {
-      "title": "杭州见｜Data Stack Meetup x Bonjour! Bonjour! 的技术负责人 Limin @limin_lmg 会在 Agentic",
+      "title": "昨天杭州这场 Grok Bot 线下交流会，人数比我想的多太多。 据组织者和参会者发帖，11 月 29 日下午在上城区首章新所举办的 Grok Bot",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
-      "reason": "线索发布时间过久"
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Agentic Data Stack 杭州站 × Bonjour！ 11 月 28 日，Agentic Data Stack 首场 MeetUp 在杭州",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
     },
     {
       "title": "刚刚突然意识到，咱们「良渚疯狂星期四」的聚会常客，大多都是有一个一岁左右宝宝的奶爸，于是我们日常交流 AI 话题的时候，还会聊育娃话题。这种氛围也是很难",
@@ -1486,13 +1367,6 @@
       "tier": "D",
       "stage": "L1",
       "reason": "纯行业新闻或非活动线索"
-    },
-    {
-      "title": "麦田有自己的身子了🫰 FoloToy 寄来 6 台 AI Passport，我全刷成了「麦田卡 · 官方定制版」。 开机三步：连 Wi-Fi，填麦田地",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
     },
     {
       "title": "AI 时代什么事情最重要？多到线下活动与真实、优质的朋友们链接，肯定是其中之一！！ 比如来参加韭二老师 @li9292 和铁柱老师 @cgnot996",
@@ -1649,22 +1523,8 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI·道高校行系列活动-杭州站",
-      "source": "公众号线索 · 深潮TechFlow",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "36氪AI Builder MeetUp杭州站：从AI硬件到产品落地，年轻Builder分享创业实践",
       "source": "全网情报 · 36氪",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2027第二届杭州国际具身机器人场景应用大赛启动",
-      "source": "全网情报 · 央视网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -1686,6 +1546,13 @@
     {
       "title": "具身向实，智塑领军——第七届中国机器人行业年会在杭州举行",
       "source": "全网情报 · Jiemian.com",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2027第二届杭州国际具身机器人场景应用大赛启动",
+      "source": "全网情报 · 央视网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
