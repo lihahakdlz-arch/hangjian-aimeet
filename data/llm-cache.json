@@ -8635,5 +8635,29 @@
     "recommendReason": "内容只是往期聚会的社媒战报，无日期无入口；建议追踪该社区下一场线下 Meetup。",
     "_cachedAt": "2026-12-23T15:24:56.484Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cd6db1538ff90b60": {
+    "id": "hdx-3893010424500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-30",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 78,
+    "collabScore": 66,
+    "knowledgeTags": [
+      "实操工作坊",
+      "行业洞察",
+      "AI智能体"
+    ],
+    "collabTags": [
+      "产业对接",
+      "同行交流"
+    ],
+    "audienceHint": "外贸从业者与企业主",
+    "recommendReason": "在真实场馆实操搭建外贸AI智能体，兼顾落地方法与产业交流。",
+    "_cachedAt": "2026-12-24T04:16:15.534Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
