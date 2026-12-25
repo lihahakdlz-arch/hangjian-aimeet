@@ -1,31 +1,44 @@
 {
-  "generatedAt": "2026-12-25T11:19:12.647Z",
-  "beijingDate": "2026-12-25",
+  "generatedAt": "2026-12-25T18:08:37.415Z",
+  "beijingDate": "2026-12-26",
   "funnel": {
-    "rawFetched": 280,
-    "afterL1HardFilter": 39,
-    "afterL3Dedup": 34,
-    "afterLlmAndL4": 26,
-    "finalPublished": 26,
-    "droppedL1": 241,
-    "droppedDedup": 5,
-    "droppedLlmSpam": 8,
+    "rawFetched": 272,
+    "afterL1HardFilter": 35,
+    "afterL3Dedup": 31,
+    "afterLlmAndL4": 23,
+    "finalPublished": 23,
+    "droppedL1": 237,
+    "droppedDedup": 4,
+    "droppedLlmSpam": 7,
     "featuredCount": 8
   },
-  "droppedCount": 241,
+  "droppedCount": 237,
   "droppedByReason": {
-    "超出时间窗口": 209,
-    "纯线上活动": 9,
-    "纯行业新闻或非活动线索": 7,
+    "超出时间窗口": 207,
+    "纯线上活动": 7,
+    "纯行业新闻或非活动线索": 9,
     "线索发布时间过久": 10,
     "初始评分过低(46)": 2,
-    "已落幕新闻/回顾": 1,
-    "社媒闲聊/打卡": 3
+    "社媒闲聊/打卡": 2
   },
   "dropped": [
     {
       "title": "一起玩硬件 · 杭州 AI 硬件 Workshop",
       "source": "主理人精选 · STACK ANYWAY",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "米陌科技产品更新发布会：五大发布一次讲清",
+      "source": "联谱 · 杭州 AI",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "AI for Science：从大模型到实验室",
+      "source": "联谱 · 杭州 AI",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -682,20 +695,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Agent 数字员工驱动组织新生与业务增长",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -711,6 +710,20 @@
     },
     {
       "title": "“让每个AI梦想都有回响”2026 AI OPC创新沙龙暨AI Agent超级工场二期揭幕仪式",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1249,13 +1262,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "火热报名中：求是缘半导体联盟2026峰会暨年会|11月28-29日 杭州",
-      "source": "具身硬件 · 电子工程专辑EE Times China",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "线索发布时间过久"
-    },
-    {
       "title": "面向全国！杭州市“AI+制造”创新应用大赛报名启动",
       "source": "具身硬件 · 凤凰网",
       "tier": "B",
@@ -1333,11 +1339,11 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "火热报名中：求是缘半导体联盟2026峰会暨年会|11月28-29日 杭州",
-      "source": "高校与学术 · 浙大/西湖大学/之江实验室 · 电子工程专辑EE Times China",
+      "title": "香港大学卓越人才论坛杭州站举行 携手浙江科技产业新力量 共探AI时代人才培育与产业创新",
+      "source": "高校与学术 · 浙大/西湖大学/之江实验室 · 资讯",
       "tier": "B",
       "stage": "L1",
-      "reason": "线索发布时间过久"
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "🔥 AI·道杭州站圆满落幕｜中国数谷涌动 AI 创新浪潮！ 12 月 4 日，AI·道高校行杭州站在中国数谷·金融行业数据协同创新中心圆满举行。 活动",
@@ -1372,7 +1378,7 @@
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
-      "reason": "已落幕新闻/回顾"
+      "reason": "线索发布时间过久"
     },
     {
       "title": "一天4节干货实操课，还顺手用chatcut帮业主方做了活动后宣，这样的营销AI落地服务到位不到位，欢迎在杭州，想做企业AI落地咨询和培训的企业，联系我。",
@@ -1438,11 +1444,25 @@
       "reason": "社媒闲聊/打卡"
     },
     {
+      "title": "🚀 不出意外的话，老叶 @leaf_sanren 将在下个月的杭州 Antigravity 开发者大会上分享 国内把 Antigravity + ge",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "线索发布时间过久"
+    },
+    {
       "title": "我们12月19号会在杭州阿里云谷中心办一场AI硬件的线下的学习工坊，给所有参加的小伙伴准备了： 1.一个免费的cc的账号 2.硬件开发板（可以带走） 3",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
       "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州魔搭社区见闻：具身智能圈的震动 杭州魔搭社区见闻：具身智能圈的震动 这个问题里面其实分好多个行业、好多方面去讲。我想特别分享一个感触：上周我在杭州云",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "周末准备做一期懒人AI 做SEO 的分享，基本上靠 AI完成了80%的工作。 这些都是卖课的不会教给你的知识（因为他们根本不深入一线） 朋友们有在杭州的",
@@ -1466,20 +1486,6 @@
       "reason": "线索发布时间过久"
     },
     {
-      "title": "杭州的AI氛围真的太浓厚了🤣 杭州GrokBot Meetup从最开始200人，已经变成现在的千人场！！！太夸张了 真 · Personal Agen",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "社媒闲聊/打卡"
-    },
-    {
-      "title": "杭州OPC·AI轻创业主题沙龙（限30人免费）",
-      "source": "小红书 · 艺类OPC创业圈（小红书）",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "贾维斯 × 轻创OPC「技术伙伴招募沙龙」· 杭州聚光中心",
       "source": "小红书 · 刘小欢喜 / 轻创OPC（小红书）",
       "tier": "D",
@@ -1494,29 +1500,8 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "杭州｜野芒 OPC 12月排期（6场周末免费线下沙龙）",
-      "source": "小红书 · 野芒增长局（小红书）",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "纯线上活动"
-    },
-    {
       "title": "12.17 杭州AI实战大会「抢单与破局」（联合阿里巴巴·限时免费）",
       "source": "小红书 · 杭州创业圈（小红书）",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "纯线上活动"
-    },
-    {
-      "title": "We Love AI（OPC）首届创新创业大赛·杭州路演",
-      "source": "小红书 · Liora星星 / OPC创投基金（小红书）",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州12月 21 场 AI 活动全汇总（含跨年/圣诞峰会）",
-      "source": "小红书 · 我是王小磊（小红书）",
       "tier": "D",
       "stage": "L1",
       "reason": "纯线上活动"
@@ -1527,13 +1512,6 @@
       "tier": "D",
       "stage": "L1",
       "reason": "纯线上活动"
-    },
-    {
-      "title": "拱墅区周六线下局：聊聊 AI 与跨境出海",
-      "source": "小红书 · 认真学习（小红书）",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
     },
     {
       "title": "36氪AI Builder MeetUp杭州站：从AI硬件到产品落地，年轻Builder分享创业实践",
@@ -1606,13 +1584,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "2027第二届杭州国际具身机器人场景应用大赛启动",
-      "source": "全网情报 · 央视网",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "1:1复刻真实岗位、引入“赛中验标” 第二届杭州具身机器人场景应用大赛启动",
       "source": "全网情报 · 杭州政协",
       "tier": "C",
@@ -1620,15 +1591,15 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "「具身至临 开放无界」 2026长三角具身智能产业开放合作大会在杭州临平算力小镇举行",
-      "source": "全网情报 · Jiemian.com",
+      "title": "全球招募！2027第二届杭州国际具身机器人场景应用大赛启动",
+      "source": "全网情报 · 凤凰网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "全球招募！2027第二届杭州国际具身机器人场景应用大赛启动",
-      "source": "全网情报 · 凤凰网",
+      "title": "「具身至临 开放无界」 2026长三角具身智能产业开放合作大会在杭州临平算力小镇举行",
+      "source": "全网情报 · Jiemian.com",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
