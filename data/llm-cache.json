@@ -8832,5 +8832,65 @@
     "recommendReason": "垂直切入智能金融落地场景，适合银行、券商科技部门找方案与同行交流。",
     "_cachedAt": "2026-12-24T20:59:44.291Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "835ef312dbf6d328": {
+    "id": "tencent-salon-2641",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题为「FDE 精英班·敏捷班」，属培训课程招生；场馆仅写「杭州（详见腾讯云开发者沙龙页）」无真实场地，且标注报名已满无参与入口",
+    "date": "2027-01-10",
+    "hubZone": "其他片区",
+    "organizer": "腾讯云开发者社区",
+    "knowledgeScore": 35,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "培训课程"
+    ],
+    "collabTags": [],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "本质为付费训练班招生页，无具体场馆与议程，技术干货不可预期。",
+    "_cachedAt": "2026-12-25T03:58:18.071Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "2109c6c72f9c31e9": {
+    "id": "hdx-3856428245900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 72,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "硬件/具身",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "路演/投融资"
+    ],
+    "audienceHint": "机器人产业链上下游企业",
+    "recommendReason": "国际博览中心落地的机器人全产业链对接场，适合找供应链伙伴与场景方。",
+    "_cachedAt": "2026-12-25T03:58:18.071Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4e9f477e27b4d9f8": {
+    "id": "hdx-3893152167511",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "「两天一夜·闭门实战营」为高价训练营招生，地点仅写「杭州酒店」无真实场馆与明确主办方，无议程与嘉宾信息",
+    "date": "2027-01-09",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 20,
+    "collabScore": 15,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不建议报名",
+    "recommendReason": "信息极不透明的高价闭门训练营，缺场馆与主办方，报名前需高度警惕。",
+    "_cachedAt": "2026-12-25T03:58:18.071Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

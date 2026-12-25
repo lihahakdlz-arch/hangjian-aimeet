@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-24T20:59:44.482Z",
+  "generatedAt": "2026-12-25T03:58:18.169Z",
   "beijingDate": "2026-12-25",
-  "durationMs": 111075,
+  "durationMs": 115196,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 24,
+    "cached": 28,
     "enriched": 3,
     "pruned": 0,
-    "filteredSpam": 6,
+    "filteredSpam": 8,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 21,
+    "totalItems": 23,
     "googleNewsUrls": 3,
     "cacheHits": 3,
     "decodedOffline": 0,
@@ -22,35 +22,35 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 261,
-    "afterL1HardFilter": 32,
-    "afterL3Dedup": 27,
-    "afterLlmAndL4": 21,
-    "finalPublished": 21,
-    "droppedL1": 229,
+    "rawFetched": 280,
+    "afterL1HardFilter": 36,
+    "afterL3Dedup": 31,
+    "afterLlmAndL4": 23,
+    "finalPublished": 23,
+    "droppedL1": 244,
     "droppedDedup": 5,
-    "droppedLlmSpam": 6,
+    "droppedLlmSpam": 8,
     "featuredCount": 8
   },
   "totals": {
-    "rawFetched": 261,
-    "inWindow": 32,
-    "filteredOnlineOrNoise": 229,
+    "rawFetched": 280,
+    "inWindow": 36,
+    "filteredOnlineOrNoise": 244,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 6,
+    "filteredByLlmSpam": 8,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
-    "finalDeduped": 21,
-    "events": 19,
-    "leads": 2,
+    "finalDeduped": 23,
+    "events": 20,
+    "leads": 3,
     "datedSocial": 0,
-    "upcomingLeads": 2,
+    "upcomingLeads": 3,
     "industryNews": 0,
-    "upcoming": 16,
+    "upcoming": 17,
     "recentPast": 3,
-    "socialLeads": 2,
-    "official": 19
+    "socialLeads": 3,
+    "official": 21
   },
   "bySource": {
     "lianpu": {
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 122,
-      "afterPreFilter": 43,
-      "afterDetail": 43,
-      "afterVenue": 36,
-      "afterMarketing": 36,
-      "fetched": 36,
+      "rawFound": 206,
+      "afterPreFilter": 65,
+      "afterDetail": 65,
+      "afterVenue": 59,
+      "afterMarketing": 59,
+      "fetched": 59,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -95,7 +95,7 @@
       "healthAlert": false
     },
     "official": {
-      "fetched": 29,
+      "fetched": 30,
       "errors": [
         "CCF-YOCSEF: HTTP 403"
       ],
@@ -112,7 +112,7 @@
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 24,
+      "fetched": 22,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
@@ -121,7 +121,7 @@
         "jike": 0,
         "embodiedHardware": 6,
         "vcIndustry": 0,
-        "nicheCommunities": 11
+        "nicheCommunities": 9
       },
       "errors": [],
       "tier": "B",
@@ -130,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 20,
+      "fetched": 19,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -155,7 +155,7 @@
       "healthAlert": false
     },
     "news": {
-      "fetched": 21,
+      "fetched": 19,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -163,22 +163,22 @@
     }
   },
   "byChannel": {
-    "official": 19,
+    "official": 21,
     "niche": 2
   },
   "byLeadKind": {
     "dated_social": 0,
-    "upcoming_lead": 2,
+    "upcoming_lead": 3,
     "industry_news": 0
   },
   "byLeadPlatform": {
-    "community": 2
+    "community": 3
   },
   "byCategory": {
     "跨界与学术沙龙": 11,
     "实操工作坊": 5,
-    "黑客松·Demo": 2,
-    "产业与商业峰会": 2,
+    "黑客松·Demo": 3,
+    "产业与商业峰会": 3,
     "创始人·主理人局": 1
   },
   "byHub": {
@@ -186,17 +186,17 @@
     "未来科技城": 2,
     "云谷·西湖": 5,
     "滨江高新": 2,
-    "钱江新城": 5,
-    "其他片区": 5
+    "钱江新城": 6,
+    "其他片区": 6
   },
   "byIntent": {
     "knowledge": 7,
-    "collab": 6,
-    "both": 8
+    "collab": 7,
+    "both": 9
   },
   "byDistrict": {
-    "萧山区": 4,
-    "杭州市区": 4,
+    "萧山区": 5,
+    "杭州市区": 5,
     "上城区": 1,
     "滨江区": 2,
     "西湖区": 5,
