@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-25T18:08:37.415Z",
+  "generatedAt": "2026-12-25T23:40:02.023Z",
   "beijingDate": "2026-12-26",
   "funnel": {
-    "rawFetched": 272,
-    "afterL1HardFilter": 35,
-    "afterL3Dedup": 31,
+    "rawFetched": 274,
+    "afterL1HardFilter": 34,
+    "afterL3Dedup": 30,
     "afterLlmAndL4": 23,
     "finalPublished": 23,
-    "droppedL1": 237,
+    "droppedL1": 240,
     "droppedDedup": 4,
     "droppedLlmSpam": 7,
     "featuredCount": 8
   },
-  "droppedCount": 237,
+  "droppedCount": 240,
   "droppedByReason": {
-    "超出时间窗口": 207,
+    "超出时间窗口": 210,
     "纯线上活动": 7,
-    "纯行业新闻或非活动线索": 9,
+    "纯行业新闻或非活动线索": 10,
     "线索发布时间过久": 10,
-    "初始评分过低(46)": 2,
+    "初始评分过低(46)": 1,
     "社媒闲聊/打卡": 2
   },
   "dropped": [
@@ -695,7 +695,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
+      "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -723,7 +723,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agent 数字员工驱动组织新生与业务增长",
+      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -814,34 +814,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "类脑启智·具身未来——2026电子信息制造行业具身智能解决方案联合发布会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -892,6 +864,34 @@
     },
     {
       "title": "2026中国具身智能机器人产业大会暨展览会(杭州)-AI引领，智驱科技未来",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "未来智造·具身智能体验活动",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "未来智造·具身智能体验活动",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -976,6 +976,20 @@
     },
     {
       "title": "GRTC全球机器人才技大赛",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "8.19 杭州【AI 实战工作坊】",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "PR Mini工作坊 01 | 摄影师个人网站设计与制作",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1297,6 +1311,13 @@
       "reason": "线索发布时间过久"
     },
     {
+      "title": "远程兼职｜招 Mac 和 Windows 测试员各 1 名，80 元/人，当天结算",
+      "source": "电鸭社区 · 杭州",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
       "source": "魔搭社区 · 杭州 · 人民网-图片频道",
       "tier": "B",
@@ -1316,13 +1337,6 @@
       "tier": "B",
       "stage": "L1",
       "reason": "线索发布时间过久"
-    },
-    {
-      "title": "Pre CES MeetUp: CES 2027 行前见面会 · 杭州",
-      "source": "Luma · 杭州直达 · Luma",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "初始评分过低(46)"
     },
     {
       "title": "Grok Bot Meetup Changzhou",
@@ -1423,13 +1437,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "🔥 不得不说 @li9292 韭二老师的资源太强了！ 11 月 29 日杭州 Grok Bot Meetup 直接升级为 ⬇️ 💥 杭州 Grok",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "分享个好消息！昨天公布完麦田卡赞助方 FoloToy，今天同步一下咱们杭州线下分享会的账号赞助方：TWMac。 后天（12/19 周六）杭州现场的一等奖",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1484,6 +1491,13 @@
       "tier": "D",
       "stage": "L1",
       "reason": "线索发布时间过久"
+    },
+    {
+      "title": "🔥 不得不说 @li9292 韭二老师的资源太强了！ 11 月 29 日杭州 Grok Bot Meetup 直接升级为 ⬇️ 💥 杭州 Grok",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
     },
     {
       "title": "贾维斯 × 轻创OPC「技术伙伴招募沙龙」· 杭州聚光中心",
@@ -1579,6 +1593,13 @@
     {
       "title": "具身向实，智塑领军——第七届中国机器人行业年会在杭州举行",
       "source": "全网情报 · Jiemian.com",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2027第二届杭州国际具身机器人场景应用大赛启动",
+      "source": "全网情报 · 央视网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
