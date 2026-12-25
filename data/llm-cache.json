@@ -8892,5 +8892,77 @@
     "recommendReason": "信息极不透明的高价闭门训练营，缺场馆与主办方，报名前需高度警惕。",
     "_cachedAt": "2026-12-25T03:58:18.071Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "055f89dbb39d5eea": {
+    "id": "bonjour-6b2e232524b75ebea2b47409",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "云谷·西湖",
+    "organizer": "培风社",
+    "knowledgeScore": 88,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "技术深度",
+      "开发者大会",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "生态合作",
+      "开发者社群"
+    ],
+    "audienceHint": "AI开发者与技术负责人",
+    "recommendReason": "看Google、NVIDIA嘉宾拆解Agent真实项目边界，适合开发者判断落地路径。",
+    "_cachedAt": "2026-12-25T11:19:12.542Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ab5eb8c7da4ad47a": {
+    "id": "hdx-7893153324111",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 78,
+    "collabScore": 86,
+    "knowledgeTags": [
+      "硬件/具身",
+      "行业洞察",
+      "产业趋势"
+    ],
+    "collabTags": [
+      "产业对接",
+      "创始人/决策者",
+      "投融资"
+    ],
+    "audienceHint": "人形机器人从业者与投资人",
+    "recommendReason": "人形机器人产业链年度聚会，适合找供应商、客户与投资标的。",
+    "_cachedAt": "2026-12-25T11:19:12.542Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "05533de7ea7afbeb": {
+    "id": "hdx-3893131221100",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 58,
+    "collabScore": 48,
+    "knowledgeTags": [
+      "AI工具",
+      "实操应用"
+    ],
+    "collabTags": [
+      "同行交流",
+      "社群学习"
+    ],
+    "audienceHint": "想用AI提效的职场人",
+    "recommendReason": "本地AI工具研习，适合带着具体场景来交流提效方法。",
+    "_cachedAt": "2026-12-25T11:19:12.542Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

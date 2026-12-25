@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-25T03:58:18.169Z",
+  "generatedAt": "2026-12-25T11:19:12.647Z",
   "beijingDate": "2026-12-25",
-  "durationMs": 115196,
+  "durationMs": 117869,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 28,
+    "cached": 31,
     "enriched": 3,
     "pruned": 0,
     "filteredSpam": 8,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 23,
+    "totalItems": 26,
     "googleNewsUrls": 3,
     "cacheHits": 3,
     "decodedOffline": 0,
@@ -23,34 +23,34 @@
   },
   "funnel": {
     "rawFetched": 280,
-    "afterL1HardFilter": 36,
-    "afterL3Dedup": 31,
-    "afterLlmAndL4": 23,
-    "finalPublished": 23,
-    "droppedL1": 244,
+    "afterL1HardFilter": 39,
+    "afterL3Dedup": 34,
+    "afterLlmAndL4": 26,
+    "finalPublished": 26,
+    "droppedL1": 241,
     "droppedDedup": 5,
     "droppedLlmSpam": 8,
     "featuredCount": 8
   },
   "totals": {
     "rawFetched": 280,
-    "inWindow": 36,
-    "filteredOnlineOrNoise": 244,
+    "inWindow": 39,
+    "filteredOnlineOrNoise": 241,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
     "filteredByLlmSpam": 8,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
-    "finalDeduped": 23,
-    "events": 20,
+    "finalDeduped": 26,
+    "events": 23,
     "leads": 3,
     "datedSocial": 0,
     "upcomingLeads": 3,
     "industryNews": 0,
-    "upcoming": 17,
+    "upcoming": 20,
     "recentPast": 3,
     "socialLeads": 3,
-    "official": 21
+    "official": 23
   },
   "bySource": {
     "lianpu": {
@@ -68,7 +68,7 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 206,
+      "rawFound": 198,
       "afterPreFilter": 65,
       "afterDetail": 65,
       "afterVenue": 59,
@@ -104,15 +104,15 @@
       "healthAlert": false
     },
     "hangzhou-hubs": {
-      "fetched": 3,
-      "rawScanned": 35,
+      "fetched": 2,
+      "rawScanned": 32,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 22,
+      "fetched": 23,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
@@ -121,7 +121,7 @@
         "jike": 0,
         "embodiedHardware": 6,
         "vcIndustry": 0,
-        "nicheCommunities": 9
+        "nicheCommunities": 10
       },
       "errors": [],
       "tier": "B",
@@ -130,7 +130,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 19,
+      "fetched": 20,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -148,7 +148,7 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 3,
+      "fetched": 2,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -163,8 +163,8 @@
     }
   },
   "byChannel": {
-    "official": 21,
-    "niche": 2
+    "official": 23,
+    "niche": 3
   },
   "byLeadKind": {
     "dated_social": 0,
@@ -175,31 +175,31 @@
     "community": 3
   },
   "byCategory": {
-    "跨界与学术沙龙": 11,
+    "跨界与学术沙龙": 12,
     "实操工作坊": 5,
+    "产业与商业峰会": 5,
     "黑客松·Demo": 3,
-    "产业与商业峰会": 3,
     "创始人·主理人局": 1
   },
   "byHub": {
     "良渚": 2,
     "未来科技城": 2,
-    "云谷·西湖": 5,
+    "云谷·西湖": 6,
     "滨江高新": 2,
-    "钱江新城": 6,
+    "钱江新城": 8,
     "其他片区": 6
   },
   "byIntent": {
-    "knowledge": 7,
+    "knowledge": 8,
     "collab": 7,
-    "both": 9
+    "both": 11
   },
   "byDistrict": {
     "萧山区": 5,
-    "杭州市区": 5,
-    "上城区": 1,
+    "杭州市区": 6,
+    "上城区": 2,
     "滨江区": 2,
-    "西湖区": 5,
+    "西湖区": 6,
     "良渚": 2,
     "余杭区": 2,
     "钱塘区": 1
