@@ -8986,5 +8986,30 @@
     "recommendReason": "仅罗列海外链圈快讯，没有杭州本地的真实场地、时间与报名入口，无法安排到场，建议忽略。",
     "_cachedAt": "2026-12-26T03:56:18.114Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "49d4fe2b8a6b01d1": {
+    "id": "bonjour-6b2f72569fdb27ae7c5925a1",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "未来科技城",
+    "organizer": "Al 造物社",
+    "knowledgeScore": 78,
+    "collabScore": 86,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI应用",
+      "技术深度"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "产业对接"
+    ],
+    "audienceHint": "AI创业者、产品与FDE工程师",
+    "recommendReason": "梦想小镇湖畔良仓的免费AI沙龙，高管与FDE同场，适合摸清2027玩法并结识同路人。",
+    "_cachedAt": "2026-12-26T10:47:42.300Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
