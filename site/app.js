@@ -1,6 +1,6 @@
 /* ==========================================================================
-   AIMEET 杭州 · AIHOT-Style Left-Sidebar Workbench (Zero-build Vanilla JS)
-   Works on http://, GitHub Pages (https://), and direct local disk (file://)
+   杭见 · AIMEET — 宋瓷光影 × 钱塘夜潮 交互引擎 (Zero-build Vanilla JS)
+   Works on https:// GitHub Pages, http:// local server, and file://
    ========================================================================== */
 (function () {
   "use strict";
@@ -67,13 +67,13 @@
 
   const VIEW_META = {
     featured: {
-      title: "精选活动",
-      subtitle: "按综合价值评分筛选，优先呈现近期最值得亲临的线下现场",
+      title: "在杭州，遇见值得亲临的 AI\u00A0现场",
+      subtitle: "每 4 小时多源交叉核验 · 精选来自官方与核心社区的高分线下活动",
       defaultSort: "overall"
     },
     all: {
-      title: "全部活动",
-      subtitle: "官方报名页、社媒定档活动与未定档线索统一流，按时间先后有序呈现",
+      title: "全部日程",
+      subtitle: "官方报名页、社媒定档活动与未定档线索统一流，按时间脉络展开",
       defaultSort: "date"
     },
     past: {
@@ -82,8 +82,8 @@
       defaultSort: "date"
     },
     ecosystem: {
-      title: "生态名录",
-      subtitle: "直连生态合作方、同频共创人与活跃社区主理人",
+      title: "杭州生态",
+      subtitle: "直连生态合作方、同频共创人与活跃社区主理人，点击星图按片区筛选",
       defaultSort: "overall"
     },
     saved: {
@@ -92,8 +92,8 @@
       defaultSort: "overall"
     },
     scoring: {
-      title: "打分原则",
-      subtitle: "每一场活动的综合推荐分如何计算、防通胀封顶与过滤红线",
+      title: "评分机制",
+      subtitle: "四道青瓷信号漏斗 · 防通胀封顶与过滤红线完全透明",
       defaultSort: "overall"
     }
   };
@@ -103,10 +103,14 @@
   const VALID_FEES = new Set(["all", "免费", "收费"]);
   const VALID_SORTS = new Set(["overall", "date", "knowledge", "collab"]);
   const VALID_ROLES = new Set(["all", "ecosystem", "peer", "host"]);
+  const VALID_INTENTS = new Set(["all", "knowledge", "collab"]);
 
   const state = {
     view: "featured",       // featured | all | past | ecosystem | saved | scoring
-    city: "all",            // multi-city reservation (no switcher UI when only 1 city)
+    city: "all",            // reserved for future multi-city support
+    hub: "all",             // all | HUB_ZONES...
+    intent: "all",          // all | knowledge | collab
+    intentPreset: "all",    // all | week-free | knowledge | collab | closed
     timeFilter: "all",      // all | this-week | next-week | tbd
     fee: "all",             // all | 免费 | 收费
     category: "all",
@@ -115,10 +119,9 @@
     query: "",
     page: 1,
     circleRole: "all",      // all | ecosystem | peer | host
-    circleHub: "all",       // all | HUB_ZONES...
     activeEventId: null,
     activeCircleId: null,
-    sidebarOpen: false
+    mobileNavOpen: false
   };
 
   let savedIds = new Set();
@@ -142,9 +145,62 @@
   };
 
   let toastTimer = null;
+  let petWhisperTimer = null;
+  let conciergeOpen = false;
+  let conciergeScenario = "free";
   let searchDebounceTimer = null;
   let lastFocusedBeforeDrawer = null;
   let isApplyingHash = false;
+  const prefersReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  const PET_HUB_ANCHORS = {
+    all: { left: 86, top: 72, faceLeft: true },
+    良渚: { left: 52, top: 19, faceLeft: true },
+    未来科技城: { left: 36, top: 68, faceLeft: true },
+    "云谷·西湖": { left: 66, top: 53, faceLeft: true },
+    钱江新城: { left: 85, top: 63, faceLeft: false },
+    滨江高新: { left: 42, top: 82, faceLeft: false },
+    其他片区: { left: 40, top: 82, faceLeft: true }
+  };
+
+  function getMascotAssetSrc() {
+    if (typeof window.__HANGJIAN_MASCOT__ === "string" && window.__HANGJIAN_MASCOT__) {
+      return window.__HANGJIAN_MASCOT__;
+    }
+    return "./assets/mascot-xiaochao.png";
+  }
+
+  function resolveEventCover(ev) {
+    const manifest = window.__HANGJIAN_COVERS__ && typeof window.__HANGJIAN_COVERS__ === "object"
+      ? window.__HANGJIAN_COVERS__
+      : null;
+    const localSrc = manifest && ev && ev.id && typeof manifest[ev.id] === "string"
+      ? manifest[ev.id]
+      : "";
+    const extSrc = safeExternalUrl(ev?.coverUrl);
+    if (localSrc) {
+      return { primary: localSrc, fallback: extSrc && extSrc !== localSrc ? extSrc : "" };
+    }
+    return { primary: extSrc, fallback: "" };
+  }
+
+  function renderCategoryIconSvg(category, size = 13) {
+    const cat = String(category || "");
+    let inner = '<circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.45"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/>';
+    if (cat.includes("实操") || cat.includes("工作坊")) {
+      inner = '<path d="M3.2 5L6.6 8L3.2 11M8.2 11H12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else if (cat.includes("黑客松") || cat.includes("Demo")) {
+      inner = '<path d="M9.1 1.9L4.1 8.8H8L6.9 14.1L11.9 7.2H8L9.1 1.9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>';
+    } else if (cat.includes("创始人") || cat.includes("主理人")) {
+      inner = '<circle cx="6" cy="8" r="3.4" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="8" r="3.4" stroke="currentColor" stroke-width="1.4"/>';
+    } else if (cat.includes("峰会") || cat.includes("产业") || cat.includes("商业")) {
+      inner = '<path d="M2.5 13H13.5M4 13V8.2M8 13V4.4M12 13V6.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+    } else if (cat.includes("沙龙") || cat.includes("学术") || cat.includes("跨界")) {
+      inner = '<path d="M2.8 4.2H13.2V10.6H7.2L4 13V10.6H2.8V4.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>';
+    }
+    return `<svg class="cat-mini-ico" viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" aria-hidden="true">${inner}</svg>`;
+  }
 
   /* ------------------------------------------------------------------------
      Utilities & Local Bookmarks
@@ -188,18 +244,14 @@
       if (Array.isArray(parsed)) {
         return new Set(parsed.filter((x) => typeof x === "string" && x.trim()));
       }
-    } catch {
-      // Ignore storage errors
-    }
+    } catch {}
     return new Set();
   }
 
   function persistSavedIds() {
     try {
       localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(Array.from(savedIds)));
-    } catch {
-      // Ignore storage errors
-    }
+    } catch {}
   }
 
   function isSaved(id) {
@@ -221,6 +273,17 @@
     persistSavedIds();
     updateSavedCountUI();
     syncSaveButtonsUI(id, next);
+    if (next) {
+      document.querySelectorAll(`[data-save-id]`).forEach((btn) => {
+        if (btn.dataset.saveId === id) {
+          btn.classList.remove("is-popping");
+          void btn.offsetWidth;
+          btn.classList.add("is-popping");
+          setTimeout(() => btn.classList.remove("is-popping"), 460);
+        }
+      });
+      triggerPetReaction("happy", "已帮你收进「我的收藏」啦～", true);
+    }
     if (state.view === "saved") {
       renderDirectory();
     }
@@ -228,13 +291,15 @@
   }
 
   function updateSavedCountUI() {
-    const countEl = document.getElementById("count-saved");
-    if (!countEl) return;
     let validCount = 0;
     for (const id of savedIds) {
       if (dataset.byId.has(id)) validCount++;
     }
-    countEl.textContent = String(validCount);
+    const countEl = document.getElementById("count-saved");
+    if (countEl) countEl.textContent = String(validCount);
+    document.querySelectorAll('[data-mirror-count="saved"]').forEach((el) => {
+      el.textContent = String(validCount);
+    });
   }
 
   function syncSaveButtonsUI(id, saved) {
@@ -518,10 +583,10 @@
 
     const audienceHint = ev.audienceHint || (
       primaryIntent === "knowledge"
-        ? "适合希望实操上手、吸收前沿技术与案例的开发者与产品人"
+        ? "关注前沿技术与一线实操的开发者与产品实践者"
         : primaryIntent === "collab"
-          ? "适合寻找业务合作、项目对接与同行人脉的创业者与主理人"
-          : "适合兼顾认知拓展与杭州本地圈层链接的科技与创业从业者"
+          ? "寻找业务合作、项目对接与同行人脉的创业者与主理人"
+          : "兼顾认知拓展与杭州本地圈层链接的科技与创业从业者"
     );
 
     const recommendReason = ev.recommendReason || (
@@ -664,7 +729,7 @@
       }
     }
 
-    // Build Featured pool from single source of truth: publishBucket === "featured"
+    // SINGLE SOURCE OF TRUTH: publishBucket === "featured"
     const featured = allActive
       .filter((ev) => !ev.isPast && ev.publishBucket === "featured")
       .sort((a, b) => compareFeaturedSmart(a, b, todayBeijing));
@@ -699,7 +764,7 @@
         tags: Array.isArray(c.tags) ? c.tags : [],
         keyword: c.keyword || "",
         url: safeExternalUrl(c.url),
-        icebreaker: c.icebreaker || `哈喽！在 AIMEET 看到「${c.name || "你们的圈子"}」，我目前也在杭州关注 AI 与生态合作，有空方便约杯咖啡认识一下吗？`
+        icebreaker: c.icebreaker || `哈喽！在杭见看到「${c.name || "你们的圈子"}」，我目前也在杭州关注 AI 与生态合作，有空方便约杯咖啡认识一下吗？`
       };
       normalizedCircle._hay = [
         normalizedCircle.name,
@@ -739,7 +804,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Filtering & Sorting
+     Filtering, Intent Presets & Sorting
      ------------------------------------------------------------------------ */
   function getViewBaseList() {
     if (state.view === "featured") return dataset.featured;
@@ -756,7 +821,7 @@
     return [];
   }
 
-  function matchesEventFilters(ev, { ignoreCategory = false } = {}) {
+  function matchesEventFilters(ev, { ignoreCategory = false, ignoreHub = false } = {}) {
     if (state.view !== "past" && state.timeFilter !== "all") {
       if (state.timeFilter === "tbd") {
         if (!ev.isUndated) return false;
@@ -766,7 +831,12 @@
     }
 
     if (state.city !== "all" && (ev.city || "杭州") !== state.city) return false;
+    if (!ignoreHub && state.hub !== "all" && ev.hubZone !== state.hub) return false;
     if (state.fee !== "all" && ev.feeType !== state.fee) return false;
+
+    if (state.intent === "knowledge" && ev.primaryIntent === "collab" && ev.knowledgeScore < 72) return false;
+    if (state.intent === "collab" && ev.primaryIntent === "knowledge" && ev.collabScore < 72) return false;
+
     if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
 
     if (state.query) {
@@ -812,7 +882,6 @@
         return b.overallScore - a.overallScore ||
           (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99");
       }
-      // mode === "date"
       if (state.view === "past") {
         return (b.date || "").localeCompare(a.date || "") || b.overallScore - a.overallScore;
       }
@@ -827,6 +896,116 @@
     });
 
     return list;
+  }
+
+  function applyIntentPreset(preset) {
+    state.intentPreset = preset || "all";
+    state.page = 1;
+    if (preset === "week-free") {
+      state.timeFilter = "this-week";
+      state.fee = "免费";
+      state.intent = "all";
+      state.category = "all";
+      state.sort = "overall";
+      state.sortPinned = false;
+    } else if (preset === "knowledge") {
+      state.timeFilter = "all";
+      state.fee = "all";
+      state.intent = "knowledge";
+      state.category = "all";
+      state.sort = "knowledge";
+      state.sortPinned = true;
+    } else if (preset === "collab") {
+      state.timeFilter = "all";
+      state.fee = "all";
+      state.intent = "collab";
+      state.category = "all";
+      state.sort = "collab";
+      state.sortPinned = true;
+    } else if (preset === "closed") {
+      state.timeFilter = "all";
+      state.fee = "all";
+      state.intent = "all";
+      state.category = "创始人·主理人局";
+      state.sort = "overall";
+      state.sortPinned = false;
+      if (state.view === "featured") {
+        const hasInFeatured = dataset.featured.some((e) => e.category === "创始人·主理人局");
+        if (!hasInFeatured) {
+          state.view = "all";
+          syncNavTabsUI();
+          showToast("已为你切至「全部日程」查看主理人·闭门局");
+        }
+      }
+    } else {
+      state.intentPreset = "all";
+      state.timeFilter = "all";
+      state.fee = "all";
+      state.intent = "all";
+      state.category = "all";
+      state.sortPinned = false;
+      state.sort = VIEW_META[state.view]?.defaultSort || "overall";
+    }
+    syncIntentChipsUI();
+    renderDirectory();
+    syncHashFromState();
+  }
+
+  function syncIntentChipsUI() {
+    document.querySelectorAll("[data-intent-preset]").forEach((btn) => {
+      const active = btn.dataset.intentPreset === state.intentPreset;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Hangzhou 6-Hub Constellation Map Sync & Hover Bridge
+     ------------------------------------------------------------------------ */
+  function renderHangzhouMapCounts(pool) {
+    const counts = new Map(HUB_ZONES.map((h) => [h, 0]));
+    for (const item of pool) {
+      const h = HUB_ZONES.includes(item.hubZone) ? item.hubZone : "其他片区";
+      counts.set(h, (counts.get(h) || 0) + 1);
+    }
+
+    document.querySelectorAll("[data-hub-count]").forEach((el) => {
+      const h = el.dataset.hubCount;
+      el.textContent = String(counts.get(h) || 0);
+    });
+
+    document.querySelectorAll("[data-map-hub]").forEach((btn) => {
+      const hub = btn.dataset.mapHub;
+      const isActive = state.hub === hub;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      if (hub !== "all") {
+        btn.classList.toggle("is-empty", (counts.get(hub) || 0) === 0 && !isActive);
+      }
+    });
+
+    const labelEl = document.getElementById("map-active-label");
+    if (labelEl) {
+      if (state.hub === "all") {
+        const activeZones = HUB_ZONES.filter((h) => (counts.get(h) || 0) > 0).length;
+        labelEl.textContent = `全城 ${activeZones || HUB_ZONES.length} 片区 · ${pool.length}`;
+      } else {
+        labelEl.textContent = `已选：${state.hub}（${counts.get(state.hub) || 0}）`;
+      }
+    }
+
+    movePetToHub(state.hub, { hop: false });
+    updateConciergeNearbyLabel();
+  }
+
+  function highlightMapHub(hubZone, on) {
+    document.querySelectorAll("[data-map-hub]").forEach((btn) => {
+      if (btn.dataset.mapHub === hubZone && hubZone !== "all") {
+        btn.classList.toggle("is-hover-pulse", Boolean(on));
+      } else if (!on) {
+        btn.classList.remove("is-hover-pulse");
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -903,7 +1082,7 @@
     const endIso = ev.effectiveEndDate && parseIsoDate(ev.effectiveEndDate) ? ev.effectiveEndDate : ev.date;
     const parsedTimes = hasKnownTime(ev) ? parseStartEndTimes(ev.timeText) : null;
     const dtStamp = formatUtcStamp(new Date());
-    const uid = `${ev.id.replace(/[^a-zA-Z0-9_-]/g, "")}@aimeet.local`;
+    const uid = `${ev.id.replace(/[^a-zA-Z0-9_-]/g, "")}@hangjian.local`;
     const safeUrl = safeExternalUrl(ev.url);
 
     const descParts = [
@@ -916,7 +1095,7 @@
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//AIMEET//Hangzhou Events//ZH",
+      "PRODID:-//Hangjian AIMEET//Hangzhou Events//ZH",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH"
     ];
@@ -961,9 +1140,9 @@
     const blob = new Blob([lines.filter(Boolean).map(foldIcsLine).join("\r\n")], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const safeName = (ev.cleanTitle || ev.title).replace(/[\\/:*?"<>|]/g, "").slice(0, 32) || "aimeet-event";
+    const safeName = (ev.cleanTitle || ev.title).replace(/[\\/:*?"<>|]/g, "").slice(0, 32) || "hangjian-event";
     a.href = url;
-    a.download = `AIMEET-${ev.date}-${safeName}.ics`;
+    a.download = `杭见-${ev.date}-${safeName}.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1004,7 +1183,7 @@
       : ev.date;
     const safeUrl = safeExternalUrl(ev.url);
     const lines = [
-      `【AIMEET】${ev.cleanTitle || ev.title}`,
+      `【杭见 · AIMEET】${ev.cleanTitle || ev.title}`,
       ev.date ? `时间：${dateRangeStr} ${getWeekdayCn(ev.date)} ${timeRange}`.trim() : `时间：${ev.timeHint || "活动日期待定"}`,
       `地点：${ev.hubZone} · ${ev.venue}`,
       `主办：${ev.organizer} | 费用：${formatSafeFee(ev)}`,
@@ -1016,7 +1195,7 @@
   function copyPastEventOrganizerInfo(ev) {
     const safeUrl = safeExternalUrl(ev.url);
     const lines = [
-      `【AIMEET 近期回顾】${ev.cleanTitle || ev.title}`,
+      `【杭见 · 近期回顾】${ev.cleanTitle || ev.title}`,
       ev.date ? `举办日期：${ev.date}` : "",
       `主办方：${ev.organizer}`,
       `地点：${ev.hubZone} · ${ev.venue}`,
@@ -1038,22 +1217,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     SVG Icons & Shared Micro-Renderers
+     SVG Micro-Renderers & Procedural Celadon/Night-Tide Cover Art
      ------------------------------------------------------------------------ */
   function renderChevronSvg(cls) {
     return `<svg class="${cls}" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
-  function renderClockSvg() {
-    return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8.2L10.3 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  }
-
   function renderPinSvg() {
     return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><path d="M8 13.8S12.5 9.8 12.5 6.4a4.5 4.5 0 1 0-9 0C3.5 9.8 8 13.8 8 13.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="6.4" r="1.4" fill="currentColor"/></svg>`;
-  }
-
-  function renderFeeSvg() {
-    return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.35"/><path d="M6 6.2L8 8.3L10 6.2M5.8 9h4.4M8 8.3v3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function renderUsersSvg() {
@@ -1084,7 +1255,7 @@
     const label = ev.sourceBadgeLabel || PLATFORM_LABELS[key] || "本地社群";
     return `
       <span class="source-badge source-badge--${escapeHtml(key)}">
-        <span class="source-dot source-dot--${escapeHtml(key)}" aria-hidden="true"></span>
+        <span class="source-dot" aria-hidden="true"></span>
         <span>${escapeHtml(label)}</span>
       </span>
     `;
@@ -1094,7 +1265,7 @@
     const key = ["ecosystem", "peer", "host"].includes(roleType) ? roleType : "host";
     const label = ROLE_LABELS[key] || "社区主理人";
     return `
-      <span class="role-badge role-badge--${key}">
+      <span class="role-badge">
         <span class="role-dot role-dot--${key}" aria-hidden="true"></span>
         <span>${escapeHtml(label)}</span>
       </span>
@@ -1103,12 +1274,102 @@
 
   function getIntentTagMeta(ev, isLong = false) {
     if (ev.primaryIntent === "knowledge") {
-      return { cls: "intent-tag intent-tag--knowledge", label: isLong ? "拓视野首选" : "拓视野" };
+      return { cls: "intent-tag", label: isLong ? "拓视野首选" : "拓视野" };
     }
     if (ev.primaryIntent === "collab") {
-      return { cls: "intent-tag intent-tag--collab", label: isLong ? "找合作首选" : "找合作" };
+      return { cls: "intent-tag", label: isLong ? "找合作首选" : "找合作" };
     }
-    return { cls: "intent-tag intent-tag--both", label: isLong ? "双高精选" : "双高" };
+    return { cls: "intent-tag", label: isLong ? "双高精选" : "双高" };
+  }
+
+  function pickArtPalette(ev) {
+    const hub = ev.hubZone || "";
+    const cat = ev.category || "";
+    if (hub === "云谷·西湖") return "lake";
+    if (hub === "良渚") return "jade";
+    if (hub === "滨江高新") return "celadon";
+    if (hub === "未来科技城") return "ink";
+    if (cat === "创始人·主理人局") return "dusk";
+    return "celadon";
+  }
+
+  function renderProceduralArtCover(ev) {
+    const palette = pickArtPalette(ev);
+    const bigDate = ev.isUndated ? "待定" : formatDotDate(ev.date);
+    const hubText = ev.hubZone || "杭州";
+    return `
+      <div class="poster-art poster-art--${palette}" aria-hidden="true">
+        <svg class="poster-art-arc" viewBox="0 0 220 120" fill="none">
+          <path d="M12 106C62 18 158 18 208 106" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <path d="M0 108H220" stroke="#FFFFFF" stroke-width="1" opacity="0.45" />
+          <circle cx="110" cy="84" r="5.5" fill="#FFFFFF" opacity="0.72" />
+        </svg>
+        <span class="poster-art-hub">${escapeHtml(hubText)}</span>
+        <span class="poster-art-date">${escapeHtml(bigDate)}</span>
+        <span class="poster-art-icon-badge">${renderCategoryIconSvg(ev.category, 20)}</span>
+      </div>
+    `;
+  }
+
+  function renderEventMedia(ev, { compact = false, sheet = false, eager = false, overlayHtml = "" } = {}) {
+    const { primary, fallback } = resolveEventCover(ev);
+    const cls = compact
+      ? "poster-media poster-media--thumb"
+      : sheet
+        ? "poster-media poster-media--sheet"
+        : "poster-media";
+    const isHttpPrimary = /^https?:\/\//i.test(primary);
+    const refAttr = isHttpPrimary ? ` referrerpolicy="no-referrer"` : "";
+    const fallbackAttr = fallback ? ` data-fallback-src="${escapeHtml(fallback)}"` : "";
+    const loadAttrs = eager ? `loading="eager" fetchpriority="high" decoding="async"` : `loading="lazy" decoding="async"`;
+    return `
+      <div class="${cls}">
+        ${renderProceduralArtCover(ev)}
+        ${primary ? `<img class="poster-img" src="${escapeHtml(primary)}" alt="" ${loadAttrs}${refAttr}${fallbackAttr} />` : ""}
+        ${overlayHtml}
+      </div>
+    `;
+  }
+
+  function hydratePosterImages(container) {
+    if (!container) return;
+    container.querySelectorAll(".poster-img").forEach((img) => {
+      if (img.dataset.bound === "1") return;
+      img.dataset.bound = "1";
+      const markLoaded = () => {
+        img.classList.add("is-loaded");
+        img.closest(".poster-media")?.classList.add("has-img");
+      };
+      const onLoad = () => {
+        if (img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          onError();
+        }
+      };
+      const onError = () => {
+        const fb = img.dataset.fallbackSrc || "";
+        if (fb && img.dataset.triedFallback !== "1") {
+          img.dataset.triedFallback = "1";
+          img.removeAttribute("data-fallback-src");
+          img.referrerPolicy = "no-referrer";
+          img.src = fb;
+          return;
+        }
+        img.remove();
+      };
+      img.addEventListener("load", onLoad);
+      img.addEventListener("error", onError);
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          markLoaded();
+        } else if (/^data:/i.test(img.getAttribute("src") || "")) {
+          onError();
+        } else if (typeof img.decode === "function") {
+          img.decode().then(markLoaded).catch(onError);
+        }
+      }
+    });
   }
 
   function formatConciseLocation(ev) {
@@ -1154,105 +1415,76 @@
     return plat ? `${plat} · ${src}` : src;
   }
 
-  /* ------------------------------------------------------------------------
-     Card & Row Renderers (AIHOT Bento Top-3 + Expanded Full-Info Rows)
-     ------------------------------------------------------------------------ */
-  function renderSourceInline(ev) {
+  function renderTrustLabel(ev) {
     const tierLabel = ev.tierLabel || (ev.tier === "A" ? "官方" : ev.tier === "B" ? "社区" : ev.tier === "D" ? "社媒" : "媒体");
     const altCount = Array.isArray(ev.altSources) ? ev.altSources.length : 0;
-    const multiText = altCount > 0 ? ` · ${altCount + 1}个来源` : "";
-    return `<span class="source-inline-text">${escapeHtml(tierLabel)}${escapeHtml(multiText)}</span>`;
+    return altCount > 0 ? `${tierLabel} · ${altCount + 1}源核验` : `${tierLabel}信源`;
   }
 
-  function renderScoreNumeral(score, isRow = false) {
-    const highCls = score >= 85 ? " score-numeral--high" : "";
-    const rowCls = isRow ? " score-numeral--row" : "";
-    return `
-      <span class="score-numeral${highCls}${rowCls}" title="综合推荐指数">
-        <span class="score-numeral-val">${score}</span><span class="score-numeral-unit">${isRow ? "分" : "推荐指数"}</span>
-      </span>
-    `;
-  }
-
-  function renderBentoCard(ev, rankIdx) {
-    const isHero = rankIdx === 0;
+  /* ------------------------------------------------------------------------
+     Card & Row Renderers (Poster Gallery Top-3 + Compact Timeline Rows)
+     ------------------------------------------------------------------------ */
+  function renderPosterCard(ev, rankIdx) {
+    const isLead = rankIdx === 0;
     const headline = ev.cleanTitle || ev.title;
     const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
     const safeUrl = safeExternalUrl(ev.url);
-    const locText = formatConciseLocation(ev);
-    const feeText = formatFeeShort(ev);
     const today = dataset.todayBeijing || getTodayBeijing();
+    const dDiff = !ev.isUndated ? diffDays(ev.date, today) : 999;
+    const isOngoing = !ev.isPast && !ev.isUndated && ev.date < today && (ev.effectiveEndDate || ev.date) >= today;
 
-    let dateBig = "";
-    let dateWeek = "";
-    let dayBadge = "";
-    let timeLine = "";
-    if (!ev.isUndated) {
-      dateBig = formatDotDate(ev.date);
-      dateWeek = getWeekdayCn(ev.date);
-      const dDiff = diffDays(ev.date, today);
-      const isOngoing = !ev.isPast && Boolean(ev.date < today && (ev.effectiveEndDate || ev.date) >= today);
-      if (isOngoing) dayBadge = `<span class="ed-today-pill">进行中</span>`;
-      else if (dDiff === 0) dayBadge = `<span class="ed-today-pill">今天</span>`;
-      else if (dDiff === 1) dayBadge = `<span class="ed-today-pill">明天</span>`;
-      const timeRange = getEventTimeRange(ev);
-      timeLine = timeRange ? `时间：${timeRange}` : `时间：${formatMonthDayCn(ev.date)} ${dateWeek}`;
-    } else {
-      dateBig = "待定";
-      dateWeek = formatCalendarPublishDate(ev.publishedAt, true);
-      timeLine = `时间：${ev.timeHint || "活动日期待定"}`;
-    }
+    let sealHtml = "";
+    if (isOngoing) sealHtml = `<span class="seal-pill">进行中</span>`;
+    else if (dDiff === 0) sealHtml = `<span class="seal-pill">今天</span>`;
+    else if (isLead) sealHtml = `<span class="seal-pill">NO.01</span>`;
 
+    const overlayHtml = `
+      <div class="poster-overlay-top">
+        <div class="poster-tags-left">
+          ${sealHtml}
+          <span class="glass-badge">${renderCategoryIconSvg(ev.category, 12)}<span>${escapeHtml(ev.category)}</span></span>
+        </div>
+        <span class="score-pill-glass">${ev.overallScore} 分</span>
+      </div>
+    `;
+
+    const timeRange = getEventTimeRange(ev);
+    const dateSpan = ev.isUndated
+      ? (ev.timeHint || "日期待定")
+      : `${formatDotDate(ev.date)} ${getWeekdayCn(ev.date)}${timeRange ? " " + timeRange : ""}`;
+    const metaLine = `${dateSpan} · ${ev.hubZone || "杭州"}`;
     const ctaLabel = safeUrl && /lu\.ma|luma\.com/i.test(safeUrl) ? "Luma 报名 ↗" : "前往报名 ↗";
-    const dualCaption = `知${ev.knowledgeScore} · 合${ev.collabScore}`;
 
     return `
       <article
-        class="bento-card ed-card ${isHero ? "bento-card--hero ed-card--lead" : "bento-card--side"}"
+        class="poster-card${isLead ? " poster-card--lead" : ""}"
         style="--stagger:${rankIdx}"
         data-event-id="${escapeHtml(ev.id)}"
+        data-hub-zone="${escapeHtml(ev.hubZone)}"
         tabindex="0"
         role="button"
         aria-label="查看精选活动：${escapeHtml(headline)}"
       >
-        <div class="ed-card-top">
-          <div class="bento-head ed-card-head">
-            <div class="ed-date-block">
-              <span class="ed-date-big">${escapeHtml(dateBig)}</span>
-              <span class="ed-date-week">${escapeHtml(dateWeek)}</span>
-              ${dayBadge}
+        ${renderEventMedia(ev, { eager: true, overlayHtml })}
+        <div class="poster-body">
+          <div class="poster-meta-line">${escapeHtml(metaLine)}</div>
+          <h3 class="poster-title">${escapeHtml(headline)}</h3>
+          ${summaryText ? `<p class="poster-desc">${escapeHtml(summaryText)}</p>` : ""}
+          <div class="poster-foot">
+            <span class="poster-trust">${escapeHtml(renderTrustLabel(ev))}</span>
+            <div class="poster-actions">
+              ${renderBookmarkBtn(ev.id)}
+              ${safeUrl ? `
+                <a
+                  href="${escapeHtml(safeUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="poster-cta"
+                  data-stop-card="true"
+                  aria-label="打开原文：${escapeHtml(headline)}"
+                >${ctaLabel}</a>
+              ` : ""}
             </div>
-            <span class="bento-foot-cat">${escapeHtml(ev.category)}</span>
-          </div>
-
-          <div class="bento-body ed-card-body">
-            <h3 class="bento-title">${escapeHtml(headline)}</h3>
-            ${summaryText ? `<p class="bento-summary">${escapeHtml(summaryText)}</p>` : ""}
-            <div class="ed-facts">
-              <div class="ed-fact-line">${escapeHtml(timeLine)}</div>
-              <div class="ed-fact-line" title="${escapeHtml(locText)} · ${escapeHtml(feeText)}">地点：${escapeHtml(locText)} · ${escapeHtml(feeText)}</div>
-              <div class="ed-fact-line ed-fact-source">${renderSourceInline(ev)}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bento-foot ed-card-foot">
-          <div class="bento-foot-left">
-            ${safeUrl ? `
-              <a
-                href="${escapeHtml(safeUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ed-link-go"
-                data-stop-card="true"
-                aria-label="打开原文：${escapeHtml(headline)}"
-              >${ctaLabel}</a>
-            ` : ""}
-            ${renderBookmarkBtn(ev.id)}
-          </div>
-          <div class="ed-score-box" title="综合推荐指数（知识密度 ${ev.knowledgeScore} / 合作机会 ${ev.collabScore}）">
-            <div class="ed-score-num">${ev.overallScore}</div>
-            <div class="ed-score-cap">${escapeHtml(dualCaption)}</div>
           </div>
         </div>
       </article>
@@ -1299,18 +1531,21 @@
       `;
     }
 
+    const highCls = ev.overallScore >= 85 ? " score-numeral--high" : "";
+
     return `
       <article
         class="event-card-row${isPastRow ? " event-card-row--past" : ""}"
         style="--stagger:${idx}"
         data-event-id="${escapeHtml(ev.id)}"
+        data-hub-zone="${escapeHtml(ev.hubZone)}"
         tabindex="0"
         role="button"
         aria-label="查看活动详情：${escapeHtml(headline)}"
       >
-        <div class="row-time-col">
-          ${timeColHtml}
-        </div>
+        <div class="row-time-col">${timeColHtml}</div>
+
+        ${renderEventMedia(ev, { compact: true })}
 
         <div class="row-main-col">
           <h4 class="row-title">${escapeHtml(headline)}</h4>
@@ -1319,14 +1554,17 @@
             <span title="${escapeHtml(locText)}">${escapeHtml(locText)}</span>
             ${!isPastRow ? `<span class="meta-sep" aria-hidden="true">·</span><span>${escapeHtml(feeText)}</span>` : ""}
             <span class="meta-sep" aria-hidden="true">·</span>
-            ${renderSourceInline(ev)}
+            <span>${escapeHtml(renderTrustLabel(ev))}</span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <span>${escapeHtml(ev.category)}</span>
+            <span class="row-cat-chip">${renderCategoryIconSvg(ev.category, 12)}<span>${escapeHtml(ev.category)}</span></span>
           </div>
         </div>
 
         <div class="row-right-col">
-          ${renderScoreNumeral(ev.overallScore, true)}
+          <span class="score-numeral--row${highCls}" title="综合推荐分">
+            <span class="score-numeral-val">${ev.overallScore}</span>
+            <span class="score-numeral-unit">分</span>
+          </span>
           ${renderBookmarkBtn(ev.id)}
           ${safeUrl ? `
             <a
@@ -1351,6 +1589,7 @@
         class="circle-card"
         style="--stagger:${idx}"
         data-circle-id="${escapeHtml(c.id)}"
+        data-hub-zone="${escapeHtml(c.hubZone)}"
         tabindex="0"
         role="button"
         aria-label="查看生态伙伴详情：${escapeHtml(c.name)}"
@@ -1364,14 +1603,8 @@
           <h4 class="circle-name">${escapeHtml(c.name)}</h4>
           <p class="circle-collab-desc" title="${escapeHtml(c.collabAngle)}">${escapeHtml(c.collabAngle)}</p>
           <div class="row-meta-strip">
-            <span class="meta-chip" title="人群：${escapeHtml(c.crowd)}">
-              ${renderUsersSvg()}
-              <span>${escapeHtml(c.crowd)}</span>
-            </span>
-            <span class="meta-chip" title="据点：${escapeHtml(c.coffeeSpots)}">
-              ${renderPinSvg()}
-              <span>${escapeHtml(c.coffeeSpots)}</span>
-            </span>
+            <span class="meta-chip" title="人群：${escapeHtml(c.crowd)}">${renderUsersSvg()}<span>${escapeHtml(c.crowd)}</span></span>
+            <span class="meta-chip" title="据点：${escapeHtml(c.coffeeSpots)}">${renderPinSvg()}<span>${escapeHtml(c.coffeeSpots)}</span></span>
           </div>
         </div>
 
@@ -1388,7 +1621,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Filter Bars, Pagination & Directory Render
+     Filter Bars, Pagination & Main Directory Render
      ------------------------------------------------------------------------ */
   function renderCategoryPills(baseList) {
     const container = document.getElementById("category-pills");
@@ -1414,7 +1647,7 @@
     container.innerHTML = pills.map((p) => `
       <button
         type="button"
-        class="category-pill ${state.category === p.key ? "is-active" : ""}"
+        class="category-pill${state.category === p.key ? " is-active" : ""}"
         data-category="${escapeHtml(p.key)}"
         aria-pressed="${state.category === p.key ? "true" : "false"}"
       >
@@ -1424,14 +1657,13 @@
     `).join("");
   }
 
-  function renderEcosystemFilterBar(queryMatched) {
+  function renderEcosystemRoleBar(queryMatched) {
     const rolePillsEl = document.getElementById("role-pills");
-    const hubPillsEl = document.getElementById("hub-pills");
-    if (!rolePillsEl || !hubPillsEl) return;
+    if (!rolePillsEl) return;
 
-    const rolePool = state.circleHub === "all"
+    const rolePool = state.hub === "all"
       ? queryMatched
-      : queryMatched.filter((c) => c.hubZone === state.circleHub);
+      : queryMatched.filter((c) => c.hubZone === state.hub);
     const roleCounts = { all: rolePool.length, ecosystem: 0, peer: 0, host: 0 };
     for (const c of rolePool) {
       if (roleCounts[c.roleType] != null) roleCounts[c.roleType]++;
@@ -1440,48 +1672,15 @@
     rolePillsEl.innerHTML = ["all", "ecosystem", "peer", "host"].map((r) => `
       <button
         type="button"
-        class="eco-filter-pill eco-filter-pill--role ${state.circleRole === r ? "is-active" : ""}"
+        class="eco-filter-pill${state.circleRole === r ? " is-active" : ""}"
         data-role="${r}"
         aria-pressed="${state.circleRole === r ? "true" : "false"}"
       >
         ${r !== "all" ? `<span class="role-dot role-dot--${r}" aria-hidden="true"></span>` : ""}
         <span>${ROLE_LABELS[r]}</span>
-        <span class="category-pill-count">${roleCounts[r]}</span>
+        <span>${roleCounts[r]}</span>
       </button>
     `).join("");
-
-    const hubPool = state.circleRole === "all"
-      ? queryMatched
-      : queryMatched.filter((c) => c.roleType === state.circleRole);
-    const hubCounts = new Map();
-    for (const c of hubPool) {
-      const h = c.hubZone || "其他片区";
-      hubCounts.set(h, (hubCounts.get(h) || 0) + 1);
-    }
-    const dynamicHubs = HUB_ZONES.filter((h) => (hubCounts.get(h) || 0) > 0 || state.circleHub === h);
-
-    hubPillsEl.innerHTML = [
-      `<button
-        type="button"
-        class="eco-filter-pill eco-filter-pill--hub ${state.circleHub === "all" ? "is-active" : ""}"
-        data-hub="all"
-        aria-pressed="${state.circleHub === "all" ? "true" : "false"}"
-      >
-        <span>全部片区</span>
-        <span class="category-pill-count">${hubPool.length}</span>
-      </button>`,
-      ...dynamicHubs.map((h) => `
-        <button
-          type="button"
-          class="eco-filter-pill eco-filter-pill--hub ${state.circleHub === h ? "is-active" : ""}"
-          data-hub="${escapeHtml(h)}"
-          aria-pressed="${state.circleHub === h ? "true" : "false"}"
-        >
-          <span>${escapeHtml(h)}</span>
-          <span class="category-pill-count">${hubCounts.get(h) || 0}</span>
-        </button>
-      `)
-    ].join("");
   }
 
   function renderPagination(totalItems, totalPages, startIdx, endIdx) {
@@ -1522,6 +1721,9 @@
   function renderEmptyState(title, desc, buttonText, action = "reset-filters") {
     return `
       <div class="empty-state">
+        <div class="empty-mascot-wrap" aria-hidden="true">
+          <img class="empty-mascot-img" src="${escapeHtml(getMascotAssetSrc())}" alt="" width="72" height="72" />
+        </div>
         <h3 class="empty-title">${escapeHtml(title)}</h3>
         <p class="empty-desc">${escapeHtml(desc)}</p>
         <button type="button" class="btn-secondary" data-action="${escapeHtml(action)}">${escapeHtml(buttonText)}</button>
@@ -1554,7 +1756,352 @@
       const trigger = wrap.querySelector(".popover-trigger");
       const menu = wrap.querySelector(".popover-menu");
       if (trigger) trigger.setAttribute("aria-expanded", "false");
-      if (menu) menu.hidden = true;
+      if (menu && !menu.hidden) {
+        menu.classList.remove("is-open");
+        if (prefersReducedMotion()) {
+          menu.hidden = true;
+        } else {
+          setTimeout(() => {
+            if (!menu.classList.contains("is-open")) menu.hidden = true;
+          }, 135);
+        }
+      }
+    });
+  }
+
+  function updateNavGlider() {
+    const list = document.querySelector(".island-nav-list");
+    const glider = document.getElementById("island-nav-glider");
+    const activeTab = list?.querySelector(".island-nav-item.is-active");
+    if (!list || !glider || !activeTab) return;
+    const listRect = list.getBoundingClientRect();
+    if (listRect.width === 0) return;
+    const tabRect = activeTab.getBoundingClientRect();
+    const x = tabRect.left - listRect.left;
+    glider.style.width = `${tabRect.width}px`;
+    glider.style.transform = `translateX(${x}px)`;
+    glider.classList.add("is-ready");
+  }
+
+  function syncNavTabsUI() {
+    document.querySelectorAll(".island-nav-item").forEach((tab) => {
+      const active = tab.dataset.view === state.view;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    document.querySelectorAll(".mobile-nav-item").forEach((tab) => {
+      tab.classList.toggle("is-active", tab.dataset.view === state.view);
+    });
+    requestAnimationFrame(updateNavGlider);
+  }
+
+  /* ------------------------------------------------------------------------
+     Star-Map Mascot Cruising (青瓷小潮鲸 · 小潮) & Smart Concierge Popover
+     ------------------------------------------------------------------------ */
+  function hydrateMascotImages() {
+    const src = getMascotAssetSrc();
+    document.querySelectorAll("img[data-mascot-asset]").forEach((img) => {
+      if (img.getAttribute("src") !== src) img.src = src;
+    });
+  }
+
+  function showPetWhisper(text, durationMs = 3200) {
+    const el = document.getElementById("hz-pet-whisper");
+    const textEl = document.getElementById("hz-pet-whisper-text");
+    if (!el || !textEl || !text || conciergeOpen) return;
+    textEl.textContent = text;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add("is-open"));
+    clearTimeout(petWhisperTimer);
+    petWhisperTimer = setTimeout(() => {
+      el.classList.remove("is-open");
+      setTimeout(() => {
+        if (!el.classList.contains("is-open")) el.hidden = true;
+      }, 170);
+    }, durationMs);
+  }
+
+  function movePetToHub(hub, { hop = true } = {}) {
+    const cruiser = document.getElementById("hz-pet-cruiser");
+    if (!cruiser) return;
+    const anchor = PET_HUB_ANCHORS[hub] || PET_HUB_ANCHORS.all;
+    cruiser.style.left = `${anchor.left}%`;
+    cruiser.style.top = `${anchor.top}%`;
+    cruiser.classList.toggle("is-facing-left", Boolean(anchor.faceLeft));
+    if (hop && !prefersReducedMotion()) {
+      cruiser.classList.remove("is-hopping");
+      void cruiser.offsetWidth;
+      cruiser.classList.add("is-hopping");
+      setTimeout(() => cruiser.classList.remove("is-hopping"), 680);
+    }
+  }
+
+  function triggerPetReaction(kind = "happy", msg = "", forceMsg = false) {
+    const cruiser = document.getElementById("hz-pet-cruiser");
+    if (cruiser && !prefersReducedMotion()) {
+      cruiser.classList.remove("is-hopping");
+      void cruiser.offsetWidth;
+      cruiser.classList.add("is-hopping");
+      setTimeout(() => cruiser.classList.remove("is-hopping"), 680);
+    }
+    if (msg && (forceMsg || !conciergeOpen)) {
+      showPetWhisper(msg);
+    }
+  }
+
+  function spawnMapSonar(btn) {
+    if (!btn || prefersReducedMotion()) return;
+    const stage = btn.closest(".hz-map-stage");
+    if (!stage || stage.scrollWidth > stage.clientWidth + 4) return;
+    const ring = document.createElement("span");
+    ring.className = "hz-sonar-ring";
+    ring.style.left = btn.style.left || getComputedStyle(btn).left;
+    ring.style.top = btn.style.top || getComputedStyle(btn).top;
+    stage.appendChild(ring);
+    setTimeout(() => ring.remove(), 700);
+  }
+
+  function updateConciergeNearbyLabel() {
+    const tab = document.getElementById("concierge-tab-nearby");
+    if (!tab) return;
+    tab.textContent = state.hub !== "all" ? `就在${state.hub}` : "最快开场";
+  }
+
+  function getConciergeMatches(scenario) {
+    const pool = dataset.allActive || [];
+    if (scenario === "free") {
+      return pool
+        .filter((ev) => ev.feeType === "免费")
+        .sort((a, b) => {
+          const aw = a.weekBucket === "this-week" ? 1 : 0;
+          const bw = b.weekBucket === "this-week" ? 1 : 0;
+          if (bw !== aw) return bw - aw;
+          const af = a.publishBucket === "featured" ? 1 : 0;
+          const bf = b.publishBucket === "featured" ? 1 : 0;
+          if (bf !== af) return bf - af;
+          return (b.overallScore || 0) - (a.overallScore || 0);
+        })
+        .slice(0, 3);
+    }
+    if (scenario === "hands-on") {
+      return pool
+        .filter((ev) => ev.category === "实操工作坊" || ev.category === "黑客松·Demo")
+        .sort((a, b) => ((b.knowledgeScore || 0) * 0.6 + (b.overallScore || 0) * 0.4) - ((a.knowledgeScore || 0) * 0.6 + (a.overallScore || 0) * 0.4))
+        .slice(0, 3);
+    }
+    if (scenario === "collab") {
+      return [...pool]
+        .sort((a, b) => (b.collabScore || 0) - (a.collabScore || 0) || (b.overallScore || 0) - (a.overallScore || 0))
+        .slice(0, 3);
+    }
+    // nearby / soonest
+    if (state.hub !== "all") {
+      return pool
+        .filter((ev) => ev.hubZone === state.hub)
+        .sort((a, b) => (b.overallScore || 0) - (a.overallScore || 0))
+        .slice(0, 3);
+    }
+    return pool
+      .filter((ev) => !ev.isUndated)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)) || (b.overallScore || 0) - (a.overallScore || 0))
+      .slice(0, 3);
+  }
+
+  function renderConcierge(scenario = conciergeScenario) {
+    conciergeScenario = scenario;
+    updateConciergeNearbyLabel();
+
+    const today = dataset.todayBeijing || getTodayBeijing();
+    const todayOrOngoing = (dataset.allActive || []).filter((ev) => {
+      if (ev.isUndated) return false;
+      const d = diffDays(ev.date, today);
+      const ongoing = ev.date < today && (ev.effectiveEndDate || ev.date) >= today;
+      return ongoing || d === 0;
+    });
+    const tomorrow = (dataset.allActive || []).filter((ev) => !ev.isUndated && diffDays(ev.date, today) === 1);
+    const statusEl = document.getElementById("concierge-status");
+    if (statusEl) {
+      statusEl.textContent = todayOrOngoing.length
+        ? `今日/进行中 ${todayOrOngoing.length} 场 · 精选 ${dataset.featured.length} 场`
+        : tomorrow.length
+          ? `明日 ${tomorrow.length} 场开场 · 精选 ${dataset.featured.length} 场`
+          : `当前未结束精选 ${dataset.featured.length} 场 · 全部 ${dataset.allActive.length} 场`;
+    }
+
+    document.querySelectorAll("#concierge-scenarios .concierge-tab").forEach((tab) => {
+      const active = tab.dataset.scenario === scenario;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    const listEl = document.getElementById("concierge-list");
+    if (listEl) {
+      const matches = getConciergeMatches(scenario);
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="concierge-empty">当前筛选下暂无匹配场次，点下方「同步到主列表」浏览全城活动。</div>`;
+      } else {
+        listEl.innerHTML = matches.map((ev) => {
+          const headline = ev.cleanTitle || ev.title;
+          const dateTxt = ev.isUndated ? "日期待定" : `${formatDotDate(ev.date)} ${getWeekdayCn(ev.date)}`;
+          const feeTxt = formatSafeFee(ev);
+          const metaLine = `${dateTxt} · ${ev.hubZone || "杭州"} · ${feeTxt}`;
+          return `
+            <button type="button" class="concierge-item" data-concierge-event-id="${escapeHtml(ev.id)}">
+              ${renderEventMedia(ev, { compact: true, eager: true })}
+              <span class="concierge-item-body">
+                <span class="concierge-item-title">${escapeHtml(headline)}</span>
+                <span class="concierge-item-meta">${escapeHtml(metaLine)}</span>
+              </span>
+              <span class="concierge-item-score">${ev.overallScore}分</span>
+            </button>
+          `;
+        }).join("");
+        hydratePosterImages(listEl);
+      }
+    }
+
+    const remBtn = document.getElementById("concierge-reminder");
+    if (remBtn) {
+      let validSaved = 0;
+      for (const id of savedIds) {
+        if (dataset.byId.has(id)) validSaved++;
+      }
+      if (validSaved > 0) {
+        remBtn.textContent = `已收藏 ${validSaved} 场 · 去查看 / 导出 .ics`;
+        remBtn.dataset.reminderAction = "saved";
+        remBtn.dataset.reminderEventId = "";
+      } else if (todayOrOngoing.length > 0) {
+        remBtn.textContent = `提醒：今日 ${todayOrOngoing.length} 场进行中 · 看第一场`;
+        remBtn.dataset.reminderAction = "event";
+        remBtn.dataset.reminderEventId = todayOrOngoing[0].id;
+      } else if (tomorrow.length > 0) {
+        remBtn.textContent = `提醒：明日 ${tomorrow.length} 场开场 · 先看这场`;
+        remBtn.dataset.reminderAction = "event";
+        remBtn.dataset.reminderEventId = tomorrow[0].id;
+      } else {
+        remBtn.textContent = `查看全部 ${dataset.allActive.length} 场日程`;
+        remBtn.dataset.reminderAction = "all";
+        remBtn.dataset.reminderEventId = "";
+      }
+    }
+  }
+
+  function syncConciergeTriggersUI(open) {
+    ["hz-pet-cruiser", "hz-ask-pill"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function openConcierge() {
+    const pop = document.getElementById("concierge-popover");
+    if (!pop) return;
+    closeAllPopovers();
+    const whisper = document.getElementById("hz-pet-whisper");
+    if (whisper) {
+      whisper.classList.remove("is-open");
+      whisper.hidden = true;
+    }
+    conciergeOpen = true;
+    renderConcierge(conciergeScenario);
+    pop.hidden = false;
+    syncConciergeTriggersUI(true);
+    requestAnimationFrame(() => pop.classList.add("is-open"));
+    triggerPetReaction("happy", "", false);
+  }
+
+  function closeConcierge() {
+    const pop = document.getElementById("concierge-popover");
+    if (!pop || !conciergeOpen) return;
+    conciergeOpen = false;
+    syncConciergeTriggersUI(false);
+    pop.classList.remove("is-open");
+    if (prefersReducedMotion()) {
+      pop.hidden = true;
+    } else {
+      setTimeout(() => {
+        if (!conciergeOpen) pop.hidden = true;
+      }, 155);
+    }
+  }
+
+  function applyConciergeScenarioToMain(scenario) {
+    state.intentPreset = "all";
+    state.intent = "all";
+    state.timeFilter = "all";
+    state.fee = "all";
+    state.category = "all";
+    state.sortPinned = false;
+    if (scenario === "free") {
+      state.view = "all";
+      state.fee = "免费";
+      state.sort = "overall";
+      state.sortPinned = true;
+    } else if (scenario === "hands-on") {
+      state.view = "all";
+      state.category = "实操工作坊";
+      state.sort = "knowledge";
+      state.sortPinned = true;
+    } else if (scenario === "collab") {
+      state.view = "all";
+      state.sort = "collab";
+      state.sortPinned = true;
+    } else {
+      state.view = "all";
+      state.sort = state.hub !== "all" ? "overall" : "date";
+      state.sortPinned = true;
+    }
+    state.page = 1;
+    closeConcierge();
+    syncNavTabsUI();
+    renderDirectory();
+    syncHashFromState();
+    document.getElementById("timeline-root")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function initXiaojianPet() {
+    hydrateMascotImages();
+    movePetToHub(state.hub || "all", { hop: false });
+
+    const toggleConcierge = (e) => {
+      e.stopPropagation();
+      if (conciergeOpen) closeConcierge();
+      else openConcierge();
+    };
+    document.getElementById("hz-pet-cruiser")?.addEventListener("click", toggleConcierge);
+    document.getElementById("hz-ask-pill")?.addEventListener("click", toggleConcierge);
+    document.getElementById("concierge-close")?.addEventListener("click", () => closeConcierge());
+
+    document.getElementById("concierge-scenarios")?.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-scenario]");
+      if (!tab) return;
+      renderConcierge(tab.dataset.scenario || "free");
+    });
+
+    document.getElementById("concierge-list")?.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-concierge-event-id]");
+      if (!item) return;
+      const evId = item.dataset.conciergeEventId;
+      closeConcierge();
+      openDrawer(evId);
+    });
+
+    document.getElementById("concierge-reminder")?.addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const action = btn.dataset.reminderAction;
+      closeConcierge();
+      if (action === "saved") {
+        setView("saved");
+      } else if (action === "event" && btn.dataset.reminderEventId) {
+        openDrawer(btn.dataset.reminderEventId);
+      } else {
+        setView("all");
+      }
+    });
+
+    document.getElementById("concierge-apply-btn")?.addEventListener("click", () => {
+      applyConciergeScenarioToMain(conciergeScenario);
     });
   }
 
@@ -1562,11 +2109,15 @@
     const root = document.getElementById("timeline-root");
     const metaEl = document.getElementById("results-meta");
     const resetBtn = document.getElementById("reset-filters");
+    const commandDock = document.getElementById("command-dock");
+    const intentChipsEl = document.getElementById("intent-chips");
     const categoryPillsEl = document.getElementById("category-pills");
     const ecoFilterBarEl = document.getElementById("ecosystem-filter-bar");
+    const filterStrip = document.getElementById("filter-strip");
     const timeWrap = document.getElementById("time-popover-wrap");
     const feeWrap = document.getElementById("fee-popover-wrap");
     const sortWrap = document.getElementById("sort-popover-wrap");
+    const dockSep = commandDock?.querySelector(".dock-sep");
     const titleEl = document.getElementById("view-title");
     const subEl = document.getElementById("view-subtitle");
     if (!root) return;
@@ -1578,31 +2129,38 @@
     const isEcosystem = state.view === "ecosystem";
     const isPast = state.view === "past";
     const isScoring = state.view === "scoring";
-    const searchPill = document.querySelector(".page-header-actions .search-pill");
 
+    if (commandDock) commandDock.hidden = isScoring;
+    if (intentChipsEl) intentChipsEl.hidden = isEcosystem || isPast || isScoring;
     if (categoryPillsEl) categoryPillsEl.hidden = isEcosystem || isScoring;
     if (ecoFilterBarEl) ecoFilterBarEl.hidden = !isEcosystem;
-    if (searchPill) searchPill.hidden = isScoring;
+    if (filterStrip) filterStrip.hidden = isScoring;
+    if (dockSep) dockSep.hidden = isEcosystem || isScoring;
     if (timeWrap) timeWrap.hidden = isEcosystem || isPast || isScoring;
     if (feeWrap) feeWrap.hidden = isEcosystem || isScoring;
     if (sortWrap) sortWrap.hidden = isEcosystem || isScoring;
 
-    // Live sidebar counts
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
+    const setCount = (key, val) => {
+      const el = document.getElementById(`count-${key}`);
       if (el) el.textContent = String(val);
+      document.querySelectorAll(`[data-mirror-count="${key}"]`).forEach((m) => {
+        m.textContent = String(val);
+      });
     };
-    setText("count-featured", dataset.featured.length);
-    setText("count-all", dataset.allActive.length);
-    setText("count-past", dataset.past.length);
-    setText("count-ecosystem", dataset.circles.length);
+    setCount("featured", dataset.featured.length);
+    setCount("all", dataset.allActive.length);
+    setCount("past", dataset.past.length);
+    setCount("ecosystem", dataset.circles.length);
     updateSavedCountUI();
     syncToolbarPopoversUI();
+    syncIntentChipsUI();
 
-    // Scoring Principles view (synced with crawler PIPELINE_RULES & live funnel)
+    // Scoring Principles View (4-stage Celadon Signal Funnel synced with live rules)
     if (isScoring) {
       if (resetBtn) resetBtn.hidden = true;
       renderPagination(0, 1, 0, 0);
+      renderHangzhouMapCounts(dataset.allActive);
+
       const r = dataset.rules || {};
       const f = dataset.funnel || {};
       const featScore = r.featuredMinScore ?? 75;
@@ -1616,46 +2174,71 @@
         ? r.syncHoursBj.join(" / ")
         : "00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00";
 
-      if (metaEl) metaEl.textContent = "规则与采集引擎实时同步 · 每 4 小时更新";
-
-      const funnelHtml = f.rawFetched
-        ? `
-          <div class="scoring-funnel">
-            <div class="funnel-step"><span class="funnel-num">${f.rawFetched}</span><span class="funnel-label">原始抓取</span></div>
-            <span class="funnel-arrow" aria-hidden="true">→</span>
-            <div class="funnel-step"><span class="funnel-num">${f.afterL1HardFilter ?? 0}</span><span class="funnel-label">L1 硬过滤后</span></div>
-            <span class="funnel-arrow" aria-hidden="true">→</span>
-            <div class="funnel-step"><span class="funnel-num">${f.afterL3Dedup ?? 0}</span><span class="funnel-label">L3 去重合并后</span></div>
-            <span class="funnel-arrow" aria-hidden="true">→</span>
-            <div class="funnel-step funnel-step--final"><span class="funnel-num">${f.finalPublished ?? 0}</span><span class="funnel-label">最终入库（精选 ${f.featuredCount ?? 0}）</span></div>
-          </div>
-        `
+      const funnelFeaturedCount = f.featuredCount != null ? f.featuredCount : dataset.featured.length;
+      const activeFeaturedDiff = funnelFeaturedCount !== dataset.featured.length
+        ? `（当前未结束 ${dataset.featured.length} 场）`
         : "";
+      if (metaEl) metaEl.textContent = `规则与采集引擎实时同步 · 本轮精选 ${funnelFeaturedCount} 场${activeFeaturedDiff}`;
 
       root.innerHTML = `
-        <section class="scoring-funnel-wrap" aria-label="本次采集漏斗">
-          <div class="scoring-kicker">本次采集漏斗</div>
-          ${funnelHtml || `<p class="scoring-desc">等待下一次自动采集生成漏斗统计。</p>`}
+        <section class="celadon-funnel-sec" aria-label="四道青瓷信号漏斗">
+          <div class="celadon-funnel">
+            <article class="funnel-card">
+              <div class="funnel-card-top">
+                <span class="funnel-idx">01</span>
+                <span class="funnel-num">${f.rawFetched ?? 0}</span>
+              </div>
+              <h3>多源全天候抓取</h3>
+              <p>每 4 小时自动同步 Luma、联谱、活动行、魔搭与杭州核心社区。</p>
+            </article>
+
+            <article class="funnel-card">
+              <div class="funnel-card-top">
+                <span class="funnel-idx">02</span>
+                <span class="funnel-num">${f.afterL1HardFilter ?? 0}</span>
+              </div>
+              <h3>L1 硬红线去噪</h3>
+              <p>自动拦截纯线上直播、广告引流与非杭州记录（本轮过滤 ${f.droppedL1 ?? 0} 条）。</p>
+            </article>
+
+            <article class="funnel-card">
+              <div class="funnel-card-top">
+                <span class="funnel-idx">03</span>
+                <span class="funnel-num">${f.afterL3Dedup ?? 0}</span>
+              </div>
+              <h3>L3 去重交叉核验</h3>
+              <p>合并同场多源记录（合并 ${f.droppedDedup ?? 0} 条），保留全部核验来源链。</p>
+            </article>
+
+            <article class="funnel-card funnel-card--final">
+              <div class="funnel-card-top">
+                <span class="funnel-idx">04</span>
+                <span class="funnel-num">${funnelFeaturedCount}</span>
+              </div>
+              <h3>精选现场发布</h3>
+              <p>仅综合 ≥${featScore} 分、完整度 ≥${featComp}/5 且属官方/社区（A/B）源入精选。</p>
+            </article>
+          </div>
         </section>
 
         <section class="scoring-grid" aria-label="综合评分模型">
-          <article class="scoring-card scoring-card--lead">
+          <article class="scoring-card">
             <div class="scoring-kicker">01 · L0 信源分级与 L2 完整度</div>
             <h2 class="scoring-title">官方 / 社区 / 媒体 / 社媒（0–5 分）</h2>
-            <p class="scoring-desc">每个信源按可信度分四级（A 官方报名页 · B 社区组织者 · C 媒体 RSS · D 社媒），并核查 5 项关键信息：日期、时间段、具体场地、费用、直达报名链接。</p>
+            <p class="scoring-desc">按信源可信度分四级（A 官方报名页 · B 社区组织者 · C 媒体 RSS · D 社媒），并核查日期、时间段、具体场地、费用与直达报名链接 5 项核心要素。</p>
             <ul class="scoring-list">
-              <li><strong>完整度 ≥ ${allComp}/5</strong>：才可进入「全部活动」正式流；</li>
-              <li>多源同场自动合并并保留全部来源链接，以最高分级源为主链接。</li>
+              <li><strong>完整度 ≥ ${allComp}/5</strong>：才可进入「全部日程」正式流；</li>
+              <li>多源同场自动合并并保留全部链接，以最高分级源为主入口。</li>
             </ul>
           </article>
 
           <article class="scoring-card">
             <div class="scoring-kicker">02 · L5 精选准入</div>
-            <h2 class="scoring-title">什么活动能登上「近期精选」？</h2>
-            <p class="scoring-desc">精选严格只收录<strong>已明确具体日期、未结束</strong>的高价值线下现场，优先呈现未来 14 天。</p>
+            <h2 class="scoring-title">什么活动能登上「精选现场」？</h2>
+            <p class="scoring-desc">精选池严格只读取 <code>publishBucket === "featured"</code> 单一事实源，确保顶栏、首页与漏斗三处数量完全一致。</p>
             <ul class="scoring-list">
               <li>信息完整度 ≥ <strong>${featComp}/5</strong>，综合评分 ≥ <strong>${featScore} 分</strong>；</li>
-              <li>信源为官方/社区（A/B），或被 A/B 源交叉验证。</li>
+              <li>信源为官方/社区（A/B），优先呈现未来 14 天内的线下现场。</li>
             </ul>
           </article>
 
@@ -1684,19 +2267,23 @@
       return;
     }
 
-    // Ecosystem view
+    // Ecosystem View (linked with Hangzhou 6-Hub Star Map)
     if (isEcosystem) {
-      const hasEcoFilter = state.circleRole !== "all" || state.circleHub !== "all" || state.query !== "";
+      const hasEcoFilter = state.circleRole !== "all" || state.hub !== "all" || state.query !== "";
       if (resetBtn) resetBtn.hidden = !hasEcoFilter;
 
       const allCircles = dataset.circles || [];
       const q = state.query.toLowerCase();
       const queryMatched = q ? allCircles.filter((c) => (c._hay || "").includes(q)) : allCircles;
-      renderEcosystemFilterBar(queryMatched);
+      const hubCountPool = state.circleRole === "all"
+        ? queryMatched
+        : queryMatched.filter((c) => c.roleType === state.circleRole);
+      renderHangzhouMapCounts(hubCountPool);
+      renderEcosystemRoleBar(queryMatched);
 
       const filteredCircles = queryMatched.filter((c) => {
         if (state.circleRole !== "all" && c.roleType !== state.circleRole) return false;
-        if (state.circleHub !== "all" && c.hubZone !== state.circleHub) return false;
+        if (state.hub !== "all" && c.hubZone !== state.hub) return false;
         return true;
       });
 
@@ -1709,14 +2296,14 @@
 
       if (metaEl) {
         const pageNote = totalItems > PAGE_SIZE ? ` · 第 ${state.page}/${totalPages} 页` : "";
-        metaEl.textContent = `共 ${totalItems} 家生态合作方与同频圈子${pageNote}`;
+        metaEl.textContent = `共 ${totalItems} 家杭州生态伙伴${pageNote}`;
       }
 
       if (totalItems === 0) {
         renderPagination(0, 1, 0, 0);
         root.innerHTML = renderEmptyState(
           "当前筛选条件下暂无匹配的生态伙伴",
-          "可以尝试切换合作角色、所在片区，或清空搜索关键词。",
+          "可以尝试在星图切换片区、更换角色，或清空搜索词。",
           "重置筛选"
         );
         return;
@@ -1725,7 +2312,7 @@
       renderPagination(totalItems, totalPages, startIdx, endIdx);
       const pageItems = filteredCircles.slice(startIdx, endIdx);
       root.innerHTML = `
-        <section class="list-section" aria-label="生态名录">
+        <section class="list-section" aria-label="杭州生态名录">
           <div class="circles-grid">
             ${pageItems.map((c, i) => renderCircleCard(c, i)).join("")}
           </div>
@@ -1737,9 +2324,12 @@
     // Event-based views: featured | all | past | saved
     const baseList = getViewBaseList();
     renderCategoryPills(baseList);
+    renderHangzhouMapCounts(baseList.filter((ev) => matchesEventFilters(ev, { ignoreHub: true })));
 
     const hasActiveFilter =
       (!isPast && state.timeFilter !== "all") ||
+      state.hub !== "all" ||
+      state.intent !== "all" ||
       state.fee !== "all" ||
       state.category !== "all" ||
       state.query !== "" ||
@@ -1755,36 +2345,39 @@
       if (state.view === "saved" && baseList.length === 0) {
         root.innerHTML = renderEmptyState(
           "还没有收藏任何活动",
-          "在「近期精选」或「全部活动」中点击书签图标，即可把想去的现场存到这里。",
-          "去逛逛精选活动",
+          "在「精选现场」或「全部日程」中点击书签图标，即可把想去的杭州现场存到这里。",
+          "去逛逛精选现场",
           "go-featured"
         );
       } else {
         root.innerHTML = renderEmptyState(
           "当前筛选条件下暂无匹配活动",
-          "可以尝试放宽左侧时间/费用筛选、切换活动类型，或清空搜索词。",
+          "可以在杭州星图切回「全部片区」、放宽意图或时间筛选后重试。",
           "重置全部筛选"
         );
       }
       return;
     }
 
-    // Featured View: Top 3 Bento + No.04+ Expanded Rows
+    // Featured View: Asymmetric Top-3 Poster Gallery + No.04+ Timeline Rows
     if (state.view === "featured") {
       renderPagination(0, 1, 0, 0);
       if (metaEl) {
         const md = dataset.beijingDate ? formatMonthDayCn(dataset.beijingDate) : "";
         const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
         const stamp = md ? `${md}${hhmm ? " " + hhmm : ""}更新 · ` : "";
-        metaEl.textContent = `${stamp}按${SORT_LABELS[state.sort]}排序`;
+        metaEl.textContent = `${stamp}${totalItems} 场精选 · 按${SORT_LABELS[state.sort]}`;
       }
 
-      if (totalItems >= 2) {
+      if (totalItems >= 1) {
         const top3 = filtered.slice(0, Math.min(3, totalItems));
         const rest = filtered.slice(top3.length);
-        const bentoHtml = `
-          <section class="featured-bento featured-bento--n${top3.length}" aria-label="精选 Top ${top3.length}">
-            ${top3.map((ev, i) => renderBentoCard(ev, i)).join("")}
+        const galleryCls = top3.length === 1 ? "poster-gallery poster-gallery--n1"
+          : top3.length === 2 ? "poster-gallery poster-gallery--n2"
+          : "poster-gallery";
+        const galleryHtml = `
+          <section class="${galleryCls}" aria-label="精选海报画廊">
+            ${top3.map((ev, i) => renderPosterCard(ev, i)).join("")}
           </section>
         `;
         const restHtml = rest.length
@@ -1792,8 +2385,8 @@
             <section class="list-section" aria-label="更多精选活动">
               <div class="section-head-bar">
                 <div class="section-head-title-wrap">
-                  <h2 class="section-head-title">继续看 No.0${top3.length + 1}–${String(totalItems).padStart(2, "0")}</h2>
-                  <span class="section-head-sub">完整时间、地点、费用与综合评分一屏直览</span>
+                  <h2 class="section-head-title">继续探索 No.0${top3.length + 1}–${String(totalItems).padStart(2, "0")}</h2>
+                  <span class="section-head-sub">完整时间、片区、费用与核验来源一屏直览</span>
                 </div>
                 <span class="section-head-count">${rest.length} 场</span>
               </div>
@@ -1803,20 +2396,13 @@
             </section>
           `
           : "";
-        root.innerHTML = bentoHtml + restHtml;
-      } else {
-        root.innerHTML = `
-          <section class="list-section">
-            <div class="event-rows-list">
-              ${filtered.map((ev, i) => renderExpandedEventRow(ev, i)).join("")}
-            </div>
-          </section>
-        `;
+        root.innerHTML = galleryHtml + restHtml;
+        hydratePosterImages(root);
       }
       return;
     }
 
-    // All Events View: Natural 4-Section Chronological Grouping (本周 / 下周 / 后续日程 / 长期约局 · 日期待定)
+    // All Events View: Natural Chronological Grouping
     if (state.view === "all") {
       const buckets = dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets();
       const groupDefs = [
@@ -1825,7 +2411,6 @@
       ];
       const byKey = new Map(groupDefs.map((g) => [g.key, g]));
 
-      // Paginate only when > 40 items so natural week blocks are never awkwardly split
       const usePagination = totalItems > 40;
       const effectivePageSize = 40;
       const totalPages = usePagination ? Math.max(1, Math.ceil(totalItems / effectivePageSize)) : 1;
@@ -1850,14 +2435,11 @@
         const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
         const stamp = md ? `${md}${hhmm ? " " + hhmm : ""}更新 · ` : "";
         const pageNote = usePagination ? ` · 第 ${state.page}/${totalPages} 页` : "";
-        metaEl.textContent = `${stamp}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}排序${pageNote}`;
+        metaEl.textContent = `${stamp}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}${pageNote}`;
       }
 
-      if (usePagination) {
-        renderPagination(totalItems, totalPages, startIdx, endIdx);
-      } else {
-        renderPagination(0, 1, 0, 0);
-      }
+      if (usePagination) renderPagination(totalItems, totalPages, startIdx, endIdx);
+      else renderPagination(0, 1, 0, 0);
 
       root.innerHTML = activeGroups.map((g) => `
         <section class="list-section" aria-label="${escapeHtml(g.title)}">
@@ -1873,10 +2455,11 @@
           </div>
         </section>
       `).join("");
+      hydratePosterImages(root);
       return;
     }
 
-    // Paginated expanded rows for past | saved
+    // Past & Saved Views
     const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
     if (state.page > totalPages) state.page = totalPages;
     if (state.page < 1) state.page = 1;
@@ -1887,7 +2470,7 @@
     if (metaEl) {
       const md = dataset.beijingDate ? formatMonthDayCn(dataset.beijingDate) : "";
       const pageNote = totalItems > PAGE_SIZE ? ` · 第 ${state.page}/${totalPages} 页` : "";
-      metaEl.textContent = `${md ? md + "更新 · " : ""}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}排序${pageNote}`;
+      metaEl.textContent = `${md ? md + "更新 · " : ""}共 ${totalItems} 场 · 按${SORT_LABELS[state.sort]}${pageNote}`;
     }
 
     renderPagination(totalItems, totalPages, startIdx, endIdx);
@@ -1898,10 +2481,11 @@
         </div>
       </section>
     `;
+    hydratePosterImages(root);
   }
 
   /* ------------------------------------------------------------------------
-     Unified 5-Part Right Detail Drawer (All Event Types + Ecosystem Circles)
+     Layer 4: DeepSeek-Style Transparent Scoring Reasoning Drawer
      ------------------------------------------------------------------------ */
   function buildLeadSearchUrl(ev) {
     const headline = ev.cleanTitle || ev.title || "";
@@ -1930,6 +2514,48 @@
       ].join("\n")
     });
     return `${GITHUB_ISSUES_NEW_URL}?${params.toString()}`;
+  }
+
+  function renderCompletenessMeter(ev) {
+    const fields = ev.completenessFields || {
+      date: !ev.isUndated,
+      time: hasKnownTime(ev),
+      venue: Boolean(ev.venue && !/详见|待定|待核实/.test(ev.venue)),
+      fee: ev.feeType !== "待确认",
+      url: Boolean(safeExternalUrl(ev.url))
+    };
+    const score = typeof ev.completeness === "number"
+      ? ev.completeness
+      : Object.values(fields).filter(Boolean).length;
+    const max = ev.completenessMax || 5;
+    const missingText = Array.isArray(ev.completenessMissing) && ev.completenessMissing.length
+      ? `缺 ${escapeHtml(ev.completenessMissing.join("、"))}`
+      : "核心要素齐全";
+
+    const items = [
+      { key: "date", label: "日期" },
+      { key: "time", label: "时间" },
+      { key: "venue", label: "场地" },
+      { key: "fee", label: "费用" },
+      { key: "url", label: "链接" }
+    ];
+
+    return `
+      <div class="completeness-block">
+        <div class="completeness-head">
+          <span><strong>信息完整度 ${score}/${max}</strong></span>
+          <span>${missingText}</span>
+        </div>
+        <div class="completeness-meter" aria-label="信息完整度五项刻度">
+          ${items.map((it) => `
+            <div class="cm-cell${fields[it.key] ? " is-ok" : ""}">
+              <span class="cm-bar" aria-hidden="true"></span>
+              <span>${it.label}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
   }
 
   function openDrawer(eventId, { syncHash = true } = {}) {
@@ -1966,19 +2592,9 @@
     const isDatedSocial = !isPast && ev.isDatedSocial;
     const tag = getIntentTagMeta(ev, true);
 
-    if (isPast) {
-      badgesEl.innerHTML = `
-        <span class="sheet-status-badge sheet-status-badge--past">已结束</span>
-        ${renderSourceBadge(ev)}
-        <span class="${tag.cls}">${tag.label}</span>
-      `;
-    } else {
-      badgesEl.innerHTML = `
-        ${renderSourceBadge(ev)}
-        <span class="${tag.cls}">${tag.label}</span>
-        <span class="meta-chip">推荐分 ${ev.overallScore}</span>
-      `;
-    }
+    badgesEl.innerHTML = isPast
+      ? `<span class="sheet-status-badge--past">已结束</span>${renderSourceBadge(ev)}<span class="${tag.cls}">${tag.label}</span>`
+      : `${renderSourceBadge(ev)}<span class="${tag.cls}">${tag.label}</span>`;
 
     const timeRange = getEventTimeRange(ev);
     const timeDisplay = ev.timeKnown === false ? "时间待定" : timeRange;
@@ -1993,9 +2609,12 @@
       ? ev.venue
       : `${ev.hubZone} · ${ev.venue}`;
     const safeFeeDisplay = formatSafeFee(ev);
+    const feeNorm = safeFeeDisplay.replace(/[()（）\s]/g, "");
+    const statusNorm = String(ev.registrationStatus || "").replace(/[()（）\s]/g, "");
+    const showRegStatus = Boolean(ev.registrationStatus && statusNorm && statusNorm !== feeNorm && !feeNorm.includes(statusNorm));
     const feeLine = isPast
       ? escapeHtml(safeFeeDisplay)
-      : `${escapeHtml(safeFeeDisplay)}${ev.registrationStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}`;
+      : `${escapeHtml(safeFeeDisplay)}${showRegStatus ? " · " + escapeHtml(ev.registrationStatus) : ""}`;
     const sourceDisplay = formatLeadSourceDisplay(ev);
 
     const factsHtml = isUndated
@@ -2035,36 +2654,54 @@
     const cTagsHtml = (ev.collabTags || []).map((t) => `<span class="mini-chip">${escapeHtml(t)}</span>`).join("")
       || `<span class="mini-chip">线下交流</span>`;
 
+    const capHtml = ev.scoreCapped && Array.isArray(ev.scoreCapReasons) && ev.scoreCapReasons.length
+      ? `<div class="sheet-cap-note">已触发防通胀封顶：${escapeHtml(ev.scoreCapReasons.join("；"))}</div>`
+      : "";
+
     bodyEl.innerHTML = `
+      ${renderEventMedia(ev, { sheet: true, eager: true })}
+
       <h2 class="sheet-title" id="drawer-title">${escapeHtml(ev.cleanTitle || ev.title)}</h2>
 
       ${factsHtml}
 
-      <div>
-        <h3 class="sheet-block-title">策展亮点</h3>
-        <p class="sheet-highlight">${escapeHtml(ev.recommendReason)}</p>
-        <p class="sheet-audience"><strong>适合谁去：</strong>${escapeHtml(ev.audienceHint)}</p>
-      </div>
-
-      <div>
-        <h3 class="sheet-block-title">双维价值评估</h3>
-        <div class="sheet-scores">
-          <div class="score-tile">
-            <div class="score-tile-top">
-              <span class="score-tile-label">知识密度</span>
-              <span class="score-tile-num score-tile-num--knowledge">${ev.knowledgeScore}</span>
-            </div>
-            <div class="score-tile-tags">${kTagsHtml}</div>
+      <section class="reasoning-panel" aria-label="杭见评分推理">
+        <div class="reasoning-head">
+          <div class="reasoning-title-wrap">
+            <span class="reasoning-dot" aria-hidden="true"></span>
+            <h3 class="reasoning-title">杭见评分推理 · 为什么推荐这场？</h3>
           </div>
-          <div class="score-tile">
-            <div class="score-tile-top">
-              <span class="score-tile-label">合作机会</span>
-              <span class="score-tile-num score-tile-num--collab">${ev.collabScore}</span>
-            </div>
-            <div class="score-tile-tags">${cTagsHtml}</div>
+          <div class="reasoning-score-box">
+            <span class="reasoning-score-num">${ev.overallScore}</span>
+            <span class="reasoning-score-label">综合分</span>
           </div>
         </div>
-      </div>
+
+        <p class="reasoning-quote">${escapeHtml(ev.recommendReason)}</p>
+        <p class="reasoning-audience"><strong>适合谁去：</strong>${escapeHtml(ev.audienceHint)}</p>
+
+        <div class="dual-axis-bars">
+          <div class="axis-row">
+            <div class="axis-head">
+              <span class="axis-label">知识密度</span>
+              <span class="axis-num">${ev.knowledgeScore} / 100</span>
+            </div>
+            <div class="axis-track"><div class="axis-fill is-pre" style="--bar-scale:${(ev.knowledgeScore / 100).toFixed(3)}"></div></div>
+            <div class="axis-tags">${kTagsHtml}</div>
+          </div>
+          <div class="axis-row">
+            <div class="axis-head">
+              <span class="axis-label">合作机会</span>
+              <span class="axis-num axis-num--collab">${ev.collabScore} / 100</span>
+            </div>
+            <div class="axis-track"><div class="axis-fill axis-fill--collab is-pre" style="--bar-scale:${(ev.collabScore / 100).toFixed(3)}"></div></div>
+            <div class="axis-tags">${cTagsHtml}</div>
+          </div>
+        </div>
+
+        ${renderCompletenessMeter(ev)}
+        ${capHtml}
+      </section>
 
       ${ev.summary ? `
         <div>
@@ -2073,32 +2710,9 @@
         </div>
       ` : ""}
 
-      <div class="sheet-source">
-        <span>来源：${escapeHtml(sourceDisplay)}${ev.tierLabel ? `（${escapeHtml(ev.tierLabel)}）` : ""}</span>
-        <span>${ev.enrichedBy === "llm" ? "AI 核验" : "规则引擎评分"}</span>
-      </div>
-
-      ${(typeof ev.completeness === "number" || ev.scoreCapped) ? `
-        <div class="sheet-audit-box">
-          ${typeof ev.completeness === "number" ? `
-            <div class="sheet-audit-line">
-              <strong>信息完整度 ${ev.completeness}/${ev.completenessMax || 5}</strong>
-              ${Array.isArray(ev.completenessMissing) && ev.completenessMissing.length
-                ? `：缺 ${escapeHtml(ev.completenessMissing.join("、"))}`
-                : "：核心要素齐全"}
-            </div>
-          ` : ""}
-          ${ev.scoreCapped && Array.isArray(ev.scoreCapReasons) && ev.scoreCapReasons.length ? `
-            <div class="sheet-audit-line sheet-audit-line--warn">
-              已触发防通胀封顶：${escapeHtml(ev.scoreCapReasons.join("；"))}
-            </div>
-          ` : ""}
-        </div>
-      ` : ""}
-
       ${Array.isArray(ev.altSources) && ev.altSources.length > 0 ? `
-        <div class="sheet-alt-sources">
-          <h3 class="sheet-block-title">其他来源（共 ${ev.altSources.length + 1} 个来源）</h3>
+        <div>
+          <h3 class="sheet-block-title">多源交叉核验（共 ${ev.altSources.length + 1} 个来源）</h3>
           <ul class="sheet-alt-list">
             ${ev.altSources.map((a) => {
               const u = safeExternalUrl(a.url);
@@ -2109,7 +2723,14 @@
           </ul>
         </div>
       ` : ""}
+
+      <div class="sheet-source">
+        <span>主来源：${escapeHtml(sourceDisplay)}${ev.tierLabel ? `（${escapeHtml(ev.tierLabel)}）` : ""}</span>
+        <span>${ev.enrichedBy === "llm" ? "AI 核验" : "规则引擎评分"}</span>
+      </div>
     `;
+
+    hydratePosterImages(bodyEl);
 
     const safeUrl = safeExternalUrl(ev.url);
     if (isUndated) {
@@ -2124,18 +2745,15 @@
         <a href="${escapeHtml(buildPastRecapSearchUrl(ev))}" target="_blank" rel="noopener noreferrer" class="btn-secondary">搜现场复盘</a>
         <button type="button" class="btn-secondary" id="drawer-copy-past-btn">复制活动/主办方</button>
       `;
-      const copyPastBtn = document.getElementById("drawer-copy-past-btn");
-      if (copyPastBtn) copyPastBtn.addEventListener("click", () => copyPastEventOrganizerInfo(ev));
+      document.getElementById("drawer-copy-past-btn")?.addEventListener("click", () => copyPastEventOrganizerInfo(ev));
     } else {
       footerEl.innerHTML = `
         ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${isDatedSocial ? "直达原帖 ↗" : "前往报名 / 原文 ↗"}</a>` : ""}
         <button type="button" class="btn-secondary" id="drawer-ics-btn">导出日历 (.ics)</button>
         <button type="button" class="btn-secondary" id="drawer-copy-btn">复制信息</button>
       `;
-      const icsBtn = document.getElementById("drawer-ics-btn");
-      if (icsBtn) icsBtn.addEventListener("click", () => downloadICS(ev));
-      const copyBtn = document.getElementById("drawer-copy-btn");
-      if (copyBtn) copyBtn.addEventListener("click", () => copyEventInfo(ev));
+      document.getElementById("drawer-ics-btn")?.addEventListener("click", () => downloadICS(ev));
+      document.getElementById("drawer-copy-btn")?.addEventListener("click", () => copyEventInfo(ev));
     }
 
     backdrop.hidden = false;
@@ -2143,6 +2761,9 @@
     requestAnimationFrame(() => {
       backdrop.classList.add("is-open");
       drawer.classList.add("is-open");
+      bodyEl.querySelectorAll(".axis-fill.is-pre").forEach((bar) => {
+        bar.classList.remove("is-pre");
+      });
       drawer.focus();
     });
     document.body.style.overflow = "hidden";
@@ -2169,10 +2790,7 @@
     if (syncHash) syncHashFromState();
     if (drawerSaveBtn) drawerSaveBtn.hidden = true;
 
-    badgesEl.innerHTML = `
-      ${renderRoleBadge(c.roleType)}
-      <span>${escapeHtml(c.hubZone)}${c.type ? " · " + escapeHtml(c.type) : ""}</span>
-    `;
+    badgesEl.innerHTML = `${renderRoleBadge(c.roleType)}<span class="meta-chip">${escapeHtml(c.hubZone)}${c.type ? " · " + escapeHtml(c.type) : ""}</span>`;
 
     const hubDisplay = c.district && c.district !== c.hubZone ? `${c.hubZone} · ${c.district}` : c.hubZone;
     const tagsHtml = (c.tags || []).length
@@ -2200,7 +2818,7 @@
 
       <div>
         <h3 class="sheet-block-title">圈子氛围与简介</h3>
-        ${c.vibe ? `<p class="sheet-audience" style="margin-top:0;margin-bottom:8px;"><strong>现场氛围：</strong>${escapeHtml(c.vibe)}</p>` : ""}
+        ${c.vibe ? `<p class="sheet-audience"><strong>现场氛围：</strong>${escapeHtml(c.vibe)}</p>` : ""}
         <p class="sheet-summary">${escapeHtml(c.desc)}</p>
         ${tagsHtml}
       </div>
@@ -2212,7 +2830,7 @@
 
       <div class="sheet-source">
         <span>渠道：${escapeHtml(c.platform)}</span>
-        <span>AIMEET 生态名录</span>
+        <span>杭见 · 生态名录</span>
       </div>
     `;
 
@@ -2223,28 +2841,27 @@
       <button type="button" class="btn-secondary btn-secondary--accent" id="drawer-circle-search-btn">搜 TA 近期活动</button>
     `;
 
-    const copyBtn = document.getElementById("drawer-circle-copy-btn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => copyPlainText(c.icebreaker, `已复制「${c.name}」破冰话术`));
-    }
-
-    const searchBtn = document.getElementById("drawer-circle-search-btn");
-    if (searchBtn) {
-      searchBtn.addEventListener("click", () => {
-        const kw = (c.keyword || c.name || "").trim();
-        closeDrawer({ syncHash: false });
-        state.query = kw;
-        state.page = 1;
-        syncSearchUI();
-        setView("all");
-      });
-    }
+    document.getElementById("drawer-circle-copy-btn")?.addEventListener("click", () => {
+      copyPlainText(c.icebreaker, `已复制「${c.name}」破冰话术`);
+    });
+    document.getElementById("drawer-circle-search-btn")?.addEventListener("click", () => {
+      const kw = (c.keyword || c.name || "").trim();
+      closeDrawer({ syncHash: false });
+      state.query = kw;
+      state.hub = "all";
+      state.page = 1;
+      syncSearchUI();
+      setView("all");
+    });
 
     backdrop.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
     requestAnimationFrame(() => {
       backdrop.classList.add("is-open");
       drawer.classList.add("is-open");
+      bodyEl.querySelectorAll(".axis-fill.is-pre").forEach((bar) => {
+        bar.classList.remove("is-pre");
+      });
       drawer.focus();
     });
     document.body.style.overflow = "hidden";
@@ -2263,10 +2880,10 @@
     backdrop.classList.remove("is-open");
     drawer.classList.remove("is-open");
     drawer.setAttribute("aria-hidden", "true");
-    if (!state.sidebarOpen) document.body.style.overflow = "";
+    if (!state.mobileNavOpen) document.body.style.overflow = "";
     setTimeout(() => {
       if (!state.activeEventId && !state.activeCircleId) backdrop.hidden = true;
-    }, 240);
+    }, 260);
 
     if (lastFocusedBeforeDrawer && lastFocusedBeforeDrawer.isConnected) {
       try { lastFocusedBeforeDrawer.focus(); } catch {}
@@ -2275,40 +2892,40 @@
   }
 
   /* ------------------------------------------------------------------------
-     Mobile Sidebar Drawer, Theme, Hash Sync & Navigation
+     Mobile Nav Sheet, Theme, Hash Sync & Event Binding
      ------------------------------------------------------------------------ */
-  function setMobileSidebarOpen(open) {
-    const sidebar = document.getElementById("sidebar");
-    const backdrop = document.getElementById("sidebar-backdrop");
-    const openBtn = document.getElementById("sidebar-open-btn");
-    if (!sidebar || !backdrop) return;
+  function setMobileNavOpen(open) {
+    const sheet = document.getElementById("mobile-nav-sheet");
+    const backdrop = document.getElementById("mobile-nav-backdrop");
+    const openBtn = document.getElementById("mobile-nav-open");
+    if (!sheet || !backdrop) return;
 
-    state.sidebarOpen = Boolean(open);
-    if (openBtn) openBtn.setAttribute("aria-expanded", state.sidebarOpen ? "true" : "false");
+    state.mobileNavOpen = Boolean(open);
+    if (openBtn) openBtn.setAttribute("aria-expanded", state.mobileNavOpen ? "true" : "false");
 
-    if (state.sidebarOpen) {
+    if (state.mobileNavOpen) {
       backdrop.hidden = false;
+      sheet.setAttribute("aria-hidden", "false");
       requestAnimationFrame(() => {
         backdrop.classList.add("is-open");
-        sidebar.classList.add("is-open");
+        sheet.classList.add("is-open");
       });
       document.body.style.overflow = "hidden";
     } else {
       backdrop.classList.remove("is-open");
-      sidebar.classList.remove("is-open");
+      sheet.classList.remove("is-open");
+      sheet.setAttribute("aria-hidden", "true");
       if (!state.activeEventId && !state.activeCircleId) document.body.style.overflow = "";
       setTimeout(() => {
-        if (!state.sidebarOpen) backdrop.hidden = true;
-      }, 220);
+        if (!state.mobileNavOpen) backdrop.hidden = true;
+      }, 240);
     }
   }
 
   function applyTheme(theme) {
     const t = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", t);
-    try {
-      localStorage.setItem("hangjian-theme", t);
-    } catch {}
+    try { localStorage.setItem("hangjian-theme", t); } catch {}
   }
 
   function initTheme() {
@@ -2317,11 +2934,7 @@
       const stored = localStorage.getItem("hangjian-theme");
       if (stored === "dark" || stored === "light") saved = stored;
     } catch {}
-    if (!saved) {
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      saved = prefersDark ? "dark" : "light";
-    }
-    document.documentElement.setAttribute("data-theme", saved);
+    document.documentElement.setAttribute("data-theme", saved || "light");
   }
 
   function syncSearchUI() {
@@ -2338,6 +2951,8 @@
     if (isApplyingHash) return;
     const params = new URLSearchParams();
     if (state.view !== "featured") params.set("view", state.view);
+    if (state.hub !== "all") params.set("hub", state.hub);
+    if (state.view !== "ecosystem" && state.intent !== "all") params.set("intent", state.intent);
     if (state.view !== "ecosystem" && state.view !== "past" && state.timeFilter !== "all") params.set("time", state.timeFilter);
     if (state.view !== "ecosystem" && state.fee !== "all") params.set("fee", state.fee);
     if (state.view !== "ecosystem" && state.category !== "all") params.set("category", state.category);
@@ -2345,16 +2960,13 @@
       params.set("sort", state.sort);
     }
     if (state.view === "ecosystem" && state.circleRole !== "all") params.set("role", state.circleRole);
-    if (state.view === "ecosystem" && state.circleHub !== "all") params.set("hub", state.circleHub);
     if (state.query) params.set("q", state.query);
     if (state.activeEventId) params.set("e", state.activeEventId);
     else if (state.activeCircleId) params.set("c", state.activeCircleId);
 
     const qs = params.toString();
     const targetUrl = qs ? `#${qs}` : `${window.location.pathname}${window.location.search}`;
-    try {
-      window.history.replaceState(null, "", targetUrl);
-    } catch {}
+    try { window.history.replaceState(null, "", targetUrl); } catch {}
   }
 
   function applyStateFromHash({ fromHashChange = false } = {}) {
@@ -2368,34 +2980,36 @@
       const mappedView = nextView === "schedule" || nextView === "leads" ? "all" : nextView;
       state.view = VALID_VIEWS.has(mappedView) ? mappedView : "featured";
 
+      const nextHub = params.get("hub");
+      const nextIntent = params.get("intent");
       const nextTime = params.get("time");
       const nextFee = params.get("fee");
       const nextCat = params.get("category");
       const nextSort = params.get("sort");
       const nextRole = params.get("role");
-      const nextHub = params.get("hub");
       const nextQuery = params.get("q");
       const nextEventId = params.get("e");
       const nextCircleId = params.get("c");
 
+      state.hub = nextHub && HUB_ZONES.includes(nextHub) ? nextHub : "all";
+      state.intent = VALID_INTENTS.has(nextIntent) ? nextIntent : "all";
       state.timeFilter = VALID_TIME_FILTERS.has(nextTime) ? nextTime : "all";
       state.fee = VALID_FEES.has(nextFee) ? nextFee : "all";
       state.category = nextCat || "all";
       state.sort = VALID_SORTS.has(nextSort) ? nextSort : (VIEW_META[state.view]?.defaultSort || "overall");
       state.sortPinned = VALID_SORTS.has(nextSort);
       state.circleRole = VALID_ROLES.has(nextRole) ? nextRole : "all";
-      state.circleHub = nextHub && HUB_ZONES.includes(nextHub) ? nextHub : "all";
       state.query = nextQuery ? nextQuery.trim() : "";
       state.page = 1;
 
-      syncSearchUI();
-      document.querySelectorAll(".sidebar-nav-item").forEach((tab) => {
-        const active = tab.dataset.view === state.view;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", active ? "true" : "false");
-        tab.setAttribute("tabindex", active ? "0" : "-1");
-      });
+      if (state.intent === "knowledge") state.intentPreset = "knowledge";
+      else if (state.intent === "collab") state.intentPreset = "collab";
+      else if (state.timeFilter === "this-week" && state.fee === "免费") state.intentPreset = "week-free";
+      else if (state.category === "创始人·主理人局") state.intentPreset = "closed";
+      else state.intentPreset = "all";
 
+      syncSearchUI();
+      syncNavTabsUI();
       renderDirectory();
 
       if (nextEventId && dataset.byId.has(nextEventId)) {
@@ -2419,21 +3033,17 @@
       state.sort = VIEW_META[valid]?.defaultSort || "overall";
     }
     closeAllPopovers();
-    setMobileSidebarOpen(false);
-
-    document.querySelectorAll(".sidebar-nav-item").forEach((tab) => {
-      const active = tab.dataset.view === valid;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", active ? "true" : "false");
-      tab.setAttribute("tabindex", active ? "0" : "-1");
-    });
-
+    setMobileNavOpen(false);
+    syncNavTabsUI();
     renderDirectory();
     if (syncHash) syncHashFromState();
   }
 
   function resetAllFilters() {
     clearTimeout(searchDebounceTimer);
+    state.hub = "all";
+    state.intent = "all";
+    state.intentPreset = "all";
     state.timeFilter = "all";
     state.fee = "all";
     state.category = "all";
@@ -2441,7 +3051,6 @@
     state.sortPinned = false;
     state.sort = VIEW_META[state.view]?.defaultSort || "overall";
     state.circleRole = "all";
-    state.circleHub = "all";
     state.page = 1;
 
     syncSearchUI();
@@ -2456,24 +3065,40 @@
     ).filter((el) => !el.hidden && el.offsetParent !== null);
   }
 
-  /* ------------------------------------------------------------------------
-     Event Binding & Boot
-     ------------------------------------------------------------------------ */
   function bindEvents() {
     const toggleTheme = () => {
       const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      triggerPetReaction(
+        "ping",
+        next === "dark" ? "已切入钱塘夜潮 · 夜巡模式" : "雨过天青 · 日间素瓷模式",
+        true
+      );
     };
     document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-    document.getElementById("mobile-theme-toggle")?.addEventListener("click", toggleTheme);
 
-    document.getElementById("sidebar-open-btn")?.addEventListener("click", () => setMobileSidebarOpen(true));
-    document.getElementById("sidebar-close-btn")?.addEventListener("click", () => setMobileSidebarOpen(false));
-    document.getElementById("sidebar-backdrop")?.addEventListener("click", () => setMobileSidebarOpen(false));
+    // Porcelain glaze sheen on poster cards
+    const rootForSheen = document.getElementById("timeline-root");
+    if (rootForSheen && !prefersReducedMotion()) {
+      rootForSheen.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".poster-card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+    }
+    window.addEventListener("resize", () => requestAnimationFrame(updateNavGlider), { passive: true });
+
+    document.getElementById("mobile-nav-open")?.addEventListener("click", () => setMobileNavOpen(true));
+    document.getElementById("mobile-nav-close")?.addEventListener("click", () => setMobileNavOpen(false));
+    document.getElementById("mobile-nav-backdrop")?.addEventListener("click", () => setMobileNavOpen(false));
 
     document.querySelectorAll("[data-brand-home]").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
+        resetAllFilters();
         setView("featured");
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -2485,9 +3110,43 @@
       freshnessClose.addEventListener("click", () => { freshnessBanner.hidden = true; });
     }
 
-    // Sidebar primary nav tabs
-    document.querySelectorAll(".sidebar-nav-item").forEach((tab) => {
+    // Desktop & Mobile view tabs
+    document.querySelectorAll(".island-nav-item, .mobile-nav-item").forEach((tab) => {
       tab.addEventListener("click", () => setView(tab.dataset.view || "featured"));
+    });
+
+    // Quick Intent Chips
+    document.getElementById("intent-chips")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-intent-preset]");
+      if (!btn) return;
+      applyIntentPreset(btn.dataset.intentPreset || "all");
+    });
+
+    // Hangzhou 6-Hub Star Map Clicks
+    document.getElementById("hangzhou-map-card")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-map-hub]");
+      if (!btn) return;
+      const nextHub = btn.dataset.mapHub || "all";
+      if (nextHub === "all") {
+        state.hub = "all";
+        triggerPetReaction("ping", "已恢复全城 6 片区视野", true);
+      } else if (HUB_ZONES.includes(nextHub)) {
+        state.hub = state.hub === nextHub ? "all" : nextHub;
+        spawnMapSonar(btn);
+        triggerPetReaction(
+          "ping",
+          state.hub === "all" ? "已恢复全城 6 片区视野" : `雷达已锁定「${state.hub}」现场`,
+          true
+        );
+      }
+      state.page = 1;
+      if (state.view === "scoring") {
+        setView("featured");
+      } else {
+        renderDirectory();
+        syncHashFromState();
+      }
+      if (conciergeOpen) renderConcierge(conciergeScenario);
     });
 
     // Category pills
@@ -2495,34 +3154,25 @@
       const btn = e.target.closest(".category-pill");
       if (!btn) return;
       state.category = btn.dataset.category || "all";
+      if (state.category !== "创始人·主理人局" && state.intentPreset === "closed") {
+        state.intentPreset = "all";
+      }
       state.page = 1;
       renderDirectory();
       syncHashFromState();
     });
 
-    // Ecosystem filter bar
-    document.getElementById("ecosystem-filter-bar")?.addEventListener("click", (e) => {
+    // Ecosystem role pills
+    document.getElementById("role-pills")?.addEventListener("click", (e) => {
       const roleBtn = e.target.closest("[data-role]");
-      if (roleBtn) {
-        state.circleRole = roleBtn.dataset.role || "all";
-        state.page = 1;
-        renderDirectory();
-        syncHashFromState();
-        return;
-      }
-      const hubBtn = e.target.closest("[data-hub]");
-      if (hubBtn) {
-        const nextHub = hubBtn.dataset.hub || "all";
-        if (nextHub === "all" || HUB_ZONES.includes(nextHub)) {
-          state.circleHub = nextHub;
-          state.page = 1;
-          renderDirectory();
-          syncHashFromState();
-        }
-      }
+      if (!roleBtn) return;
+      state.circleRole = roleBtn.dataset.role || "all";
+      state.page = 1;
+      renderDirectory();
+      syncHashFromState();
     });
 
-    // Toolbar custom popovers (Time, Fee, Sort)
+    // Command Dock Popovers
     document.querySelectorAll(".popover-wrap").forEach((wrap) => {
       const name = wrap.dataset.popover;
       const trigger = wrap.querySelector(".popover-trigger");
@@ -2536,6 +3186,7 @@
         if (!isOpen) {
           trigger.setAttribute("aria-expanded", "true");
           menu.hidden = false;
+          requestAnimationFrame(() => menu.classList.add("is-open"));
         }
       });
 
@@ -2545,8 +3196,10 @@
         const val = opt.dataset.value;
         if (name === "time" && VALID_TIME_FILTERS.has(val)) {
           state.timeFilter = val;
+          state.intentPreset = "all";
         } else if (name === "fee" && VALID_FEES.has(val)) {
           state.fee = val;
+          state.intentPreset = "all";
         } else if (name === "sort" && VALID_SORTS.has(val)) {
           state.sort = val;
           state.sortPinned = true;
@@ -2562,6 +3215,9 @@
 
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".popover-wrap")) closeAllPopovers();
+      if (conciergeOpen && !e.target.closest("#concierge-popover, #hz-pet-cruiser, #hz-ask-pill")) {
+        closeConcierge();
+      }
     });
 
     document.getElementById("reset-filters")?.addEventListener("click", resetAllFilters);
@@ -2608,9 +3264,30 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Main content root clicks & keyboard
+    // Main content root: clicks, keyboard, AND card <-> map hover bridge
     const timelineRoot = document.getElementById("timeline-root");
     if (timelineRoot) {
+      timelineRoot.addEventListener("mouseover", (e) => {
+        const card = e.target.closest("[data-hub-zone]");
+        if (card) highlightMapHub(card.dataset.hubZone, true);
+      });
+      timelineRoot.addEventListener("mouseout", (e) => {
+        const card = e.target.closest("[data-hub-zone]");
+        if (card && !card.contains(e.relatedTarget)) {
+          highlightMapHub(card.dataset.hubZone, false);
+        }
+      });
+      timelineRoot.addEventListener("focusin", (e) => {
+        const card = e.target.closest("[data-hub-zone]");
+        if (card) highlightMapHub(card.dataset.hubZone, true);
+      });
+      timelineRoot.addEventListener("focusout", (e) => {
+        const card = e.target.closest("[data-hub-zone]");
+        if (card && !card.contains(e.relatedTarget)) {
+          highlightMapHub(card.dataset.hubZone, false);
+        }
+      });
+
       timelineRoot.addEventListener("click", (e) => {
         const saveBtn = e.target.closest("[data-save-id]");
         if (saveBtn) {
@@ -2706,10 +3383,12 @@
 
       if (e.key === "Escape") {
         closeAllPopovers();
-        if (isDrawerOpen) {
+        if (conciergeOpen) {
+          closeConcierge();
+        } else if (isDrawerOpen) {
           closeDrawer();
-        } else if (state.sidebarOpen) {
-          setMobileSidebarOpen(false);
+        } else if (state.mobileNavOpen) {
+          setMobileNavOpen(false);
         } else if (document.activeElement === searchInput && state.query) {
           clearTimeout(searchDebounceTimer);
           state.query = "";
@@ -2751,6 +3430,7 @@
 
   function hydrateMeta() {
     const navMeta = document.getElementById("nav-meta");
+    const mobileMeta = document.getElementById("mobile-nav-meta");
     const footerMeta = document.getElementById("footer-meta");
     const freshnessBanner = document.getElementById("freshness-banner");
     const freshnessText = document.getElementById("freshness-text");
@@ -2759,10 +3439,13 @@
     const hhmm = formatBeijingTimeHHMM(dataset.generatedAt);
     const shortStamp = hhmm ? `${shortDate} ${hhmm}` : shortDate;
     const fullStamp = hhmm ? `${dataset.beijingDate} ${hhmm}` : dataset.beijingDate;
+
     if (navMeta) {
-      navMeta.textContent = `更新于 ${shortStamp}`;
-      navMeta.title = "每 4 小时自动同步（00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00）";
+      const syncText = navMeta.querySelector(".sync-text");
+      if (syncText) syncText.textContent = shortStamp;
+      else navMeta.textContent = shortStamp;
     }
+    if (mobileMeta) mobileMeta.textContent = `更新于 ${shortStamp}（每 4 小时自动同步）`;
     if (footerMeta) {
       footerMeta.textContent = `更新于 ${fullStamp} · 每 4 小时自动同步（00/04/08/12/16/20点）· 支持一键导出 .ics 日历`;
     }
@@ -2787,11 +3470,16 @@
 
     hydrateMeta();
     bindEvents();
+    initXiaojianPet();
 
     const appliedHash = applyStateFromHash({ fromHashChange: false });
     if (!appliedHash) {
       setView("featured", { syncHash: false });
     }
+    requestAnimationFrame(() => {
+      updateNavGlider();
+      setTimeout(() => document.body.classList.add("has-entered"), 760);
+    });
   }
 
   if (document.readyState === "loading") {
