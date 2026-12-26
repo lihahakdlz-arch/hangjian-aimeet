@@ -9011,5 +9011,28 @@
     "recommendReason": "梦想小镇湖畔良仓的免费AI沙龙，高管与FDE同场，适合摸清2027玩法并结识同路人。",
     "_cachedAt": "2026-12-26T10:47:42.300Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "65692e820ad1c33d": {
+    "id": "hdx-9893177068900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-05",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 52,
+    "collabScore": 22,
+    "knowledgeTags": [
+      "实操工作坊",
+      "心理成长",
+      "关系沟通"
+    ],
+    "collabTags": [
+      "同城社群"
+    ],
+    "audienceHint": "关注家庭关系与沟通成长的人群",
+    "recommendReason": "萨提亚模式线下体验式工作坊，适合想改善家庭沟通与关系经营的人。",
+    "_cachedAt": "2026-12-26T17:12:12.229Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }

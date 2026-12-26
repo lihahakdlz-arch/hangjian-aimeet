@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-26T10:47:42.461Z",
-  "beijingDate": "2026-12-26",
-  "durationMs": 121741,
+  "generatedAt": "2026-12-26T17:12:12.245Z",
+  "beijingDate": "2026-12-27",
+  "durationMs": 113242,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 32,
+    "cached": 31,
     "enriched": 1,
     "pruned": 0,
-    "filteredSpam": 9,
+    "filteredSpam": 8,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 23,
+    "totalItems": 22,
     "googleNewsUrls": 2,
     "cacheHits": 2,
     "decodedOffline": 0,
@@ -22,35 +22,35 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 275,
-    "afterL1HardFilter": 37,
-    "afterL3Dedup": 33,
-    "afterLlmAndL4": 23,
-    "finalPublished": 23,
-    "droppedL1": 238,
+    "rawFetched": 272,
+    "afterL1HardFilter": 36,
+    "afterL3Dedup": 32,
+    "afterLlmAndL4": 22,
+    "finalPublished": 22,
+    "droppedL1": 236,
     "droppedDedup": 4,
-    "droppedLlmSpam": 9,
+    "droppedLlmSpam": 8,
     "featuredCount": 8
   },
   "totals": {
-    "rawFetched": 275,
-    "inWindow": 37,
-    "filteredOnlineOrNoise": 238,
+    "rawFetched": 272,
+    "inWindow": 36,
+    "filteredOnlineOrNoise": 236,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 1,
-    "filteredByLlmSpam": 9,
+    "filteredByLlmSpam": 8,
     "filteredPostLlmWindow": 0,
-    "filteredPostLlmScore": 0,
-    "finalDeduped": 23,
-    "events": 21,
+    "filteredPostLlmScore": 1,
+    "finalDeduped": 22,
+    "events": 20,
     "leads": 2,
     "datedSocial": 0,
     "upcomingLeads": 2,
     "industryNews": 0,
-    "upcoming": 20,
+    "upcoming": 19,
     "recentPast": 1,
     "socialLeads": 2,
-    "official": 19
+    "official": 18
   },
   "bySource": {
     "lianpu": {
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 208,
+      "rawFound": 160,
       "afterPreFilter": 65,
       "afterDetail": 65,
-      "afterVenue": 59,
-      "afterMarketing": 59,
-      "fetched": 59,
+      "afterVenue": 58,
+      "afterMarketing": 58,
+      "fetched": 58,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -97,7 +97,8 @@
     "official": {
       "fetched": 30,
       "errors": [
-        "CCF-YOCSEF: HTTP 403"
+        "CCF-YOCSEF: HTTP 403",
+        "AliyunTrainingCamp: HTTP 0"
       ],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -105,21 +106,21 @@
     },
     "hangzhou-hubs": {
       "fetched": 2,
-      "rawScanned": 30,
+      "rawScanned": 29,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 21,
+      "fetched": 20,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
         "expoAndLabs": 1,
         "jike": 0,
-        "embodiedHardware": 5,
+        "embodiedHardware": 4,
         "vcIndustry": 0,
         "nicheCommunities": 9
       },
@@ -138,9 +139,9 @@
       "healthAlert": false
     },
     "xiaohongshu": {
-      "mode": "登录态实采(5/40) + 公开线索发现(0 Token)",
-      "fetched": 9,
-      "localStaleFiltered": 35,
+      "mode": "登录态实采(4/40) + 公开线索发现(0 Token)",
+      "fetched": 8,
+      "localStaleFiltered": 36,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -163,7 +164,7 @@
     }
   },
   "byChannel": {
-    "official": 19,
+    "official": 18,
     "niche": 4
   },
   "byLeadKind": {
@@ -175,7 +176,7 @@
     "community": 2
   },
   "byCategory": {
-    "跨界与学术沙龙": 9,
+    "跨界与学术沙龙": 8,
     "实操工作坊": 5,
     "创始人·主理人局": 2,
     "产业与商业峰会": 5,
@@ -187,20 +188,20 @@
     "云谷·西湖": 5,
     "滨江高新": 2,
     "钱江新城": 7,
-    "其他片区": 4
+    "其他片区": 3
   },
   "byIntent": {
     "knowledge": 7,
     "collab": 6,
-    "both": 10
+    "both": 9
   },
   "byDistrict": {
-    "杭州市区": 5,
-    "萧山区": 4,
+    "杭州市区": 4,
     "上城区": 2,
     "滨江区": 2,
     "余杭区": 3,
     "西湖区": 5,
-    "良渚": 2
+    "良渚": 2,
+    "萧山区": 4
   }
 }
