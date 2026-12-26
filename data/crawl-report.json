@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T23:40:02.023Z",
+  "generatedAt": "2026-12-26T03:56:18.126Z",
   "beijingDate": "2026-12-26",
-  "durationMs": 103844,
+  "durationMs": 108439,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 30,
-    "enriched": 0,
+    "cached": 31,
+    "enriched": 1,
     "pruned": 0,
-    "filteredSpam": 7,
+    "filteredSpam": 8,
     "errors": []
   },
   "urlResolveStats": {
@@ -23,22 +23,22 @@
   },
   "funnel": {
     "rawFetched": 274,
-    "afterL1HardFilter": 34,
-    "afterL3Dedup": 30,
+    "afterL1HardFilter": 36,
+    "afterL3Dedup": 32,
     "afterLlmAndL4": 23,
     "finalPublished": 23,
-    "droppedL1": 240,
+    "droppedL1": 238,
     "droppedDedup": 4,
-    "droppedLlmSpam": 7,
+    "droppedLlmSpam": 8,
     "featuredCount": 8
   },
   "totals": {
     "rawFetched": 274,
-    "inWindow": 34,
-    "filteredOnlineOrNoise": 240,
+    "inWindow": 36,
+    "filteredOnlineOrNoise": 238,
     "filteredMarketingBait": 0,
-    "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 7,
+    "filteredConcludedLeads": 1,
+    "filteredByLlmSpam": 8,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
     "finalDeduped": 23,
@@ -68,7 +68,7 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 204,
+      "rawFound": 206,
       "afterPreFilter": 65,
       "afterDetail": 65,
       "afterVenue": 59,
@@ -97,7 +97,8 @@
     "official": {
       "fetched": 30,
       "errors": [
-        "CCF-YOCSEF: HTTP 403"
+        "CCF-YOCSEF: HTTP 403",
+        "AliyunTrainingCamp: HTTP 0"
       ],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -112,7 +113,7 @@
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 22,
+      "fetched": 21,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
@@ -121,7 +122,7 @@
         "jike": 0,
         "embodiedHardware": 5,
         "vcIndustry": 0,
-        "nicheCommunities": 10
+        "nicheCommunities": 9
       },
       "errors": [],
       "tier": "B",
@@ -130,7 +131,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 20,
+      "fetched": 22,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -155,7 +156,7 @@
       "healthAlert": false
     },
     "news": {
-      "fetched": 19,
+      "fetched": 18,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,

@@ -8964,5 +8964,27 @@
     "recommendReason": "本地AI工具研习，适合带着具体场景来交流提效方法。",
     "_cachedAt": "2026-12-25T11:19:12.542Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "565e054a9bb977f1": {
+    "id": "x-199a89d735",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "该内容实际是 X 平台上的加密货币与区块链新闻资讯汇总，仅提到「Interlace 与 WIDTH 宽图科技联合举办跨境支付沙龙」，却没有具体场馆、时间、报名入口和可核实的主办方；所谓线下活动只是被附带提及，属于标注杭州线下、实际没有真实场地与主办方的引流帖，不是可参与的活动。",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区（原始主办方不明确，无法核实）",
+    "knowledgeScore": 15,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "资讯汇总",
+      "行业快讯"
+    ],
+    "collabTags": [
+      "无可核实人脉场景"
+    ],
+    "audienceHint": "不适合实地参与者",
+    "recommendReason": "仅罗列海外链圈快讯，没有杭州本地的真实场地、时间与报名入口，无法安排到场，建议忽略。",
+    "_cachedAt": "2026-12-26T03:56:18.114Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
