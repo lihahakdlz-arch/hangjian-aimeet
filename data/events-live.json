@@ -1,21 +1,21 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T17:41:13.410Z",
+    "generatedAt": "2026-12-27T23:26:08.469Z",
     "beijingDate": "2026-12-28",
-    "durationMs": 116396,
+    "durationMs": 125882,
     "llmEnabled": true,
     "llmStats": {
       "enabled": true,
       "baseUrl": "https://api.hoperun-token.cn/v1",
       "model": "deepseek-v4.1-flash-1017",
-      "cached": 27,
-      "enriched": 3,
+      "cached": 32,
+      "enriched": 1,
       "pruned": 0,
       "filteredSpam": 8,
       "errors": []
     },
     "urlResolveStats": {
-      "totalItems": 22,
+      "totalItems": 25,
       "googleNewsUrls": 2,
       "cacheHits": 2,
       "decodedOffline": 0,
@@ -23,35 +23,35 @@
       "failed": 0
     },
     "funnel": {
-      "rawFetched": 248,
-      "afterL1HardFilter": 34,
-      "afterL3Dedup": 30,
-      "afterLlmAndL4": 22,
-      "finalPublished": 22,
-      "droppedL1": 214,
-      "droppedDedup": 4,
+      "rawFetched": 277,
+      "afterL1HardFilter": 38,
+      "afterL3Dedup": 33,
+      "afterLlmAndL4": 25,
+      "finalPublished": 25,
+      "droppedL1": 239,
+      "droppedDedup": 5,
       "droppedLlmSpam": 8,
       "featuredCount": 4
     },
     "totals": {
-      "rawFetched": 248,
-      "inWindow": 34,
-      "filteredOnlineOrNoise": 214,
+      "rawFetched": 277,
+      "inWindow": 38,
+      "filteredOnlineOrNoise": 239,
       "filteredMarketingBait": 0,
       "filteredConcludedLeads": 0,
       "filteredByLlmSpam": 8,
       "filteredPostLlmWindow": 0,
       "filteredPostLlmScore": 0,
-      "finalDeduped": 22,
-      "events": 20,
-      "leads": 2,
+      "finalDeduped": 25,
+      "events": 22,
+      "leads": 3,
       "datedSocial": 0,
-      "upcomingLeads": 2,
+      "upcomingLeads": 3,
       "industryNews": 0,
-      "upcoming": 11,
+      "upcoming": 13,
       "recentPast": 9,
-      "socialLeads": 2,
-      "official": 17
+      "socialLeads": 3,
+      "official": 20
     },
     "bySource": {
       "lianpu": {
@@ -69,12 +69,12 @@
         "healthAlert": false
       },
       "huodongxing": {
-        "rawFound": 113,
-        "afterPreFilter": 37,
-        "afterDetail": 37,
-        "afterVenue": 31,
-        "afterMarketing": 31,
-        "fetched": 31,
+        "rawFound": 202,
+        "afterPreFilter": 65,
+        "afterDetail": 65,
+        "afterVenue": 59,
+        "afterMarketing": 59,
+        "fetched": 59,
         "errors": [],
         "tier": "A",
         "consecutiveZeroRuns": 0,
@@ -106,14 +106,14 @@
       },
       "hangzhou-hubs": {
         "fetched": 3,
-        "rawScanned": 26,
+        "rawScanned": 25,
         "errors": [],
         "tier": "C",
         "consecutiveZeroRuns": 0,
         "healthAlert": false
       },
       "extraPlatforms": {
-        "fetched": 22,
+        "fetched": 23,
         "byPlatform": {
           "juejin": 6,
           "eventbrite": 0,
@@ -122,7 +122,7 @@
           "jike": 0,
           "embodiedHardware": 4,
           "vcIndustry": 0,
-          "nicheCommunities": 11
+          "nicheCommunities": 12
         },
         "errors": [],
         "tier": "B",
@@ -164,45 +164,45 @@
       }
     },
     "byChannel": {
-      "official": 17,
+      "official": 20,
       "niche": 5
     },
     "byLeadKind": {
       "dated_social": 0,
-      "upcoming_lead": 2,
+      "upcoming_lead": 3,
       "industry_news": 0
     },
     "byLeadPlatform": {
-      "community": 2
+      "community": 3
     },
     "byCategory": {
       "创始人·主理人局": 3,
-      "跨界与学术沙龙": 7,
+      "跨界与学术沙龙": 8,
       "实操工作坊": 5,
-      "黑客松·Demo": 2,
-      "产业与商业峰会": 5
+      "黑客松·Demo": 3,
+      "产业与商业峰会": 6
     },
     "byHub": {
       "良渚": 2,
-      "未来科技城": 3,
+      "未来科技城": 4,
       "云谷·西湖": 5,
       "滨江高新": 2,
-      "钱江新城": 5,
-      "其他片区": 5
+      "钱江新城": 6,
+      "其他片区": 6
     },
     "byIntent": {
       "knowledge": 7,
-      "collab": 7,
-      "both": 8
+      "collab": 8,
+      "both": 10
     },
     "byDistrict": {
-      "杭州市区": 5,
+      "杭州市区": 6,
       "滨江区": 2,
       "良渚": 2,
       "西湖区": 5,
-      "余杭区": 3,
-      "萧山区": 4,
-      "上城区": 1
+      "余杭区": 4,
+      "上城区": 2,
+      "萧山区": 4
     }
   },
   "events": [
@@ -260,7 +260,7 @@
       "audienceHint": "AI早期创业者与主理人",
       "recommendReason": "地铁沿线咖啡厅的小规模AI创业闲聊局，轻量AA制，适合找同阶段创始人对碰近况。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.056Z",
+      "crawledAt": "2026-12-27T23:25:09.565Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -337,7 +337,7 @@
       "audienceHint": "电商创业者与运营负责人",
       "recommendReason": "围坐聊AI在内容与运营里的真实转型和踩坑，不吹案例只讲落地。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.601Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -413,7 +413,7 @@
       "audienceHint": "外贸从业者与企业主",
       "recommendReason": "在真实场馆实操搭建外贸AI智能体，兼顾落地方法与产业交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.057Z",
+      "crawledAt": "2026-12-27T23:25:09.566Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -491,7 +491,7 @@
       "audienceHint": "数字文创与AI从业者",
       "recommendReason": "良渚数字文化社区内探讨AI与数字文化融合，适合找内容与场景合作方",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.601Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -567,7 +567,7 @@
       "audienceHint": "AI 游戏开发者与独立创作者",
       "recommendReason": "50+ AI 游戏现场可玩，同步开放创作者招募，是元旦杭州最密集的 AI 互动产品现场。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.601Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -643,7 +643,7 @@
       "audienceHint": "内容创作者与剪辑新手",
       "recommendReason": "4小时小班跟练AI自动剪辑，现场带走成品，适合快速上手。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.601Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -721,7 +721,7 @@
       "audienceHint": "AI内容与游戏出海创作者",
       "recommendReason": "72小时跨专业组队做AI互动影游并验证海外市场，产出可直接续项目。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.601Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -743,6 +743,84 @@
         "仅官方源且信息完整 5/5 可超 90"
       ],
       "publishBucket": "featured"
+    },
+    {
+      "id": "hdx-7893153324111",
+      "title": "2027第五届人形机器人产业发展大会",
+      "summary": "",
+      "date": "2027-03-25",
+      "endDate": "2027-03-26",
+      "publishedAt": null,
+      "timeText": "",
+      "timeKnown": false,
+      "startAt": null,
+      "city": "杭州",
+      "district": "上城区",
+      "hubZone": "钱江新城",
+      "venue": "浙江杭州杭州东站希尔顿惠庭酒店",
+      "mode": "线下",
+      "category": "产业与商业峰会",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "主办方待核实",
+      "coverUrl": "https://cdn.huodongxing.com/logo/202612/7893153324111/146202455022100_v2small.jpg",
+      "url": "https://www.huodongxing.com/event/7893153324111",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "机器人"
+      ],
+      "knowledgeScore": 78,
+      "knowledgeTags": [
+        "硬件/具身",
+        "行业洞察",
+        "产业趋势"
+      ],
+      "collabScore": 86,
+      "collabTags": [
+        "产业对接",
+        "创始人/决策者",
+        "投融资"
+      ],
+      "overallScore": 89,
+      "primaryIntent": "both",
+      "qualityScore": 89,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "硬件/具身",
+        "行业洞察",
+        "产业趋势"
+      ],
+      "audienceHint": "人形机器人从业者与投资人",
+      "recommendReason": "人形机器人产业链年度聚会，适合找供应商、客户与投资标的。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-27T23:25:09.567Z",
+      "tier": "A",
+      "altSources": [],
+      "tierLabel": "官方",
+      "completeness": 3,
+      "completenessMax": 5,
+      "completenessMissing": [
+        "时间段",
+        "费用"
+      ],
+      "completenessFields": {
+        "date": true,
+        "time": false,
+        "venue": true,
+        "fee": false,
+        "url": true
+      },
+      "scoreCap": 90,
+      "scoreCapped": false,
+      "scoreCapReasons": [],
+      "publishBucket": "all"
     },
     {
       "id": "hdx-3856428245900",
@@ -774,7 +852,8 @@
       "isCoffeeChat": false,
       "trustLevel": "official",
       "tags": [
-        "人工智能"
+        "人工智能",
+        "机器人"
       ],
       "knowledgeScore": 72,
       "knowledgeTags": [
@@ -799,7 +878,7 @@
       "audienceHint": "机器人产业链上下游企业",
       "recommendReason": "国际博览中心落地的机器人全产业链对接场，适合找供应链伙伴与场景方。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.057Z",
+      "crawledAt": "2026-12-27T23:25:09.565Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -876,7 +955,7 @@
       "audienceHint": "AI创业者、大厂生态与政府招商",
       "recommendReason": "全球AI大会主论坛，决策者密度最高，适合一次性对接生态伙伴与政策资源。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.056Z",
+      "crawledAt": "2026-12-27T23:25:09.565Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -953,7 +1032,7 @@
       "audienceHint": "算力/基础设施从业者与投资人",
       "recommendReason": "GAIC算力专场落在国博实体场馆，聚焦算力供给与集群调度，是判断明年基础设施走向的关键窗口。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.056Z",
+      "crawledAt": "2026-12-27T23:25:09.565Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1030,7 +1109,7 @@
       "audienceHint": "金融科技与风控算法团队",
       "recommendReason": "垂直切入智能金融落地场景，适合银行、券商科技部门找方案与同行交流。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:40:08.056Z",
+      "crawledAt": "2026-12-27T23:25:09.565Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1050,6 +1129,174 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
+      "publishBucket": "all"
+    },
+    {
+      "id": "hdx-4890692679011",
+      "title": "杭州2027秋季创业营-加入中国一线的创业者社区:前沿创新项目AI机器人AI芯片/基础模型/推理模型",
+      "summary": "",
+      "date": "2027-03-28",
+      "endDate": "2027-03-28",
+      "publishedAt": null,
+      "timeText": "",
+      "timeKnown": false,
+      "startAt": null,
+      "city": "杭州",
+      "district": "余杭区",
+      "hubZone": "未来科技城",
+      "venue": "浙江杭州西湖区余杭塘路866号",
+      "mode": "线下",
+      "category": "跨界与学术沙龙",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "报名开放",
+      "organizer": "主办方待核实",
+      "coverUrl": "https://cdn.huodongxing.com/logo/202612/4890692679011/246185365790038_v2small.jpg",
+      "url": "https://www.huodongxing.com/event/4890692679011",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "recordType": "event",
+      "contentType": "event",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "机器人"
+      ],
+      "knowledgeScore": 72,
+      "knowledgeTags": [
+        "行业洞察",
+        "技术深度",
+        "硬件/具身"
+      ],
+      "collabScore": 86,
+      "collabTags": [
+        "创始人/决策者",
+        "生态合作",
+        "产业对接"
+      ],
+      "overallScore": 87,
+      "primaryIntent": "collab",
+      "qualityScore": 87,
+      "qualityTier": "精选",
+      "qualityHighlights": [
+        "行业洞察",
+        "技术深度",
+        "硬件/具身"
+      ],
+      "audienceHint": "AI/机器人创业者与投资人",
+      "recommendReason": "面向AI与机器人创业者的社区型创业营，适合对接同侪与产业资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-27T23:25:09.567Z",
+      "tier": "A",
+      "altSources": [
+        {
+          "sourceName": "活动行 · 杭州",
+          "url": "https://www.huodongxing.com/event/4890692979811"
+        }
+      ],
+      "tierLabel": "官方",
+      "completeness": 3,
+      "completenessMax": 5,
+      "completenessMissing": [
+        "时间段",
+        "费用"
+      ],
+      "completenessFields": {
+        "date": true,
+        "time": false,
+        "venue": true,
+        "fee": false,
+        "url": true
+      },
+      "scoreCap": 90,
+      "scoreCapped": false,
+      "scoreCapReasons": [],
+      "publishBucket": "all"
+    },
+    {
+      "id": "hdx-7497440904900",
+      "title": "万科杭州产城X微软加速器黑客松",
+      "summary": "",
+      "date": null,
+      "endDate": null,
+      "publishedAt": null,
+      "timeText": "",
+      "timeKnown": false,
+      "startAt": null,
+      "city": "杭州",
+      "district": "杭州市区",
+      "hubZone": "其他片区",
+      "venue": "杭州产城X微软加速器黑客松",
+      "mode": "线下",
+      "category": "黑客松·Demo",
+      "feeText": "待确认",
+      "feeType": "待确认",
+      "registrationStatus": "社媒线索",
+      "organizer": "万科杭州产城 × 微软加速器",
+      "coverUrl": "https://cdn.huodongxing.com/logo/201906/7497440904900/143455402655635_v2small.jpg",
+      "url": "https://www.huodongxing.com/event/7497440904900",
+      "sourceId": "huodongxing",
+      "sourceName": "活动行 · 杭州",
+      "channel": "official",
+      "recordType": "lead",
+      "contentType": "lead",
+      "isCoffeeChat": false,
+      "trustLevel": "official",
+      "tags": [
+        "黑客松"
+      ],
+      "knowledgeScore": 68,
+      "knowledgeTags": [
+        "黑客松",
+        "实操工作坊",
+        "技术深度"
+      ],
+      "collabScore": 76,
+      "collabTags": [
+        "生态合作",
+        "创始人/决策者",
+        "路演/投融资"
+      ],
+      "overallScore": 73,
+      "primaryIntent": "both",
+      "qualityScore": 73,
+      "qualityTier": "优质",
+      "qualityHighlights": [
+        "黑客松",
+        "实操工作坊",
+        "技术深度"
+      ],
+      "audienceHint": "开发者与AI创业团队",
+      "recommendReason": "产业方联合微软加速器的黑客松，适合组队验证想法并对接孵化资源。",
+      "enrichedBy": "llm",
+      "crawledAt": "2026-12-27T23:25:09.566Z",
+      "tier": "A",
+      "altSources": [],
+      "tierLabel": "官方",
+      "completeness": 2,
+      "completenessMax": 5,
+      "completenessMissing": [
+        "日期",
+        "时间段",
+        "费用"
+      ],
+      "completenessFields": {
+        "date": false,
+        "time": false,
+        "venue": true,
+        "fee": false,
+        "url": true
+      },
+      "scoreCap": 90,
+      "scoreCapped": false,
+      "scoreCapReasons": [],
+      "leadKind": "upcoming_lead",
+      "platformKey": "community",
+      "platformLabel": "本地社群",
+      "cleanTitle": "万科杭州产城X微软加速器黑客松",
+      "timeHint": "时间待核实",
+      "locationHint": "杭州产城X微软加速器黑客松",
       "publishBucket": "all"
     },
     {
@@ -1109,7 +1356,7 @@
       "audienceHint": "杭州 AI 实践者与主理人",
       "recommendReason": "连续七期的 AI 极客夜话，形式轻、交流密度高，适合快速切入本地 AI 圈子。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.711Z",
+      "crawledAt": "2026-12-27T23:25:46.356Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1200,7 +1447,7 @@
       "audienceHint": "硬科技博士与早期项目",
       "recommendReason": "博士后亲自上台打磨项目，是硬科技早期项目对接产业与资本的少见场域。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.711Z",
+      "crawledAt": "2026-12-27T23:25:46.356Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1295,7 +1542,7 @@
       "audienceHint": "Agentic 编程一线开发者",
       "recommendReason": "聚焦 Antigravity 工具链实操与 Agentic 编程，杭州开发者可现场上手并深度对谈。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.712Z",
+      "crawledAt": "2026-12-27T23:25:46.356Z",
       "tier": "A",
       "altSources": [
         {
@@ -1379,7 +1626,7 @@
       "audienceHint": "做AI交付与驻场实施的工程师",
       "recommendReason": "FDE驻场入企的实战复盘与避坑清单，做AI落地交付的人可直接抄作业。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.602Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1456,7 +1703,7 @@
       "audienceHint": "AI创业者、产品与FDE工程师",
       "recommendReason": "梦想小镇湖畔良仓的免费AI沙龙，高管与FDE同场，适合摸清2027玩法并结识同路人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.710Z",
+      "crawledAt": "2026-12-27T23:25:46.356Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1537,7 +1784,7 @@
       "audienceHint": "AI开发者与技术负责人",
       "recommendReason": "看Google、NVIDIA嘉宾拆解Agent真实项目边界，适合开发者判断落地路径。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.710Z",
+      "crawledAt": "2026-12-27T23:25:46.355Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1619,7 +1866,7 @@
       "audienceHint": "AI开发者与Agent实践者",
       "recommendReason": "Antigravity 开发者大会线下场，适合做开源实测与Agent自动化的工程师现场听干货、碰同频人。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:41:00.711Z",
+      "crawledAt": "2026-12-27T23:25:46.356Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1703,7 +1950,7 @@
       "audienceHint": "想做AI小团队创业的人",
       "recommendReason": "六位一线操盘者讲轻创业真实路径，现场能直接对接资源与同伴。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.602Z",
       "tier": "A",
       "altSources": [
         {
@@ -1784,7 +2031,7 @@
       "audienceHint": "内容创作者与剪辑新手",
       "recommendReason": "4小时小班跟练AI自动剪辑，现场带走成品，适合快速上手。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.236Z",
+      "crawledAt": "2026-12-27T23:24:21.602Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1862,7 +2109,7 @@
       "audienceHint": "企业AI负责人与从业者",
       "recommendReason": "聚焦企业AI从宣言到交付，适合找落地方法与产业协同伙伴。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.237Z",
+      "crawledAt": "2026-12-27T23:24:21.602Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1940,7 +2187,7 @@
       "audienceHint": "科研人员与AI工具爱好者",
       "recommendReason": "有真实场馆与连续期次，适合科研人现场上手AI工具并交流方法。",
       "enrichedBy": "llm",
-      "crawledAt": "2026-12-27T17:39:35.237Z",
+      "crawledAt": "2026-12-27T23:24:21.602Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",

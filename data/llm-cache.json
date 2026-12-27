@@ -9120,5 +9120,30 @@
     "recommendReason": "地铁沿线咖啡厅的小规模AI创业闲聊局，轻量AA制，适合找同阶段创始人对碰近况。",
     "_cachedAt": "2026-12-27T17:41:13.331Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cd70c78fc617d864": {
+    "id": "hdx-4890692679011",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-28",
+    "hubZone": "云谷·西湖",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 72,
+    "collabScore": 86,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术深度",
+      "硬件/具身"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "产业对接"
+    ],
+    "audienceHint": "AI/机器人创业者与投资人",
+    "recommendReason": "面向AI与机器人创业者的社区型创业营，适合对接同侪与产业资源。",
+    "_cachedAt": "2026-12-27T23:26:08.387Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
