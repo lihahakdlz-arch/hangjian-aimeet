@@ -9051,5 +9051,74 @@
     "recommendReason": "这是远程兼职招聘，不是杭州线下活动，不建议作为线下活动参加",
     "_cachedAt": "2026-12-27T10:52:58.419Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c289c5b93644f7de": {
+    "id": "bonjour-6b2f3056442160c64a67ec88",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-27",
+    "hubZone": "其他片区",
+    "organizer": "孔嘟嘟聊AI（个人发帖，Antigravity 开发者大会）",
+    "knowledgeScore": 80,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "技术深度",
+      "开发者大会",
+      "Agent工作流"
+    ],
+    "collabTags": [
+      "开发者社群",
+      "生态合作"
+    ],
+    "audienceHint": "AI开发者与Agent实践者",
+    "recommendReason": "Antigravity 开发者大会线下场，适合做开源实测与Agent自动化的工程师现场听干货、碰同频人。",
+    "_cachedAt": "2026-12-27T17:41:13.331Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "85b6d722ae5dc556": {
+    "id": "hdx-6890443079300",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题即「推广大使&合伙人交流会」，实为分销推广与合伙人招募会，地点在社区党群服务中心且无任何议程与技术内容，属招商引流类活动。",
+    "date": "2027-01-09",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 8,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "无技术内容"
+    ],
+    "collabTags": [
+      "大使/合伙人招募",
+      "分销推广"
+    ],
+    "audienceHint": "不建议科技从业者前往",
+    "recommendReason": "以招募推广大使和合伙人为核心，缺乏实质行业内容，对技术或创业决策者价值很低。",
+    "_cachedAt": "2026-12-27T17:41:13.331Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "373901dfdf9e5617": {
+    "id": "hdx-8889848570500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-03",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 42,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "行业洞察",
+      "创业经验"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "AI早期创业者与主理人",
+    "recommendReason": "地铁沿线咖啡厅的小规模AI创业闲聊局，轻量AA制，适合找同阶段创始人对碰近况。",
+    "_cachedAt": "2026-12-27T17:41:13.331Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
