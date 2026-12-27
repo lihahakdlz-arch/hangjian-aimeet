@@ -1,25 +1,26 @@
 {
-  "generatedAt": "2026-12-26T23:16:41.834Z",
+  "generatedAt": "2026-12-27T03:36:55.394Z",
   "beijingDate": "2026-12-27",
   "funnel": {
-    "rawFetched": 276,
-    "afterL1HardFilter": 35,
-    "afterL3Dedup": 31,
+    "rawFetched": 274,
+    "afterL1HardFilter": 36,
+    "afterL3Dedup": 32,
     "afterLlmAndL4": 22,
     "finalPublished": 22,
-    "droppedL1": 241,
+    "droppedL1": 238,
     "droppedDedup": 4,
     "droppedLlmSpam": 8,
     "featuredCount": 8
   },
-  "droppedCount": 241,
+  "droppedCount": 238,
   "droppedByReason": {
-    "超出时间窗口": 212,
+    "超出时间窗口": 206,
     "纯线上活动": 6,
+    "纯行业新闻或非活动线索": 8,
     "线索发布时间过久": 12,
-    "纯行业新闻或非活动线索": 6,
     "初始评分过低(46)": 1,
-    "社媒闲聊/打卡": 4
+    "社媒闲聊/打卡": 4,
+    "已结束回顾": 1
   },
   "dropped": [
     {
@@ -702,7 +703,21 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "Agent 数字员工驱动组织新生与业务增长",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -717,13 +732,6 @@
     },
     {
       "title": "“让每个AI梦想都有回响”2026 AI OPC创新沙龙暨AI Agent超级工场二期揭幕仪式",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -745,6 +753,34 @@
     },
     {
       "title": "Codex/AI智能体 IP短视频增长实战营",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -786,28 +822,28 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
+      "title": "未来智造·具身智能体验活动",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
+      "title": "未来智造·具身智能体验活动",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
+      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
+      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -864,34 +900,6 @@
     },
     {
       "title": "2026中国具身智能机器人产业大会暨展览会(杭州)-AI引领，智驱科技未来",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -982,28 +990,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "8.19 杭州【AI 实战工作坊】",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "PR Mini工作坊 01 | 摄影师个人网站设计与制作",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州工作坊｜和泉州人一起做闽南Zine",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "AI交易进化论－AI股票工作坊",
+      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1227,6 +1214,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "大咖集结杭州！AIOI大会四大主题揭晓，共探AI开放、安全、包容与全球治理",
+      "source": "云谷·云栖小镇 · 中华网",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "​论坛倒计时 | 2026钱江经血管植入器械产业论坛12月19日杭州见！",
       "source": "滨江高新·物联网街 · 中华网",
       "tier": "C",
@@ -1316,6 +1310,13 @@
       "tier": "B",
       "stage": "L1",
       "reason": "线索发布时间过久"
+    },
+    {
+      "title": "远程兼职｜招 Mac 和 Windows 测试员各 1 名，80 元/人，当天结算",
+      "source": "电鸭社区 · 杭州",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
@@ -1521,11 +1522,11 @@
       "reason": "社媒闲聊/打卡"
     },
     {
-      "title": "终于也是要线下了！ 下周四，杭州天目里，免费小沙龙 讲讲 AI 营销/自媒体获客 感兴趣的 dd！",
+      "title": "Grok Bot just brought together more than 1,100 people in Hangzhou, China, po",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
-      "reason": "超出时间窗口"
+      "reason": "已结束回顾"
     },
     {
       "title": "未科阿里中心 AI生产力嘉年华（百业Agent街区 / OPC / Datawhale）",
@@ -1551,13 +1552,6 @@
     {
       "title": "36氪AI Builder MeetUp杭州站：从AI硬件到产品落地，年轻Builder分享创业实践",
       "source": "小红书/主理人 · 36氪",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "保险行业探索\"AI+OPC\"新模式——FC-OPC Next iCreate太保保障主理人内容创作大赛在杭州举办",
-      "source": "小红书/主理人 · 新浪新闻_手机新浪网",
       "tier": "D",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -1591,6 +1585,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "大咖集结杭州！AIOI大会四大主题揭晓，共探AI开放、安全、包容与全球治理",
+      "source": "公众号线索 · 中华网",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "破解具身智能“数据荒”，杭州启动具身智能领域国家数据标注先行先试",
       "source": "全网情报 · 杭州网",
       "tier": "C",
@@ -1612,13 +1613,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "「具身至临 开放无界」 2026长三角具身智能产业开放合作大会在杭州临平算力小镇举行",
-      "source": "全网情报 · Jiemian.com",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "全球招募！2027第二届杭州国际具身机器人场景应用大赛启动",
       "source": "全网情报 · 凤凰网",
       "tier": "C",
@@ -1626,8 +1620,8 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "2026长三角具身智能产业开放合作大会在杭州临平算力小镇举行",
-      "source": "全网情报 · 腾讯新闻",
+      "title": "「具身至临 开放无界」 2026长三角具身智能产业开放合作大会在杭州临平算力小镇举行",
+      "source": "全网情报 · Jiemian.com",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -1647,7 +1641,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "2026低空装备产业创新发展大会在浙江杭州召开",
+      "title": "年度重磅！2026低空装备产业创新发展大会12月16日与您相约杭州",
       "source": "全网情报 · 低空经济资源网",
       "tier": "C",
       "stage": "L1",
@@ -1668,13 +1662,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "年度重磅！2026低空装备产业创新发展大会12月16日与您相约杭州",
-      "source": "全网情报 · 低空经济资源网",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "2026低空装备产业创新发展大会低空装备技术与场景应用创新报告会在杭州举行",
       "source": "全网情报 · 低空经济资源网",
       "tier": "C",
@@ -1684,13 +1671,6 @@
     {
       "title": "香港大学卓越人才论坛杭州站举行 携手浙江科技产业新力量 共探AI时代人才培育与产业创新",
       "source": "全网情报 · The University of Hong Kong (HKU)",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "从“玩一玩”到“硬科技”，滨江如何“卡位”这场游戏科创大会？",
-      "source": "全网情报 · 凤凰网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
