@@ -9034,5 +9034,22 @@
     "recommendReason": "萨提亚模式线下体验式工作坊，适合想改善家庭沟通与关系经营的人。",
     "_cachedAt": "2026-12-26T17:12:12.229Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6ae427fdf7b7841f": {
+    "id": "eleduck-kRfrp4",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "远程兼职招聘广告，非杭州线下活动，且无真实场馆与线下参与入口",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "杭州牛哥信息科技有限公司",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "求职短视频剪辑者（非线下活动）",
+    "recommendReason": "这是远程兼职招聘，不是杭州线下活动，不建议作为线下活动参加",
+    "_cachedAt": "2026-12-27T10:52:58.419Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
