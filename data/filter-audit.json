@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-27T23:26:08.469Z",
+  "generatedAt": "2026-12-28T04:00:09.375Z",
   "beijingDate": "2026-12-28",
   "funnel": {
-    "rawFetched": 277,
+    "rawFetched": 274,
     "afterL1HardFilter": 38,
     "afterL3Dedup": 33,
-    "afterLlmAndL4": 25,
-    "finalPublished": 25,
-    "droppedL1": 239,
+    "afterLlmAndL4": 24,
+    "finalPublished": 24,
+    "droppedL1": 236,
     "droppedDedup": 5,
     "droppedLlmSpam": 8,
     "featuredCount": 4
   },
-  "droppedCount": 239,
+  "droppedCount": 236,
   "droppedByReason": {
-    "超出时间窗口": 206,
-    "纯线上活动": 6,
-    "纯行业新闻或非活动线索": 9,
+    "超出时间窗口": 203,
+    "纯线上活动": 7,
+    "纯行业新闻或非活动线索": 8,
     "线索发布时间过久": 13,
     "初始评分过低(46)": 1,
     "社媒闲聊/打卡": 4
@@ -702,13 +702,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -737,6 +730,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "Codex/AI智能体 IP短视频增长实战营",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -752,6 +752,34 @@
     },
     {
       "title": "Codex/AI智能体 IP短视频增长实战营",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -787,34 +815,6 @@
     },
     {
       "title": "百城千县黑客松计划（杭州交流会）",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -905,62 +905,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Ai超级个体国际科技创业 智能机器人 资源",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "AI机器人极速开发夏令营",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "9月，杭州有一场千人人形机器人大会！2026(第二届)人形机器人产业链大会暨第二届人形机器人关节模组创新论坛",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "浙江大学校友 AI 与具身机器人产业出海论坛",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "AI机器人极速开发",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "ROS暑期学校--宇树机器人实地参访",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026 第三届具身人形机器人应用场景拓展大会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "GRTC全球机器人才技大赛",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "2026具身移动机器人暨轮式人形机器人年会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -975,6 +919,34 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "第四届 AI变现实操工作坊",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "纯线上活动"
+    },
+    {
+      "title": "WorkBuddy AI办公实操工作坊！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "8.19 杭州【AI 实战工作坊】",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "PR Mini工作坊 01 | 摄影师个人网站设计与制作",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -983,6 +955,20 @@
     },
     {
       "title": "杭州工作坊｜和泉州人一起做闽南Zine",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "AI交易进化论－AI股票工作坊",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "【洞向AI】线下工作坊用WorkBuddy把销冠话术蒸馏成skill",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1304,13 +1290,6 @@
       "reason": "线索发布时间过久"
     },
     {
-      "title": "远程兼职｜招 Mac 和 Windows 测试员各 1 名，80 元/人，当天结算",
-      "source": "电鸭社区 · 杭州",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "纯行业新闻或非活动线索"
-    },
-    {
       "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
       "source": "魔搭社区 · 杭州 · 新浪财经",
       "tier": "B",
@@ -1591,6 +1570,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "AI·道高校行系列活动-杭州站",
+      "source": "公众号线索 · 深潮TechFlow",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "大咖集结杭州！AIOI大会四大主题揭晓，共探AI开放、安全、包容与全球治理",
       "source": "公众号线索 · 中华网",
       "tier": "D",
@@ -1647,13 +1633,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "年度重磅！2026低空装备产业创新发展大会12月16日与您相约杭州",
-      "source": "全网情报 · 低空经济资源网",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "浙港共潮生，科创竞浪高——首届潮生大会（浙港科创论坛）在杭州召开",
       "source": "全网情报 · 财联社",
       "tier": "C",
@@ -1668,15 +1647,15 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "香港大学卓越人才论坛杭州站举行 携手浙江科技产业新力量 共探AI时代人才培育与产业创新",
-      "source": "全网情报 · The University of Hong Kong (HKU)",
+      "title": "2026低空装备产业创新发展大会低空装备技术与场景应用创新报告会在杭州举行",
+      "source": "全网情报 · 低空经济资源网",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "2026低空装备产业创新发展大会低空装备技术与场景应用创新报告会在杭州举行",
-      "source": "全网情报 · 低空经济资源网",
+      "title": "香港大学卓越人才论坛杭州站举行 携手浙江科技产业新力量 共探AI时代人才培育与产业创新",
+      "source": "全网情报 · The University of Hong Kong (HKU)",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"
