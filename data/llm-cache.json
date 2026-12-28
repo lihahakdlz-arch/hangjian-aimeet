@@ -9145,5 +9145,147 @@
     "recommendReason": "面向AI与机器人创业者的社区型创业营，适合对接同侪与产业资源。",
     "_cachedAt": "2026-12-27T23:26:08.387Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7bffe5f624d241cb": {
+    "id": "lianpu-87889945eb",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-09",
+    "hubZone": "其他片区",
+    "organizer": "AI 中国行",
+    "knowledgeScore": 78,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "实操工作坊",
+      "企业落地",
+      "智能体"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "产业对接",
+      "闭门局"
+    ],
+    "audienceHint": "企业AI负责人与创始人",
+    "recommendReason": "两天闭门带着业务卡点进场，现场产出可执行的企业AI部署方案，不是听课型活动。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "6a86bf38af991fa9": {
+    "id": "lianpu-b379a96e86",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-08",
+    "hubZone": "钱江新城",
+    "organizer": "DataFun",
+    "knowledgeScore": 85,
+    "collabScore": 65,
+    "knowledgeTags": [
+      "技术深度",
+      "Agent落地",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "技术人脉",
+      "生态合作"
+    ],
+    "audienceHint": "数据与AI工程师、架构师",
+    "recommendReason": "五位一线专家拆解本体构建到可信智能的完整Agent链路，技术密度高、可复用。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9f48bf4c3d1391ba": {
+    "id": "hdx-2876213307600",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 66,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "行业洞察",
+      "AIGC影视"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "AI影视创作者与内容投资人",
+    "recommendReason": "国博中心大展馆内的AI影视专场，内容方与平台方同场，适合摸清产业分工。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "53a0a350bf0c1bfb": {
+    "id": "lianpu-0e5f12822c",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-02",
+    "hubZone": "云谷·西湖",
+    "organizer": "AI壹号位",
+    "knowledgeScore": 58,
+    "collabScore": 56,
+    "knowledgeTags": [
+      "实操工作坊",
+      "增长实战"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作"
+    ],
+    "audienceHint": "中小企业主与增长负责人",
+    "recommendReason": "三小时只讲能落地的最小闭环，适合带着具体业务卡点去现场被诊断。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cf3fa32bfe9adf86": {
+    "id": "lianpu-37f3918dfe",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-10",
+    "hubZone": "云谷·西湖",
+    "organizer": "猫客厅 Maoketing",
+    "knowledgeScore": 54,
+    "collabScore": 50,
+    "knowledgeTags": [
+      "产品发布",
+      "实操体验"
+    ],
+    "collabTags": [
+      "同好交流",
+      "生态合作"
+    ],
+    "audienceHint": "AI产品爱好者与独立开发者",
+    "recommendReason": "小而散的野生发布会，能第一时间上手小众AI工具并向作者直接提问。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "84ff08bd1cd0fded": {
+    "id": "lianpu-edd9cbf034",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-21",
+    "hubZone": "其他片区",
+    "organizer": "杭州 AI 工坊",
+    "knowledgeScore": 70,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "创业方法论",
+      "实操工作坊"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "路演/投融资",
+      "生态合作"
+    ],
+    "audienceHint": "早期AI创业团队",
+    "recommendReason": "四周冲刺加每周Demo Dinner的节奏，是杭州早期AI团队找同伴和验证方向的密集场。",
+    "_cachedAt": "2026-12-28T12:52:21.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
