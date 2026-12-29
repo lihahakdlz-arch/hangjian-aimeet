@@ -9310,5 +9310,256 @@
     "recommendReason": "已结束的会员沙龙报道，无近期参与入口。",
     "_cachedAt": "2026-12-29T00:24:23.534Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9552d8a34bbaedae": {
+    "id": "hdx-4890692679011",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "页面为模板化文案，无真实场馆与主办方，标题即「创业营·加入一线创业者社区」，属于课程或训练营招募引流",
+    "date": "2027-03-28",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "训练营招募"
+    ],
+    "collabTags": [
+      "引流社群"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "信息全为模板占位，无议程无嘉宾，实质是社群招募页，不建议为此安排时间。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d3112f4a2c79dc2d": {
+    "id": "lianpu-d25b37ef26",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-30",
+    "hubZone": "云谷·西湖",
+    "organizer": "超越之路",
+    "knowledgeScore": 65,
+    "collabScore": 85,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI产品"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "投资人",
+      "生态合作"
+    ],
+    "audienceHint": "AI创业者与天使投资人",
+    "recommendReason": "年底小规模社区见面会，AI产品增长与天使投资话题可面对面深聊。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c0a614a658371724": {
+    "id": "lianpu-1bec617b26",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-31",
+    "hubZone": "滨江高新",
+    "organizer": "金税 AI OPC 社区",
+    "knowledgeScore": 72,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "实操工作坊",
+      "知识管理"
+    ],
+    "collabTags": [
+      "主理人闭门",
+      "一人公司"
+    ],
+    "audienceHint": "独立开发者与一人公司主理人",
+    "recommendReason": "现场动手搭知识库，适合独立创业者把个人经验沉淀为可复用的AI资产。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "04ca8057294cfeab": {
+    "id": "hdx-8884831976300",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "GAIC 全球人工智能大会",
+    "knowledgeScore": 78,
+    "collabScore": 82,
+    "knowledgeTags": [
+      "行业洞察",
+      "算力基建"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "算力与AI基础设施从业者",
+    "recommendReason": "国博中心大型算力论坛，可一次看清国产算力供需两侧的真实进展与人脉。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "257781ac8a7642e3": {
+    "id": "hdx-3856428245900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "GAIC 全球人工智能大会",
+    "knowledgeScore": 70,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "硬件/具身",
+      "产业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "机器人产业链上下游厂商",
+    "recommendReason": "整机与零部件厂商集中碰面，适合找供应链、找落地场景的务实对接。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "39d12ee1fc33fd9c": {
+    "id": "hdx-7893153324111",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "人形机器人产业发展大会组委会",
+    "knowledgeScore": 68,
+    "collabScore": 84,
+    "knowledgeTags": [
+      "硬件/具身",
+      "行业洞察"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "人形机器人整机与部件团队",
+    "recommendReason": "已办到第五届，可横向对比各家整机路线与量产节奏，适合判断产业位置。",
+    "_cachedAt": "2026-12-29T11:54:08.751Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "14a94d68b0fb4414": {
+    "id": "hdx-6889630207100",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题即以「7天免费」「AI漫剧」「AI工程师」招揽，属免费试听式训练营引流招生，无真实场馆与主办方",
+    "date": "2026-11-30",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 10,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "免费试听",
+      "短视频带货"
+    ],
+    "collabTags": [
+      "引流课"
+    ],
+    "audienceHint": "不建议创业者与开发者前往",
+    "recommendReason": "典型「7天免费」卖课引流贴，无真实讲师与场馆信息，不建议占用时间。",
+    "_cachedAt": "2026-12-29T11:54:17.089Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f1bf1ec8573ed9c2": {
+    "id": "hdx-2874904380500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "其他片区",
+    "organizer": "GAIC AI金融论坛组委会（活动行发布）",
+    "knowledgeScore": 62,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "行业洞察",
+      "金融科技"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "金融科技从业者与投资人",
+    "recommendReason": "面向智能金融落地的行业论坛，适合观察AI在金融合规与风控侧的真实进展，但需待官方公布场馆议程后再安排。",
+    "_cachedAt": "2026-12-29T11:54:17.089Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b22ad55acec944fa": {
+    "id": "lianpu-503ef8218b",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "由咨询培训机构主办的「体验课」，本质为AI制片课程试听招生引流，非开放型行业交流",
+    "date": "2027-01-09",
+    "hubZone": "云谷·西湖",
+    "organizer": "思刻咨询",
+    "knowledgeScore": 30,
+    "collabScore": 15,
+    "knowledgeTags": [
+      "体验课",
+      "AI制片"
+    ],
+    "collabTags": [
+      "课程招生"
+    ],
+    "audienceHint": "仅适合想报班学剪辑者",
+    "recommendReason": "内容为培训机构的课程试听，学习价值限于招生转化，非行业干货分享。",
+    "_cachedAt": "2026-12-29T11:54:17.089Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "529ce3d22d8e4a3d": {
+    "id": "hdx-1893767682911",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "以AI获客、跟进销售、内容营销为名的营销变现沙龙，地址与主办方均模糊，属私域引流卖课",
+    "date": "2027-01-16",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "营销获客",
+      "私域变现"
+    ],
+    "collabTags": [
+      "引流会"
+    ],
+    "audienceHint": "不建议技术或创始人群体参加",
+    "recommendReason": "「AI获客+内容营销」话术搭配不明场馆，更像卖课引流会，干货浓度低。",
+    "_cachedAt": "2026-12-29T11:54:17.089Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "cbc6a12762baf9a1": {
+    "id": "hdx-7497440904900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "万科杭州产城 × 微软加速器",
+    "knowledgeScore": 82,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "硬件/具身",
+      "实操工作坊",
+      "技术深度"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "生态合作",
+      "路演/投融资"
+    ],
+    "audienceHint": "开发者、AI创业者与技术团队",
+    "recommendReason": "产业方联合微软加速器办的黑客松，有真实场地与技术导师，是结识杭州AI创业者与大企业场景方的高效场。",
+    "_cachedAt": "2026-12-29T11:54:17.089Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
