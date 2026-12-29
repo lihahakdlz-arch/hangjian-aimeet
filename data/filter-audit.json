@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-28T12:52:21.801Z",
-  "beijingDate": "2026-12-28",
+  "generatedAt": "2026-12-29T00:24:23.546Z",
+  "beijingDate": "2026-12-29",
   "funnel": {
-    "rawFetched": 278,
-    "afterL1HardFilter": 40,
+    "rawFetched": 277,
+    "afterL1HardFilter": 39,
     "afterL3Dedup": 33,
-    "afterLlmAndL4": 28,
-    "finalPublished": 28,
+    "afterLlmAndL4": 27,
+    "finalPublished": 27,
     "droppedL1": 238,
-    "droppedDedup": 7,
-    "droppedLlmSpam": 5,
+    "droppedDedup": 6,
+    "droppedLlmSpam": 6,
     "featuredCount": 7
   },
   "droppedCount": 238,
   "droppedByReason": {
-    "超出时间窗口": 207,
+    "超出时间窗口": 208,
     "纯线上活动": 6,
-    "纯行业新闻或非活动线索": 7,
-    "线索发布时间过久": 11,
+    "纯行业新闻或非活动线索": 8,
+    "线索发布时间过久": 9,
     "初始评分过低(46)": 1,
     "社媒闲聊/打卡": 4,
     "已结束回顾": 2
@@ -26,6 +26,13 @@
     {
       "title": "一起玩硬件 · 杭州 AI 硬件 Workshop",
       "source": "主理人精选 · STACK ANYWAY",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "AI 智研体第二十二期免费交流会",
+      "source": "联谱 · 杭州 AI",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -780,6 +787,34 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "未来智造·具身智能体验活动",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "未来智造·具身智能体验活动",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "类脑启智·具身未来——2026电子信息制造行业具身智能解决方案联合发布会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -830,34 +865,6 @@
     },
     {
       "title": "2026中国具身智能机器人产业大会暨展览会(杭州)-AI引领，智驱科技未来",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "未来智造·具身智能体验活动",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "9.19杭州｜具身智能/硬件 Founder Meetup 开启报名！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "「具身智“临” 开放无界」2026长三角具身智能产业开放合作大会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -934,6 +941,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "WorkBuddy AI办公实操工作坊！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "8.19 杭州【AI 实战工作坊】",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -948,7 +962,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI交易进化论－AI股票工作坊",
+      "title": "杭州工作坊｜和泉州人一起做闽南Zine",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1305,13 +1319,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "面向全国！杭州市“AI+制造”创新应用大赛报名启动",
-      "source": "具身硬件 · 凤凰网",
-      "tier": "B",
-      "stage": "L1",
-      "reason": "线索发布时间过久"
-    },
-    {
       "title": "2026白马湖游戏科技创新大会暨游戏科创大赛即将启幕 两场专业活动即日起开放报名",
       "source": "具身硬件 · 17173",
       "tier": "B",
@@ -1331,6 +1338,13 @@
       "tier": "B",
       "stage": "L1",
       "reason": "线索发布时间过久"
+    },
+    {
+      "title": "远程兼职｜招 Mac 和 Windows 测试员各 1 名，80 元/人，当天结算",
+      "source": "电鸭社区 · 杭州",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
@@ -1380,13 +1394,6 @@
       "tier": "D",
       "stage": "L1",
       "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州的Grok @bot 社区活动 有1000+人 Chinese AI community is 牛逼 @elonmusk",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "线索发布时间过久"
     },
     {
       "title": "很开心，也很感动。 这次 Grok Bot Meetup 杭州场，我也算是间接被 @elonmusk 点过赞的人了，真心为整个社区开心。 这种线下的真实",
@@ -1587,13 +1594,6 @@
     {
       "title": "36氪AI Builder MeetUp杭州站：从AI硬件到产品落地，年轻Builder分享创业实践",
       "source": "公众号线索 · 36氪",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026白马湖游戏科技创新大会暨游戏科创大赛两场活动即日起开放报名",
-      "source": "公众号线索 · GameRes游资网",
       "tier": "D",
       "stage": "L1",
       "reason": "超出时间窗口"

@@ -9287,5 +9287,28 @@
     "recommendReason": "四周冲刺加每周Demo Dinner的节奏，是杭州早期AI团队找同伴和验证方向的密集场。",
     "_cachedAt": "2026-12-28T12:52:21.787Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5eb694b23729452b": {
+    "id": "news-aa9ae960c7",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "往期活动报道，已结束且无后续参与入口",
+    "date": "2026-12-28",
+    "hubZone": "其他片区",
+    "organizer": "中国国际商会、GIS",
+    "knowledgeScore": 55,
+    "collabScore": 60,
+    "knowledgeTags": [
+      "行业洞察",
+      "出海投资"
+    ],
+    "collabTags": [
+      "产业对接",
+      "会员交流"
+    ],
+    "audienceHint": "企业出海与投资负责人",
+    "recommendReason": "已结束的会员沙龙报道，无近期参与入口。",
+    "_cachedAt": "2026-12-29T00:24:23.534Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
