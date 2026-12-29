@@ -9561,5 +9561,203 @@
     "recommendReason": "产业方联合微软加速器办的黑客松，有真实场地与技术导师，是结识杭州AI创业者与大企业场景方的高效场。",
     "_cachedAt": "2026-12-29T11:54:17.089Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4d6da06699c8c916": {
+    "id": "hdx-7893004354100",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-16",
+    "hubZone": "云谷·西湖",
+    "organizer": "光年AI",
+    "knowledgeScore": 68,
+    "collabScore": 62,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI智能体",
+      "获客增长"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "适合增长/外贸从业者",
+    "recommendReason": "在光年AI办公室做智能体获客实操，适合带业务问题交流，注意甄别软件推销。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4f3e19e290182f0b": {
+    "id": "hdx-2876213307600",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "GAIC 全球人工智能大会",
+    "knowledgeScore": 82,
+    "collabScore": 88,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI影视",
+      "内容科技"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "适合AI影视与内容科技从业者",
+    "recommendReason": "聚焦AI影视落地与产业协同，适合内容科技团队和投资人观察风向。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "93fd64677210417b": {
+    "id": "hdx-5890614690100",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-25",
+    "hubZone": "钱江新城",
+    "organizer": "GAIC 全球人工智能大会",
+    "knowledgeScore": 88,
+    "collabScore": 92,
+    "knowledgeTags": [
+      "行业洞察",
+      "技术前沿",
+      "生态协同"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作",
+      "创始人/决策者"
+    ],
+    "audienceHint": "适合AI创始人与产业决策者",
+    "recommendReason": "杭州年度AI产业大会，议题覆盖生态协同，适合创始人/投资人集中对接。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "026ccccb9e6d117d": {
+    "id": "hdx-3893010424500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-30",
+    "hubZone": "其他片区",
+    "organizer": "FDEx外贸",
+    "knowledgeScore": 72,
+    "collabScore": 65,
+    "knowledgeTags": [
+      "实操工作坊",
+      "AI智能体",
+      "外贸数字化"
+    ],
+    "collabTags": [
+      "产业对接",
+      "外贸圈层",
+      "生态合作"
+    ],
+    "audienceHint": "适合外贸负责人与AI落地从业者",
+    "recommendReason": "外贸场景的AI智能体搭建实操，适合带真实业务问题到场交流。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "40f065eea17f3ece": {
+    "id": "hdx-7893047125911",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "地址报名后可见，泛AI生意获客沙龙，疑似卖课/咨询引流，不建议专程前往。",
+    "date": "2027-01-09",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 25,
+    "collabScore": 30,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "地点隐藏且以AI获客卖课引流为主，信息不透明，不建议专程前往。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e87e81712093b019": {
+    "id": "hdx-1893767682911",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "泛AI获客/销售/内容营销沙龙，缺少具体议程与主办信息，疑似营销引流。",
+    "date": "2027-01-16",
+    "hubZone": "云谷·西湖",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 30,
+    "collabScore": 35,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "议题泛泛且主办模糊，偏AI营销获客引流，不建议专程前往。",
+    "_cachedAt": "2026-12-29T19:28:18.788Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "9b69f41996559763": {
+    "id": "news-2dfbbc85bd",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "这是已落幕论坛的新闻通稿式报道，没有后续参与入口。",
+    "date": "2026-12-29",
+    "hubZone": "其他片区",
+    "organizer": "希鸥网",
+    "knowledgeScore": 28,
+    "collabScore": 30,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "不适合专程前往",
+    "recommendReason": "活动已结束，只是公关稿式结论，没有可参与的议程与报名入口。",
+    "_cachedAt": "2026-12-29T19:28:26.076Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "10317dff439313db": {
+    "id": "hangzhou-hubs-876fe6271e",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "这是新浪的人物特写式报道，并非可报名参加的线下活动。",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "新浪网",
+    "knowledgeScore": 25,
+    "collabScore": 28,
+    "knowledgeTags": [
+      "高校创新"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "仅适合泛读围观",
+    "recommendReason": "内容属于咖啡馆创业故事报道，不能构成实际参会线索。",
+    "_cachedAt": "2026-12-29T19:28:26.076Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "99e4e4b22fbecb3b": {
+    "id": "x-2ec67f2232",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "这是往期活动复盘分享贴，没有新活动的报名入口。",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 32,
+    "collabScore": 35,
+    "knowledgeTags": [
+      "AI",
+      "办会复盘"
+    ],
+    "collabTags": [
+      "主理人闭门"
+    ],
+    "audienceHint": "办会主理人可参考",
+    "recommendReason": "属于个人复盘，不是可报名活动，缺少时间、地点与参与方式。",
+    "_cachedAt": "2026-12-29T19:28:26.076Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
