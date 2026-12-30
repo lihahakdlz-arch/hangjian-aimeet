@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-29T19:28:26.093Z",
+  "generatedAt": "2026-12-30T01:03:58.247Z",
   "beijingDate": "2026-12-30",
   "funnel": {
     "rawFetched": 281,
-    "afterL1HardFilter": 36,
-    "afterL3Dedup": 33,
-    "afterLlmAndL4": 23,
-    "finalPublished": 23,
-    "droppedL1": 245,
+    "afterL1HardFilter": 39,
+    "afterL3Dedup": 36,
+    "afterLlmAndL4": 21,
+    "finalPublished": 21,
+    "droppedL1": 242,
     "droppedDedup": 3,
-    "droppedLlmSpam": 10,
-    "featuredCount": 12
+    "droppedLlmSpam": 14,
+    "featuredCount": 13
   },
-  "droppedCount": 245,
+  "droppedCount": 242,
   "droppedByReason": {
-    "超出时间窗口": 215,
+    "超出时间窗口": 211,
     "纯线上活动": 6,
-    "纯行业新闻或非活动线索": 7,
+    "纯行业新闻或非活动线索": 8,
     "线索发布时间过久": 10,
     "初始评分过低(46)": 1,
     "社媒闲聊/打卡": 4,
@@ -710,14 +710,14 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
+      "title": "10.31 杭州 AI 万圣夜｜AI Agent Workshop × Halloween After Party",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "10.31 杭州 AI 万圣夜｜AI Agent Workshop × Halloween After Party",
+      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -732,13 +732,6 @@
     },
     {
       "title": "个人提效10倍 智能体coffee chat",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Codex/AI智能体 IP短视频增长实战营",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -788,6 +781,13 @@
     },
     {
       "title": "【物理AI】Aura pioneers开放硬件先行者大会（黑客松demo展示 & Open Day）",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州！Monad Blitz 黑客松 Demo Day",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -892,6 +892,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "【杭州站】谷歌Startup Day （具身智能、AI、数字媒体）",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "2026具身移动机器人暨轮式人形机器人年会",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -962,21 +969,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "WorkBuddy AI办公实操工作坊！",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "8.19 杭州【AI 实战工作坊】",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "PR Mini工作坊 01 | 摄影师个人网站设计与制作",
+      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -990,14 +983,14 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "谷歌 Antigravity（反重力）开发者大会",
+      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
+      "title": "谷歌 Antigravity（反重力）开发者大会",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
@@ -1375,6 +1368,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行【4】",
+      "source": "魔搭社区 · 杭州 · 人民网-图片频道",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行",
       "source": "魔搭社区 · 杭州 · 新浪财经",
       "tier": "B",
@@ -1445,18 +1445,18 @@
       "reason": "线索发布时间过久"
     },
     {
-      "title": "🔥 由 WayToBot 社区主办、稀土掘金联合策划的【全球首届 Persona Agent 大会】昨晚已经圆满落幕啦！ 没想到在周五的圣诞夜，报名的",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "社媒闲聊/打卡"
-    },
-    {
       "title": "一天4节干货实操课，还顺手用chatcut帮业主方做了活动后宣，这样的营销AI落地服务到位不到位，欢迎在杭州，想做企业AI落地咨询和培训的企业，联系我。",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
       "reason": "纯行业新闻或非活动线索"
+    },
+    {
+      "title": "🔥 由 WayToBot 社区主办、稀土掘金联合策划的【全球首届 Persona Agent 大会】昨晚已经圆满落幕啦！ 没想到在周五的圣诞夜，报名的",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "社媒闲聊/打卡"
     },
     {
       "title": "昨天杭州这场 Grok Bot 线下交流会，人数比我想的多太多。 据组织者和参会者发帖，11 月 29 日下午在上城区首章新所举办的 Grok Bot",
@@ -1508,13 +1508,6 @@
       "reason": "已结束回顾"
     },
     {
-      "title": "🔥 不得不说 @li9292 韭二老师的资源太强了！ 11 月 29 日杭州 Grok Bot Meetup 直接升级为 ⬇️ 💥 杭州 Grok",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "分享个好消息！昨天公布完麦田卡赞助方 FoloToy，今天同步一下咱们杭州线下分享会的账号赞助方：TWMac。 后天（12/19 周六）杭州现场的一等奖",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1534,13 +1527,6 @@
       "tier": "D",
       "stage": "L1",
       "reason": "线索发布时间过久"
-    },
-    {
-      "title": "我们12月19号会在杭州阿里云谷中心办一场AI硬件的线下的学习工坊，给所有参加的小伙伴准备了： 1.一个免费的cc的账号 2.硬件开发板（可以带走） 3",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
     },
     {
       "title": "杭州魔搭社区见闻：具身智能圈的震动 杭州魔搭社区见闻：具身智能圈的震动 这个问题里面其实分好多个行业、好多方面去讲。我想特别分享一个感触：上周我在杭州云",
@@ -1641,8 +1627,8 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI·道高校行系列活动-杭州站",
-      "source": "公众号线索 · 深潮TechFlow",
+      "title": "王仁一行赴西电杭州研究院开展调研活动",
+      "source": "公众号线索 · 杭州政协",
       "tier": "D",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -1727,13 +1713,6 @@
     {
       "title": "100+消费与科技独角兽同台，2026产业独角兽大会落地杭州临平",
       "source": "全网情报 · 红餐",
-      "tier": "C",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "2026低空装备产业创新发展大会在杭州举行",
-      "source": "全网情报 · Dosya Haber",
       "tier": "C",
       "stage": "L1",
       "reason": "超出时间窗口"

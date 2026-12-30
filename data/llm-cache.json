@@ -9759,5 +9759,50 @@
     "recommendReason": "属于个人复盘，不是可报名活动，缺少时间、地点与参与方式。",
     "_cachedAt": "2026-12-29T19:28:26.076Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "65da6a574b7950b1": {
+    "id": "hdx-2893523226900",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "场地仅报名后可见且主办方为平台占位，疑为卖课引流工作坊",
+    "date": "2027-01-10",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 25,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "实操工作坊",
+      "职业规划",
+      "方向设计"
+    ],
+    "collabTags": [
+      "泛社交"
+    ],
+    "audienceHint": "适合职业方向探索者",
+    "recommendReason": "主办方与场地未披露，报名前需核实是否卖课引流",
+    "_cachedAt": "2026-12-30T01:03:58.231Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "1ec0de5fc212d732": {
+    "id": "xiaohongshu-74dbaaefc4",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "纯新闻通稿/获奖报道，无后续参与入口",
+    "date": "2026-12-30",
+    "hubZone": "其他片区",
+    "organizer": "rceo.cn",
+    "knowledgeScore": 10,
+    "collabScore": 5,
+    "knowledgeTags": [
+      "新闻通稿",
+      "行业评选"
+    ],
+    "collabTags": [
+      "无对接"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "已结束的获奖通稿，无报名入口与议程，参考价值有限",
+    "_cachedAt": "2026-12-30T01:03:58.231Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
