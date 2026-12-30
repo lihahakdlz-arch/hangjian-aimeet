@@ -9804,5 +9804,70 @@
     "recommendReason": "已结束的获奖通稿，无报名入口与议程，参考价值有限",
     "_cachedAt": "2026-12-30T01:03:58.231Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "294b669605ab798e": {
+    "id": "extra-platforms-7b1e0b559e",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "纯新闻通稿：活动在北京举办，报道余杭低空产业沙龙，杭州本地无任何参与入口或后续报名信息",
+    "date": null,
+    "hubZone": "未来科技城",
+    "organizer": "人工智能",
+    "knowledgeScore": 20,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "行业洞察"
+    ],
+    "collabTags": [],
+    "audienceHint": "低空经济政策观察者（仅可读不可参与）",
+    "recommendReason": "仅为在京举办的产业沙龙通稿，无杭州落地参与入口，暂不建议安排时间",
+    "_cachedAt": "2026-12-30T11:28:59.724Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "dbde98e0a785b4ce": {
+    "id": "hdx-2893523226900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-10",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 58,
+    "collabScore": 52,
+    "knowledgeTags": [
+      "实操工作坊",
+      "自我梳理"
+    ],
+    "collabTags": [
+      "同辈交流",
+      "主理人闭门"
+    ],
+    "audienceHint": "卡在职业转型路口的年轻人",
+    "recommendReason": "线下结构化工具演练梳理年末方向，有真实场地与小规模互动，非听课型内容",
+    "_cachedAt": "2026-12-30T11:28:59.724Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e6cf453f7937ebe8": {
+    "id": "hdx-2893868482000",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-03",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 66,
+    "collabScore": 56,
+    "knowledgeTags": [
+      "行业洞察",
+      "硬件/具身"
+    ],
+    "collabTags": [
+      "产业对接",
+      "路演/投融资"
+    ],
+    "audienceHint": "机器人赛道投资人与创业者",
+    "recommendReason": "从产业链环节拆解机器人机会，便于判断切入位置与供需卡位，适合投研与创业者",
+    "_cachedAt": "2026-12-30T11:28:59.724Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
