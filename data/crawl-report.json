@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-30T11:28:59.736Z",
-  "beijingDate": "2026-12-30",
-  "durationMs": 116542,
+  "generatedAt": "2026-12-30T18:55:28.372Z",
+  "beijingDate": "2026-12-31",
+  "durationMs": 113993,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 33,
+    "cached": 30,
     "enriched": 3,
     "pruned": 0,
-    "filteredSpam": 11,
+    "filteredSpam": 12,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 24,
+    "totalItems": 21,
     "googleNewsUrls": 1,
     "cacheHits": 1,
     "decodedOffline": 0,
@@ -22,35 +22,35 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 285,
-    "afterL1HardFilter": 42,
-    "afterL3Dedup": 36,
-    "afterLlmAndL4": 24,
-    "finalPublished": 24,
-    "droppedL1": 243,
-    "droppedDedup": 6,
-    "droppedLlmSpam": 11,
-    "featuredCount": 8
+    "rawFetched": 268,
+    "afterL1HardFilter": 40,
+    "afterL3Dedup": 33,
+    "afterLlmAndL4": 21,
+    "finalPublished": 21,
+    "droppedL1": 228,
+    "droppedDedup": 7,
+    "droppedLlmSpam": 12,
+    "featuredCount": 6
   },
   "totals": {
-    "rawFetched": 285,
-    "inWindow": 42,
-    "filteredOnlineOrNoise": 243,
+    "rawFetched": 268,
+    "inWindow": 40,
+    "filteredOnlineOrNoise": 228,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 11,
+    "filteredByLlmSpam": 12,
     "filteredPostLlmWindow": 0,
-    "filteredPostLlmScore": 1,
-    "finalDeduped": 24,
-    "events": 22,
+    "filteredPostLlmScore": 0,
+    "finalDeduped": 21,
+    "events": 19,
     "leads": 2,
     "datedSocial": 0,
     "upcomingLeads": 2,
     "industryNews": 0,
-    "upcoming": 21,
-    "recentPast": 1,
+    "upcoming": 16,
+    "recentPast": 3,
     "socialLeads": 2,
-    "official": 23
+    "official": 20
   },
   "bySource": {
     "lianpu": {
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 209,
-      "afterPreFilter": 65,
-      "afterDetail": 65,
-      "afterVenue": 58,
-      "afterMarketing": 58,
-      "fetched": 58,
+      "rawFound": 151,
+      "afterPreFilter": 54,
+      "afterDetail": 54,
+      "afterVenue": 48,
+      "afterMarketing": 48,
+      "fetched": 48,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -103,14 +103,14 @@
     },
     "hangzhou-hubs": {
       "fetched": 6,
-      "rawScanned": 27,
+      "rawScanned": 26,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 22,
+      "fetched": 21,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
@@ -119,7 +119,7 @@
         "jike": 0,
         "embodiedHardware": 5,
         "vcIndustry": 0,
-        "nicheCommunities": 10
+        "nicheCommunities": 9
       },
       "errors": [],
       "tier": "B",
@@ -128,7 +128,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 27,
+      "fetched": 24,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -136,9 +136,9 @@
       "healthAlert": false
     },
     "xiaohongshu": {
-      "mode": "登录态实采(3/40) + 公开线索发现(0 Token)",
-      "fetched": 6,
-      "localStaleFiltered": 37,
+      "mode": "登录态实采(1/40) + 公开线索发现(0 Token)",
+      "fetched": 4,
+      "localStaleFiltered": 39,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -146,7 +146,7 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 4,
+      "fetched": 3,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
@@ -161,7 +161,7 @@
     }
   },
   "byChannel": {
-    "official": 23,
+    "official": 20,
     "niche": 1
   },
   "byLeadKind": {
@@ -173,9 +173,9 @@
     "community": 2
   },
   "byCategory": {
-    "跨界与学术沙龙": 13,
+    "跨界与学术沙龙": 11,
     "创始人·主理人局": 2,
-    "实操工作坊": 2,
+    "实操工作坊": 1,
     "黑客松·Demo": 2,
     "产业与商业峰会": 5
   },
@@ -184,22 +184,21 @@
     "未来科技城": 3,
     "云谷·西湖": 5,
     "滨江高新": 2,
-    "钱江新城": 7,
-    "其他片区": 5
+    "钱江新城": 6,
+    "其他片区": 3
   },
   "byIntent": {
-    "knowledge": 6,
+    "knowledge": 4,
     "collab": 7,
-    "both": 11
+    "both": 10
   },
   "byDistrict": {
-    "杭州市区": 5,
-    "西湖区": 5,
-    "良渚": 2,
+    "杭州市区": 4,
     "滨江区": 2,
-    "上城区": 2,
+    "西湖区": 5,
     "余杭区": 3,
-    "拱墅区": 1,
-    "萧山区": 4
+    "上城区": 1,
+    "萧山区": 4,
+    "良渚": 2
   }
 }

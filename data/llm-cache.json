@@ -9869,5 +9869,70 @@
     "recommendReason": "从产业链环节拆解机器人机会，便于判断切入位置与供需卡位，适合投研与创业者",
     "_cachedAt": "2026-12-30T11:28:59.724Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "41a19ee143e9d97d": {
+    "id": "extra-platforms-7b1e0b559e",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "已落幕新闻通稿：京杭低空沙龙实为报道稿，无参与入口、无真实主办方信息",
+    "date": "2026-12-30",
+    "hubZone": "未来科技城",
+    "organizer": "人工智能",
+    "knowledgeScore": 35,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "行业洞察",
+      "低空经济"
+    ],
+    "collabTags": [
+      "产业对接"
+    ],
+    "audienceHint": "低空经济从业者",
+    "recommendReason": "已结束的报道稿，仅可作低空经济场景落地动向参考",
+    "_cachedAt": "2026-12-30T18:55:28.287Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3abf7a5296bcf6da": {
+    "id": "hdx-8893865908900",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题指向「产业链机会」即投资机会分析，主办方为活动行泛称、无实质议程，疑为理财/荐股类推介会",
+    "date": "2027-01-03",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 25,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "行业洞察"
+    ],
+    "collabTags": [
+      "投资对接"
+    ],
+    "audienceHint": "投资者与机器人从业者",
+    "recommendReason": "投资机会导向且主办方不明，建议先核实资质与议程再决定",
+    "_cachedAt": "2026-12-30T18:55:28.287Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3e1a472b8e0e7b3d": {
+    "id": "news-d1ca757da4",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "已落幕新闻通稿：西湖区AI硬件大赛与加速器发布报道，无后续参与入口",
+    "date": "2026-12-30",
+    "hubZone": "云谷·西湖",
+    "organizer": "杭州网",
+    "knowledgeScore": 35,
+    "collabScore": 30,
+    "knowledgeTags": [
+      "行业洞察",
+      "硬件/具身"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "AI硬件创业者与投资人",
+    "recommendReason": "地方产业报道，无报名入口，仅可作西湖区AI硬件生态参考",
+    "_cachedAt": "2026-12-30T18:55:28.287Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
