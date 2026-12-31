@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-30T18:55:28.372Z",
+  "generatedAt": "2026-12-31T00:47:53.775Z",
   "beijingDate": "2026-12-31",
   "funnel": {
-    "rawFetched": 268,
-    "afterL1HardFilter": 40,
-    "afterL3Dedup": 33,
-    "afterLlmAndL4": 21,
-    "finalPublished": 21,
-    "droppedL1": 228,
+    "rawFetched": 280,
+    "afterL1HardFilter": 43,
+    "afterL3Dedup": 36,
+    "afterLlmAndL4": 23,
+    "finalPublished": 23,
+    "droppedL1": 237,
     "droppedDedup": 7,
     "droppedLlmSpam": 12,
     "featuredCount": 6
   },
-  "droppedCount": 228,
+  "droppedCount": 237,
   "droppedByReason": {
-    "超出时间窗口": 197,
+    "超出时间窗口": 206,
     "纯线上活动": 5,
     "纯行业新闻或非活动线索": 12,
     "线索发布时间过久": 8,
@@ -689,6 +689,20 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "Agent 数字员工驱动组织新生与业务增长",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -710,20 +724,6 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "RTSCon2026 AI时代的SIP通信和Voice Agent",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "Agent Go：Hangzhou｜AI Agent 应用交流会",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "Codex/AI智能体 IP短视频增长实战营",
       "source": "活动行 · 杭州",
       "tier": "A",
@@ -732,34 +732,6 @@
     },
     {
       "title": "个人提效10倍 智能体coffee chat",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
-      "source": "活动行 · 杭州",
-      "tier": "A",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
-      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -795,6 +767,90 @@
     },
     {
       "title": "百城千县黑客松计划（杭州交流会）",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州第18期AI切磋大会🌟10月26日--全球黑客松",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第三期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "杭州AI工坊X周周黑客松极客交流会第二期",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "构建下一个Web3巅峰：Sui Overflow全球黑客松燃魂启动！",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "类脑启智·具身未来——2026电子信息制造行业具身智能解决方案联合发布会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026第二届具身智能产业数字化峰会",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026中国具身智能机器人产业大会暨展览会 · 杭州",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "山南投融汇x智元机器人「具身智能」机构日",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026全球人工智能大会·具身智能产业博览会 盛大启幕",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026 AI Partner-AI+产业大会 杭州分会场暨 “幸会杭州 机汇富春”具身智能产业链对",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "香港科大学公开课 | 4月18日杭州站：《机器人与具身智能——从技术突破到产业变革》",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "2026中国具身智能机器人产业大会暨展览会(杭州)-AI引领，智驱科技未来",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -885,7 +941,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "Xmind WORKSHOP | 一起种颗问号种子",
+      "title": "【FDE碰个头】FDE入企案例分享共创工作坊，杭州上城站线下工作坊",
       "source": "活动行 · 杭州",
       "tier": "A",
       "stage": "L1",
@@ -1298,7 +1354,7 @@
       "reason": "超出时间窗口"
     },
     {
-      "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行【3】",
+      "title": "浙江杭州：“2026云谷·AI源点嘉年华”举行【4】",
       "source": "魔搭社区 · 杭州 · 人民网-图片频道",
       "tier": "B",
       "stage": "L1",
@@ -1396,13 +1452,6 @@
       "reason": "纯行业新闻或非活动线索"
     },
     {
-      "title": "麦田有自己的身子了🫰 FoloToy 寄来 6 台 AI Passport，我全刷成了「麦田卡 · 官方定制版」。 开机三步：连 Wi-Fi，填麦田地",
-      "source": "X · 杭州 AI 情报",
-      "tier": "D",
-      "stage": "L1",
-      "reason": "超出时间窗口"
-    },
-    {
       "title": "难受！！😮‍💨｡°(°¯᷄◠¯᷅°)°｡ 刚在杭州antigravity开发者大会线下分享完， 也旁听了拿融资后，OPC们各种搞钱的实践， 你信不信",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
@@ -1410,11 +1459,25 @@
       "reason": "纯行业新闻或非活动线索"
     },
     {
+      "title": "麦田有自己的身子了🫰 FoloToy 寄来 6 台 AI Passport，我全刷成了「麦田卡 · 官方定制版」。 开机三步：连 Wi-Fi，填麦田地",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "去谷歌 Antigravity 杭州开发者大会做分享，但是我学到了更多更多的东西！所以赶紧复盘出来，方便没到现场的兄弟们观看。这次各位嘉宾的分享都非常接",
       "source": "X · 杭州 AI 情报",
       "tier": "D",
       "stage": "L1",
       "reason": "已结束回顾"
+    },
+    {
+      "title": "憋了一个月，线下终于要办了🔥 12/19 周六 杭州，我把身边真用 AI 赚到钱的人都拉来了： · 第一位 AI 出海产品，日入千刀 @JiangK8",
+      "source": "X · 杭州 AI 情报",
+      "tier": "D",
+      "stage": "L1",
+      "reason": "超出时间窗口"
     },
     {
       "title": "分享个好消息！昨天公布完麦田卡赞助方 FoloToy，今天同步一下咱们杭州线下分享会的账号赞助方：TWMac。 后天（12/19 周六）杭州现场的一等奖",

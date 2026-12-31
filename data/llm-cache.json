@@ -9934,5 +9934,39 @@
     "recommendReason": "地方产业报道，无报名入口，仅可作西湖区AI硬件生态参考",
     "_cachedAt": "2026-12-30T18:55:28.287Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f6ec1702199d9f44": {
+    "id": "x-956cfa95e3",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "往期活动复盘/纪念视频帖，两场分享会已于12月办完，无后续场次与报名入口，非可参与活动",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 12,
+    "collabScore": 10,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "无实际场次，不建议专程前往",
+    "recommendReason": "只是复盘视频与办会心得，看不到议程与嘉宾，对参会者没有可用信息",
+    "_cachedAt": "2026-12-31T00:47:53.763Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "4ad65f3aeb8e99de": {
+    "id": "x-c2bd588fb6",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "猎头/招聘私信式引流，无真实场馆、议程与主办方，实为社媒私域触达而非线下活动",
+    "date": null,
+    "hubZone": "未来科技城",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 5,
+    "collabScore": 12,
+    "knowledgeTags": [],
+    "collabTags": [],
+    "audienceHint": "AI求职者可留意，但非活动",
+    "recommendReason": "内容是岗位推荐私信，缺场地与议程，无法作为线下活动参加",
+    "_cachedAt": "2026-12-31T00:47:53.763Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
