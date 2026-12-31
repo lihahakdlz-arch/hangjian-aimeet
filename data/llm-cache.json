@@ -10058,5 +10058,117 @@
     "recommendReason": "仅为个人复盘，已结束且无报名入口。",
     "_cachedAt": "2026-12-31T11:48:15.514Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "dcf0d8f65508f5d1": {
+    "id": "hdx-2893523226900",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-07",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 60,
+    "collabScore": 45,
+    "knowledgeTags": [
+      "实操工作坊",
+      "方法论",
+      "设计思维"
+    ],
+    "collabTags": [
+      "同行交流",
+      "小圈子"
+    ],
+    "audienceHint": "产品、设计与方向探索者",
+    "recommendReason": "以工作坊形式拆解方向设计方法，有真实场地且需到场动手演练，适合带着具体问题去。",
+    "_cachedAt": "2026-12-31T19:18:46.145Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "23cf5f9ec9161e81": {
+    "id": "hdx-2890733933411",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-12-28",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 65,
+    "collabScore": 60,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI落地",
+      "电商场景"
+    ],
+    "collabTags": [
+      "产业对接",
+      "生态合作"
+    ],
+    "audienceHint": "电商与AI落地从业者",
+    "recommendReason": "聚焦电商场景下AI的前置交付与落地路径，适合寻找可复制方案的业务负责人。",
+    "_cachedAt": "2026-12-31T19:18:46.145Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "c5ac12c8ab07e4df": {
+    "id": "hdx-6893615021300",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "以「AI量化交易实战」为名的投资理财引流沙龙，场地为写字楼单间，主办方模糊，实质是交易课程/开户引流",
+    "date": "2027-01-03",
+    "hubZone": "良渚",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 30,
+    "collabScore": 30,
+    "knowledgeTags": [
+      "量化交易",
+      "策略分享"
+    ],
+    "collabTags": [
+      "投资引流"
+    ],
+    "audienceHint": "不建议专程前往",
+    "recommendReason": "内容围绕交易策略与投资变现，技术干货与合作价值有限，编辑部不作推荐。",
+    "_cachedAt": "2026-12-31T19:18:46.145Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f2e3aed6a3c24959": {
+    "id": "x-7819313572",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "社媒场地求助帖，实为百人付费大课巡讲招募，且主体在北京，杭州仅为后续巡回站，无法确认本地可参与入口",
+    "date": "2027-01-23",
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 10,
+    "collabScore": 15,
+    "knowledgeTags": [
+      "付费大课"
+    ],
+    "collabTags": [
+      "场地对接"
+    ],
+    "audienceHint": "不建议关注",
+    "recommendReason": "本质是课程巡讲的场地征集帖，非杭州线下技术活动，无真实参与入口。",
+    "_cachedAt": "2026-12-31T19:18:46.145Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e52f24e4507d42ae": {
+    "id": "x-d92ca2793d",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "个人年度回顾感想贴，回顾往届产品发布会与媒体参访，无任何后续参与入口，属往期活动复盘",
+    "date": null,
+    "hubZone": "其他片区",
+    "organizer": "X 杭州 AI 社区",
+    "knowledgeScore": 5,
+    "collabScore": 10,
+    "knowledgeTags": [
+      "往期回顾"
+    ],
+    "collabTags": [
+      "个人感想"
+    ],
+    "audienceHint": "无需前往",
+    "recommendReason": "仅为主理人一年经历的回顾帖，不构成可参与活动，缺少时间地点与报名入口。",
+    "_cachedAt": "2026-12-31T19:18:46.145Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
