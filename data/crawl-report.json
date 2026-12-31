@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-31T00:47:53.775Z",
+  "generatedAt": "2026-12-31T11:48:15.529Z",
   "beijingDate": "2026-12-31",
-  "durationMs": 126800,
+  "durationMs": 122363,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
     "cached": 34,
-    "enriched": 2,
+    "enriched": 4,
     "pruned": 0,
-    "filteredSpam": 12,
+    "filteredSpam": 15,
     "errors": []
   },
   "urlResolveStats": {
@@ -22,25 +22,25 @@
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 280,
-    "afterL1HardFilter": 43,
-    "afterL3Dedup": 36,
+    "rawFetched": 281,
+    "afterL1HardFilter": 46,
+    "afterL3Dedup": 38,
     "afterLlmAndL4": 23,
     "finalPublished": 23,
-    "droppedL1": 237,
-    "droppedDedup": 7,
-    "droppedLlmSpam": 12,
-    "featuredCount": 6
+    "droppedL1": 235,
+    "droppedDedup": 8,
+    "droppedLlmSpam": 15,
+    "featuredCount": 7
   },
   "totals": {
-    "rawFetched": 280,
-    "inWindow": 43,
-    "filteredOnlineOrNoise": 237,
+    "rawFetched": 281,
+    "inWindow": 46,
+    "filteredOnlineOrNoise": 235,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 12,
+    "filteredByLlmSpam": 15,
     "filteredPostLlmWindow": 0,
-    "filteredPostLlmScore": 1,
+    "filteredPostLlmScore": 0,
     "finalDeduped": 23,
     "events": 21,
     "leads": 2,
@@ -68,12 +68,12 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 217,
+      "rawFound": 204,
       "afterPreFilter": 65,
       "afterDetail": 65,
-      "afterVenue": 58,
-      "afterMarketing": 58,
-      "fetched": 58,
+      "afterVenue": 59,
+      "afterMarketing": 59,
+      "fetched": 59,
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -103,23 +103,23 @@
     },
     "hangzhou-hubs": {
       "fetched": 6,
-      "rawScanned": 25,
+      "rawScanned": 26,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 21,
+      "fetched": 20,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
-        "expoAndLabs": 1,
+        "expoAndLabs": 2,
         "jike": 0,
         "embodiedHardware": 5,
         "vcIndustry": 0,
-        "nicheCommunities": 9
+        "nicheCommunities": 7
       },
       "errors": [],
       "tier": "B",
@@ -128,7 +128,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 26,
+      "fetched": 25,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -146,14 +146,14 @@
     },
     "wechat": {
       "mode": "公开线索发现(0 Token)",
-      "fetched": 3,
+      "fetched": 4,
       "errors": [],
       "tier": "D",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "news": {
-      "fetched": 14,
+      "fetched": 15,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -173,9 +173,9 @@
     "community": 2
   },
   "byCategory": {
-    "跨界与学术沙龙": 12,
+    "跨界与学术沙龙": 11,
     "创始人·主理人局": 2,
-    "实操工作坊": 2,
+    "实操工作坊": 3,
     "黑客松·Demo": 2,
     "产业与商业峰会": 5
   },
@@ -183,22 +183,21 @@
     "良渚": 2,
     "未来科技城": 3,
     "云谷·西湖": 5,
-    "滨江高新": 2,
-    "钱江新城": 7,
+    "滨江高新": 3,
+    "钱江新城": 6,
     "其他片区": 4
   },
   "byIntent": {
-    "knowledge": 5,
+    "knowledge": 6,
     "collab": 7,
-    "both": 11
+    "both": 10
   },
   "byDistrict": {
-    "杭州市区": 4,
-    "滨江区": 2,
+    "杭州市区": 5,
+    "滨江区": 3,
     "西湖区": 5,
-    "上城区": 2,
     "余杭区": 3,
-    "拱墅区": 1,
+    "上城区": 1,
     "萧山区": 4,
     "良渚": 2
   }

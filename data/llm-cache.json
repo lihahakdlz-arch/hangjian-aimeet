@@ -9968,5 +9968,95 @@
     "recommendReason": "内容是岗位推荐私信，缺场地与议程，无法作为线下活动参加",
     "_cachedAt": "2026-12-31T00:47:53.763Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e40bd5f1d74320d4": {
+    "id": "lianpu-1f9d707fb6",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-03",
+    "hubZone": "其他片区",
+    "organizer": "明舟 AI 团队",
+    "knowledgeScore": 82,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "实操工作坊",
+      "硬件/具身",
+      "技术深度"
+    ],
+    "collabTags": [
+      "同好交流",
+      "生态合作"
+    ],
+    "audienceHint": "AI硬件爱好者与动手派",
+    "recommendReason": "三小时亲手做出赛博木鱼，适合想补硬件实操的AI玩家。",
+    "_cachedAt": "2026-12-31T11:48:15.514Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "0ae250fe1980f241": {
+    "id": "lianpu-fb32948312",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-10",
+    "hubZone": "滨江高新",
+    "organizer": "上桌！",
+    "knowledgeScore": 78,
+    "collabScore": 50,
+    "knowledgeTags": [
+      "实操工作坊",
+      "技术深度",
+      "工具实战"
+    ],
+    "collabTags": [
+      "创作者/主理人",
+      "同好交流"
+    ],
+    "audienceHint": "内容创作者与剪辑新手",
+    "recommendReason": "半天跟练直接出片，把AI剪辑流程真正跑一遍。",
+    "_cachedAt": "2026-12-31T11:48:15.514Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "dae77e721f4265a0": {
+    "id": "hdx-3894063309300",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题以机器人板块波动与机会为饵，实为股票/理财投资推介，无真实产业议程。",
+    "date": "2027-01-03",
+    "hubZone": "钱江新城",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 25,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "投资推介"
+    ],
+    "collabTags": [
+      "无效社交"
+    ],
+    "audienceHint": "不建议科技从业者前往",
+    "recommendReason": "投资荐股性质明显，缺乏产业实操与对接价值。",
+    "_cachedAt": "2026-12-31T11:48:15.514Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "adb4f38b0d3140c1": {
+    "id": "wechat-088f5c9eab",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "往期活动复盘感想贴，无后续参与入口，非可报名线下活动。",
+    "date": "2026-12-29",
+    "hubZone": "其他片区",
+    "organizer": "麦",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "往期复盘"
+    ],
+    "collabTags": [
+      "无"
+    ],
+    "audienceHint": "无",
+    "recommendReason": "仅为个人复盘，已结束且无报名入口。",
+    "_cachedAt": "2026-12-31T11:48:15.514Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
