@@ -47,7 +47,7 @@
 
   const SORT_LABELS = {
     overall: "综合评分",
-    date: "按时间先后",
+    date: "时间先后",
     knowledge: "知识密度",
     collab: "合作机会"
   };
@@ -1223,6 +1223,10 @@
     return `<svg class="${cls}" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
+  function renderClockSvg() {
+    return `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.45"/><path d="M8 4.8V8.1L10.3 9.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
   function renderPinSvg() {
     return `<svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" aria-hidden="true"><path d="M8 13.8S12.5 9.8 12.5 6.4a4.5 4.5 0 1 0-9 0C3.5 9.8 8 13.8 8 13.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="6.4" r="1.4" fill="currentColor"/></svg>`;
   }
@@ -1422,13 +1426,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     Card & Row Renderers (Poster Gallery Top-3 + Compact Timeline Rows)
+     Card & Row Renderers (Clean Text-Only Preview Cards + Timeline Rows)
      ------------------------------------------------------------------------ */
   function renderPosterCard(ev, rankIdx) {
     const isLead = rankIdx === 0;
     const headline = ev.cleanTitle || ev.title;
-    const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
-    const safeUrl = safeExternalUrl(ev.url);
+    const summaryText = ev.summary || ev.recommendReason || ev.audienceHint || "";
+    const locText = formatConciseLocation(ev);
     const today = dataset.todayBeijing || getTodayBeijing();
     const dDiff = !ev.isUndated ? diffDays(ev.date, today) : 999;
     const isOngoing = !ev.isPast && !ev.isUndated && ev.date < today && (ev.effectiveEndDate || ev.date) >= today;
@@ -1438,22 +1442,13 @@
     else if (dDiff === 0) sealHtml = `<span class="seal-pill">今天</span>`;
     else if (isLead) sealHtml = `<span class="seal-pill">NO.01</span>`;
 
-    const overlayHtml = `
-      <div class="poster-overlay-top">
-        <div class="poster-tags-left">
-          ${sealHtml}
-          <span class="glass-badge">${renderCategoryIconSvg(ev.category, 12)}<span>${escapeHtml(ev.category)}</span></span>
-        </div>
-        <span class="score-pill-glass">${ev.overallScore} 分</span>
-      </div>
-    `;
-
     const timeRange = getEventTimeRange(ev);
+    const dateRangeLabel = ev.effectiveEndDate && ev.effectiveEndDate > ev.date
+      ? `${formatDotDate(ev.date)}–${formatDotDate(ev.effectiveEndDate)}`
+      : formatDotDate(ev.date);
     const dateSpan = ev.isUndated
       ? (ev.timeHint || "日期待定")
-      : `${formatDotDate(ev.date)} ${getWeekdayCn(ev.date)}${timeRange ? " " + timeRange : ""}`;
-    const metaLine = `${dateSpan} · ${ev.hubZone || "杭州"}`;
-    const ctaLabel = safeUrl && /lu\.ma|luma\.com/i.test(safeUrl) ? "Luma 报名 ↗" : "前往报名 ↗";
+      : `${dateRangeLabel} ${getWeekdayCn(ev.date)}${timeRange ? " · " + timeRange : ""}`;
 
     return `
       <article
@@ -1463,29 +1458,30 @@
         data-hub-zone="${escapeHtml(ev.hubZone)}"
         tabindex="0"
         role="button"
-        aria-label="查看精选活动：${escapeHtml(headline)}"
+        aria-label="查看精选活动详情：${escapeHtml(headline)}"
       >
-        ${renderEventMedia(ev, { eager: true, overlayHtml })}
-        <div class="poster-body">
-          <div class="poster-meta-line">${escapeHtml(metaLine)}</div>
-          <h3 class="poster-title">${escapeHtml(headline)}</h3>
-          ${summaryText ? `<p class="poster-desc">${escapeHtml(summaryText)}</p>` : ""}
-          <div class="poster-foot">
-            <span class="poster-trust">${escapeHtml(renderTrustLabel(ev))}</span>
-            <div class="poster-actions">
-              ${renderBookmarkBtn(ev.id)}
-              ${safeUrl ? `
-                <a
-                  href="${escapeHtml(safeUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="poster-cta"
-                  data-stop-card="true"
-                  aria-label="打开原文：${escapeHtml(headline)}"
-                >${ctaLabel}</a>
-              ` : ""}
-            </div>
+        <div class="poster-card-head">
+          <div class="poster-tags-left">
+            ${sealHtml}
+            <span class="poster-cat-pill">${renderCategoryIconSvg(ev.category, 12)}<span>${escapeHtml(ev.category)}</span></span>
           </div>
+          <div class="poster-head-right">
+            <span class="poster-score-pill" title="综合推荐分">${ev.overallScore} 分</span>
+            ${renderBookmarkBtn(ev.id)}
+          </div>
+        </div>
+
+        <h3 class="poster-title">${escapeHtml(headline)}</h3>
+        ${summaryText ? `<p class="poster-desc">${escapeHtml(summaryText)}</p>` : ""}
+
+        <div class="poster-facts">
+          <div class="poster-fact-row poster-fact-row--time">${renderClockSvg()}<span>${escapeHtml(dateSpan)}</span></div>
+          <div class="poster-fact-row" title="${escapeHtml(locText)}">${renderPinSvg()}<span>${escapeHtml(locText)}</span></div>
+        </div>
+
+        <div class="poster-foot">
+          <span class="poster-trust">${escapeHtml(renderTrustLabel(ev))}</span>
+          <span class="poster-more-hint">查看详情与报名通道 →</span>
         </div>
       </article>
     `;
@@ -1493,8 +1489,7 @@
 
   function renderExpandedEventRow(ev, idx = 0) {
     const headline = ev.cleanTitle || ev.title;
-    const summaryText = ev.recommendReason || ev.summary || ev.audienceHint || "";
-    const safeUrl = safeExternalUrl(ev.url);
+    const summaryText = ev.summary || ev.recommendReason || ev.audienceHint || "";
     const locText = formatConciseLocation(ev);
     const feeText = formatFeeShort(ev);
     const today = dataset.todayBeijing || getTodayBeijing();
@@ -1545,8 +1540,6 @@
       >
         <div class="row-time-col">${timeColHtml}</div>
 
-        ${renderEventMedia(ev, { compact: true })}
-
         <div class="row-main-col">
           <h4 class="row-title">${escapeHtml(headline)}</h4>
           ${summaryText ? `<p class="row-summary">${escapeHtml(summaryText)}</p>` : ""}
@@ -1566,16 +1559,6 @@
             <span class="score-numeral-unit">分</span>
           </span>
           ${renderBookmarkBtn(ev.id)}
-          ${safeUrl ? `
-            <a
-              href="${escapeHtml(safeUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ext-link-pill"
-              data-stop-card="true"
-              aria-label="打开原文：${escapeHtml(headline)}"
-            >原文 ↗</a>
-          ` : ""}
           ${renderChevronSvg("row-chevron")}
         </div>
       </article>
@@ -1948,7 +1931,6 @@
           const metaLine = `${dateTxt} · ${ev.hubZone || "杭州"} · ${feeTxt}`;
           return `
             <button type="button" class="concierge-item" data-concierge-event-id="${escapeHtml(ev.id)}">
-              ${renderEventMedia(ev, { compact: true, eager: true })}
               <span class="concierge-item-body">
                 <span class="concierge-item-title">${escapeHtml(headline)}</span>
                 <span class="concierge-item-meta">${escapeHtml(metaLine)}</span>
@@ -1957,7 +1939,6 @@
             </button>
           `;
         }).join("");
-        hydratePosterImages(listEl);
       }
     }
 
@@ -2376,7 +2357,7 @@
           : top3.length === 2 ? "poster-gallery poster-gallery--n2"
           : "poster-gallery";
         const galleryHtml = `
-          <section class="${galleryCls}" aria-label="精选海报画廊">
+          <section class="${galleryCls}" aria-label="精选活动预览">
             ${top3.map((ev, i) => renderPosterCard(ev, i)).join("")}
           </section>
         `;
@@ -2397,7 +2378,6 @@
           `
           : "";
         root.innerHTML = galleryHtml + restHtml;
-        hydratePosterImages(root);
       }
       return;
     }
@@ -2455,7 +2435,6 @@
           </div>
         </section>
       `).join("");
-      hydratePosterImages(root);
       return;
     }
 
@@ -2481,7 +2460,6 @@
         </div>
       </section>
     `;
-    hydratePosterImages(root);
   }
 
   /* ------------------------------------------------------------------------
@@ -2659,11 +2637,16 @@
       : "";
 
     bodyEl.innerHTML = `
-      ${renderEventMedia(ev, { sheet: true, eager: true })}
-
       <h2 class="sheet-title" id="drawer-title">${escapeHtml(ev.cleanTitle || ev.title)}</h2>
 
       ${factsHtml}
+
+      ${ev.summary ? `
+        <div>
+          <h3 class="sheet-block-title">${isUndated ? "线索原文摘要" : "活动简介"}</h3>
+          <p class="sheet-summary">${escapeHtml(ev.summary)}</p>
+        </div>
+      ` : ""}
 
       <section class="reasoning-panel" aria-label="杭见评分推理">
         <div class="reasoning-head">
@@ -2703,13 +2686,6 @@
         ${capHtml}
       </section>
 
-      ${ev.summary ? `
-        <div>
-          <h3 class="sheet-block-title">${isUndated ? "线索原文摘要" : "活动简介"}</h3>
-          <p class="sheet-summary">${escapeHtml(ev.summary)}</p>
-        </div>
-      ` : ""}
-
       ${Array.isArray(ev.altSources) && ev.altSources.length > 0 ? `
         <div>
           <h3 class="sheet-block-title">多源交叉核验（共 ${ev.altSources.length + 1} 个来源）</h3>
@@ -2730,8 +2706,6 @@
       </div>
     `;
 
-    hydratePosterImages(bodyEl);
-
     const safeUrl = safeExternalUrl(ev.url);
     if (isUndated) {
       footerEl.innerHTML = `
@@ -2748,7 +2722,7 @@
       document.getElementById("drawer-copy-past-btn")?.addEventListener("click", () => copyPastEventOrganizerInfo(ev));
     } else {
       footerEl.innerHTML = `
-        ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${isDatedSocial ? "直达原帖 ↗" : "前往报名 / 原文 ↗"}</a>` : ""}
+        ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${isDatedSocial ? "直达原帖 ↗" : "前往报名 / 直达信息源 ↗"}</a>` : ""}
         <button type="button" class="btn-secondary" id="drawer-ics-btn">导出日历 (.ics)</button>
         <button type="button" class="btn-secondary" id="drawer-copy-btn">复制信息</button>
       `;
