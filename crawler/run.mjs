@@ -5,6 +5,10 @@ import { crawlLianpu } from "./sources/lianpu.mjs";
 import { crawlWaytoAGI } from "./sources/waytoagi.mjs";
 import { crawlHuodongxing } from "./sources/huodongxing.mjs";
 import { crawlModelScope } from "./sources/modelscope.mjs";
+import { crawlCifnews } from "./sources/cifnews.mjs";
+import { crawlBaijing } from "./sources/baijing.mjs";
+import { crawlDoubanHz } from "./sources/douban-hz.mjs";
+import { crawlHzVenues } from "./sources/hz-venues.mjs";
 import { crawlLuma } from "./sources/luma.mjs";
 import { crawlOfficialCn } from "./sources/official-cn.mjs";
 import { crawlNewsRss } from "./sources/news-rss.mjs";
@@ -51,16 +55,20 @@ const cfgPath = path.join(__dirname, "config", "sources.json");
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
 
 const startTs = Date.now();
-console.log("🚀 AIMEET 多源采集引擎启动（12 源：官方平台 + 魔搭 API + 园区高校 + 掘金/创投会展 + X + 小红书 + 公众号 + 资讯）...");
+console.log("🚀 AIMEET 多源采集引擎启动（16 源：官方平台 + 魔搭 API + 雨果跨境 + 白鲸出海 + 豆瓣同城 + 杭州会展场馆 + 园区高校 + 掘金/创投 + X + 小红书 + 公众号 + 资讯）...");
 
 const sourceTierMap = {
   manual: "A",
   lianpu: cfg.lianpu?.tier || "A",
   huodongxing: cfg.huodongxing?.tier || "A",
   modelscope: cfg.modelscope?.tier || "A",
+  cifnews: cfg.cifnews?.tier || "A",
+  baijing: cfg.baijing?.tier || "A",
+  "hz-venues": cfg.hzVenues?.tier || "A",
   luma: cfg.luma?.tier || "A",
   official: cfg.officialCn?.tier || "A",
   waytoagi: cfg.waytoagi?.tier || "B",
+  "douban-hz": cfg.doubanHz?.tier || "B",
   extraPlatforms: cfg.extraPlatforms?.tier || "B",
   "extra-platforms": cfg.extraPlatforms?.tier || "B",
   "hangzhou-hubs": cfg.hangzhouHubs?.tier || "C",
@@ -181,6 +189,10 @@ const [
   waytoagiRes,
   hdxRes,
   modelscopeRes,
+  cifnewsRes,
+  baijingRes,
+  doubanHzRes,
+  hzVenuesRes,
   lumaRes,
   officialRes,
   hubsRes,
@@ -193,6 +205,10 @@ const [
   crawlWaytoAGI(cfg.waytoagi),
   crawlHuodongxing(cfg.huodongxing),
   crawlModelScope(cfg.modelscope),
+  crawlCifnews(cfg.cifnews),
+  crawlBaijing(cfg.baijing),
+  crawlDoubanHz(cfg.doubanHz),
+  crawlHzVenues(cfg.hzVenues),
   crawlLuma(cfg.luma, xRes.discoveredLumaSlugs || []),
   crawlOfficialCn(cfg.officialCn),
   runHangzhouHubs(cfg.hangzhouHubs),
@@ -208,6 +224,10 @@ const rawResults = [
   waytoagiRes,
   hdxRes,
   modelscopeRes,
+  cifnewsRes,
+  baijingRes,
+  doubanHzRes,
+  hzVenuesRes,
   lumaRes,
   officialRes,
   hubsRes,
@@ -390,6 +410,19 @@ const finalEvents = llmRes.events
       ? enrichLeadItem(finalGuarded, todayStr)
       : { ...finalGuarded, recordType: "event", contentType: "event" };
     return { ...enriched, publishBucket };
+  })
+  .filter((ev) => {
+    if (ev.publishBucket === "drop") {
+      auditDropped.push({
+        title: (ev.title || "").slice(0, 80),
+        source: ev.sourceName || ev.sourceId || "unknown",
+        tier: ev.tier,
+        stage: "L5",
+        reason: "publishBucket=drop"
+      });
+      return false;
+    }
+    return true;
   });
 
 // Resolve Google News RSS redirect links to direct target URLs (cached in data/url-cache.json)
@@ -493,7 +526,8 @@ const funnel = {
   afterL3Dedup: deduped.length,
   afterLlmAndL4: finalEvents.length,
   finalPublished: resolvedFinalEvents.length,
-  droppedL1: auditDropped.length,
+  droppedL1: auditDropped.filter((d) => d.stage === "L1").length,
+  droppedL5: auditDropped.filter((d) => d.stage === "L5").length,
   droppedDedup: Math.max(0, inWindow.length - deduped.length),
   droppedLlmSpam: llmRes.stats.filteredSpam || 0,
   featuredCount: resolvedFinalEvents.filter((e) => e.publishBucket === "featured").length

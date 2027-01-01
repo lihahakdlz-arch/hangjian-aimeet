@@ -6,11 +6,13 @@
     "enabled": true,
     "tier": "A",
     "topics": [
-      { "name": "联谱 · 杭州 AI", "url": "https://lianpu.com/topics/hangzhou-ai" },
-      { "name": "联谱 · 杭州 OPC", "url": "https://lianpu.com/topics/hangzhou-opc" }
+      { "name": "联谱 · 杭州全城", "url": "https://lianpu.com/city/hangzhou", "tags": ["杭州", "线下活动"] },
+      { "name": "联谱 · 杭州 AI", "url": "https://lianpu.com/topics/hangzhou-ai", "tags": ["AI", "杭州"] },
+      { "name": "联谱 · 杭州 OPC", "url": "https://lianpu.com/topics/hangzhou-opc", "tags": ["OPC", "一人公司", "年轻创业"] },
+      { "name": "联谱 · 杭州出海", "url": "https://lianpu.com/topics/hangzhou-chu-hai", "tags": ["出海", "跨境", "商务拓展"] }
     ],
     "fetchDetails": true,
-    "maxDetailFetch": 40
+    "maxDetailFetch": 60
   },
   "huodongxing": {
     "enabled": true,
@@ -18,33 +20,24 @@
     "city": "杭州",
     "keywords": [
       "AI",
-      "人工智能",
       "大模型",
       "Agent",
-      "智能体",
-      "黑客松",
       "具身智能",
-      "机器人",
-      "工作坊",
-      "Workshop",
-      "AI硬件",
-      "智能硬件",
-      "开源",
+      "黑客松",
       "独立开发者",
-      "VibeCoding",
-      "Claude",
       "创业",
       "路演",
       "投融资",
       "创始人",
       "出海",
-      "产业对接",
-      "梦想小镇",
-      "未来科技城",
-      "良渚",
-      "浙大"
+      "跨境电商",
+      "品牌增长",
+      "电商",
+      "主理人",
+      "沙龙"
     ],
-    "maxPagesPerKeyword": 2
+    "maxPagesPerKeyword": 1,
+    "maxDetailFetch": 80
   },
   "waytoagi": {
     "enabled": true,
@@ -54,7 +47,29 @@
   "modelscope": {
     "enabled": true,
     "tier": "A",
-    "apiUrl": "https://modelscope.cn/api/v1/activities?PageNumber=1&PageSize=30"
+    "apiUrl": "https://modelscope.cn/api/v1/activities?PageNumber=1&PageSize=50"
+  },
+  "cifnews": {
+    "enabled": true,
+    "tier": "A",
+    "url": "https://www.cifnews.com/active",
+    "maxDetailFetch": 20
+  },
+  "baijing": {
+    "enabled": true,
+    "tier": "A",
+    "apiUrl": "https://www.baijing.cn/activity/ajax/get_activitys/"
+  },
+  "doubanHz": {
+    "enabled": true,
+    "tier": "B",
+    "categories": ["future-salon", "future-party"],
+    "maxDetailFetch": 16
+  },
+  "hzVenues": {
+    "enabled": true,
+    "tier": "A",
+    "windowDaysFuture": 90
   },
   "luma": {
     "enabled": true,
@@ -95,7 +110,7 @@
           "杭州 西湖大学 OR 浙大创新院 OR 紫金港 科技 OR AI 活动 报名 OR 开放日"
         ],
         "googleQueries": [
-          "杭州 (浙江大学 OR 浙大校友 OR 浙大科创 OR 浙大创新院 OR 紫金港 OR 玉泉) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
+          "杭州 (浙江大学 OR 西湖大学 OR 之江实验室 OR 浙大校友) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
         ]
       },
       {
@@ -108,7 +123,7 @@
           "杭州 良渚 独立开发者 OR 主理人 OR 创业 路演 OR 沙龙 OR 共创 报名"
         ],
         "googleQueries": [
-          "杭州 (良渚文化村 OR 玉鸟集 OR 大屋顶 OR 良渚新城) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
+          "杭州 (良渚 OR 玉鸟集 OR 大屋顶 OR 天目里 OR 未来科技城 OR 梦想小镇) (沙龙 OR 路演 OR 黑客松 OR 共创 OR 工作坊 OR 报名) when:45d"
         ]
       },
       {
@@ -120,9 +135,7 @@
           "杭州 未来科技城 OR 梦想小镇 报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR Demo Day",
           "杭州 EFC OR 人工智能小镇 OR 海创园 AI OR 创业 OR 出海 报名 OR 路演 OR 沙龙"
         ],
-        "googleQueries": [
-          "杭州 (未来科技城 OR 梦想小镇 OR EFC OR 人工智能小镇) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
-        ]
+        "googleQueries": []
       },
       {
         "hub": "云谷·云栖小镇",
@@ -133,9 +146,7 @@
           "杭州 云谷 OR 云栖小镇 报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR Demo Day",
           "杭州 西溪谷 OR 云栖 AI OR 硬件 OR 机器人 线下 报名 OR 工作坊 OR 沙龙"
         ],
-        "googleQueries": [
-          "杭州 (云谷 OR 云栖小镇 OR 西溪谷) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
-        ]
+        "googleQueries": []
       },
       {
         "hub": "滨江高新·物联网街",
@@ -146,9 +157,7 @@
           "杭州 滨江高新区 OR 物联网街 报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR Demo Day",
           "杭州 滨江区 AI OR 硬件 OR 具身智能 OR 投融资 线下 报名 OR 路演 OR 沙龙"
         ],
-        "googleQueries": [
-          "杭州 (滨江高新 OR 物联网街 OR 滨江区 OR 智造谷) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
-        ]
+        "googleQueries": []
       },
       {
         "hub": "钱江新城·产业商界",
@@ -159,9 +168,7 @@
           "杭州 钱江新城 OR 钱江世纪城 报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR Demo Day",
           "杭州 创始人 OR 投融资 OR 产融对接 OR 跨境出海 闭门会 OR 路演 OR 沙龙 报名"
         ],
-        "googleQueries": [
-          "杭州 (钱江新城 OR 钱江世纪城 OR 上城区) (报名 OR 工作坊 OR 黑客松 OR 路演 OR 沙龙 OR \"Demo Day\") when:45d"
-        ]
+        "googleQueries": []
       }
     ],
     "directFeeds": []
@@ -197,25 +204,11 @@
       "enabled": true,
       "queries": [
         {
-          "label": "杭州国际会展",
-          "defaultDistrict": "萧山区",
-          "defaultVenue": "杭州国际博览中心/大会展中心（详见原文）",
-          "tags": ["行业展会", "峰会", "产业"],
-          "q": "杭州 (国际博览中心 OR 大会展中心) (科技 OR AI OR 数字 OR 智能 OR 产业) (展会 OR 博览会 OR 峰会 OR 大会) when:45d"
-        },
-        {
-          "label": "西湖大学·之江实验室",
-          "defaultDistrict": "西湖区",
-          "defaultVenue": "杭州 · 西湖大学/之江实验室（详见原文）",
-          "tags": ["西湖大学", "之江实验室", "学术前沿"],
-          "q": "杭州 (西湖大学 OR 之江实验室) (论坛 OR 讲座 OR 峰会 OR 研讨会 OR 学术) when:45d"
-        },
-        {
           "label": "创投媒体·杭州活动",
           "defaultDistrict": "杭州市区",
           "defaultVenue": "杭州（详见原文）",
           "tags": ["36氪", "机器之心", "硅星人", "创投"],
-          "q": "杭州 (36氪 OR 机器之心 OR 硅星人 OR 创业邦 OR 钛媒体) (线下活动 OR 峰会 OR 路演 OR 沙龙 OR 工作坊) 报名 when:45d"
+          "q": "杭州 (36氪 OR 机器之心 OR 硅星人 OR 虎嗅 OR 钛媒体) (线下活动 OR 峰会 OR 路演 OR 沙龙 OR 工作坊) 报名 when:45d"
         }
       ]
     },
@@ -231,16 +224,13 @@
     "embodiedHardware": {
       "enabled": true,
       "rssQueries": [
-        "杭州 具身智能 OR 人形机器人 OR 机器人 (报名 OR 工作坊 OR 黑客松 OR 沙龙 OR Demo Day) when:45d",
-        "杭州 AI硬件 OR 开源硬件 OR 嘉立创 OR 开源社 OR COSCon OR ROS (线下 OR 报名 OR 工作坊) when:60d"
+        "杭州 (具身智能 OR 人形机器人 OR AI硬件 OR 开源硬件) (报名 OR 工作坊 OR 黑客松 OR 沙龙 OR \"Demo Day\") when:45d"
       ]
     },
     "vcIndustry": {
       "enabled": true,
       "rssQueries": [
-        "杭州 创投 OR 投融资路演 OR 产融对接 OR 项目路演 (线下 OR 报名 OR Demo Day) when:45d",
-        "杭州 (36氪 OR 机器之心 OR 硅星人) (线下活动 OR 沙龙 OR 路演 OR 工作坊) 报名 when:45d",
-        "杭州 投中 OR 清科 OR 创投协会 OR 海创园 OR 浙商 (峰会 OR 论坛 OR 路演) 报名 when:60d"
+        "杭州 (创投 OR 投融资路演 OR 产融对接 OR 创始人闭门) (线下 OR 报名 OR \"Demo Day\") when:45d"
       ]
     },
     "nicheCommunities": {
@@ -250,68 +240,7 @@
       "bonjourMaxAgeDays": 60,
       "eleduckApiUrl": "https://svc.eleduck.com/api/v1/posts?page=1",
       "v2exApiUrl": "https://www.v2ex.com/api/topics/latest.json",
-      "rssQueries": [
-        {
-          "label": "Bonjour! 社区",
-          "tags": ["Bonjour", "年轻创作者", "共创"],
-          "q": "Bonjour 社区 杭州 活动 OR 良渚 OR 共创 OR AI when:60d"
-        },
-        {
-          "label": "DoraHacks · AdventureX",
-          "tags": ["黑客松", "AdventureX", "DoraHacks"],
-          "q": "AdventureX 杭州 OR DoraHacks 杭州 黑客松 OR Demo Day when:60d"
-        },
-        {
-          "label": "天目里·大屋顶·良渚",
-          "tags": ["天目里", "大屋顶", "良渚"],
-          "q": "杭州 (天目里 OR 大屋顶 OR 良渚) (沙龙 OR 工作坊 OR 分享会 OR 展览 OR 活动) when:45d"
-        },
-        {
-          "label": "豆瓣同城 · 杭州",
-          "tags": ["豆瓣同城", "青年沙龙", "杭州"],
-          "q": "site:douban.com/event 杭州 AI OR 科技 OR 创业 OR 设计 OR 沙龙 when:60d"
-        },
-        {
-          "label": "Datawhale · 杭州",
-          "tags": ["Datawhale", "开源社区", "AI"],
-          "q": "Datawhale 杭州 (线下 OR 见面会 OR 黑客松 OR 工作坊 OR 沙龙 OR 报名) when:60d"
-        },
-        {
-          "label": "魔搭社区 · 杭州",
-          "tags": ["魔搭社区", "ModelScope", "开源"],
-          "q": "(魔搭社区 OR ModelScope) 杭州 (线下 OR 沙龙 OR 工作坊 OR 黑客松 OR 开发者 OR 报名) when:60d"
-        },
-        {
-          "label": "稀土掘金 · 杭州线下",
-          "tags": ["掘金", "开发者沙龙", "杭州"],
-          "q": "(掘金 OR 稀土掘金) 杭州 (线下沙龙 OR 技术沙龙 OR 工作坊 OR 报名) when:60d"
-        },
-        {
-          "label": "AGICamp · 杭州",
-          "tags": ["AGICamp", "AI社区", "杭州"],
-          "q": "site:agicamp.com 杭州 when:60d"
-        },
-        {
-          "label": "百格活动 · 杭州科技峰会",
-          "tags": ["百格活动", "科技峰会", "杭州"],
-          "q": "site:bagevent.com 杭州 (AI OR 人工智能 OR 大模型 OR 开发者 OR 创业 OR 机器人 OR 峰会) when:60d"
-        },
-        {
-          "label": "Luma · 杭州直达",
-          "tags": ["Luma", "AI", "线下活动"],
-          "q": "(site:lu.ma OR site:luma.com) (杭州 OR Hangzhou) when:60d"
-        },
-        {
-          "label": "阿里云 & 腾讯云 · 杭州线下",
-          "tags": ["大厂沙龙", "开发者", "杭州"],
-          "q": "(阿里云 OR 腾讯云 OR 华为云 OR 火山引擎 OR 蚂蚁集团) 杭州 (开发者 OR AI OR Agent OR 沙龙 OR 工作坊) 报名 when:45d"
-        },
-        {
-          "label": "高校与学术 · 浙大/西湖大学/之江实验室",
-          "tags": ["高校学术", "浙大", "西湖大学"],
-          "q": "(浙江大学 OR 西湖大学 OR 之江实验室 OR 国科大杭高院) (AI OR 大模型 OR 具身智能 OR 机器人) (讲座 OR 论坛 OR 研讨会 OR 沙龙 OR 开放日) when:45d"
-        }
-      ]
+      "rssQueries": []
     }
   },
   "officialCn": {
@@ -339,12 +268,8 @@
       { "name": "量子位", "url": "https://www.qbitai.com/feed" }
     ],
     "queries": [
-      "杭州 AI 工作坊 OR Workshop OR 黑客松 OR Demo Day when:30d",
-      "杭州 AI硬件 OR 具身智能 OR 机器人 OR Agent 实操 OR 开发者 when:30d",
-      "杭州 VibeCoding OR 独立开发者 OR Datawhale OR 魔搭 OR 开源 线下 when:30d",
-      "杭州 创业路演 OR 投融资 OR 创始人 OR 产业对接 峰会 OR 沙龙 OR 报名 when:30d",
-      "杭州 硬科技 OR 芯片 OR 生物医药 OR 低空经济 OR 科技出海 论坛 OR 大会 when:30d",
-      "杭州 梦想小镇 OR 未来科技城 OR 滨江高新 OR 钱江新城 OR 浙大 峰会 OR 路演 when:30d"
+      "杭州 (AI OR Agent OR 黑客松 OR Datawhale OR AdventureX OR \"Demo Day\") (工作坊 OR 线下 OR 报名) when:30d",
+      "杭州 (出海 OR 跨境电商 OR 消费品牌 OR 创业路演 OR 主理人) (沙龙 OR 峰会 OR 闭门 OR 报名) when:30d"
     ]
   },
   "xTwitter": {
@@ -352,12 +277,8 @@
     "tier": "D",
     "note": "全自动 0 Token 采集：1) 精准 site:x.com 公开检索（防限流队列）+ 自动提取 lu.ma；2) 官方公开 Syndication 时间线（免登录追踪主理人）；3) 可选 X_AUTH_TOKEN 升级实时 GraphQL",
     "rssQueries": [
-      "site:x.com 杭州 AI 活动 OR 沙龙 OR Meetup OR 黑客松 OR Demo OR lu.ma OR luma.com when:45d",
-      "site:x.com Hangzhou AI OR Agent OR Hackathon OR Meetup OR Demo OR lu.ma OR luma.com when:45d",
-      "site:x.com 杭州 OPC OR VibeCoding OR 独立开发者 OR 良渚 OR 云谷 OR 滨江 活动 OR 聚会 when:45d",
-      "site:x.com 杭州 Cursor OR Dify OR TRAE OR 魔搭 OR WaytoAGI OR Claude 线下 OR 聚会 when:60d",
-      "site:x.com (WaytoAGI OR dify_ai OR cursor_ai OR ModelScope2022 OR Heni_Sharon) 杭州 OR Hangzhou when:60d",
-      "site:x.com (杭州 OR Hangzhou) (Founder OR Startup OR 创始人 OR 创业 OR 出海 OR 硬件 OR 路演) (Meetup OR 沙龙 OR Demo OR lu.ma OR luma.com) when:45d"
+      "site:x.com 杭州 (AI OR Agent OR Hackathon OR Meetup OR OPC OR 良渚 OR lu.ma OR luma.com) when:45d",
+      "site:x.com Hangzhou (AI OR Startup OR Founder OR Hackathon OR Meetup OR lu.ma OR luma.com) when:45d"
     ],
     "searchQueries": [
       "杭州 (AI OR Agent OR 创业 OR 硬件 OR 出海 OR Meetup OR 沙龙 OR 黑客松 OR 路演) -is:retweet",
@@ -382,11 +303,8 @@
     "tier": "D",
     "note": "三层采集：1) seedNoteUrls 支持小红书笔记/分享短链直采；2) rssFeeds 支持接入 RSSHub 小红书博主/关键词订阅；3) 免登录公开线索发现（主理人/OPC/Demo/创业/园区线下活动）",
     "rssQueries": [
-      "杭州 AI 工作坊 OR Workshop OR AI硬件 OR 实操 OR 动手 线下 when:45d",
-      "杭州 AI Demo Day OR 黑客松 OR 共创 OR Build Night OR 开源 线下 when:45d",
-      "小红书 杭州 AI 硬件 OR 独立开发者 OR 主理人 工作坊 OR 沙龙 when:60d",
-      "杭州 良渚 OR 玉鸟集 OR 梦想小镇 OR 未来科技城 创业 OR 创始人 OR 主理人 沙龙 OR 聚会 when:45d",
-      "杭州 创业路演 OR 出海 OR 硬件 OR 商业闭门会 线下 报名 when:45d"
+      "杭州 AI (工作坊 OR 黑客松 OR \"Demo Day\" OR OPC OR 独立开发者 OR 硬件) 线下 when:45d",
+      "杭州 (良渚 OR 天目里 OR 梦想小镇) (主理人 OR 创业 OR 出海 OR 沙龙 OR 聚会) 线下 when:45d"
     ],
     "rssFeeds": [],
     "seedNoteUrls": []
@@ -396,11 +314,8 @@
     "tier": "D",
     "note": "三层采集：1) seedArticleUrls 直接解析 mp.weixin.qq.com/s/... 文章并提取活动真实日期与场地；2) rssFeeds 支持接入 WeWe-RSS / WeChat2RSS / RSSHub 公众号订阅；3) 免登录公开线索发现（公众号/社群报名通知）",
     "rssQueries": [
-      "杭州 AI 活动 OR 沙龙 OR 工作坊 OR 训练营 报名 when:30d",
-      "杭州 大模型 OR 智能体 OR 具身智能 峰会 OR 论坛 OR 开发者 报名 when:30d",
-      "杭州 公众号 AI 沙龙 OR 峰会 OR 黑客松 OR 报名 when:60d",
-      "杭州 创业路演 OR 投融资 OR 产业对接 OR 创始人 沙龙 OR 峰会 报名 when:30d",
-      "杭州 浙大校友 OR 未来科技城 OR 梦想小镇 OR 滨江高新 OR 钱江新城 论坛 OR 路演 报名 when:45d"
+      "杭州 (AI OR 大模型 OR Agent OR 具身智能) (沙龙 OR 工作坊 OR 峰会 OR 黑客松) 报名 when:30d",
+      "杭州 (创业路演 OR 投融资 OR 出海 OR 跨境 OR 品牌增长) (闭门 OR 沙龙 OR 峰会) 报名 when:30d"
     ],
     "rssFeeds": [],
     "seedArticleUrls": []
