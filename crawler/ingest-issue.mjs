@@ -922,12 +922,19 @@ export async function runIngest({
 
   const isUseful = (v) => Boolean(v && String(v).trim() && !/^(?:待确认|杭州（详见|未知|网页链接)/.test(String(v).trim()));
 
+  const meaningfulIssueTitle =
+    fallbackIssueTitle &&
+    fallbackIssueTitle.length >= 4 &&
+    !/^(?:自助投喂活动|投喂|活动线索|新活动)$/.test(fallbackIssueTitle)
+      ? fallbackIssueTitle
+      : "";
+
   const finalTitle =
     (ov.title && ov.title !== "自助投喂活动" ? ov.title : "") ||
     llmFields?.title ||
     baseItem?.title ||
+    meaningfulIssueTitle ||
     regexFields.title ||
-    (fallbackIssueTitle && fallbackIssueTitle !== "自助投喂活动" ? fallbackIssueTitle : "") ||
     "";
 
   const finalUrl = inputUrl || llmFields?.url || baseItem?.url || "";

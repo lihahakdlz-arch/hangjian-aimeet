@@ -15,7 +15,8 @@ import {
   isMarketingBait,
   isSocialChatterNoise,
   PAST_RECAP_RE,
-  TRADITIONAL_OLD_GUARD_RE
+  TRADITIONAL_OLD_GUARD_RE,
+  isPureLiteraryClub
 } from "../sources/_filters.mjs";
 
 /**
@@ -31,6 +32,7 @@ export const PIPELINE_RULES = {
   tierAMaxBeforeComplete: 90,
   missingVenueCap: 78,
   traditionalForumCap: 66,
+  literaryClubCap: 66,
   maxScore: 96,
   staleZeroRunAlertThreshold: 6,
   syncHoursBj: ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"]
@@ -213,6 +215,10 @@ export function calibrateWithTier(ev = {}, sourceTierMap = {}) {
     scoreCap = Math.min(scoreCap, PIPELINE_RULES.traditionalForumCap);
     scoreCapReasons.push("传统政企/老牌商会/表彰大会（≤66）");
   }
+  if (isPureLiteraryClub(ev.title, ev.summary)) {
+    scoreCap = Math.min(scoreCap, PIPELINE_RULES.literaryClubCap);
+    scoreCapReasons.push("纯文艺读书/新书分享会（≤66，留全部日程）");
+  }
 
   const wasCapped = overallScore > scoreCap;
   if (overallScore > scoreCap) overallScore = scoreCap;
@@ -273,6 +279,7 @@ export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
   const isSoldOut = String(ev.registrationStatus || "").trim() === "报名已满";
   const hay = `${ev.title || ""} ${ev.summary || ""} ${ev.organizer || ""}`;
   const isOldGuard = TRADITIONAL_OLD_GUARD_RE.test(hay);
+  const isLiteraryClub = isPureLiteraryClub(ev.title, ev.summary);
 
   if (
     isUpcoming &&
@@ -281,6 +288,7 @@ export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
     overall >= PIPELINE_RULES.featuredMinScore &&
     !isSoldOut &&
     !isOldGuard &&
+    !isLiteraryClub &&
     isCrossVerifiedAB({ ...ev, tier }, sourceTierMap)
   ) {
     return "featured";

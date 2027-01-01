@@ -775,7 +775,7 @@ async function fetchNicheCommunities(cfg, errors) {
   }
 
   // 3. Curated niche youth-creator / hackathon / art-tech salon RSS queries
-  const rssEntries = Array.isArray(cfg?.rssQueries) && cfg.rssQueries.length > 0
+  const rssEntries = Array.isArray(cfg?.rssQueries)
     ? cfg.rssQueries
     : [
         {

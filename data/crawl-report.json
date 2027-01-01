@@ -1,63 +1,63 @@
 {
-  "generatedAt": "2027-01-01T01:04:03.582Z",
+  "generatedAt": "2027-01-01T11:32:02.419Z",
   "beijingDate": "2027-01-01",
-  "durationMs": 111960,
-  "llmEnabled": true,
+  "durationMs": 39547,
+  "llmEnabled": false,
   "llmStats": {
-    "enabled": true,
-    "baseUrl": "https://api.hoperun-token.cn/v1",
-    "model": "deepseek-v4.1-flash-1017",
-    "cached": 30,
+    "enabled": false,
+    "baseUrl": null,
+    "model": null,
+    "cached": 0,
     "enriched": 0,
-    "pruned": 0,
-    "filteredSpam": 17,
+    "filteredSpam": 0,
     "errors": []
   },
   "urlResolveStats": {
-    "totalItems": 13,
-    "googleNewsUrls": 1,
-    "cacheHits": 1,
+    "totalItems": 46,
+    "googleNewsUrls": 0,
+    "cacheHits": 0,
     "decodedOffline": 0,
     "decodedNetwork": 0,
     "failed": 0
   },
   "funnel": {
-    "rawFetched": 242,
-    "afterL1HardFilter": 36,
-    "afterL3Dedup": 30,
-    "afterLlmAndL4": 13,
-    "finalPublished": 13,
-    "droppedL1": 206,
-    "droppedDedup": 6,
-    "droppedLlmSpam": 17,
-    "featuredCount": 1
+    "rawFetched": 300,
+    "afterL1HardFilter": 57,
+    "afterL3Dedup": 49,
+    "afterLlmAndL4": 46,
+    "finalPublished": 46,
+    "droppedL1": 243,
+    "droppedL5": 3,
+    "droppedDedup": 8,
+    "droppedLlmSpam": 0,
+    "featuredCount": 25
   },
   "totals": {
-    "rawFetched": 242,
-    "inWindow": 36,
-    "filteredOnlineOrNoise": 206,
+    "rawFetched": 300,
+    "inWindow": 57,
+    "filteredOnlineOrNoise": 243,
     "filteredMarketingBait": 0,
     "filteredConcludedLeads": 0,
-    "filteredByLlmSpam": 17,
+    "filteredByLlmSpam": 0,
     "filteredPostLlmWindow": 0,
     "filteredPostLlmScore": 0,
-    "finalDeduped": 13,
-    "events": 11,
-    "leads": 2,
+    "finalDeduped": 46,
+    "events": 45,
+    "leads": 1,
     "datedSocial": 0,
-    "upcomingLeads": 2,
+    "upcomingLeads": 1,
     "industryNews": 0,
-    "upcoming": 9,
-    "recentPast": 2,
-    "socialLeads": 2,
-    "official": 12
+    "upcoming": 40,
+    "recentPast": 5,
+    "socialLeads": 1,
+    "official": 46
   },
   "bySource": {
     "lianpu": {
-      "fetched": 50,
-      "errors": [
-        "联谱 · 杭州 AI: HTTP 0 This operation was aborted"
-      ],
+      "fetched": 136,
+      "detailCandidates": 14,
+      "detailEnriched": 14,
+      "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
@@ -70,20 +70,65 @@
       "healthAlert": false
     },
     "huodongxing": {
-      "rawFound": 248,
-      "afterPreFilter": 65,
-      "afterDetail": 65,
-      "afterVenue": 59,
-      "afterMarketing": 59,
+      "rawFound": 0,
+      "afterDateFilter": 0,
+      "afterPreFilter": 0,
+      "afterDetail": 0,
+      "afterVenue": 0,
+      "afterMarketing": 0,
+      "wafHits": 0,
+      "listWafHits": 0,
+      "detailWafHits": 0,
+      "detailCircuitBroken": false,
+      "cookieCaptured": true,
       "fetched": 59,
       "errors": [],
+      "fromCache": true,
+      "cacheSavedAt": "2027-01-01T01:58:00.628Z",
+      "cacheAgeHours": 9.6,
       "tier": "A",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "modelscope": {
-      "scanned": 30,
-      "fetched": 1,
+      "scanned": 50,
+      "fetched": 3,
+      "errors": [],
+      "tier": "A",
+      "consecutiveZeroRuns": 0,
+      "healthAlert": false
+    },
+    "cifnews": {
+      "scanned": 4,
+      "fetched": 4,
+      "errors": [],
+      "tier": "A",
+      "consecutiveZeroRuns": 0,
+      "healthAlert": false
+    },
+    "baijing": {
+      "scanned": 28,
+      "fetched": 0,
+      "errors": [],
+      "tier": "A",
+      "consecutiveZeroRuns": 2,
+      "healthAlert": false
+    },
+    "douban-hz": {
+      "scanned": 14,
+      "fetched": 8,
+      "errors": [],
+      "tier": "B",
+      "consecutiveZeroRuns": 0,
+      "healthAlert": false
+    },
+    "hz-venues": {
+      "scanned": 3,
+      "fetched": 3,
+      "byVenue": {
+        "hzgcec": 3,
+        "hiechangzhou": 0
+      },
       "errors": [],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -104,24 +149,24 @@
       "healthAlert": false
     },
     "hangzhou-hubs": {
-      "fetched": 6,
-      "rawScanned": 26,
+      "fetched": 4,
+      "rawScanned": 15,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "extraPlatforms": {
-      "fetched": 21,
+      "fetched": 11,
       "byPlatform": {
         "juejin": 6,
         "eventbrite": 0,
         "mediaRss": 0,
-        "expoAndLabs": 2,
+        "expoAndLabs": 0,
         "jike": 0,
-        "embodiedHardware": 5,
+        "embodiedHardware": 3,
         "vcIndustry": 0,
-        "nicheCommunities": 8
+        "nicheCommunities": 2
       },
       "errors": [],
       "tier": "B",
@@ -130,7 +175,7 @@
     },
     "x": {
       "mode": "公开检索(0 Token)",
-      "fetched": 27,
+      "fetched": 6,
       "discoveredLumaSlugs": 0,
       "errors": [],
       "tier": "D",
@@ -150,12 +195,15 @@
       "mode": "公开线索发现(0 Token)",
       "fetched": 4,
       "errors": [],
+      "fromCache": true,
+      "cacheSavedAt": "2027-01-01T01:58:00.642Z",
+      "cacheAgeHours": 9.6,
       "tier": "D",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "news": {
-      "fetched": 16,
+      "fetched": 4,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -163,42 +211,44 @@
     }
   },
   "byChannel": {
-    "official": 12,
-    "niche": 1
+    "official": 46
   },
   "byLeadKind": {
     "dated_social": 0,
-    "upcoming_lead": 2,
+    "upcoming_lead": 1,
     "industry_news": 0
   },
   "byLeadPlatform": {
-    "community": 2
+    "community": 1
   },
   "byCategory": {
-    "创始人·主理人局": 2,
-    "跨界与学术沙龙": 5,
-    "产业与商业峰会": 5,
-    "黑客松·Demo": 1
+    "跨界与学术沙龙": 28,
+    "创始人·主理人局": 4,
+    "实操工作坊": 4,
+    "产业与商业峰会": 8,
+    "黑客松·Demo": 2
   },
   "byHub": {
-    "良渚": 1,
+    "良渚": 3,
     "未来科技城": 2,
-    "云谷·西湖": 0,
-    "滨江高新": 1,
-    "钱江新城": 6,
-    "其他片区": 3
+    "云谷·西湖": 11,
+    "滨江高新": 2,
+    "钱江新城": 13,
+    "其他片区": 15
   },
   "byIntent": {
-    "knowledge": 2,
-    "collab": 4,
-    "both": 7
+    "knowledge": 14,
+    "collab": 12,
+    "both": 20
   },
   "byDistrict": {
-    "杭州市区": 3,
-    "上城区": 2,
-    "萧山区": 4,
-    "良渚": 1,
+    "拱墅区": 7,
+    "上城区": 8,
+    "杭州市区": 7,
+    "西湖区": 11,
+    "良渚": 3,
     "余杭区": 2,
-    "滨江区": 1
+    "滨江区": 2,
+    "萧山区": 6
   }
 }

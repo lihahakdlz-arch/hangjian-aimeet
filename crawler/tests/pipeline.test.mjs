@@ -8,8 +8,9 @@ import {
   calibrateWithTier,
   classifyPublishBucket
 } from "../lib/pipeline.mjs";
-import { deduplicateEvents, normalizeEvent, computeDualScore } from "../lib/normalize.mjs";
-import { TRADITIONAL_OLD_GUARD_RE } from "../sources/_filters.mjs";
+import { deduplicateEvents, normalizeEvent, computeDualScore, detectCategory } from "../lib/normalize.mjs";
+import { TRADITIONAL_OLD_GUARD_RE, isPureLiteraryClub } from "../sources/_filters.mjs";
+import { fetchExtraPlatforms } from "../sources/extra-platforms.mjs";
 
 const TODAY = "2026-12-22";
 const TODAY_MS = new Date(`${TODAY}T00:00:00+08:00`).getTime();
@@ -295,4 +296,100 @@ test("regression #6: registrationStatus '报名已满' stays in 'all' and cannot
     overallScore: 92
   };
   assert.equal(classifyPublishBucket(soldOut, TODAY), "all");
+});
+
+test("regression #7: pure literary book clubs stay in 'all' as 跨界与学术沙龙 while founder/biz dinners enter 'featured'", () => {
+  const bookClub = normalizeEvent({
+    title: "走进书店的人：阮夕清《鲸歌》新书分享会",
+    summary: "新书分享与读者交流，含商业出版主题对谈",
+    sourceId: "douban-hz",
+    date: "2026-12-29",
+    timeText: "15:00-17:00",
+    venue: "杭州西湖区尤利西斯书店",
+    feeText: "免费",
+    organizer: "尤利西斯书店",
+    url: "https://www.douban.com/event/38253453/"
+  });
+  assert.equal(isPureLiteraryClub(bookClub.title, bookClub.summary), true);
+  assert.equal(detectCategory(bookClub.title, bookClub.summary), "跨界与学术沙龙");
+  const bookCal = calibrateWithTier({ ...bookClub, _scoreCalibrated: true });
+  assert.ok(bookCal.overallScore <= PIPELINE_RULES.literaryClubCap, `expected <= 66, got ${bookCal.overallScore}`);
+  assert.equal(classifyPublishBucket({ ...bookClub, ...bookCal }, TODAY), "all");
+
+  const philClub = normalizeEvent({
+    title: "读书会 | 刺猬的优雅",
+    summary: "主理人发起的周末小聚围炉共读",
+    sourceId: "douban-hz",
+    date: "2026-12-29",
+    timeText: "10:30-12:30",
+    venue: "杭州拱墅区某咖啡馆",
+    feeText: "30元",
+    organizer: "去之、彧之",
+    url: "https://www.douban.com/event/99900001/"
+  });
+  assert.equal(detectCategory(philClub.title, philClub.summary), "跨界与学术沙龙");
+  const philCal = calibrateWithTier({ ...philClub, _scoreCalibrated: true });
+  assert.ok(philCal.overallScore <= 66);
+  assert.equal(classifyPublishBucket({ ...philClub, ...philCal }, TODAY), "all");
+
+  const bizDinner = normalizeEvent({
+    title: "进化论·私董饭局 | 创业者聚会 拓展人脉 链接资源！",
+    summary: "年轻创业者与管理层深度社交饭局",
+    sourceId: "douban-hz",
+    date: "2026-12-29",
+    timeText: "18:30-21:30",
+    venue: "杭州钱江新城来福士中心",
+    feeText: "199元",
+    organizer: "进化论增值俱乐部",
+    url: "https://www.douban.com/event/99900002/"
+  });
+  const bizCal = calibrateWithTier({ ...bizDinner, _scoreCalibrated: true });
+  assert.ok(bizCal.overallScore >= PIPELINE_RULES.featuredMinScore);
+  assert.equal(classifyPublishBucket({ ...bizDinner, ...bizCal }, TODAY), "featured");
+});
+
+test("regression #8: L1 hard filter blocks non-Hangzhou venue requests and recruiter job posts", () => {
+  const bjVenue = evaluateL1HardFilter(
+    {
+      title: "求助一下各位 北京有什么地方是适合举办线下100人左右大课的，节后还会到杭州",
+      venue: "杭州（详见 X 原帖）",
+      summary: "求推荐性价比高的场地",
+      tags: ["AI"]
+    },
+    CTX
+  );
+  assert.equal(bjVenue.pass, false);
+
+  const szRecruit = evaluateL1HardFilter(
+    {
+      title: "平时在帮几家 AI 公司招人，在招 AI 产品管培生，深圳线下，也开放实习机会",
+      venue: "杭州（详见 X 原帖）",
+      summary: "看到你在做 AI Agent 应用开发",
+      tags: ["AI"]
+    },
+    CTX
+  );
+  assert.equal(szRecruit.pass, false);
+});
+
+test("regression #9: extra-platforms respects explicit empty rssQueries array without fallback", async () => {
+  const res = await fetchExtraPlatforms({
+    enabled: true,
+    juejin: { enabled: false },
+    eventbrite: { enabled: false },
+    mediaRss: { enabled: false },
+    expoAndLabs: { enabled: false },
+    jike: { enabled: false },
+    embodiedHardware: { enabled: false },
+    vcIndustry: { enabled: false },
+    nicheCommunities: {
+      enabled: true,
+      bonjourDirect: false,
+      eleduckApiUrl: "",
+      v2exApiUrl: "",
+      rssQueries: []
+    }
+  });
+  assert.equal(res.events.length, 0);
+  assert.deepEqual(res.stats.errors, []);
 });

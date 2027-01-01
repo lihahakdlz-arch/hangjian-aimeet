@@ -205,6 +205,20 @@ const YOUNG_GROWTH_RE =
 const FUN_SALON_RE =
   /主题饭局|茶局|读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙|破冰|小局|coffee\s*chat|夜话|围炉|市集/i;
 
+// Pure literary / book-club / film-screening events (kept in "all", capped below "featured" unless title has AI/tech/biz focus)
+export const PURE_LITERARY_CLUB_RE =
+  /读书会|新书分享|书店分享|文学沙龙|诗会|诗歌|小说分享|共读|观影会|电影放映/i;
+
+const LITERARY_TECH_BIZ_EXCLUDE_RE =
+  /\bAI\b|人工智能|大模型|Agent|创业|商业|出海|跨境|投融资|增长|产品|架构|开源|开发者|黑客松|路演|创始人|私董|CEO|品牌营销|电商/i;
+
+export function isPureLiteraryClub(title = "", summary = "") {
+  const t = String(title || "");
+  if (!PURE_LITERARY_CLUB_RE.test(t)) return false;
+  if (LITERARY_TECH_BIZ_EXCLUDE_RE.test(t)) return false;
+  return true;
+}
+
 // Target domain: AI + broader tech / startup / young business / cross-border / fun youth salons / hardware / VC / academic frontier
 const TARGET_EVENT_RE =
   /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|Claude|Cursor|OpenAI|Gemini|DeepSeek|Kimi|Qwen|TRAE|Dify|Vibe\s*Coding|OPC|SaaS|Web3|IoT|人工智能|大模型|智能体|具身智能|人形机器人|机器人|算力|深度学习|机器学习|多模态|算法|提示词|开源|魔搭|Datawhale|WaytoAGI|GDG|CCF|云计算|云原生|芯片|半导体|物联网|低空经济|无人机|智能制造|生物科技|新能源|量子|硬件|开发板|3D打印|独立开发|超级个体|开发者|架构|编程|黑客松|Hackathon|Demo\s*Day|路演|创业|创始人|联合创始人|Founder|CEO|CTO|投融资|创投|VC|天使投资|投资人|孵化器|加速器|产业对接|生态合作|商业化|出海|全球化|供应链|数字化|独角兽|专精特新|主理人|闭门|创新大会|科技|峰会|论坛|校友|创新院|实验室|研究院|学术|论文|产学研|工作坊|Workshop|沙龙|跨境电商|亚马逊|TikTok|独立站|DTC|品牌增长|新消费|消费品牌|电商运营|内容增长|增长黑客|产品经理|轻创业|青年创业|90后|00后|资源对接|商务交流|商务沙龙|主题饭局|茶局|读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙/i;
@@ -259,6 +273,9 @@ export function detectHubZone(district = "", text = "") {
 }
 
 export function detectCategory(title = "", summary = "", tags = []) {
+  if (isPureLiteraryClub(title, summary)) {
+    return "跨界与学术沙龙";
+  }
   const hay = `${title} ${summary} ${(tags || []).join(" ")}`.toLowerCase();
   if (/黑客松|hackathon|demo\s*day|路演|创客马拉松|比赛|大赛|挑战赛|创赛|共创营|72h|48h|作品展/.test(hay)) {
     return "黑客松·Demo";
@@ -310,7 +327,7 @@ export function isAiRelated(title = "", summary = "", tags = []) {
 }
 
 const NON_HANGZHOU_HOST_RE =
-  /(?:在|落地|齐聚|相约)(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)|(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)(?:见|站|场|专场|举行|举办|启幕|开幕|线下)|香港科技园|Science\s*Park|深圳湾|中关村|张江/i;
+  /(?:在|落地|齐聚|相约)(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)|(?:香港|上海|北京|深圳|广州|宁波|苏州|南京|成都|武汉|西安)(?:见|站|场|专场|举行|举办|启幕|开幕|线下)|(?:北京|上海|深圳|广州)有什么地方|香港科技园|Science\s*Park|深圳湾|中关村|张江/i;
 const EXPLICIT_HANGZHOU_VENUE_RE = /在杭州|杭州站|杭州场|杭州见/;
 
 export function isNonHangzhouVenue(title = "", venue = "", summary = "") {
@@ -651,6 +668,12 @@ export function computeDualScore(ev = {}) {
   if (TRADITIONAL_OLD_GUARD_RE.test(hay)) {
     knowledgeScore -= 18;
     collabScore -= 18;
+  }
+
+  // Pure literary / book clubs stay in "all" rather than crowding "featured"
+  if (isPureLiteraryClub(ev.title, ev.summary)) {
+    knowledgeScore = Math.min(knowledgeScore, 66);
+    collabScore = Math.min(collabScore, 66);
   }
 
   // Information completeness & credibility bonus
