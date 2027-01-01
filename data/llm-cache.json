@@ -10170,5 +10170,510 @@
     "recommendReason": "仅为主理人一年经历的回顾帖，不构成可参与活动，缺少时间地点与报名入口。",
     "_cachedAt": "2026-12-31T19:18:46.145Z",
     "_model": "deepseek-v4.1-flash-1017"
+  },
+  "b21b632416d0274f": {
+    "id": "hdx-7892739033500",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-06",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 82,
+    "collabScore": 84,
+    "knowledgeTags": [
+      "出海增长",
+      "选品策略",
+      "实操答疑"
+    ],
+    "collabTags": [
+      "青年商务",
+      "跨境操盘手",
+      "主理人闭门"
+    ],
+    "audienceHint": "适合跨境卖家与出海运营操盘手",
+    "recommendReason": "日本选品闭门答疑，能交换实操打法与渠道资源，适合出海操盘手。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5aea0abc5dc070b7": {
+    "id": "hdx-8891877783000",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-15",
+    "hubZone": "滨江高新",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 62,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "行业洞察",
+      "AI应用",
+      "合规规范"
+    ],
+    "collabTags": [
+      "行业交流",
+      "生态合作"
+    ],
+    "audienceHint": "适合跨境合规与AI应用从业者",
+    "recommendReason": "可了解跨境电商AI应用规范动向，但偏官方研讨，年轻社交有限。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ac9016f3465c70c1": {
+    "id": "hdx-8892891713611",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题以「普通人转型AI创业项目」为卖点，疑似项目/课程引流。",
+    "date": "2027-02-22",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 10,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "创业引流"
+    ],
+    "collabTags": [
+      "无"
+    ],
+    "audienceHint": "不建议参加，疑似项目/课程引流",
+    "recommendReason": "不建议，普通人转型AI创业项目多为引流话术，需警惕后续卖课。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "96b84c8cc7f59d51": {
+    "id": "hdx-9893901879800",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "以股权安全/家企风险隔离为名，地点在保险金融大厦，疑似保险理财或财税推介。",
+    "date": "2027-01-14",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 15,
+    "collabScore": 20,
+    "knowledgeTags": [
+      "股权安全",
+      "风险隔离"
+    ],
+    "collabTags": [
+      "无"
+    ],
+    "audienceHint": "不建议，疑似保险理财推介",
+    "recommendReason": "不建议，家企风险隔离话题易滑向保险理财与财税推介。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "70fbce83094df79b": {
+    "id": "hdx-6889630207100",
+    "isSpam": true,
+    "isMarketingBait": true,
+    "spamReason": "标题含「7天免费」「AI漫剧」「AI工程师」，为训练营试听卖课引流，且已结束。",
+    "date": "2026-11-30",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "卖课引流"
+    ],
+    "collabTags": [
+      "无"
+    ],
+    "audienceHint": "不建议，疑似免费课引流",
+    "recommendReason": "不建议参加，7天免费是训练营试听引流，且活动已结束。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "3a4f988df8dbd122": {
+    "id": "hdx-7893026515200",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-13",
+    "hubZone": "其他片区",
+    "organizer": "活动行主办方",
+    "knowledgeScore": 76,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "Agent前沿",
+      "技术洞察",
+      "跨界沙龙"
+    ],
+    "collabTags": [
+      "青年商务",
+      "生态合作",
+      "有趣小局"
+    ],
+    "audienceHint": "适合AI产品与Agent方向年轻人",
+    "recommendReason": "Agent主题跨界沙龙，适合认识AI产品同频者并碰撞新场景。",
+    "_cachedAt": "2027-01-01T12:01:12.005Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "7a900f698a62241c": {
+    "id": "douban-hz-38036981",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "活动日期已过（2026-11-14），无后续参与入口",
+    "date": "2026-11-14",
+    "hubZone": "其他片区",
+    "organizer": "主办方待核实",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "跨界洞察",
+      "创业分享"
+    ],
+    "collabTags": [
+      "跨界社交",
+      "青年创业者"
+    ],
+    "audienceHint": "适合想跨界拓圈的年轻创业者（已结束）",
+    "recommendReason": "活动已结束，无参与入口，不建议前往",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d634c0403d375385": {
+    "id": "douban-hz-38058507",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "活动日期已过（2026-12-19），无后续参与入口",
+    "date": "2026-12-19",
+    "hubZone": "钱江新城",
+    "organizer": "进化论增值俱乐部",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "职场成长",
+      "创业分享"
+    ],
+    "collabTags": [
+      "高质量社交",
+      "创始人/决策者"
+    ],
+    "audienceHint": "适合职场人与创业者拓圈（已结束）",
+    "recommendReason": "活动已结束，无参与入口，不建议前往",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "74878ff63d0b4510": {
+    "id": "douban-hz-38058547",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "活动日期已过（2026-12-19），无后续参与入口",
+    "date": "2026-12-19",
+    "hubZone": "其他片区",
+    "organizer": "进化论增值俱乐部",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "创业经验",
+      "私董交流"
+    ],
+    "collabTags": [
+      "创始人/决策者",
+      "资源链接",
+      "私董饭局"
+    ],
+    "audienceHint": "适合青年创业者与主理人（已结束）",
+    "recommendReason": "活动已结束，无参与入口，不建议前往",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "85675aa413b00397": {
+    "id": "cifnews-3639",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "活动日期已过（2026-12-30），无后续参与入口",
+    "date": "2026-12-30",
+    "hubZone": "其他片区",
+    "organizer": "雨果跨境",
+    "knowledgeScore": 0,
+    "collabScore": 0,
+    "knowledgeTags": [
+      "出海增长",
+      "独立站运营",
+      "实操工作坊"
+    ],
+    "collabTags": [
+      "跨境操盘手",
+      "商务拓展",
+      "生态合作"
+    ],
+    "audienceHint": "适合独立站运营与跨境卖家（已结束）",
+    "recommendReason": "活动已结束，无参与入口，不建议前往",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "47096576ab429834": {
+    "id": "cifnews-3656",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-08",
+    "hubZone": "其他片区",
+    "organizer": "雨果跨境",
+    "knowledgeScore": 78,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "出海增长",
+      "实操工作坊",
+      "电商增长"
+    ],
+    "collabTags": [
+      "跨境操盘手",
+      "商务拓展",
+      "生态合作"
+    ],
+    "audienceHint": "独立站卖家与跨境增长操盘手",
+    "recommendReason": "开年预算与获客节奏实战，适合带投放问题来拆解",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "accdf97cac460da3": {
+    "id": "cifnews-3609",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-07",
+    "hubZone": "其他片区",
+    "organizer": "雨果跨境",
+    "knowledgeScore": 76,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "出海增长",
+      "行业洞察",
+      "本土经营"
+    ],
+    "collabTags": [
+      "商务拓展",
+      "生态合作",
+      "跨境操盘手"
+    ],
+    "audienceHint": "跨境卖家与出海服务商",
+    "recommendReason": "开年跨境市场拓展与本土经营实战，适合找渠道与服务商",
+    "_cachedAt": "2027-01-01T12:01:48.247Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "5018dc483cb11eb4": {
+    "id": "hzgcec-2108017161279508480",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-16",
+    "hubZone": "其他片区",
+    "organizer": "nte杭州网红展、上海雷科展览有限公司",
+    "knowledgeScore": 68,
+    "collabScore": 72,
+    "knowledgeTags": [
+      "行业展会",
+      "消费品牌",
+      "品牌营销"
+    ],
+    "collabTags": [
+      "品牌资源",
+      "生态合作",
+      "商务拓展"
+    ],
+    "audienceHint": "消费品牌与内容电商年轻从业者",
+    "recommendReason": "第十三届网红品牌展，适合消费品牌和内容电商看趋势、找渠道合作。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ed55683fd8760bc1": {
+    "id": "hzgcec-2132700256150622208",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-03-16",
+    "hubZone": "其他片区",
+    "organizer": "nte亚食荟 上海雷科展览有限公司",
+    "knowledgeScore": 66,
+    "collabScore": 70,
+    "knowledgeTags": [
+      "行业展会",
+      "食品电商",
+      "跨境电商"
+    ],
+    "collabTags": [
+      "渠道对接",
+      "品牌资源",
+      "生态合作"
+    ],
+    "audienceHint": "食品电商与跨境卖家",
+    "recommendReason": "食品电商全链路展会，适合跨境卖家与食品品牌找渠道、看新品趋势。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "e89b41331407d2e4": {
+    "id": "cifnews-3613",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-13",
+    "hubZone": "其他片区",
+    "organizer": "雨果跨境",
+    "knowledgeScore": 86,
+    "collabScore": 84,
+    "knowledgeTags": [
+      "跨境出海",
+      "DTC增长",
+      "选品策略"
+    ],
+    "collabTags": [
+      "增长操盘手",
+      "品牌主理人",
+      "商务拓展"
+    ],
+    "audienceHint": "跨境/DTC品牌年轻操盘手与卖家",
+    "recommendReason": "雨果跨境线下实战局，拆解新季选品与新品转化，适合出海品牌操盘手对接资源。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "43048da7aa84f15c": {
+    "id": "douban-hz-38253453",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-02",
+    "hubZone": "云谷·西湖",
+    "organizer": "尤利西斯书店、重光relire、上海文艺出版社",
+    "knowledgeScore": 78,
+    "collabScore": 76,
+    "knowledgeTags": [
+      "文学沙龙",
+      "跨界洞察",
+      "书店文化"
+    ],
+    "collabTags": [
+      "青年沙龙",
+      "有趣小局",
+      "创意人"
+    ],
+    "audienceHint": "爱阅读的年轻创意人与文化从业者",
+    "recommendReason": "在尤利西斯书店听《鲸歌》分享，适合年轻创意人低成本拓圈、交换阅读与生活灵感。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "fc80123dd9d1b984": {
+    "id": "douban-hz-38243642",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-16",
+    "hubZone": "云谷·西湖",
+    "organizer": "眸子",
+    "knowledgeScore": 74,
+    "collabScore": 68,
+    "knowledgeTags": [
+      "读书会",
+      "健康科普",
+      "生活方式"
+    ],
+    "collabTags": [
+      "青年沙龙",
+      "有趣小局",
+      "同频交流"
+    ],
+    "audienceHint": "关注健康与生活方式的年轻人",
+    "recommendReason": "以《冻龄》共读聊科学抗衰，轻松破冰，适合年轻人拓展同频生活圈。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "57f1fc38c673a22f": {
+    "id": "douban-hz-38161409",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "活动已于2026-12-26结束，无后续参与入口",
+    "date": "2026-12-26",
+    "hubZone": "其他片区",
+    "organizer": "露水电影",
+    "knowledgeScore": 60,
+    "collabScore": 55,
+    "knowledgeTags": [
+      "读书会",
+      "跨界思想",
+      "文学"
+    ],
+    "collabTags": [
+      "青年沙龙",
+      "有趣小局",
+      "同频交流"
+    ],
+    "audienceHint": "文学思想爱好者（活动已结束）",
+    "recommendReason": "主题有跨学科趣味，但活动已结束，仅可关注主办方后续场次。",
+    "_cachedAt": "2027-01-01T12:02:04.787Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "ecda62d9b2baf04b": {
+    "id": "douban-hz-38171011",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2026-11-14",
+    "hubZone": "钱江新城",
+    "organizer": "去之、彧之",
+    "knowledgeScore": 70,
+    "collabScore": 74,
+    "knowledgeTags": [
+      "跨界阅读",
+      "思想沙龙",
+      "人文洞察"
+    ],
+    "collabTags": [
+      "有趣小局",
+      "青年沙龙",
+      "轻社交"
+    ],
+    "audienceHint": "爱读书的杭州年轻职场人与跨界从业者",
+    "recommendReason": "星巴克里的松散读书局，晚到无妨、随时可走，散场常有自愿AA饭局，适合低压力拓圈。",
+    "_cachedAt": "2027-01-01T12:02:12.321Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "d271b03354c8db20": {
+    "id": "douban-hz-38253047",
+    "isSpam": false,
+    "isMarketingBait": false,
+    "spamReason": "",
+    "date": "2027-01-03",
+    "hubZone": "钱江新城",
+    "organizer": "半亩方塘读书会",
+    "knowledgeScore": 76,
+    "collabScore": 78,
+    "knowledgeTags": [
+      "文学共读",
+      "思想沙龙",
+      "深度讨论"
+    ],
+    "collabTags": [
+      "有趣小局",
+      "青年沙龙",
+      "同频交友"
+    ],
+    "audienceHint": "爱读经典的年轻职场人与文艺创业者",
+    "recommendReason": "茨威格中短篇专场，主办方提供电子书，四小时深聊易结识同频书友与跨界年轻人。",
+    "_cachedAt": "2027-01-01T12:02:12.321Z",
+    "_model": "deepseek-v4.1-flash-1017"
+  },
+  "f7c24cabc0a32298": {
+    "id": "hangzhou-hubs-af390746ad",
+    "isSpam": true,
+    "isMarketingBait": false,
+    "spamReason": "杭州网新闻通稿式报道，无具体日期与报名入口，活动已过期为往期回顾",
+    "date": null,
+    "hubZone": "云谷·西湖",
+    "organizer": "杭州网",
+    "knowledgeScore": 30,
+    "collabScore": 25,
+    "knowledgeTags": [
+      "产学研",
+      "高校创新"
+    ],
+    "collabTags": [
+      "生态合作"
+    ],
+    "audienceHint": "关注高校科研成果转化的年轻从业者",
+    "recommendReason": "仅作博士后科创沙龙成果报道参考，缺参与入口，建议关注后续同系列公开场次。",
+    "_cachedAt": "2027-01-01T12:02:12.321Z",
+    "_model": "deepseek-v4.1-flash-1017"
   }
 }
