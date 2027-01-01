@@ -71,6 +71,11 @@
       subtitle: "每 4 小时多源交叉核验 · 精选来自官方与核心社区的高分线下活动",
       defaultSort: "overall"
     },
+    network: {
+      title: "圈子构建 · 商务拓展与高互动现场",
+      subtitle: "专为拓展杭州同龄人圈子与商业合作筛选 · 覆盖创始人局、跨境增长、产业大展与组队共创",
+      defaultSort: "date"
+    },
     all: {
       title: "全部日程",
       subtitle: "官方报名页、社媒定档活动与未定档线索统一流，按时间脉络展开",
@@ -98,7 +103,16 @@
     }
   };
 
-  const VALID_VIEWS = new Set(["featured", "all", "past", "ecosystem", "saved", "scoring"]);
+  const CIRCLE_SCENE_META = [
+    { key: "all", label: "全部" },
+    { key: "founder", label: "创始人与小局" },
+    { key: "growth", label: "跨境与品牌增长" },
+    { key: "industry", label: "产业与大展" },
+    { key: "co-build", label: "组队共创" }
+  ];
+
+  const VALID_VIEWS = new Set(["featured", "network", "all", "past", "ecosystem", "saved", "scoring"]);
+  const VALID_CIRCLE_SCENES = new Set(["all", "founder", "growth", "industry", "co-build"]);
   const VALID_TIME_FILTERS = new Set(["all", "this-week", "next-week", "tbd"]);
   const VALID_FEES = new Set(["all", "免费", "收费"]);
   const VALID_SORTS = new Set(["overall", "date", "knowledge", "collab"]);
@@ -114,6 +128,7 @@
     timeFilter: "all",      // all | this-week | next-week | tbd
     fee: "all",             // all | 免费 | 收费
     category: "all",
+    circleScene: "all",     // all | founder | growth | industry | co-build
     sort: "overall",        // overall | date | knowledge | collab
     sortPinned: false,
     query: "",
@@ -734,6 +749,8 @@
       .filter((ev) => !ev.isPast && ev.publishBucket === "featured")
       .sort((a, b) => compareFeaturedSmart(a, b, todayBeijing));
 
+    const network = allActive.filter((ev) => !ev.isPast && Boolean(ev.circleFit));
+
     const rawCircles = Array.isArray(safeRaw.circles) ? safeRaw.circles : [];
     const circlesById = new Map();
     const circles = rawCircles.map((c, idx) => {
@@ -796,6 +813,7 @@
       allItems: merged,
       allActive,
       featured,
+      network,
       past,
       circles,
       byId,
@@ -808,6 +826,7 @@
      ------------------------------------------------------------------------ */
   function getViewBaseList() {
     if (state.view === "featured") return dataset.featured;
+    if (state.view === "network") return dataset.network || [];
     if (state.view === "all") return dataset.allActive;
     if (state.view === "past") return dataset.past;
     if (state.view === "saved") {
@@ -821,7 +840,7 @@
     return [];
   }
 
-  function matchesEventFilters(ev, { ignoreCategory = false, ignoreHub = false } = {}) {
+  function matchesEventFilters(ev, { ignoreCategory = false, ignoreHub = false, ignoreScene = false } = {}) {
     if (state.view !== "past" && state.timeFilter !== "all") {
       if (state.timeFilter === "tbd") {
         if (!ev.isUndated) return false;
@@ -837,7 +856,11 @@
     if (state.intent === "knowledge" && ev.primaryIntent === "collab" && ev.knowledgeScore < 72) return false;
     if (state.intent === "collab" && ev.primaryIntent === "knowledge" && ev.collabScore < 72) return false;
 
-    if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) return false;
+    if (state.view === "network") {
+      if (!ignoreScene && state.circleScene !== "all" && ev.circleScene !== state.circleScene) return false;
+    } else if (!ignoreCategory && state.category !== "all" && ev.category !== state.category) {
+      return false;
+    }
 
     if (state.query) {
       const q = state.query.toLowerCase();
@@ -1550,6 +1573,7 @@
             <span>${escapeHtml(renderTrustLabel(ev))}</span>
             <span class="meta-sep" aria-hidden="true">·</span>
             <span class="row-cat-chip">${renderCategoryIconSvg(ev.category, 12)}<span>${escapeHtml(ev.category)}</span></span>
+            ${state.view === "network" && ev.circleHint ? `<span class="circle-fit-chip">${escapeHtml(ev.circleHint)}</span>` : ""}
           </div>
         </div>
 
@@ -1609,6 +1633,30 @@
   function renderCategoryPills(baseList) {
     const container = document.getElementById("category-pills");
     if (!container) return;
+
+    if (state.view === "network") {
+      const filteredForCounts = baseList.filter((ev) => matchesEventFilters(ev, { ignoreScene: true }));
+      const counts = new Map();
+      for (const ev of filteredForCounts) {
+        if (ev.circleScene) counts.set(ev.circleScene, (counts.get(ev.circleScene) || 0) + 1);
+      }
+      container.innerHTML = CIRCLE_SCENE_META.map((sc) => {
+        const count = sc.key === "all" ? filteredForCounts.length : (counts.get(sc.key) || 0);
+        const active = state.circleScene === sc.key;
+        return `
+          <button
+            type="button"
+            class="category-pill${active ? " is-active" : ""}"
+            data-circle-scene="${escapeHtml(sc.key)}"
+            aria-pressed="${active ? "true" : "false"}"
+          >
+            <span>${escapeHtml(sc.label)}</span>
+            <span class="category-pill-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+      return;
+    }
 
     const filteredForCounts = baseList.filter((ev) => matchesEventFilters(ev, { ignoreCategory: true }));
     const counts = new Map();
@@ -2129,6 +2177,7 @@
       });
     };
     setCount("featured", dataset.featured.length);
+    setCount("network", (dataset.network || []).length);
     setCount("all", dataset.allActive.length);
     setCount("past", dataset.past.length);
     setCount("ecosystem", dataset.circles.length);
@@ -2312,7 +2361,7 @@
       state.hub !== "all" ||
       state.intent !== "all" ||
       state.fee !== "all" ||
-      state.category !== "all" ||
+      (state.view === "network" ? state.circleScene !== "all" : state.category !== "all") ||
       state.query !== "" ||
       (state.sort !== (VIEW_META[state.view]?.defaultSort || "overall"));
     if (resetBtn) resetBtn.hidden = !hasActiveFilter;
@@ -2382,8 +2431,8 @@
       return;
     }
 
-    // All Events View: Natural Chronological Grouping
-    if (state.view === "all") {
+    // All Events & Network Views: Natural Chronological Grouping
+    if (state.view === "all" || state.view === "network") {
       const buckets = dataset.weekBuckets.length ? dataset.weekBuckets : getWeekBuckets();
       const groupDefs = [
         ...buckets.map((b) => ({ key: b.key, title: b.title, range: b.range, items: [] })),
@@ -2929,7 +2978,8 @@
     if (state.view !== "ecosystem" && state.intent !== "all") params.set("intent", state.intent);
     if (state.view !== "ecosystem" && state.view !== "past" && state.timeFilter !== "all") params.set("time", state.timeFilter);
     if (state.view !== "ecosystem" && state.fee !== "all") params.set("fee", state.fee);
-    if (state.view !== "ecosystem" && state.category !== "all") params.set("category", state.category);
+    if (state.view !== "ecosystem" && state.view !== "network" && state.category !== "all") params.set("category", state.category);
+    if (state.view === "network" && state.circleScene !== "all") params.set("scene", state.circleScene);
     if (state.view !== "ecosystem" && state.sort !== (VIEW_META[state.view]?.defaultSort || "overall")) {
       params.set("sort", state.sort);
     }
@@ -2959,6 +3009,7 @@
       const nextTime = params.get("time");
       const nextFee = params.get("fee");
       const nextCat = params.get("category");
+      const nextScene = params.get("scene");
       const nextSort = params.get("sort");
       const nextRole = params.get("role");
       const nextQuery = params.get("q");
@@ -2970,6 +3021,7 @@
       state.timeFilter = VALID_TIME_FILTERS.has(nextTime) ? nextTime : "all";
       state.fee = VALID_FEES.has(nextFee) ? nextFee : "all";
       state.category = nextCat || "all";
+      state.circleScene = VALID_CIRCLE_SCENES.has(nextScene) ? nextScene : "all";
       state.sort = VALID_SORTS.has(nextSort) ? nextSort : (VIEW_META[state.view]?.defaultSort || "overall");
       state.sortPinned = VALID_SORTS.has(nextSort);
       state.circleRole = VALID_ROLES.has(nextRole) ? nextRole : "all";
@@ -3003,6 +3055,7 @@
     const valid = VALID_VIEWS.has(view) ? view : "featured";
     state.view = valid;
     state.page = 1;
+    if (valid !== "network") state.circleScene = "all";
     if (!state.sortPinned) {
       state.sort = VIEW_META[valid]?.defaultSort || "overall";
     }
@@ -3021,6 +3074,7 @@
     state.timeFilter = "all";
     state.fee = "all";
     state.category = "all";
+    state.circleScene = "all";
     state.query = "";
     state.sortPinned = false;
     state.sort = VIEW_META[state.view]?.defaultSort || "overall";
@@ -3123,10 +3177,17 @@
       if (conciergeOpen) renderConcierge(conciergeScenario);
     });
 
-    // Category pills
+    // Category & Circle Scene pills
     document.getElementById("category-pills")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".category-pill");
       if (!btn) return;
+      if (btn.dataset.circleScene !== undefined) {
+        state.circleScene = btn.dataset.circleScene || "all";
+        state.page = 1;
+        renderDirectory();
+        syncHashFromState();
+        return;
+      }
       state.category = btn.dataset.category || "all";
       if (state.category !== "创始人·主理人局" && state.intentPreset === "closed") {
         state.intentPreset = "all";

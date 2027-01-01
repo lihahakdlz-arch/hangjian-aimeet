@@ -993,6 +993,85 @@ export function makeStableId(prefix, key) {
   return `${prefix}-${hash}`;
 }
 
+export const CIRCLE_SCENE_LABELS = {
+  founder: "创始人与小局",
+  growth: "跨境与品牌增长",
+  industry: "产业与大展",
+  "co-build": "组队共创"
+};
+
+const CIRCLE_EXCLUDE_RE =
+  /板块波动|机会在哪|量化交易|智能体获客|AI获客|获客实战|自动剪辑|体验课|短片制作|FDE落地研讨会|技术实践巡展|野生发布会|金融论坛/i;
+const CIRCLE_OVERRIDE_KEEP_RE = /创始人|私董|跨境|黑客松|hackathon/i;
+const CIRCLE_GROWTH_RE = /跨境|出海|独立站|DTC|亚马逊|TikTok|品牌增长|选品|新消费|消费品牌|电商增长/i;
+const CIRCLE_FOUNDER_RE =
+  /创始人|私董|饭局|跨行业社交|创业社交|创业者聚会|创业团队招募|企业\s*AI\s*落地|主理人|OPC|超级个体|闭门|破冰|Coffee\s*Chat/i;
+const CIRCLE_INDUSTRY_RE =
+  /博览会|产业对接|产业发展大会|创业营|全球人工智能大会|GAIC|峰会|供应链对接|生态大会/i;
+const CIRCLE_COBUILD_RE =
+  /黑客松|hackathon|Demo\s*Day|手搓|工作坊|Workshop|先锋\s*Party|共创|Build\s*Night/i;
+
+/**
+ * Classify whether an event fits 「圈子构建」(under-35 networking & BD) and assign its scene & hint.
+ */
+export function classifyCircleBuilding(ev = {}) {
+  const title = String(ev.title || "");
+  const summary = String(ev.summary || "");
+  const organizer = String(ev.organizer || "");
+  const category = String(ev.category || "");
+  const hay = `${title} ${summary} ${organizer}`;
+
+  if (
+    isPureLiteraryClub(title, summary) ||
+    TRADITIONAL_OLD_GUARD_RE.test(hay) ||
+    String(ev.registrationStatus || "").trim() === "报名已满"
+  ) {
+    return { circleFit: false, circleScene: null, circleHint: "" };
+  }
+
+  if (CIRCLE_EXCLUDE_RE.test(hay) && !CIRCLE_OVERRIDE_KEEP_RE.test(title)) {
+    return { circleFit: false, circleScene: null, circleHint: "" };
+  }
+
+  // 1. Cross-border & brand growth (exclude pure expo halls which go to industry)
+  if (CIRCLE_GROWTH_RE.test(`${title} ${summary}`) && !/博览会/.test(title)) {
+    return {
+      circleFit: true,
+      circleScene: "growth",
+      circleHint: "适合认识：跨境卖家 / 品牌操盘手 · 增长对接"
+    };
+  }
+
+  // 2. Founders, private dinners & curated small-group networking
+  if (category === "创始人·主理人局" || CIRCLE_FOUNDER_RE.test(hay)) {
+    return {
+      circleFit: true,
+      circleScene: "founder",
+      circleHint: "适合认识：年轻创始人 / 业务负责人 · 易破冰"
+    };
+  }
+
+  // 3. Industry summits, matching events & large expos
+  if (category === "产业与商业峰会" || CIRCLE_INDUSTRY_RE.test(hay)) {
+    return {
+      circleFit: true,
+      circleScene: "industry",
+      circleHint: "适合认识：产业链上下游 / 展商与行业资源"
+    };
+  }
+
+  // 4. High-interaction co-build / hackathons / hands-on labs
+  if (category === "黑客松·Demo" || CIRCLE_COBUILD_RE.test(title)) {
+    return {
+      circleFit: true,
+      circleScene: "co-build",
+      circleHint: "适合认识：一线 AI 实战派 / 产品共创伙伴"
+    };
+  }
+
+  return { circleFit: false, circleScene: null, circleHint: "" };
+}
+
 export function normalizeEvent(raw) {
   const title = decodeHtml(raw.title || "").slice(0, 120);
   const summary = decodeHtml(raw.summary || "").slice(0, 280);
@@ -1053,6 +1132,14 @@ export function normalizeEvent(raw) {
     typeof raw.isCoffeeChat === "boolean"
       ? raw.isCoffeeChat
       : detectCoffeeChat(title, summary, tags, category);
+
+  const circleInfo = classifyCircleBuilding({
+    title,
+    summary,
+    organizer,
+    category,
+    registrationStatus: raw.registrationStatus || (recordType === "lead" ? "社媒线索" : "报名开放")
+  });
 
   const dual = computeDualScore({
     title,
@@ -1116,6 +1203,9 @@ export function normalizeEvent(raw) {
     recordType,
     contentType,
     isCoffeeChat,
+    circleFit: circleInfo.circleFit,
+    circleScene: circleInfo.circleScene,
+    circleHint: circleInfo.circleHint,
     trustLevel,
     tags,
     knowledgeScore: raw.knowledgeScore ?? dual.knowledgeScore,

@@ -21,6 +21,7 @@ import {
   CATEGORIES,
   HUB_ZONES,
   calibrateEventScores,
+  classifyCircleBuilding,
   computeDualScore,
   deduplicateEvents,
   detectCategory,
@@ -302,6 +303,7 @@ const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [
       : detectCategory(ev.title, ev.summary, ev.tags);
   const recordType = classifyRecordBucket(ev, todayStr);
   const isCoffeeChat = detectCoffeeChat(ev.title, ev.summary, ev.tags, category);
+  const circleInfo = classifyCircleBuilding({ ...ev, category });
   const dual = computeDualScore({ ...ev, district, hubZone, category });
   return {
     ...ev,
@@ -311,6 +313,7 @@ const rawCombined = [...manualEvents, ...allResults.flatMap((r) => r.events || [
     recordType,
     contentType: recordType,
     isCoffeeChat,
+    ...circleInfo,
     ...dual,
     enrichedBy: ev.enrichedBy || "rules"
   };
@@ -405,12 +408,13 @@ const rawFinalEvents = llmRes.events
     const calibrated = calibrateWithTier({ ...guarded, _scoreCalibrated: true }, sourceTierMap);
     const nextEv = { ...guarded, ...calibrated, city: guarded.city || cfg.city || "杭州" };
     const finalGuarded = sanitizeEventTrustworthiness(nextEv, { todayStr, nowMs: Date.now() });
+    const circleInfo = classifyCircleBuilding(finalGuarded);
     const publishBucket = classifyPublishBucket(finalGuarded, todayStr, sourceTierMap);
     const recordType = classifyRecordBucket(finalGuarded, todayStr);
     const enriched = recordType === "lead"
       ? enrichLeadItem(finalGuarded, todayStr)
       : { ...finalGuarded, recordType: "event", contentType: "event" };
-    return { ...enriched, publishBucket };
+    return { ...enriched, ...circleInfo, publishBucket };
   })
   .filter((ev) => {
     if (ev.publishBucket === "drop") {
@@ -474,6 +478,7 @@ const socialLeadCount = resolvedFinalEvents.filter(
   (e) => e.recordType === "lead" || e.channel === "x" || e.channel === "xiaohongshu" || e.channel === "wechat" || e.channel === "news"
 ).length;
 const officialCount = resolvedFinalEvents.filter((e) => e.trustLevel === "official").length;
+const circleBuildingCount = resolvedFinalEvents.filter((e) => e.circleFit && (!e.date || (e.endDate || e.date) >= todayStr)).length;
 
 const byHub = Object.fromEntries(HUB_ZONES.map((z) => [z, 0]));
 for (const e of resolvedFinalEvents) {
@@ -562,7 +567,8 @@ const report = {
     upcoming: upcomingCount,
     recentPast: recentPastCount,
     socialLeads: socialLeadCount,
-    official: officialCount
+    official: officialCount,
+    circleBuilding: circleBuildingCount
   },
   bySource: bySourceWithHealth,
   byChannel: resolvedFinalEvents.reduce((acc, e) => {

@@ -9,7 +9,7 @@ import {
   calibrateWithTier,
   classifyPublishBucket
 } from "../lib/pipeline.mjs";
-import { deduplicateEvents, normalizeEvent, computeDualScore, detectCategory } from "../lib/normalize.mjs";
+import { deduplicateEvents, normalizeEvent, computeDualScore, detectCategory, classifyCircleBuilding } from "../lib/normalize.mjs";
 import { TRADITIONAL_OLD_GUARD_RE, isPureLiteraryClub } from "../sources/_filters.mjs";
 import { fetchExtraPlatforms } from "../sources/extra-platforms.mjs";
 
@@ -458,4 +458,63 @@ test("regression #10: featured horizon, long-span, series dedup, organizer cap &
   assert.equal(curatedAll.length, 15);
   assert.equal(curatedAll.filter((x) => x.publishBucket === "featured").length, 10);
   assert.equal(curatedAll.filter((x) => x.publishBucket === "all").length, 5);
+});
+
+test("regression #11: classifyCircleBuilding accurately routes 4 circle scenes and excludes book clubs, tool-only classes, stock talks & sold-out events", () => {
+  // founder
+  for (const t of [
+    "登月计划 S8 早期 AI 创业团队招募",
+    "进化论·私董饭局 | 创业者聚会 拓展人脉 链接资源！",
+    "AI 中国行 2027 企业 AI 落地实战营"
+  ]) {
+    const res = classifyCircleBuilding({ title: t, category: "创始人·主理人局" });
+    assert.equal(res.circleFit, true, `expected founder fit: ${t}`);
+    assert.equal(res.circleScene, "founder", `expected founder scene: ${t}`);
+    assert.ok(res.circleHint.length > 0);
+  }
+
+  // growth
+  for (const t of [
+    "独立站开年旺季增长峰会——跨境市场拓展与本土经营实战",
+    "独立站旺季流量增长孵化营——年度预算分配与获客节奏实战"
+  ]) {
+    const res = classifyCircleBuilding({ title: t, category: "产业与商业峰会" });
+    assert.equal(res.circleFit, true, `expected growth fit: ${t}`);
+    assert.equal(res.circleScene, "growth", `expected growth scene: ${t}`);
+  }
+
+  // industry
+  for (const t of [
+    "2027第十三届杭州网红品牌博览会",
+    "物理AI（机器人）产业对接大会——连接机器人产业链"
+  ]) {
+    const res = classifyCircleBuilding({ title: t, category: "产业与商业峰会" });
+    assert.equal(res.circleFit, true, `expected industry fit: ${t}`);
+    assert.equal(res.circleScene, "industry", `expected industry scene: ${t}`);
+  }
+
+  // co-build
+  for (const t of [
+    "AI PLAY 72H 互动影游全球化黑客松",
+    "杭州 AI 线下元旦工作坊 ｜3 小时手搓赛博木鱼"
+  ]) {
+    const res = classifyCircleBuilding({ title: t, category: "跨界与学术沙龙" });
+    assert.equal(res.circleFit, true, `expected co-build fit: ${t}`);
+    assert.equal(res.circleScene, "co-build", `expected co-build scene: ${t}`);
+  }
+
+  // exclusions
+  const excluded = [
+    { title: "走进书店的人：阮夕清《鲸歌》新书分享会", category: "跨界与学术沙龙" },
+    { title: "读书会 | 刺猬的优雅", category: "跨界与学术沙龙" },
+    { title: "Codex 实战 第三期：一个下午学会 AI 自动剪辑", category: "实操工作坊" },
+    { title: "机器人产业链深度拆解：板块波动加大，机会在哪？", category: "跨界与学术沙龙" },
+    { title: "登月计划 S8 早期 AI 创业团队招募", category: "创始人·主理人局", registrationStatus: "报名已满" },
+    { title: "2026浙江省商会年会暨年度颁奖盛典", category: "产业与商业峰会" }
+  ];
+  for (const item of excluded) {
+    const res = classifyCircleBuilding(item);
+    assert.equal(res.circleFit, false, `expected excluded: ${item.title}`);
+    assert.equal(res.circleScene, null);
+  }
 });

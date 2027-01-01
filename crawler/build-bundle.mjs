@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { calibrateEventScores, deduplicateEvents, detectCoffeeChat, isNonHangzhouVenue } from "./lib/normalize.mjs";
+import { calibrateEventScores, classifyCircleBuilding, deduplicateEvents, detectCoffeeChat, isNonHangzhouVenue } from "./lib/normalize.mjs";
 import {
   classifyRecordBucket,
   enrichLeadItem,
@@ -71,8 +71,10 @@ const preDedupItems = urlResolvedItems
       nowMs: meta.generatedAt ? Date.parse(meta.generatedAt) || Date.now() : Date.now()
     });
 
+    const circleInfo = classifyCircleBuilding(finalItem);
     return {
       ...finalItem,
+      ...circleInfo,
       city: finalItem.city || "杭州",
       timeKnown,
       startAt,
@@ -146,6 +148,9 @@ const datedSocialCount = enrichedLeads.filter((item) => item.leadKind === "dated
 const upcomingLeadCount = enrichedLeads.filter((item) => item.leadKind === "upcoming_lead").length;
 const industryNewsCount = enrichedLeads.filter((item) => item.leadKind === "industry_news").length;
 const coffeeChatCount = [...enrichedEvents, ...enrichedLeads].filter((item) => item.isCoffeeChat).length;
+const circleBuildingCount = [...enrichedEvents, ...enrichedLeads].filter(
+  (item) => item.circleFit && (!item.date || (item.endDate || item.date) >= todayStr)
+).length;
 
 const publishedFeaturedCount = [...enrichedEvents, ...enrichedLeads].filter(
   (e) => e.publishBucket === "featured"
@@ -176,7 +181,8 @@ const livePayload = {
     filteredMarketingBait,
     filteredConcludedLeads: filteredConcludedLeadCount,
     filteredDropped: filteredDroppedCount,
-    coffeeChats: coffeeChatCount
+    coffeeChats: coffeeChatCount,
+    circleBuilding: circleBuildingCount
   },
   byHub: meta.byHub || {},
   byCategory: meta.byCategory || {},
