@@ -32,16 +32,26 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Parse and ingest submitted link
+      - name: Parse and ingest submitted link / text / poster
+        id: ingest
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          INGEST_RESULT_PATH: /tmp/ingest-result.json
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_VISION_MODEL: ${{ secrets.LLM_VISION_MODEL }}
         run: node crawler/ingest-issue.mjs
 
       - name: Rebuild events and frontend bundle
         env:
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
           X_CT0: ${{ secrets.X_CT0 }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_VISION_MODEL: ${{ secrets.LLM_VISION_MODEL }}
         run: |
           node crawler/run.mjs
           node crawler/build-bundle.mjs
@@ -69,18 +79,73 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Comment and close issue
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: '✅ 已自动解析收录并更新到线上雷达：https://lihahakdlz-arch.github.io/hangjian-aimeet/'
-            });
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              state: 'closed'
-            });
+            const fs = require('fs');
+            const deployOk = '${{ steps.deployment.outcome }}' === 'success';
+            const rebuildOk = '${{ steps.ingest.outcome }}' !== 'failure';
+            let commentBody = deployOk
+              ? '✅ 已自动解析收录并更新到线上雷达：https://lihahakdlz-arch.github.io/hangjian-aimeet/'
+              : '⚠️ 自动解析已完成，但后续构建或部署步骤未成功，请查看 Actions 日志。';
+            let shouldClose = deployOk;
+            try {
+              if (fs.existsSync('/tmp/ingest-result.json')) {
+                const res = JSON.parse(fs.readFileSync('/tmp/ingest-result.json', 'utf8'));
+                if (res && res.ok && res.event) {
+                  const ev = res.event;
+                  const dateText = ev.date
+                    ? `${ev.date}${ev.endDate && ev.endDate !== ev.date ? ` ~ ${ev.endDate}` : ''}${ev.timeText ? ` ${ev.timeText}` : ''}`
+                    : '待确认（线索）';
+                  const header = deployOk
+                    ? '✅ 已自动解析收录并更新到线上雷达：https://lihahakdlz-arch.github.io/hangjian-aimeet/'
+                    : '⚠️ 活动已解析（但后续构建/部署未成功，请检查 Actions 日志）：';
+                  const lines = [
+                    header,
+                    '',
+                    `- 标题：${ev.title || '待确认'}`,
+                    `- 日期：${dateText}`,
+                    `- 场地：${ev.venue || '待确认'}${ev.hubZone && ev.hubZone !== '其他片区' ? `（${ev.hubZone}）` : ''}`,
+                    `- 主办方：${ev.organizer || '待确认'}`,
+                    `- 分类：${ev.category || '跨界与学术沙龙'}`,
+                    `- 费用：${ev.feeText || '待确认'}`,
+                    ...(res.mode ? [`- 解析模式：${res.mode}`] : [])
+                  ];
+                  if (Array.isArray(res.warnings) && res.warnings.length > 0) {
+                    lines.push('', ...res.warnings.map((w) => `> ⚠️ ${w}`));
+                  }
+                  commentBody = lines.join('\n');
+                } else if (res && !res.ok) {
+                  shouldClose = false;
+                  commentBody = [
+                    '⚠️ 本次投喂未能自动提取到有效活动信息，暂未入库：',
+                    '',
+                    `- 原因：${res.error || '未知原因'}`,
+                    ...(Array.isArray(res.warnings) && res.warnings.length > 0 ? res.warnings.map((w) => `> ⚠️ ${w}`) : []),
+                    '',
+                    '建议补充「标题 / 日期 / 地点 / 费用」任意字段或附上可公开访问的链接后重试。'
+                  ].join('\n');
+                }
+              }
+            } catch (err) {
+              shouldClose = false;
+              commentBody = `⚠️ 自动解析步骤读取结果异常：${err.message}`;
+            }
+
+            if (rebuildOk || commentBody.includes('⚠️')) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: commentBody
+              });
+            }
+            if (shouldClose) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: 'closed'
+              });
+            }
