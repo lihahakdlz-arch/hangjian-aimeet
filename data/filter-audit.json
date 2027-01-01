@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2027-01-01T12:02:12.330Z",
-  "beijingDate": "2027-01-01",
+  "generatedAt": "2027-01-01T19:37:40.620Z",
+  "beijingDate": "2027-01-02",
   "funnel": {
-    "rawFetched": 249,
-    "afterL1HardFilter": 44,
-    "afterL3Dedup": 41,
-    "afterLlmAndL4": 26,
-    "finalPublished": 26,
-    "droppedL1": 205,
+    "rawFetched": 264,
+    "afterL1HardFilter": 51,
+    "afterL3Dedup": 48,
+    "afterLlmAndL4": 35,
+    "finalPublished": 35,
+    "droppedL1": 213,
     "droppedL5": 0,
     "droppedDedup": 3,
-    "droppedLlmSpam": 15,
+    "droppedLlmSpam": 13,
     "featuredCount": 9
   },
-  "droppedCount": 205,
+  "droppedCount": 213,
   "droppedByReason": {
-    "超出时间窗口": 185,
-    "线上或低质噪声": 2,
+    "超出时间窗口": 189,
+    "线上或低质噪声": 3,
     "非科技/创业/产业主题": 1,
-    "纯行业新闻或非活动线索": 2,
+    "纯行业新闻或非活动线索": 5,
     "线索发布时间过久": 12,
     "社媒闲聊/打卡": 1,
     "已结束回顾": 1,
@@ -35,6 +35,20 @@
     {
       "title": "谷歌 Antigravity（反重力）开发者大会·杭州站",
       "source": "Luma · 培风社",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "Focus AI：智启新生态 · 探索数字文化新格局",
+      "source": "联谱 · 杭州全城",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "超越之路社区 · 2026 年度杭州见面会",
+      "source": "联谱 · 杭州全城",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
@@ -978,6 +992,20 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "大湾区直播好物走进长三角暨产销源头对接会(杭州站)",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
+      "title": "（1.19/杭州站）爱搜GEO主题沙龙：AI全域获客增长（右滑解锁更多城市→）",
+      "source": "活动行 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "线上或低质噪声"
+    },
+    {
       "title": "OceanBase × 魔搭社区 “SQL 遇上 AI” 城市交流会杭州站即将启动！",
       "source": "魔搭社区 · 官方",
       "tier": "A",
@@ -999,6 +1027,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "独立站旺季流量增长孵化营——账户ROI提升实战",
+      "source": "雨果跨境 · 杭州",
+      "tier": "A",
+      "stage": "L1",
+      "reason": "超出时间窗口"
+    },
+    {
       "title": "2027CIF文化产业博览交易会暨第二十届喆选会",
       "source": "杭州大会展中心",
       "tier": "A",
@@ -1006,14 +1041,14 @@
       "reason": "非科技/创业/产业主题"
     },
     {
-      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
+      "title": "谷歌 Antigravity（反重力）开发者大会",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "谷歌 Antigravity（反重力）开发者大会",
+      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
@@ -1286,6 +1321,13 @@
       "reason": "超出时间窗口"
     },
     {
+      "title": "从一场大赛到一个加速器发布，杭州西湖区如何培育下一代AI硬件创新企业？",
+      "source": "浙大与高校创新 · 凤凰网",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
+    },
+    {
       "title": "SEE Conf 2025 蚂蚁终端体验科技大会",
       "source": "掘金活动 · 杭州",
       "tier": "B",
@@ -1333,6 +1375,13 @@
       "tier": "B",
       "stage": "L1",
       "reason": "线索发布时间过久"
+    },
+    {
+      "title": "从一场大赛到一个加速器发布，杭州西湖区如何培育下一代AI硬件创新企业？",
+      "source": "具身硬件 · 凤凰网",
+      "tier": "B",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "面向全国！杭州市“AI+制造”创新应用大赛报名启动",
@@ -1452,6 +1501,13 @@
       "tier": "C",
       "stage": "L1",
       "reason": "已落幕新闻/回顾"
+    },
+    {
+      "title": "从一场大赛到一个加速器发布，杭州西湖区如何培育下一代AI硬件创新企业？",
+      "source": "全网情报 · 凤凰网",
+      "tier": "C",
+      "stage": "L1",
+      "reason": "纯行业新闻或非活动线索"
     },
     {
       "title": "大咖集结杭州！AIOI大会四大主题揭晓，共探AI开放、安全、包容与全球治理",
