@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { toIsoDate, parseDateRangeFromTimeText } from "../lib/normalize.mjs";
+import { toIsoDate, parseDateRangeFromTimeText, normalizeEvent, extractEventDate } from "../lib/normalize.mjs";
 import {
   validateEventTrustworthiness,
   sanitizeEventTrustworthiness,
@@ -129,4 +129,81 @@ test("validateEventTrustworthiness catches speculative reason, platform organize
   assert.equal(cleaned.organizer, "主办方待核实");
   assert.equal(cleaned.timeText, "");
   assert.equal(validateEventTrustworthiness(cleaned, { nowMs: fixedNowMs }).ok, true);
+});
+
+test("regression #1: '2027 元旦' is not parsed as 2027元 ticket price, while real ticket prices still parse", () => {
+  const newYear = normalizeEvent({
+    title: "2027 元旦跨年 AI 开源小聚",
+    summary: "欢迎 2027元旦 假期一起来聊 Agent，2027元宵 也有返场",
+    sourceId: "luma",
+    venue: "杭州市西湖区天目里",
+    url: "https://luma.com/ny2027"
+  });
+  assert.notEqual(newYear.feeText, "2027元");
+  assert.equal(newYear.feeText, "待确认");
+  assert.equal(newYear.feeType, "待确认");
+
+  const paid = normalizeEvent({
+    title: "杭州品牌增长沙龙",
+    summary: "早鸟票 199元，包含茶歇与资料",
+    sourceId: "huodongxing",
+    venue: "杭州市上城区来福士",
+    url: "https://www.huodongxing.com/event/paid199"
+  });
+  assert.equal(paid.feeText, "199元");
+  assert.equal(paid.feeType, "收费");
+
+  const paidYen = normalizeEvent({
+    title: "杭州出海闭门夜话",
+    summary: "名额有限，¥299/人",
+    sourceId: "huodongxing",
+    venue: "杭州市滨江区星光大道",
+    url: "https://www.huodongxing.com/event/paid299"
+  });
+  assert.equal(paidYen.feeText, "299元");
+});
+
+test("regression #2: '（发布于 2026-12-20）' in summary is not mistaken for event date", () => {
+  const noEventDate = normalizeEvent({
+    title: "杭州 AI 创业者闭门交流",
+    summary: "近期将开启报名（发布于 2026-12-20），详情关注后续通知",
+    sourceId: "xiaohongshu",
+    publishedAt: "2026-12-20",
+    venue: "杭州市余杭区梦想小镇",
+    url: "https://www.xiaohongshu.com/explore/abc"
+  });
+  assert.equal(noEventDate.date, null);
+  assert.equal(extractEventDate("预告（发布于 2026-12-20）即将举办", "2026-12-20"), null);
+
+  const withEventDate = normalizeEvent({
+    title: "杭州 AI 创业者闭门交流",
+    summary: "（发布于 2026-12-20）将于 2026年12月28日 在未来科技城举办",
+    sourceId: "xiaohongshu",
+    publishedAt: "2026-12-20",
+    venue: "杭州市余杭区梦想小镇",
+    url: "https://www.xiaohongshu.com/explore/def"
+  });
+  assert.equal(withEventDate.date, "2026-12-28");
+});
+
+test("regression #3: real Hangzhou offline venue event is not mislabeled as mode '线上'", () => {
+  const offlineGeo = normalizeEvent({
+    title: "浙大研究院 AI 企业提效与 GEO 沙龙",
+    summary: "探讨企业AI转型诊断方法与品牌出海 GEO 搜索优化和客户获客路径",
+    sourceId: "huodongxing",
+    date: "2026-12-29",
+    venue: "杭州市西湖区浙大科技园A座报告厅",
+    url: "https://www.huodongxing.com/event/zju-geo"
+  });
+  assert.equal(offlineGeo.mode, "线下");
+
+  const offlineWithPromoWord = normalizeEvent({
+    title: "杭州跨境品牌出海增长沙龙",
+    summary: "涵盖短视频带货与全域获客讨论，现场面对面交流",
+    sourceId: "huodongxing",
+    date: "2026-12-30",
+    venue: "杭州市滨江区星耀城2号楼3层",
+    url: "https://www.huodongxing.com/event/binjiang-offline"
+  });
+  assert.equal(offlineWithPromoWord.mode, "线下");
 });

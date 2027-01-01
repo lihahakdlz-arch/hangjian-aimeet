@@ -121,21 +121,27 @@ const leads = rawLeads
   });
 
 const filteredConcludedLeadCount = rawLeads.length - leads.length;
-const upcomingEventsCount = events.filter((e) => (e.endDate || e.date) >= todayStr).length;
-const pastEventsCount = events.filter((e) => (e.endDate || e.date) < todayStr).length;
-const datedSocialCount = leads.filter((item) => item.leadKind === "dated_social").length;
-const upcomingLeadCount = leads.filter((item) => item.leadKind === "upcoming_lead").length;
-const industryNewsCount = leads.filter((item) => item.leadKind === "industry_news").length;
-const coffeeChatCount = [...events, ...leads].filter((item) => item.isCoffeeChat).length;
 
-const enrichedEvents = events.map((e) => ({
+const bucketedEvents = events.map((e) => ({
   ...e,
   publishBucket: classifyPublishBucket(e, todayStr)
 }));
-const enrichedLeads = leads.map((e) => ({
+const bucketedLeads = leads.map((e) => ({
   ...e,
   publishBucket: classifyPublishBucket(e, todayStr)
 }));
+
+const enrichedEvents = bucketedEvents.filter((e) => e.publishBucket !== "drop");
+const enrichedLeads = bucketedLeads.filter((e) => e.publishBucket !== "drop");
+const filteredDroppedCount =
+  bucketedEvents.length - enrichedEvents.length + (bucketedLeads.length - enrichedLeads.length);
+
+const upcomingEventsCount = enrichedEvents.filter((e) => (e.endDate || e.date) >= todayStr).length;
+const pastEventsCount = enrichedEvents.filter((e) => (e.endDate || e.date) < todayStr).length;
+const datedSocialCount = enrichedLeads.filter((item) => item.leadKind === "dated_social").length;
+const upcomingLeadCount = enrichedLeads.filter((item) => item.leadKind === "upcoming_lead").length;
+const industryNewsCount = enrichedLeads.filter((item) => item.leadKind === "industry_news").length;
+const coffeeChatCount = [...enrichedEvents, ...enrichedLeads].filter((item) => item.isCoffeeChat).length;
 
 const publishedFeaturedCount = [...enrichedEvents, ...enrichedLeads].filter(
   (e) => e.publishBucket === "featured"
@@ -165,6 +171,7 @@ const livePayload = {
     filteredNonHangzhou,
     filteredMarketingBait,
     filteredConcludedLeads: filteredConcludedLeadCount,
+    filteredDropped: filteredDroppedCount,
     coffeeChats: coffeeChatCount
   },
   byHub: meta.byHub || {},
@@ -189,5 +196,5 @@ fs.writeFileSync(outPath, bundleJs, "utf8");
 const kb = (Buffer.byteLength(bundleJs, "utf8") / 1024).toFixed(1);
 const resolvedUrlCount = urlCacheStats.cacheHits + urlCacheStats.decodedOffline;
 console.log(
-  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${events.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${leads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤营销引流 ${filteredMarketingBait} / 已落幕回顾 ${filteredConcludedLeadCount}），直链缓存命中: ${resolvedUrlCount}/${urlCacheStats.googleNewsUrls}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
+  `✅ 已生成 site/data-live.js (${kb} KB) — 正式活动: ${enrichedEvents.length}（近期正式 ${upcomingEventsCount} / 近期回顾 ${pastEventsCount}），社媒线索: ${enrichedLeads.length}（已定档社媒 ${datedSocialCount} / 未定档预告 ${upcomingLeadCount} / 行业快讯 ${industryNewsCount}，过滤营销引流 ${filteredMarketingBait} / 已落幕回顾 ${filteredConcludedLeadCount} / 丢弃 drop ${filteredDroppedCount}），直链缓存命中: ${resolvedUrlCount}/${urlCacheStats.googleNewsUrls}，Coffee Chat 相关: ${coffeeChatCount}，生态与圈子: ${circles.length}（生态合作方 ${circles.filter((c) => c.roleType === "ecosystem").length} / 同频共创人 ${circles.filter((c) => c.roleType === "peer").length} / 社区主理人 ${circles.filter((c) => c.roleType === "host").length}），LLM: ${livePayload.llmEnabled ? "开启" : "规则模式"}`
 );

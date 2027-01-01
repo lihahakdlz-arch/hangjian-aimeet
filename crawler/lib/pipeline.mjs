@@ -14,22 +14,23 @@ import {
 import {
   isMarketingBait,
   isSocialChatterNoise,
-  PAST_RECAP_RE
+  PAST_RECAP_RE,
+  TRADITIONAL_OLD_GUARD_RE
 } from "../sources/_filters.mjs";
 
 /**
  * Single source of truth for L0–L5 thresholds (synced to frontend via build-bundle.mjs).
  */
 export const PIPELINE_RULES = {
-  featuredMinScore: 75,
-  featuredMinCompleteness: 4,
+  featuredMinScore: 68,
+  featuredMinCompleteness: 3,
   featuredAllowedTiers: ["A", "B"],
   allMinCompleteness: 2,
   tierDLowCompletenessCap: 70,
   tierDLowCompletenessThreshold: 3,
   tierAMaxBeforeComplete: 90,
   missingVenueCap: 78,
-  traditionalForumCap: 74,
+  traditionalForumCap: 66,
   maxScore: 96,
   staleZeroRunAlertThreshold: 6,
   syncHoursBj: ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"]
@@ -51,7 +52,8 @@ export function resolveSourceTier(ev = {}, sourceTierMap = {}) {
   if (ev.tier && TIER_RANK[ev.tier]) return ev.tier;
   const sid = String(ev.sourceId || "").toLowerCase();
   if (sourceTierMap[sid] && TIER_RANK[sourceTierMap[sid]]) return sourceTierMap[sid];
-  if (/^(?:manual|luma|lianpu|huodongxing|official|modelscope)$/i.test(sid)) return "A";
+  if (/^(?:manual|luma|lianpu|huodongxing|official|modelscope|cifnews|baijing|hz-venues)$/i.test(sid)) return "A";
+  if (/^(?:douban-hz)$/i.test(sid)) return "B";
   const sig = `${ev.sourceName || ""} ${ev.url || ""}`;
   if (/lu\.ma|luma\.com|lianpu\.com|huodongxing\.com|gdg\.community\.dev|modelscope\.cn|cloud\.tencent\.com|forum\.trae\.cn|qishifu\.ai/i.test(sig)) {
     return "A";
@@ -206,12 +208,10 @@ export function calibrateWithTier(ev = {}, sourceTierMap = {}) {
     }
   }
 
-  const hay = `${ev.title || ""} ${ev.summary || ""}`;
-  if (
-    /华商创新论坛|年度颁奖盛典|行业协会年会|商会年会|企业家年会|颁奖典礼|表彰大会/.test(hay)
-  ) {
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${ev.organizer || ""}`;
+  if (TRADITIONAL_OLD_GUARD_RE.test(hay)) {
     scoreCap = Math.min(scoreCap, PIPELINE_RULES.traditionalForumCap);
-    scoreCapReasons.push("传统商业泛论坛（≤74）");
+    scoreCapReasons.push("传统政企/老牌商会/表彰大会（≤66）");
   }
 
   const wasCapped = overallScore > scoreCap;
@@ -255,16 +255,32 @@ function isCrossVerifiedAB(ev = {}, sourceTierMap = {}) {
  */
 export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
   const tier = ev.tier || resolveSourceTier(ev, sourceTierMap);
-  const comp = typeof ev.completeness === "number" ? ev.completeness : computeCompleteness(ev).score;
+  const compObj = computeCompleteness(ev);
+  const comp = typeof ev.completeness === "number" ? ev.completeness : compObj.score;
+  const fields =
+    ev.completenessFields && typeof ev.completenessFields === "object"
+      ? {
+          date: Boolean(ev.completenessFields.date && compObj.fields.date),
+          venue: Boolean(ev.completenessFields.venue && compObj.fields.venue),
+          url: Boolean(ev.completenessFields.url && compObj.fields.url)
+        }
+      : compObj.fields;
+  const hasCoreFields = Boolean(fields.date && fields.venue && fields.url);
   const hasDate = isValidIsoDate(ev.date);
   const endStr = isValidIsoDate(ev.endDate) ? ev.endDate : hasDate ? ev.date : null;
   const isUpcoming = hasDate && endStr >= todayStr;
   const overall = ev.overallScore ?? 0;
+  const isSoldOut = String(ev.registrationStatus || "").trim() === "报名已满";
+  const hay = `${ev.title || ""} ${ev.summary || ""} ${ev.organizer || ""}`;
+  const isOldGuard = TRADITIONAL_OLD_GUARD_RE.test(hay);
 
   if (
     isUpcoming &&
+    hasCoreFields &&
     comp >= PIPELINE_RULES.featuredMinCompleteness &&
     overall >= PIPELINE_RULES.featuredMinScore &&
+    !isSoldOut &&
+    !isOldGuard &&
     isCrossVerifiedAB({ ...ev, tier }, sourceTierMap)
   ) {
     return "featured";

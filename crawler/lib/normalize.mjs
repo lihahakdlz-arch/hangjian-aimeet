@@ -189,11 +189,25 @@ const OFFLINE_HINT_RE =
 
 // Ruthlessly block MLM/franchise/tax-course/cert-spam/traffic-hype/pure-sales/anxiety-bait noise while protecting legitimate startup, Demo Day, founder & industry collab events
 const NOISE_PROMO_RE =
-  /官方线上招商会|招商加盟|加盟招商|代理加盟|品牌加盟|项目加盟|行业加盟|加盟发布会|全国招商|代理招募|代理分销|渠道招募|算力代理|中转分销|分销平台|代理商招募|经销商大会|城市合伙人招募|财税筹划|税务筹划|避税|记账报税|财税合规课|财税沙龙|股权激励课|企业出海财税|法税|私域变现|私域割韭菜|裂变获客|流量密码|全域获客|GEO.*获客|抢单与破局|卖课|引流获客|副业变现|副业搞钱|AI变现|从小白到精通|小白到精通|小白月入|零基础变现|零基础.*上手|人人都能上手|破解.*焦虑|告别.*焦虑|缓解.*焦虑|暴富|变现训练营|变现实操|直播带货培训|抖音起号|小红书起号|矩阵获客|漫剧.*商业变现|短剧投流|闲鱼副业|跨境铺货|全媒体运营师|训练师证书|高级工程师培训班|实战训练营暨.*培训|行业年度评选|年度评选|证书学习|证书培训|职业资格证|考证班|拿证|技能等级认定|算法备案|大模型备案|产品免费试用|RFID|阅读器|技术伙伴招募|企业AI转型诊断|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场|专场招聘会|房产推介|理财讲座|保险说明会|医美|养生课/i;
+  /官方线上招商会|招商加盟|加盟招商|代理加盟|品牌加盟|项目加盟|行业加盟|加盟发布会|全国招商|代理招募|代理分销|渠道招募|算力代理|中转分销|分销平台|代理商招募|经销商大会|城市合伙人招募|财税筹划|税务筹划|避税|记账报税|财税合规课|财税沙龙|股权激励课|企业出海财税|法税|私域变现|私域割韭菜|裂变获客|流量密码|全域获客|GEO(?:代运营|包排名|引流)获客|抢单与破局|卖课|引流获客|副业变现|副业搞钱|AI变现|从小白到精通|小白到精通|小白月入|零基础变现|零基础.*上手|人人都能上手|破解.*焦虑|告别.*焦虑|缓解.*焦虑|暴富|变现训练营|变现实操|直播带货培训|抖音起号|小红书起号|矩阵获客|漫剧.*商业变现|短剧投流|闲鱼副业|跨境铺货|全媒体运营师|训练师证书|高级工程师培训班|实战训练营暨.*培训|行业年度评选|年度评选|证书学习|证书培训|职业资格证|考证班|拿证|技能等级认定|算法备案|大模型备案|产品免费试用|RFID|阅读器|技术伙伴招募|免费企业AI转型诊断|活动全汇总|活动清单[:：]|月排期（\d+场|活动排期（\d+场|专场招聘会|房产推介|理财讲座|保险说明会|医美|养生课/i;
 
-// Target domain: AI + broader tech / startup / industry & business / hardware / VC / founder circles / academic frontier
+// Positive signal: under-35 young business, AI hands-on, cross-border growth, founders/hosts & fun youth salons
+export const YOUNG_BUSINESS_RE =
+  /青年创业|轻创业|90后|00后|年轻创业|年轻创始人|主理人|破冰|小局|主题饭局|茶局|coffee\s*chat|夜话|围炉|读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙|opc|一人公司|超级个体|独立开发|vibe\s*coding|黑客松|hackathon|demo\s*day|实战营|工作坊|workshop|跨境电商|亚马逊|tiktok|独立站|dtc|品牌增长|新消费|消费品牌|电商运营|内容增长|增长黑客|增长操盘|产品经理|商业化|ai\s*实战|ai\s*落地|出海增长|商务交流|商务沙龙|资源对接|founder/i;
+
+// Downrank signal: traditional government/SOE/old-guard chamber conferences, scripted leadership speeches, awards & retirement events
+export const TRADITIONAL_OLD_GUARD_RE =
+  /华商创新论坛|年度颁奖盛典|颁奖盛典|颁奖典礼|表彰大会|行业协会年会|商会年会|企业家年会|老字号|银发经济|退休|老年大学|中老年|政务培训|党建|招商引资推介会|领导讲话|政协|(?<![创始伙器达新千万百亿华个法军老艺猎众成])人大(?:代表|常委会|会议|工作|调研|座谈|机关|委员|代表团)?(?![学数据模型脑赛比会])/i;
+
+const YOUNG_GROWTH_RE =
+  /跨境电商|亚马逊|tiktok|独立站|dtc|品牌增长|新消费|消费品牌|电商运营|内容增长|增长黑客|出海增长|商业化/i;
+
+const FUN_SALON_RE =
+  /主题饭局|茶局|读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙|破冰|小局|coffee\s*chat|夜话|围炉|市集/i;
+
+// Target domain: AI + broader tech / startup / young business / cross-border / fun youth salons / hardware / VC / academic frontier
 const TARGET_EVENT_RE =
-  /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|Claude|Cursor|OpenAI|Gemini|DeepSeek|Kimi|Qwen|TRAE|Dify|Vibe\s*Coding|OPC|SaaS|Web3|IoT|人工智能|大模型|智能体|具身智能|人形机器人|机器人|算力|深度学习|机器学习|多模态|算法|提示词|开源|魔搭|Datawhale|WaytoAGI|GDG|CCF|云计算|云原生|芯片|半导体|物联网|低空经济|无人机|智能制造|生物科技|新能源|量子|硬件|开发板|3D打印|独立开发|超级个体|开发者|架构|编程|黑客松|Hackathon|Demo\s*Day|路演|创业|创始人|联合创始人|Founder|CEO|CTO|投融资|创投|VC|天使投资|投资人|孵化器|加速器|产业对接|生态合作|商业化|出海|全球化|供应链|数字化|独角兽|专精特新|主理人|闭门|创新大会|科技|峰会|论坛|校友|创新院|实验室|研究院|学术|论文|产学研|工作坊|Workshop|沙龙/i;
+  /\bAI\b|AIGC|AGI|LLM|RAG|Agent|MCP|Claude|Cursor|OpenAI|Gemini|DeepSeek|Kimi|Qwen|TRAE|Dify|Vibe\s*Coding|OPC|SaaS|Web3|IoT|人工智能|大模型|智能体|具身智能|人形机器人|机器人|算力|深度学习|机器学习|多模态|算法|提示词|开源|魔搭|Datawhale|WaytoAGI|GDG|CCF|云计算|云原生|芯片|半导体|物联网|低空经济|无人机|智能制造|生物科技|新能源|量子|硬件|开发板|3D打印|独立开发|超级个体|开发者|架构|编程|黑客松|Hackathon|Demo\s*Day|路演|创业|创始人|联合创始人|Founder|CEO|CTO|投融资|创投|VC|天使投资|投资人|孵化器|加速器|产业对接|生态合作|商业化|出海|全球化|供应链|数字化|独角兽|专精特新|主理人|闭门|创新大会|科技|峰会|论坛|校友|创新院|实验室|研究院|学术|论文|产学研|工作坊|Workshop|沙龙|跨境电商|亚马逊|TikTok|独立站|DTC|品牌增长|新消费|消费品牌|电商运营|内容增长|增长黑客|产品经理|轻创业|青年创业|90后|00后|资源对接|商务交流|商务沙龙|主题饭局|茶局|读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙/i;
 
 // Dual-dimension scoring regexes
 const KNOW_HANDS_ON_RE =
@@ -265,7 +279,7 @@ export function detectCategory(title = "", summary = "", tags = []) {
 }
 
 const COFFEE_CHAT_RE =
-  /coffee\s*chat|咖啡|小聚|闭门|主理人|围炉|夜话|同路人|下午茶|约聊|约咖啡|vibe\s*caf|opc|独立开发者|超级个体|破冰|饭局/i;
+  /coffee\s*chat|咖啡|小聚|闭门|主理人|围炉|夜话|同路人|下午茶|约聊|约咖啡|vibe\s*caf|opc|独立开发者|超级个体|破冰|饭局|茶局/i;
 const HUGE_SUMMIT_RE = /峰会|博览会|嘉年华|千人大会|世界.*大会|国际.*大会|开发者大会|产业大会|年会|summit|conference|\bexpo\b/i;
 const INTIMATE_OVERRIDE_RE = /coffee\s*chat|闭门|小聚|下午茶|围炉|夜话|约聊|饭局/i;
 
@@ -316,11 +330,19 @@ export function isHangzhouRelated(text = "") {
   );
 }
 
+export function isOnlineEvent(title = "", venue = "", summary = "") {
+  const v = String(venue || "").trim();
+  if (/^(?:纯)?线上(?:活动|直播|会议|沙龙|分享)?$/.test(v)) return true;
+  const tv = `${title || ""} ${v}`;
+  if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${v} ${summary || ""}`)) return true;
+  return false;
+}
+
 export function isOnlineOrNoiseEvent(title = "", venue = "", summary = "") {
   if (isNonHangzhouVenue(title, venue, summary)) return true;
   const tv = `${title} ${venue}`;
   if (NOISE_PROMO_RE.test(`${tv} ${summary}`)) return true;
-  if (ONLINE_ONLY_RE.test(tv) && !OFFLINE_HINT_RE.test(`${venue} ${summary}`)) return true;
+  if (isOnlineEvent(title, venue, summary)) return true;
   if (/^杭州（详见活动行）$/.test((venue || "").trim()) && (!summary || summary.trim().length < 8)) return true;
   return false;
 }
@@ -392,29 +414,42 @@ function extractCleanSummaryHighlight(summary = "", title = "") {
 function buildAudienceHint(ev, kTags, cTags, primaryIntent) {
   const hay = `${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")}`;
   if (/金融|fintech|量化|资管/i.test(hay)) return "金融科技从业者、AI 应用负责人与机构决策者";
-  if (/出海|跨境|shopify|全球化/i.test(hay)) return "计划拓展海外市场的创业者、品牌与出海团队";
-  if (/企业管理|高管|ceo|数字化转型|管理者/i.test(hay)) return "企业管理者、业务一号位与 AI 落地负责人";
+  if (/出海|跨境|亚马逊|tiktok|独立站|dtc|shopify|全球化/i.test(hay)) {
+    return "35岁内跨境出海、DTC品牌与增长操盘手";
+  }
+  if (/品牌增长|新消费|消费品牌|电商运营|内容增长|增长黑客/i.test(hay)) {
+    return "年轻品牌主理人、内容增长与商业化从业者";
+  }
+  if (/读书会|思想沙龙|设计沙龙|跨界分享|播客线下|文创沙龙/i.test(hay)) {
+    return "喜欢跨界交流与同频破冰的年轻创意人与从业者";
+  }
+  if (/商务交流|商务沙龙|资源对接|主题饭局|茶局/i.test(hay)) {
+    return "拓展同城资源的35岁内年轻商务、创始人与合伙人";
+  }
+  if (/企业管理|高管|ceo|数字化转型|管理者/i.test(hay)) return "年轻业务负责人、创业团队一号位与 AI 落地负责人";
   if (KNOW_HARDWARE_RE.test(hay)) return "具身智能、机器人与 AI 硬件研发及产品实践者";
   if (COLLAB_PITCH_VC_RE.test(hay) && /投融资|投资人|vc|融资|创投|投资意向/i.test(hay)) {
-    return "寻找融资与项目的 AI 创始人、早期投资人";
+    return "寻找融资与项目的年轻 AI 创始人、早期投资人";
   }
   if (/黑客松|hackathon|共创|快闪营/i.test(hay)) {
     return "热衷组队共创与现场出 Demo 的 AI Builder";
   }
   if (/demo\s*day|路演|大赛/i.test(hay)) {
-    return "一线 AI 创业者、独立开发者与早期投资人";
+    return "一线年轻 AI 创业者、独立开发者与早期投资人";
   }
-  if (/校友|校友会|校友总会/i.test(hay)) return "高校校友、产学研专家与科创项目发起人";
+  if (/校友|校友会|校友总会/i.test(hay)) return "高校青年校友、产学研专家与科创项目发起人";
   if (KNOW_ACADEMIC_RE.test(hay)) return "高校研究者、产学研专家与前沿技术探索者";
-  if (COLLAB_INDUSTRY_RE.test(hay)) return "产业负责人、生态合作方与业务决策者";
-  if (/opc|一人公司|轻创业|超级个体/i.test(hay)) return "OPC 超级个体、独立开发者与轻创业实践者";
-  if (COLLAB_FOUNDER_RE.test(hay) || /主理人|闭门/i.test(hay)) {
-    return "创始人、社群主理人与一线业务决策者";
+  if (COLLAB_INDUSTRY_RE.test(hay)) return "产业负责人、生态合作方与年轻商务拓展者";
+  if (/opc|一人公司|轻创业|青年创业|90后|00后|超级个体/i.test(hay)) {
+    return "35岁内 OPC 超级个体、独立开发者与轻创业者";
   }
-  if (KNOW_HANDS_ON_RE.test(hay)) return "希望动手出原型的开发者与 AI 产品实践者";
-  if (primaryIntent === "collab") return "寻求项目合作与同城链接的创业者与决策者";
-  if (primaryIntent === "knowledge") return "关注前沿技术与一线落地的开发者与从业者";
-  return "兼顾技术视野与同城人脉的杭州科技从业者";
+  if (COLLAB_FOUNDER_RE.test(hay) || /主理人|闭门/i.test(hay)) {
+    return "年轻创始人、社群主理人与一线业务决策者";
+  }
+  if (KNOW_HANDS_ON_RE.test(hay)) return "希望动手出原型的开发者与年轻 AI 实践者";
+  if (primaryIntent === "collab") return "寻求商务拓圈与项目合作的35岁内从业者与创业者";
+  if (primaryIntent === "knowledge") return "关注 AI 前沿与一线实战的年轻开发者与从业者";
+  return "兼顾前沿视野与年轻商务拓圈的杭州从业者";
 }
 
 function buildRecommendReason(ev, kTags, cTags, primaryIntent, hubZone) {
@@ -466,13 +501,13 @@ function buildRecommendReason(ev, kTags, cTags, primaryIntent, hubZone) {
   if (isLowTrustOrSocial) {
     parts.push(`围绕「${titleCue || ev.category}」展开交流，时间与报名详情请以原文为准`);
   } else if (primaryIntent === "collab" && allTags.length > 0) {
-    parts.push(`围绕「${titleCue || ev.category}」切入${allTags.join("与")}，可现场交流与链接同行`);
+    parts.push(`围绕「${titleCue || ev.category}」切入${allTags.join("与")}，适合35岁内创业者与年轻商务现场链接同路人`);
   } else if (primaryIntent === "knowledge" && allTags.length > 0) {
-    parts.push(`聚焦「${titleCue || ev.category}」的${allTags.join("与")}，内容贴近一线实践`);
+    parts.push(`聚焦「${titleCue || ev.category}」的${allTags.join("与")}，内容贴近一线实战与前沿探索`);
   } else if (allTags.length > 0) {
-    parts.push(`兼顾${allTags.join("与")}，围绕「${titleCue || ev.category}」展开深度交流`);
+    parts.push(`兼顾${allTags.join("与")}，围绕「${titleCue || ev.category}」为年轻从业者提供高浓度交流`);
   } else {
-    parts.push(`聚焦「${titleCue || ev.category}」，可提前查看议程并核对报名席位`);
+    parts.push(`聚焦「${titleCue || ev.category}」，适合年轻从业者提前查看议程并核对报名席位`);
   }
 
   return `${parts.join("，")}。`;
@@ -491,9 +526,7 @@ export function calibrateEventScores(ev = {}) {
     );
   const isGenericNewsOrUnverified =
     ev.channel === "news" || ev.sourceId === "news" || ev.trustLevel === "lead";
-  const isTraditionalCommercialForum =
-    /华商创新论坛|年度颁奖盛典|行业协会年会|商会年会|企业家年会|颁奖典礼|表彰大会/.test(hay) &&
-    !KNOW_HANDS_ON_RE.test(hay);
+  const isTraditionalCommercialForum = TRADITIONAL_OLD_GUARD_RE.test(hay);
 
   let knowledgeScore = Math.max(0, Math.min(100, Math.round(ev.knowledgeScore ?? 55)));
   let collabScore = Math.max(0, Math.min(100, Math.round(ev.collabScore ?? 50)));
@@ -512,7 +545,7 @@ export function calibrateEventScores(ev = {}) {
     cap = Math.min(cap, 78);
   }
   if (isTraditionalCommercialForum) {
-    cap = Math.min(cap, 74);
+    cap = Math.min(cap, 66);
   }
 
   if (overallScore > cap) {
@@ -595,6 +628,29 @@ export function computeDualScore(ev = {}) {
   if (COLLAB_COMMUNITY_RE.test(hay)) {
     collabScore += 12;
     collabTags.push("生态合作");
+  }
+
+  // Young business / cross-border growth / fun salon boosts
+  if (YOUNG_BUSINESS_RE.test(hay)) {
+    collabScore += 10;
+    knowledgeScore += 6;
+    if (!collabTags.includes("青年商务")) collabTags.push("青年商务");
+  }
+  if (YOUNG_GROWTH_RE.test(hay)) {
+    knowledgeScore += 8;
+    collabScore += 8;
+    if (!knowledgeTags.includes("出海增长")) knowledgeTags.push("出海增长");
+  }
+  if (FUN_SALON_RE.test(hay)) {
+    collabScore += 9;
+    knowledgeScore += 5;
+    if (!collabTags.includes("有趣小局")) collabTags.push("有趣小局");
+  }
+
+  // Traditional old-guard / scripted government / awards event downrank
+  if (TRADITIONAL_OLD_GUARD_RE.test(hay)) {
+    knowledgeScore -= 18;
+    collabScore -= 18;
   }
 
   // Information completeness & credibility bonus
@@ -810,8 +866,8 @@ export function parseDateRangeFromTimeText(timeText = "", refDateStr = null) {
  * 支持: 2026年12月19日 / 2026-12-19 / 12月19日 / 12.19 / 12/19
  */
 export function extractEventDate(text = "", refDateStr = null) {
-  const s = String(text || "");
-  if (!s) return null;
+  const s = String(text || "").replace(/[（(]发布于[^）)]*[）)]/g, " ");
+  if (!s.trim()) return null;
   const full = s.match(/(202\d)[年\-/.](\d{1,2})[月\-/.](\d{1,2})/);
   if (full) {
     const mo = Number(full[2]);
@@ -922,7 +978,8 @@ export function normalizeEvent(raw) {
   const rawOrg = decodeHtml(raw.organizer || raw.sourceName || "主办方见原文");
   const organizer = (cleanOrganizerDisplay(rawOrg) || rawOrg).slice(0, 60);
   const publishedAt = toIsoDate(raw.publishedAt);
-  const extractedDate = !raw.date && !raw.startAt ? extractEventDate(`${title} ${summary} ${raw.timeText || ""}`, publishedAt) : null;
+  const dateSearchText = `${title} ${summary} ${raw.timeText || ""}`.replace(/[（(]发布于[^）)]*[）)]/g, " ");
+  const extractedDate = !raw.date && !raw.startAt ? extractEventDate(dateSearchText, publishedAt) : null;
   const date = toIsoDate(raw.date || raw.startAt) || extractedDate;
   const endDate = toIsoDate(raw.endDate || raw.endAt) || date;
   const tags = [...new Set((raw.tags || []).map((t) => decodeHtml(t)).filter(Boolean))].slice(0, 8);
@@ -946,12 +1003,14 @@ export function normalizeEvent(raw) {
     if (/免费|0元|公益开放|free\s*entry/i.test(hay)) feeText = "免费";
     else if (/AA制|茶水费|饮品自理|点单/i.test(hay)) feeText = "AA/饮品";
     else {
-      const pm = hay.match(/(?:早鸟票|门票|报名费|收费)?\s*(\d{2,4})\s*元/);
+      const pm =
+        hay.match(/(?:早鸟票|门票|报名费|票价|收费|费用[：:]?)\s*(?:¥|￥)?\s*(\d{1,4})\s*元(?![旦宵年])/) ||
+        hay.match(/(?:¥|￥)\s*(\d{1,4})(?:\.\d+)?/);
       if (pm) feeText = `${pm[1]}元`;
     }
   }
   const feeType = raw.feeType && raw.feeType !== "待确认" ? raw.feeType : detectFeeType(feeText);
-  const isOnline = isOnlineOrNoiseEvent(title, venue, summary) || district === "线上";
+  const isOnline = isOnlineEvent(title, venue, summary) || district === "线上";
   const mode = raw.mode && raw.mode !== "线下" ? raw.mode : isOnline ? "线上" : "线下";
   const trustLevel = raw.trustLevel || (raw.isLead ? "lead" : "official");
   const sourceId = raw.sourceId || "unknown";
@@ -1201,12 +1260,20 @@ export function deduplicateEvents(events) {
       if (fp === kfp && fp.length >= 4) return true;
       if (core === kcore && core.length >= 4) return true;
 
+      const sameSource = Boolean(k.sourceId && ev.sourceId && k.sourceId === ev.sourceId);
       const minCoreLen = Math.min(core.length, kcore.length);
-      if (minCoreLen >= 8 && (core.includes(kcore) || kcore.includes(core))) return true;
-      if (minCoreLen >= 6 && bigramJaccard(core, kcore) >= 0.55) return true;
+      if (minCoreLen >= 8 && (core.includes(kcore) || kcore.includes(core))) {
+        if (!sameSource || bigramJaccard(core, kcore) >= 0.78) return true;
+      }
+      if (minCoreLen >= 6) {
+        const jac = bigramJaccard(core, kcore);
+        if (sameSource ? jac >= 0.78 : jac >= 0.68 && (diff === 0 || diff === null)) {
+          return true;
+        }
+      }
 
       // Cross-form same-event dedupe (e.g. dated official event + undated social preview sharing brand + event type)
-      if (diff === null && hasCrossFormEntityOverlap(k.title, ev.title)) return true;
+      if (!sameSource && diff === null && hasCrossFormEntityOverlap(k.title, ev.title)) return true;
 
       if (diff === 0) {
         const enA = (ev.title.match(/[a-z]{5,}/gi) || []).map((s) => s.toLowerCase());
