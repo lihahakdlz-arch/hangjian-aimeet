@@ -15,13 +15,16 @@ export async function crawlOfficialCn(cfg) {
         const title = t.title || "";
         if (!/杭州|杭城|全国|巡回/i.test(title)) continue;
         if (/回顾|总结|复盘/.test(title)) continue;
-        const date = toIsoDate(title) || toIsoDate(t.created_at);
+        const pubDate = toIsoDate(t.created_at);
+        const date = extractEventDate(title, pubDate);
         events.push(
           normalizeEvent({
             id: `trae-${t.id}`,
             title,
-            summary: `TRAE 官方社区线下活动通知（发帖时间：${(t.created_at || "").slice(0, 10)}）`,
+            summary: `TRAE 官方社区线下活动通知，点击前往原帖查看时间与报名方式。`,
             date,
+            dateConfirmed: Boolean(date),
+            publishedAt: pubDate,
             venue: "杭州（详见 TRAE 社区原帖）",
             organizer: "TRAE 官方社区",
             feeText: "免费",
@@ -206,13 +209,13 @@ export async function crawlOfficialCn(cfg) {
         if (!isBroadTargetEvent(title) && !/OPC|智能|大模型|算法|算力|机器人|AI|学术|论坛|科技|产业/i.test(title)) continue;
         const dm = rawHref.match(/(\d{4}-\d{2}-\d{2})/);
         const pubDate = dm ? dm[1] : null;
-        const eventDate = extractEventDate(title, pubDate) || pubDate;
+        const eventDate = extractEventDate(title, pubDate);
         seenCcf.add(url);
         events.push(
           normalizeEvent({
             id: `ccf-hz-${url.split("/").pop().replace(/\..*$/, "")}`,
             title,
-            summary: `CCF YOCSEF 杭州技术论坛与观点论坛（发布于 ${pubDate || "近期"}），点击查看官方公告。`,
+            summary: `CCF YOCSEF 杭州技术论坛与观点论坛，点击查看官方公告。`,
             date: eventDate,
             dateConfirmed: Boolean(eventDate),
             publishedAt: pubDate,

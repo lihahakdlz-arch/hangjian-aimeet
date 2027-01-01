@@ -155,7 +155,7 @@ async function discoverXhsViaRss(queries = []) {
       events.push(
         normalizeEvent({
           title,
-          summary: `小红书/主理人相关杭州 AI 活动线索（来源：${media}，发布于 ${pubDate || "近期"}），点击核对报名方式。`,
+          summary: `小红书/主理人相关杭州 AI 活动线索（来源：${media}），点击核对报名方式。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,

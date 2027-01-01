@@ -23,8 +23,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 浙江大学/紫金港/玉泉（详见原文）",
     tags: ["浙大", "高校创新", "产学研"],
     bingQueries: [
-      "杭州 浙江大学 OR 浙大校友 论坛 OR 沙龙 OR 路演 OR 峰会 OR 创新创业",
-      "杭州 西湖大学 OR 浙大创新院 OR 紫金港 学术 OR 科技 OR 创业 活动 报名"
+      "杭州 (浙江大学 OR 浙大校友) (论坛 OR 沙龙 OR 路演 OR 峰会 OR 创新创业)",
+      "杭州 (西湖大学 OR 浙大创新院 OR 紫金港) (学术 OR 科技 OR 创业) 活动 报名"
     ],
     googleQueries: [
       "杭州 (浙江大学 OR 浙大校友 OR 浙大创新院 OR 紫金港 OR 玉泉) (论坛 OR 路演 OR 沙龙 OR 峰会 OR 报名) when:45d"
@@ -36,8 +36,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 良渚文化村/玉鸟集/大屋顶（详见原文）",
     tags: ["良渚", "玉鸟集", "主理人"],
     bingQueries: [
-      "良渚文化村 OR 玉鸟集 OR 大屋顶 创业 OR AI OR 科技 OR 沙龙 OR 共创 OR 分享会",
-      "杭州 良渚 独立开发者 OR 主理人 OR 创业 OR 黑客松 OR Demo Day"
+      "(良渚文化村 OR 玉鸟集 OR 大屋顶) (创业 OR AI OR 科技) (沙龙 OR 共创 OR 分享会)",
+      "杭州 良渚 (独立开发者 OR 主理人 OR 创业 OR 黑客松 OR \"Demo Day\")"
     ],
     googleQueries: [
       "杭州 (良渚文化村 OR 玉鸟集 OR 大屋顶 OR 良渚新城) (AI OR 科技 OR 创业 OR 沙龙 OR 活动 OR 论坛) when:45d"
@@ -49,8 +49,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 未来科技城/梦想小镇/EFC（详见原文）",
     tags: ["未来科技城", "梦想小镇", "创业路演"],
     bingQueries: [
-      "杭州 未来科技城 OR 梦想小镇 路演 OR 创投 OR 创业 OR 峰会 OR 沙龙 报名",
-      "杭州 EFC OR 人工智能小镇 OR 海创园 科技 OR AI OR 出海 OR 投融资 活动"
+      "杭州 (未来科技城 OR 梦想小镇) (路演 OR 创投 OR 创业 OR 峰会 OR 沙龙) 报名",
+      "杭州 (EFC OR 人工智能小镇 OR 海创园) (科技 OR AI OR 出海 OR 投融资) 活动"
     ],
     googleQueries: [
       "杭州 (未来科技城 OR 梦想小镇 OR EFC OR 人工智能小镇) (路演 OR 峰会 OR 沙龙 OR 创投 OR 报名) when:45d"
@@ -62,8 +62,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 云谷/云栖小镇（详见原文）",
     tags: ["云谷", "云栖小镇", "硬科技"],
     bingQueries: [
-      "杭州 云谷 OR 云栖小镇 开发者 OR 峰会 OR 论坛 OR 沙龙 OR 生态大会",
-      "杭州 西溪谷 OR 云栖 AI OR 云计算 OR 机器人 OR 产业对接 活动"
+      "杭州 (云谷 OR 云栖小镇) (开发者 OR 峰会 OR 论坛 OR 沙龙 OR 生态大会)",
+      "杭州 (西溪谷 OR 云栖) (AI OR 云计算 OR 机器人 OR 产业对接) 活动"
     ],
     googleQueries: [
       "杭州 (云谷 OR 云栖小镇 OR 西溪谷) (峰会 OR 论坛 OR 沙龙 OR 开发者 OR 路演 OR 报名) when:45d"
@@ -75,8 +75,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 滨江高新区/物联网街（详见原文）",
     tags: ["滨江高新", "物联网", "产业生态"],
     bingQueries: [
-      "杭州 滨江高新区 OR 物联网街 科技 OR 产业 OR 创业 OR 峰会 OR 路演 OR 沙龙",
-      "杭州 滨江区 AI OR 硬件 OR 具身智能 OR 投融资 OR 生态对接 活动"
+      "杭州 (滨江高新区 OR 物联网街) (科技 OR 产业 OR 创业 OR 峰会 OR 路演 OR 沙龙)",
+      "杭州 滨江区 (AI OR 硬件 OR 具身智能 OR 投融资 OR 生态对接) 活动"
     ],
     googleQueries: [
       "杭州 (滨江高新 OR 物联网街 OR 滨江区 OR 智造谷) (论坛 OR 路演 OR 沙龙 OR 峰会 OR 对接会) when:45d"
@@ -88,8 +88,8 @@ const DEFAULT_HUB_GROUPS = [
     defaultVenue: "杭州 · 钱江新城/钱江世纪城（详见原文）",
     tags: ["钱江新城", "产业对接", "投融资"],
     bingQueries: [
-      "杭州 钱江新城 OR 钱江世纪城 创业路演 OR 产业对接 OR 投融资 OR 商业峰会 OR 论坛",
-      "杭州 创始人 OR 投融资 OR 产融对接 OR 跨境出海 峰会 OR 闭门会 OR 沙龙 报名"
+      "杭州 (钱江新城 OR 钱江世纪城) (创业路演 OR 产业对接 OR 投融资 OR 商业峰会 OR 论坛)",
+      "杭州 (创始人 OR 投融资 OR 产融对接 OR 跨境出海) (峰会 OR 闭门会 OR 沙龙) 报名"
     ],
     googleQueries: [
       "杭州 (钱江新城 OR 钱江世纪城 OR 上城区) (路演 OR 产业对接 OR 投融资 OR 峰会 OR 论坛 OR 闭门会) when:45d"
@@ -167,8 +167,44 @@ function isRecentPubDate(pubDate, maxAgeDays = 35) {
   return diffDays <= maxAgeDays && diffDays >= -2;
 }
 
+export function normalizeBingQuery(rawQuery = "") {
+  const q = String(rawQuery || "").trim();
+  if (!q || q.includes("(") || !/\bOR\b/.test(q)) return q;
+
+  // Tokenize keeping quoted phrases intact and grouping multi-word "Demo Day"
+  const rawTokens = q.match(/"[^"]+"|\S+/g) || [];
+  const tokens = [];
+  for (let i = 0; i < rawTokens.length; i++) {
+    if (rawTokens[i] === "Demo" && rawTokens[i + 1] === "Day") {
+      tokens.push('"Demo Day"');
+      i++;
+    } else {
+      tokens.push(rawTokens[i]);
+    }
+  }
+
+  const out = [];
+  let i = 0;
+  while (i < tokens.length) {
+    if (i + 2 < tokens.length && tokens[i + 1] === "OR") {
+      const group = [tokens[i]];
+      i++;
+      while (i + 1 < tokens.length && tokens[i] === "OR") {
+        group.push(tokens[i + 1]);
+        i += 2;
+      }
+      out.push(`(${group.join(" OR ")})`);
+    } else {
+      out.push(tokens[i]);
+      i++;
+    }
+  }
+  return out.join(" ");
+}
+
 async function fetchBingNewsRss(query, timeoutMs = 14000) {
-  const url = `https://www.bing.com/news/search?q=${encodeURIComponent(query)}&format=rss&mkt=zh-CN`;
+  const normalizedQuery = normalizeBingQuery(query);
+  const url = `https://www.bing.com/news/search?q=${encodeURIComponent(normalizedQuery)}&format=rss&mkt=zh-CN`;
   return fetchText(url, { timeoutMs, retries: 1 });
 }
 
@@ -285,7 +321,7 @@ export async function fetchHangzhouHubs(config = {}) {
       feeText,
       organizer: raw.media || raw.group.hub,
       url: raw.url,
-      summary: raw.desc || `来自「${raw.media}」的${raw.group.hub}线下活动资讯（发布于 ${raw.pubDate || "近期"}），点击原文核对时间与报名方式。`,
+      summary: raw.desc || `来自「${raw.media}」的${raw.group.hub}线下活动资讯，点击原文核对时间与报名方式。`,
       sourceId: "hangzhou-hubs",
       sourceName: `${raw.group.hub} · ${raw.media}`,
       channel: "hubs",

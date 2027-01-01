@@ -43,7 +43,7 @@ export async function crawlNewsRss(cfg) {
       events.push(
         normalizeEvent({
           title,
-          summary: desc || `来自「${feed.name}」官方 RSS 的杭州 AI 活动资讯（发布于 ${pubDate || "近期"}）。`,
+          summary: desc || `来自「${feed.name}」官方 RSS 的杭州 AI 活动资讯。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,
@@ -100,7 +100,7 @@ export async function crawlNewsRss(cfg) {
       events.push(
         normalizeEvent({
           title,
-          summary: `来自「${media}」的最新活动情报（发布于 ${pubDate || "近期"}），点击原文核对具体时间与报名方式。`,
+          summary: `来自「${media}」的最新活动情报，点击原文核对具体时间与报名方式。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,

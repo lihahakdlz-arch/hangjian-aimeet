@@ -1,4 +1,5 @@
 import { fetchText, mapPool } from "../lib/http.mjs";
+import { getBeijingTodayStr } from "../lib/leads.mjs";
 import {
   decodeHtml,
   stripTags,
@@ -7,7 +8,37 @@ import {
   parseDateRangeFromTimeText
 } from "../lib/normalize.mjs";
 
-function parseLianpuTopic(html, topicName) {
+function shiftIsoDate(isoDate, deltaDays) {
+  const base = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(base.getTime())) return isoDate;
+  base.setUTCDate(base.getUTCDate() + deltaDays);
+  return base.toISOString().slice(0, 10);
+}
+
+function resolveTopicTags(topicName, topic) {
+  if (Array.isArray(topic?.tags) && topic.tags.length > 0) {
+    return [...new Set(topic.tags.map((t) => String(t).trim()).filter(Boolean))];
+  }
+  const tags = [];
+  if (topicName.includes("OPC")) tags.push("OPC");
+  if (topicName.includes("出海")) tags.push("出海");
+  if (topicName.includes("AI")) tags.push("AI");
+  if (tags.length === 0) tags.push("杭州活动");
+  if (!tags.includes("杭州")) tags.push("杭州");
+  return tags;
+}
+
+function resolveCoverUrl(rawUrl = "") {
+  const decoded = decodeHtml(rawUrl || "").trim();
+  if (!decoded) return "";
+  if (decoded.startsWith("//")) return `https:${decoded}`;
+  if (decoded.startsWith("/")) return `https://lianpu.com${decoded}`;
+  return decoded;
+}
+
+function parseLianpuTopic(html, topic) {
+  const topicName = typeof topic === "string" ? topic : topic?.name || "联谱 · 杭州";
+  const defaultTags = resolveTopicTags(topicName, typeof topic === "object" ? topic : null);
   const events = [];
   const sections = html.split(/<section\b[^>]*>/i).slice(1);
 
@@ -23,7 +54,7 @@ function parseLianpuTopic(html, topicName) {
       const url = `https://lianpu.com${hrefMatch[1]}`;
 
       const imgMatch = block.match(/<img[^>]+src="([^"]+)"/i);
-      const coverUrl = imgMatch ? decodeHtml(imgMatch[1]) : "";
+      const coverUrl = imgMatch ? resolveCoverUrl(imgMatch[1]) : "";
 
       const titleMatch =
         block.match(/<h3[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>[\s\S]*?<\/h3>/i) ||
@@ -76,7 +107,7 @@ function parseLianpuTopic(html, topicName) {
         sourceId: "lianpu",
         sourceName: topicName,
         trustLevel: "official",
-        tags: [topicName.includes("OPC") ? "OPC" : "AI", "杭州"]
+        tags: [...defaultTags]
       });
     }
   }
@@ -93,7 +124,7 @@ async function enrichDetail(ev) {
   }
   // Extract price/fee hints if still unknown
   if (ev.feeText === "待确认") {
-    const feeM = html.match(/(?:免费|0元|¥\s*\d+(?:\.\d+)?|\d+\s*元(?:起|\/人)?)/);
+    const feeM = html.match(/(?:免费|0元|¥\s*\d+(?:\.\d+)?|\d+\s*元(?:起|\/人)?(?![旦宵节月日年]))/);
     if (feeM) ev.feeText = feeM[0];
   }
   return ev;
@@ -110,26 +141,57 @@ export async function crawlLianpu(cfg) {
       errors.push(`${topic.name}: HTTP ${res.status} ${res.error || ""}`);
       continue;
     }
-    const parsed = parseLianpuTopic(res.text, topic.name);
+    const parsed = parseLianpuTopic(res.text, topic);
     rawAll.push(...parsed);
   }
 
-  // Deduplicate by URL before detail enrichment
+  // Deduplicate by URL before detail enrichment, merging topic tags
   const byUrl = new Map();
   for (const e of rawAll) {
-    if (!byUrl.has(e.url)) byUrl.set(e.url, e);
+    if (!byUrl.has(e.url)) {
+      byUrl.set(e.url, e);
+    } else {
+      const existing = byUrl.get(e.url);
+      existing.tags = [...new Set([...(existing.tags || []), ...(e.tags || [])])];
+    }
   }
   let list = [...byUrl.values()];
 
+  let detailCandidates = 0;
+  let detailEnriched = 0;
   if (cfg.fetchDetails && list.length > 0) {
-    const toEnrich = list.slice(0, cfg.maxDetailFetch || 30);
-    const enriched = await mapPool(toEnrich, 6, enrichDetail);
-    list = [...enriched, ...list.slice(toEnrich.length)];
+    const todayStr = getBeijingTodayStr();
+    const cutoffStr = shiftIsoDate(todayStr, -2);
+    const maxDetailFetch = cfg.maxDetailFetch || 40;
+
+    // Prioritize active/upcoming events (>= today - 2d) and undated items; never waste detail quota on expired past events
+    const prioritized = list
+      .filter((e) => {
+        const eff = e.endDate || e.date;
+        return !eff || eff >= cutoffStr;
+      })
+      .sort((a, b) => {
+        const aHas = Boolean(a.date);
+        const bHas = Boolean(b.date);
+        if (aHas !== bHas) return aHas ? -1 : 1;
+        if (a.date && b.date) return a.date.localeCompare(b.date);
+        return 0;
+      });
+
+    const toEnrich = prioritized.slice(0, maxDetailFetch);
+    detailCandidates = prioritized.length;
+    detailEnriched = toEnrich.length;
+
+    if (toEnrich.length > 0) {
+      const enriched = await mapPool(toEnrich, 6, enrichDetail);
+      const enrichedMap = new Map(enriched.map((ev) => [ev.url, ev]));
+      list = list.map((ev) => enrichedMap.get(ev.url) || ev);
+    }
   }
 
   return {
     source: "lianpu",
     events: list.map(normalizeEvent),
-    stats: { fetched: list.length, errors }
+    stats: { fetched: list.length, detailCandidates, detailEnriched, errors }
   };
 }

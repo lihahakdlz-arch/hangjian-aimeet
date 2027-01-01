@@ -172,7 +172,7 @@ async function discoverWechatViaRss(queries = []) {
       events.push(
         normalizeEvent({
           title,
-          summary: `公众号/社群发布的杭州 AI 活动通知（来源：${media}，发布于 ${pubDate || "近期"}），点击原文查看报名入口。`,
+          summary: `公众号/社群发布的杭州 AI 活动通知（来源：${media}），点击原文查看报名入口。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,

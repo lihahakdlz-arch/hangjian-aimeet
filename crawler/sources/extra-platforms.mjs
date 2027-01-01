@@ -249,7 +249,7 @@ async function crawlMediaRss(mediaCfg, errors) {
       const isLead = !eventDate;
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `来自「${feed.name}」官方 RSS 的杭州科技/商业活动资讯（发布于 ${it.pubDate || "近期"}）。`,
+        summary: it.desc || `来自「${feed.name}」官方 RSS 的杭州科技/商业活动资讯。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
@@ -323,7 +323,7 @@ async function crawlExpoAndLabs(elCfg, errors) {
       const district = detectedDistrict !== "杭州市区" ? detectedDistrict : (item.defaultDistrict || "杭州市区");
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `来自「${it.media || item.label}」的杭州会展/科研/创投活动资讯（发布于 ${it.pubDate || "近期"}），点击原文查看详情。`,
+        summary: it.desc || `来自「${it.media || item.label}」的杭州会展/科研/创投活动资讯，点击原文查看详情。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
@@ -372,7 +372,7 @@ async function fetchJike(jikeCfg, errors) {
       const isLead = !eventDate;
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `来自即刻「${feedName}」的杭州线下活动/小聚线索（发布于 ${it.pubDate || "近期"}）。`,
+        summary: it.desc || `来自即刻「${feedName}」的杭州线下活动/小聚线索。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
@@ -418,7 +418,7 @@ async function fetchJike(jikeCfg, errors) {
       const isLead = !eventDate;
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `即刻杭州圈子公开活动线索（来源：${it.media || "即刻"}，发布于 ${it.pubDate || "近期"}），点击查看详情。`,
+        summary: it.desc || `即刻杭州圈子公开活动线索（来源：${it.media || "即刻"}），点击查看详情。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
@@ -469,7 +469,7 @@ async function fetchVerticalRssQueries(cfg, defaults, meta, errors) {
       const district = detectedDistrict !== "杭州市区" ? detectedDistrict : (meta.defaultDistrict || "杭州市区");
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `来自「${it.media || meta.sourcePrefix}」的${meta.summaryLabel}（发布于 ${it.pubDate || "近期"}），点击原文核对时间与报名方式。`,
+        summary: it.desc || `来自「${it.media || meta.sourcePrefix}」的${meta.summaryLabel}，点击原文核对时间与报名方式。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
@@ -701,7 +701,7 @@ async function fetchNicheCommunities(cfg, errors) {
         const normalized = normalizeEvent({
           id: p.id ? `eleduck-${p.id}` : undefined,
           title: title.slice(0, 110),
-          summary: summary || `电鸭社区杭州远程与独立开发者线下交流线索（发布于 ${pubDate || "近期"}）。`,
+          summary: summary || `电鸭社区杭州远程与独立开发者线下交流线索。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,
@@ -725,9 +725,15 @@ async function fetchNicheCommunities(cfg, errors) {
     }
   }
 
-  // 2. V2EX public latest topics JSON API
+  // 2. V2EX Hangzhou node topics JSON API (fallback away from global latest.json which had 0 Hangzhou hits)
   if (cfg?.v2exApiUrl !== false) {
-    const v2Url = cfg?.v2exApiUrl || "https://www.v2ex.com/api/topics/latest.json";
+    const defaultHzV2exUrl = "https://www.v2ex.com/api/topics/show.json?node_name=hangzhou";
+    const configuredV2Url = typeof cfg?.v2exApiUrl === "string" ? cfg.v2exApiUrl.trim() : "";
+    const v2Url =
+      !configuredV2Url || /topics\/latest\.json/i.test(configuredV2Url)
+        ? defaultHzV2exUrl
+        : configuredV2Url;
+    const isHzNode = /node_name=hangzhou/i.test(v2Url);
     const res = await fetchJson(v2Url, { timeoutMs: 12000, retries: 1 });
     if (res.ok && Array.isArray(res.data)) {
       for (const t of res.data) {
@@ -735,7 +741,8 @@ async function fetchNicheCommunities(cfg, errors) {
         const content = stripTags(t.content || "").slice(0, 240);
         const hay = `${title} ${content}`;
         if (!title || seen.has(title) || PAST_RECAP_RE.test(title) || FETCH_NOISE_RE.test(hay)) continue;
-        if (!isHangzhouRelated(hay) || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(title, content)) continue;
+        const hzOk = isHzNode || t.node?.name === "hangzhou" || isHangzhouRelated(hay);
+        if (!hzOk || !BROAD_EVENT_SIGNAL_RE.test(hay) || !isBroadTargetEvent(title, content)) continue;
         seen.add(title);
         const pubDate = unixSecToIsoDate(t.created);
         const eventDate = extractEventDate(hay, pubDate);
@@ -743,7 +750,7 @@ async function fetchNicheCommunities(cfg, errors) {
         const normalized = normalizeEvent({
           id: t.id ? `v2ex-${t.id}` : undefined,
           title: title.slice(0, 110),
-          summary: content || `V2EX 杭州开发者/独立产品线下聚会线索（发布于 ${pubDate || "近期"}）。`,
+          summary: content || `V2EX 杭州开发者/独立产品线下聚会线索。`,
           date: eventDate,
           dateConfirmed: Boolean(eventDate),
           publishedAt: pubDate,
@@ -817,7 +824,7 @@ async function fetchNicheCommunities(cfg, errors) {
       const isLead = !eventDate;
       const normalized = normalizeEvent({
         title: it.title.slice(0, 110),
-        summary: it.desc || `来自「${label}」的杭州青年创作者/独立开发者线下活动资讯（发布于 ${it.pubDate || "近期"}）。`,
+        summary: it.desc || `来自「${label}」的杭州青年创作者/独立开发者线下活动资讯。`,
         date: eventDate,
         dateConfirmed: Boolean(eventDate),
         publishedAt: it.pubDate,
