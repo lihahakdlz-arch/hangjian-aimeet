@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2027-01-01T11:32:02.419Z",
+    "generatedAt": "2027-01-01T11:39:04.717Z",
     "beijingDate": "2027-01-01",
-    "durationMs": 39547,
+    "durationMs": 31162,
     "llmEnabled": false,
     "llmStats": {
       "enabled": false,
@@ -31,7 +31,7 @@
       "droppedL5": 3,
       "droppedDedup": 8,
       "droppedLlmSpam": 0,
-      "featuredCount": 25
+      "featuredCount": 8
     },
     "totals": {
       "rawFetched": 300,
@@ -86,7 +86,7 @@
         "errors": [],
         "fromCache": true,
         "cacheSavedAt": "2027-01-01T01:58:00.628Z",
-        "cacheAgeHours": 9.6,
+        "cacheAgeHours": 9.7,
         "tier": "A",
         "consecutiveZeroRuns": 0,
         "healthAlert": false
@@ -112,7 +112,7 @@
         "fetched": 0,
         "errors": [],
         "tier": "A",
-        "consecutiveZeroRuns": 2,
+        "consecutiveZeroRuns": 3,
         "healthAlert": false
       },
       "douban-hz": {
@@ -198,7 +198,7 @@
         "errors": [],
         "fromCache": true,
         "cacheSavedAt": "2027-01-01T01:58:00.642Z",
-        "cacheAgeHours": 9.6,
+        "cacheAgeHours": 9.7,
         "tier": "D",
         "consecutiveZeroRuns": 0,
         "healthAlert": false
@@ -311,7 +311,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "工作后社交圈层固化，想链接优质资源却无门 想学习新技能时只能刷短视频，缺乏系统方法论 创业卡点时身边都是同行…",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.034Z",
+      "crawledAt": "2027-01-01T11:38:41.974Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -330,7 +330,7 @@
       "scoreCapReasons": [
         "仅官方源且信息完整 5/5 可超 90"
       ],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "douban-hz-38171011",
@@ -387,7 +387,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "1.上午十点半，但请不要准时到达，因为大家普遍迟到。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.034Z",
+      "crawledAt": "2027-01-01T11:38:41.975Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -463,7 +463,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "公众号【进化论增值俱乐部】先进职场人和创业者的成长赋能社交平台，策划组织各类成长/职场/创业类赋能社交活动…",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.034Z",
+      "crawledAt": "2027-01-01T11:38:41.975Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -480,7 +480,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "douban-hz-38058547",
@@ -537,7 +537,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "公众号“进化论增值俱乐部”—先进职场人和创业者社交赋能平台，覆盖全国的创业者社群，活动参与者80%为公司管理层和创业者！",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.034Z",
+      "crawledAt": "2027-01-01T11:38:41.975Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -554,7 +554,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "lianpu-edd9cbf034",
@@ -613,7 +613,7 @@
       "audienceHint": "35岁内 OPC 超级个体、独立开发者与轻创业者",
       "recommendReason": "杭州 AI 工坊招募早期 AI 团队，四周冲刺验证目标，免费申请。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.697Z",
+      "crawledAt": "2027-01-01T11:38:41.843Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -688,7 +688,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "主办方：露水电影 时间：12月26号 周六 14:00 地点：拱墅区大关街道八丈井东路31号望品公寓1幢103室--July…",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.033Z",
+      "crawledAt": "2027-01-01T11:38:41.974Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -895,7 +895,7 @@
       "audienceHint": "寻求商务拓圈与项目合作的35岁内从业者与创业者",
       "recommendReason": "杭州文三 50+ AI 游戏现场试玩与创作者招募。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.841Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -912,7 +912,7 @@
       "scoreCap": 96,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "lianpu-0e5f12822c",
@@ -967,7 +967,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "3 小时拆解 AI 如何重塑生意，现场诊断卡点并搭建最小闭环。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.841Z",
       "tier": "A",
       "altSources": [
         {
@@ -991,7 +991,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "douban-hz-38253453",
@@ -1049,7 +1049,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "「重光relire」新书编号008《鲸歌》线下活动第02场： 走进书店的人 ——阮夕清《鲸歌》新书分享会 嘉宾：阮夕清…",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.033Z",
+      "crawledAt": "2027-01-01T11:38:41.974Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1126,7 +1126,7 @@
       "audienceHint": "具身智能、机器人与 AI 硬件研发及产品实践者",
       "recommendReason": "2027 年 1 月 3 日杭州线下工作坊，围绕赛博木鱼等硬件玩法开展。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1199,7 +1199,7 @@
       "audienceHint": "希望动手出原型的开发者与年轻 AI 实践者",
       "recommendReason": "4 小时小班实操，跟着蒋凯老师带走 AI 自动剪辑成品。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1290,7 +1290,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-2893868482000",
@@ -1428,7 +1428,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "日期：2027年1月3日（星期日） 时间：13:30-17:00pm 地点：百井坊巷97号 Book…",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.034Z",
+      "crawledAt": "2027-01-01T11:38:41.975Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -1572,7 +1572,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "雨果跨境杭州线下跨境活动，地点：浙江省杭州市拱墅区，费用：限量免费参加，具体议程与报名席位请以活动页为准。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:29.552Z",
+      "crawledAt": "2027-01-01T11:38:40.677Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1645,7 +1645,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "72 小时跨专业组队，创作并验证面向海外市场的 AI 互动影游作品。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1725,7 +1725,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "雨果跨境杭州线下跨境活动，地点：浙江省杭州市拱墅区，费用：限量免费参加，具体议程与报名席位请以活动页为准。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:29.566Z",
+      "crawledAt": "2027-01-01T11:38:40.497Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1794,7 +1794,7 @@
       "audienceHint": "关注 AI 前沿与一线实战的年轻开发者与从业者",
       "recommendReason": "聚焦 Agent 落地链路，汇聚 5 位专家分享本体构建、数据决策及可信智能实践。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -1869,7 +1869,7 @@
       "audienceHint": "年轻创始人、社群主理人与一线业务决策者",
       "recommendReason": "两天一夜闭门实战，7 大工作流、智能体诊断与 1 对 1 诊断，现场产出企业 AI 部署方案。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [
         {
@@ -1943,7 +1943,7 @@
       "audienceHint": "兼顾前沿视野与年轻商务拓圈的杭州从业者",
       "recommendReason": "通过体验课学习 AI 制片流程，完成从创意策划到短片制作的实战练习。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2080,7 +2080,7 @@
       "audienceHint": "希望动手出原型的开发者与年轻 AI 实践者",
       "recommendReason": "零基础 AI 剪辑线下实操沙龙，蒋凯带练当场出片。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.695Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2099,7 +2099,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "tencent-salon-2641",
@@ -2154,7 +2154,7 @@
       "audienceHint": "兼顾前沿视野与年轻商务拓圈的杭州从业者",
       "recommendReason": "由腾讯云开发者社区发起，免费开放报名，兼顾技术深度与生态合作，围绕「WorkBuddy FDE 精英班」为年轻从业者提供高浓度交流。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.866Z",
+      "crawledAt": "2027-01-01T11:38:40.596Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2224,7 +2224,7 @@
       "audienceHint": "兼顾前沿视野与年轻商务拓圈的杭州从业者",
       "recommendReason": "西湖店小工具、新功能和小众场景发布与体验。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.696Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2299,7 +2299,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "雨果跨境杭州线下跨境活动，地点：浙江省杭州市拱墅区，费用：限量免费参加，具体议程与报名席位请以活动页为准。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:29.969Z",
+      "crawledAt": "2027-01-01T11:38:40.651Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2316,7 +2316,7 @@
       "scoreCap": 96,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-7893004354100",
@@ -2393,7 +2393,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "douban-hz-38243642",
@@ -2451,7 +2451,7 @@
       "audienceHint": "喜欢跨界交流与同频破冰的年轻创意人与从业者",
       "recommendReason": "衰老不可避免，但我们可以选择如何老去。1月16日（周六）13:30—16:30，浙江图书馆之江馆，共读安东尼·尹《冻龄》。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.033Z",
+      "crawledAt": "2027-01-01T11:38:41.974Z",
       "tier": "B",
       "altSources": [],
       "tierLabel": "社区",
@@ -2594,7 +2594,7 @@
       "audienceHint": "年轻品牌主理人、内容增长与商业化从业者",
       "recommendReason": "杭州大会展中心排期展览，还有74天开幕，主办：nte杭州网红展、上海雷科展览有限公司。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:27.684Z",
+      "crawledAt": "2027-01-01T11:38:38.277Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2614,7 +2614,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hzgcec-2132700256150622208",
@@ -2672,7 +2672,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "杭州大会展中心排期展览，还有74天开幕，主办方:nte亚食荟 上海雷科展览有限公司。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:27.685Z",
+      "crawledAt": "2027-01-01T11:38:38.277Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -2692,7 +2692,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-8884831976300",
@@ -2767,7 +2767,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-3856428245900",
@@ -2843,7 +2843,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-7893153324111",
@@ -2918,7 +2918,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-2876213307600",
@@ -2991,7 +2991,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-5890614690100",
@@ -3064,7 +3064,7 @@
       "scoreCap": 90,
       "scoreCapped": false,
       "scoreCapReasons": [],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-2874904380500",
@@ -3219,7 +3219,7 @@
       "scoreCapReasons": [
         "仅官方源且信息完整 5/5 可超 90"
       ],
-      "publishBucket": "featured"
+      "publishBucket": "all"
     },
     {
       "id": "hdx-7497440904900",
@@ -3359,7 +3359,7 @@
       "audienceHint": "35岁内 OPC 超级个体、独立开发者与轻创业者",
       "recommendReason": "探讨 AI 知识库建设与经验结构化，现场实操搭建一人公司知识库。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.696Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -3432,7 +3432,7 @@
       "audienceHint": "寻求商务拓圈与项目合作的35岁内从业者与创业者",
       "recommendReason": "和嘉宾面对面，聊 AI 产品、用户增长、创业与天使投资，认识有趣的人。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.696Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -3508,7 +3508,7 @@
       "audienceHint": "35岁内跨境出海、DTC品牌与增长操盘手",
       "recommendReason": "雨果跨境杭州线下跨境活动，地点：浙江省杭州市拱墅区，费用：限量免费参加，具体议程与报名席位请以活动页为准。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:29.398Z",
+      "crawledAt": "2027-01-01T11:38:40.397Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",
@@ -3577,7 +3577,7 @@
       "audienceHint": "寻求商务拓圈与项目合作的35岁内从业者与创业者",
       "recommendReason": "Focus AI 探索数字文化新格局。",
       "enrichedBy": "rules",
-      "crawledAt": "2027-01-01T11:31:31.696Z",
+      "crawledAt": "2027-01-01T11:38:41.842Z",
       "tier": "A",
       "altSources": [],
       "tierLabel": "官方",

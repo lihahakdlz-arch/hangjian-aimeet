@@ -12,6 +12,7 @@ import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 import { isMarketingBait } from "./sources/_filters.mjs";
 import {
   PIPELINE_RULES,
+  applyFeaturedCuration,
   calibrateWithTier,
   classifyPublishBucket,
   sanitizeEventTrustworthiness
@@ -131,7 +132,10 @@ const bucketedLeads = leads.map((e) => ({
   publishBucket: classifyPublishBucket(e, todayStr)
 }));
 
-const enrichedEvents = bucketedEvents.filter((e) => e.publishBucket !== "drop");
+const enrichedEvents = applyFeaturedCuration(
+  bucketedEvents.filter((e) => e.publishBucket !== "drop"),
+  todayStr
+);
 const enrichedLeads = bucketedLeads.filter((e) => e.publishBucket !== "drop");
 const filteredDroppedCount =
   bucketedEvents.length - enrichedEvents.length + (bucketedLeads.length - enrichedLeads.length);

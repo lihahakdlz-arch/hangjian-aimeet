@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-01T11:32:02.419Z",
+  "generatedAt": "2027-01-01T11:39:04.717Z",
   "beijingDate": "2027-01-01",
-  "durationMs": 39547,
+  "durationMs": 31162,
   "llmEnabled": false,
   "llmStats": {
     "enabled": false,
@@ -30,7 +30,7 @@
     "droppedL5": 3,
     "droppedDedup": 8,
     "droppedLlmSpam": 0,
-    "featuredCount": 25
+    "featuredCount": 8
   },
   "totals": {
     "rawFetched": 300,
@@ -85,7 +85,7 @@
       "errors": [],
       "fromCache": true,
       "cacheSavedAt": "2027-01-01T01:58:00.628Z",
-      "cacheAgeHours": 9.6,
+      "cacheAgeHours": 9.7,
       "tier": "A",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
@@ -111,7 +111,7 @@
       "fetched": 0,
       "errors": [],
       "tier": "A",
-      "consecutiveZeroRuns": 2,
+      "consecutiveZeroRuns": 3,
       "healthAlert": false
     },
     "douban-hz": {
@@ -197,7 +197,7 @@
       "errors": [],
       "fromCache": true,
       "cacheSavedAt": "2027-01-01T01:58:00.642Z",
-      "cacheAgeHours": 9.6,
+      "cacheAgeHours": 9.7,
       "tier": "D",
       "consecutiveZeroRuns": 0,
       "healthAlert": false

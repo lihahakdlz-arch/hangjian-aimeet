@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   PIPELINE_RULES,
+  applyFeaturedCuration,
   resolveSourceTier,
   computeCompleteness,
   evaluateL1HardFilter,
@@ -187,8 +188,9 @@ test("L5: classifyPublishBucket enforces featured criteria and undated social le
   assert.equal(dropped, "drop");
 });
 
-test("regression #4: TRADITIONAL_OLD_GUARD_RE caps <= 66 and excludes featured; 3/5 core young business/AI event enters featured", () => {
-  assert.equal(PIPELINE_RULES.featuredMinScore, 68);
+test("regression #4: TRADITIONAL_OLD_GUARD_RE caps <= 66 and excludes featured; 3/5 core young business/AI event enters featured only with verified organizer & score >= 80", () => {
+  assert.equal(PIPELINE_RULES.featuredMinScore, 70);
+  assert.equal(PIPELINE_RULES.featuredMinScoreIncomplete, 80);
   assert.equal(PIPELINE_RULES.featuredMinCompleteness, 3);
   assert.equal(PIPELINE_RULES.traditionalForumCap, 66);
 
@@ -221,10 +223,11 @@ test("regression #4: TRADITIONAL_OLD_GUARD_RE caps <= 66 and excludes featured; 
   const oldGuardScored = computeDualScore(oldGuardRaw);
   assert.ok(oldGuardScored.overallScore <= 66);
 
-  // 3/5 with core (date, venue, url) and score >= 68 enters featured
+  // 3/5 with core (date, venue, url), verified organizer, and score >= 80 enters featured
   const youngBiz = normalizeEvent({
     title: "杭州 90后跨境电商 DTC 品牌增长破冰小局",
     summary: "聚焦 TikTok 出海与独立站增长黑客实战，年轻创始人资源对接与主题饭局交流",
+    organizer: "雨果跨境",
     sourceId: "cifnews",
     date: "2026-12-29",
     venue: "杭州市西湖区天目里3号楼",
@@ -236,8 +239,12 @@ test("regression #4: TRADITIONAL_OLD_GUARD_RE caps <= 66 and excludes featured; 
   assert.equal(youngCal.completenessFields.date, true);
   assert.equal(youngCal.completenessFields.venue, true);
   assert.equal(youngCal.completenessFields.url, true);
-  assert.ok(youngCal.overallScore >= 68, `expected >= 68, got ${youngCal.overallScore}`);
+  assert.ok(youngCal.overallScore >= 80, `expected >= 80, got ${youngCal.overallScore}`);
   assert.equal(classifyPublishBucket({ ...youngBiz, ...youngCal }, TODAY), "featured");
+
+  // 3/5 with unverified organizer stays in "all" even with high score
+  const unverifiedOrgBiz = { ...youngBiz, ...youngCal, organizer: "主办方待核实" };
+  assert.equal(classifyPublishBucket(unverifiedOrgBiz, TODAY), "all");
 
   // Missing core url (Google News redirect) must NOT enter featured even with 4/5 or high score
   const missingDirectUrl = {
@@ -392,4 +399,63 @@ test("regression #9: extra-platforms respects explicit empty rssQueries array wi
   });
   assert.equal(res.events.length, 0);
   assert.deepEqual(res.stats.errors, []);
+});
+
+test("regression #10: featured horizon, long-span, series dedup, organizer cap & global cap of 10", () => {
+  const mk = (overrides = {}) => ({
+    tier: "A",
+    date: "2026-12-28",
+    endDate: "2026-12-28",
+    timeText: "14:00-17:00",
+    venue: "杭州市西湖区云谷中心A座",
+    feeType: "免费",
+    url: "https://lianpu.com/event/test",
+    organizer: "测试主办方",
+    completeness: 5,
+    overallScore: 86,
+    ...overrides
+  });
+
+  // 1) Far-future (>30d) demoted to "all"
+  const farFuture = mk({ date: "2027-03-16", endDate: "2027-03-18" });
+  assert.equal(classifyPublishBucket(farFuture, TODAY), "all");
+
+  // 2) Long-span (>30d) evergreen listing demoted to "all"
+  const longSpan = mk({ date: "2026-12-19", endDate: "2027-03-14" });
+  assert.equal(classifyPublishBucket(longSpan, TODAY), "all");
+
+  // 3) Lead-gen title noise demoted to "all"
+  const leadGen = mk({ title: "光年AI·AI智能体获客实战工作坊" });
+  assert.equal(classifyPublishBucket(leadGen, TODAY), "all");
+
+  // 4) Series dedup keeps only 1 (earliest upcoming on tie)
+  const s3 = { ...mk({ title: "Codex 实战 第三期：一个下午学会 AI 自动剪辑", date: "2026-12-26", endDate: "2026-12-26", organizer: "上桌！" }), publishBucket: "featured" };
+  const s4 = { ...mk({ title: "Codex 实战 第四期 ：一个下午学会 AI 自动剪辑", date: "2027-01-02", endDate: "2027-01-02", organizer: "上桌！" }), publishBucket: "featured" };
+  const curatedSeries = applyFeaturedCuration([s4, s3], TODAY);
+  assert.equal(curatedSeries.filter((x) => x.publishBucket === "featured").length, 1);
+  assert.equal(curatedSeries[1].publishBucket, "featured"); // s3 earliest date wins
+  assert.equal(curatedSeries[0].publishBucket, "all");
+
+  // 5) Organizer cap max 2
+  const orgItems = [1, 2, 3].map((i) => ({
+    ...mk({ title: `跨境出海专题 ${i}`, organizer: "雨果跨境", date: `2026-12-2${i + 3}`, endDate: `2026-12-2${i + 3}`, overallScore: 90 - i }),
+    publishBucket: "featured"
+  }));
+  const curatedOrg = applyFeaturedCuration(orgItems, TODAY);
+  assert.equal(curatedOrg.filter((x) => x.publishBucket === "featured").length, 2);
+  assert.equal(curatedOrg.filter((x) => x.publishBucket === "all").length, 1);
+
+  // 6) Global cap <= 10 across 15 valid items (none dropped)
+  const fifteen = Array.from({ length: 15 }, (_, i) => ({
+    ...mk({
+      title: `杭州独立专题局 ${String.fromCharCode(65 + i)}`,
+      organizer: `主办方${i}`,
+      overallScore: 95 - i
+    }),
+    publishBucket: "featured"
+  }));
+  const curatedAll = applyFeaturedCuration(fifteen, TODAY);
+  assert.equal(curatedAll.length, 15);
+  assert.equal(curatedAll.filter((x) => x.publishBucket === "featured").length, 10);
+  assert.equal(curatedAll.filter((x) => x.publishBucket === "all").length, 5);
 });

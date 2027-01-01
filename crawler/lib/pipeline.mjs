@@ -23,8 +23,13 @@ import {
  * Single source of truth for L0–L5 thresholds (synced to frontend via build-bundle.mjs).
  */
 export const PIPELINE_RULES = {
-  featuredMinScore: 68,
+  featuredMinScore: 70,
+  featuredMinScoreIncomplete: 80,
   featuredMinCompleteness: 3,
+  featuredMaxHorizonDays: 30,
+  featuredMaxSpanDays: 30,
+  featuredMaxPerOrganizer: 2,
+  featuredMaxCount: 10,
   featuredAllowedTiers: ["A", "B"],
   allMinCompleteness: 2,
   tierDLowCompletenessCap: 70,
@@ -37,6 +42,38 @@ export const PIPELINE_RULES = {
   staleZeroRunAlertThreshold: 6,
   syncHoursBj: ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"]
 };
+
+const FEATURED_LEAD_GEN_NOISE_RE = /板块波动|机会在哪|智能体获客|AI获客|获客实战/i;
+const FEATURED_SERIES_STRIP_RE =
+  /第[一二三四五六七八九十\d]+期|第[一二三四五六七八九十\d]+季|\bS\d+\b|Phase\s*\d+|[\s：:｜|\-—·•()（）]+/gi;
+
+function dayDiffInclusive(startIso, endIso) {
+  const sMs = Date.parse(`${startIso}T00:00:00+08:00`);
+  const eMs = Date.parse(`${endIso}T00:00:00+08:00`);
+  if (!Number.isFinite(sMs) || !Number.isFinite(eMs)) return 0;
+  return Math.round((eMs - sMs) / 86400000);
+}
+
+function isVerifiedOrganizer(org = "") {
+  const s = String(org || "").trim();
+  if (!s || s === "主办方待核实") return false;
+  if (/待核实|见原文|未知来源/.test(s)) return false;
+  return true;
+}
+
+function buildFeaturedSeriesKey(title = "") {
+  return String(title || "")
+    .toLowerCase()
+    .replace(FEATURED_SERIES_STRIP_RE, "")
+    .trim();
+}
+
+function normalizeOrganizerKey(org = "") {
+  return String(org || "")
+    .toLowerCase()
+    .replace(/[\s/·•()（）]+/g, "")
+    .trim();
+}
 
 export const TIER_LABELS = {
   A: "官方",
@@ -280,15 +317,35 @@ export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
   const hay = `${ev.title || ""} ${ev.summary || ""} ${ev.organizer || ""}`;
   const isOldGuard = TRADITIONAL_OLD_GUARD_RE.test(hay);
   const isLiteraryClub = isPureLiteraryClub(ev.title, ev.summary);
+  const isLeadGenNoise = FEATURED_LEAD_GEN_NOISE_RE.test(ev.title || "");
+
+  const horizonOk =
+    !hasDate ||
+    !isValidIsoDate(todayStr) ||
+    dayDiffInclusive(todayStr, ev.date) <= PIPELINE_RULES.featuredMaxHorizonDays;
+  const spanOk =
+    !hasDate ||
+    (dayDiffInclusive(ev.date, endStr) <= PIPELINE_RULES.featuredMaxSpanDays &&
+      (!isValidIsoDate(todayStr) || dayDiffInclusive(todayStr, ev.date) >= -14));
+
+  const scoreOk =
+    comp >= 4
+      ? overall >= PIPELINE_RULES.featuredMinScore
+      : comp === 3
+      ? overall >= PIPELINE_RULES.featuredMinScoreIncomplete && isVerifiedOrganizer(ev.organizer)
+      : false;
 
   if (
     isUpcoming &&
+    horizonOk &&
+    spanOk &&
     hasCoreFields &&
     comp >= PIPELINE_RULES.featuredMinCompleteness &&
-    overall >= PIPELINE_RULES.featuredMinScore &&
+    scoreOk &&
     !isSoldOut &&
     !isOldGuard &&
     !isLiteraryClub &&
+    !isLeadGenNoise &&
     isCrossVerifiedAB({ ...ev, tier }, sourceTierMap)
   ) {
     return "featured";
@@ -303,6 +360,54 @@ export function classifyPublishBucket(ev = {}, todayStr, sourceTierMap = {}) {
   }
 
   return "drop";
+}
+
+/**
+ * Collection-level curation for "featured":
+ * - Deduplicates repeated series installments (keeps earliest upcoming 1 per series)
+ * - Limits each organizer to PIPELINE_RULES.featuredMaxPerOrganizer slots
+ * - Caps total featured items at PIPELINE_RULES.featuredMaxCount
+ * Demoted items stay in "all" (never dropped).
+ */
+export function applyFeaturedCuration(items = [], todayStr = null, _sourceTierMap = {}) {
+  const candidates = items
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => item && item.publishBucket === "featured");
+
+  candidates.sort((a, b) => {
+    const sc = (b.item.overallScore ?? 0) - (a.item.overallScore ?? 0);
+    if (sc !== 0) return sc;
+    const cc = (b.item.completeness ?? 0) - (a.item.completeness ?? 0);
+    if (cc !== 0) return cc;
+    const da = a.item.date || "9999-99-99";
+    const db = b.item.date || "9999-99-99";
+    return da.localeCompare(db);
+  });
+
+  const keepIdx = new Set();
+  const seenSeries = new Set();
+  const orgCounts = new Map();
+
+  for (const { item, idx } of candidates) {
+    if (keepIdx.size >= PIPELINE_RULES.featuredMaxCount) break;
+
+    const seriesKey = buildFeaturedSeriesKey(item.title);
+    if (seriesKey && seenSeries.has(seriesKey)) continue;
+
+    const orgKey = isVerifiedOrganizer(item.organizer) ? normalizeOrganizerKey(item.organizer) : "";
+    if (orgKey && (orgCounts.get(orgKey) || 0) >= PIPELINE_RULES.featuredMaxPerOrganizer) continue;
+
+    keepIdx.add(idx);
+    if (seriesKey) seenSeries.add(seriesKey);
+    if (orgKey) orgCounts.set(orgKey, (orgCounts.get(orgKey) || 0) + 1);
+  }
+
+  return items.map((item, idx) => {
+    if (item && item.publishBucket === "featured" && !keepIdx.has(idx)) {
+      return { ...item, publishBucket: "all" };
+    }
+    return item;
+  });
 }
 
 

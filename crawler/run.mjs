@@ -43,6 +43,7 @@ import { resolveGoogleNewsUrls } from "./lib/url-resolver.mjs";
 import { isMarketingBait } from "./sources/_filters.mjs";
 import {
   PIPELINE_RULES,
+  applyFeaturedCuration,
   calibrateWithTier,
   classifyPublishBucket,
   evaluateL1HardFilter,
@@ -365,7 +366,7 @@ const llmRes = await enrichEventsWithLLM(deduped);
 let filteredPostLlmWindow = 0;
 let filteredPostLlmScore = 0;
 let filteredConcludedLeads = 0;
-const finalEvents = llmRes.events
+const rawFinalEvents = llmRes.events
   .filter((ev) => {
     if (ev.date) {
       const startMs = new Date(`${ev.date}T00:00:00+08:00`).getTime();
@@ -424,6 +425,8 @@ const finalEvents = llmRes.events
     }
     return true;
   });
+
+const finalEvents = applyFeaturedCuration(rawFinalEvents, todayStr, sourceTierMap);
 
 // Resolve Google News RSS redirect links to direct target URLs (cached in data/url-cache.json)
 const urlResolveRes = await resolveGoogleNewsUrls(finalEvents, {
