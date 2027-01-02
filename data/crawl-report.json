@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-02T01:01:42.594Z",
+  "generatedAt": "2027-01-02T11:00:54.898Z",
   "beijingDate": "2027-01-02",
-  "durationMs": 101804,
+  "durationMs": 104678,
   "llmEnabled": true,
   "llmStats": {
     "enabled": true,
     "baseUrl": "https://api.hoperun-token.cn/v1",
     "model": "deepseek-v4.1-flash-1017",
-    "cached": 27,
+    "cached": 26,
     "enriched": 0,
     "pruned": 0,
     "filteredSpam": 9,
@@ -57,7 +57,7 @@
     "recentPast": 2,
     "socialLeads": 0,
     "official": 39,
-    "circleBuilding": 14
+    "circleBuilding": 15
   },
   "bySource": {
     "lianpu": {
@@ -71,29 +71,34 @@
     },
     "waytoagi": {
       "fetched": 12,
-      "errors": [],
+      "errors": [
+        "HTTP 525 "
+      ],
+      "fromCache": true,
+      "cacheSavedAt": "2027-01-02T01:01:33.224Z",
+      "cacheAgeHours": 10,
       "tier": "B",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
     },
     "huodongxing": {
       "rawFound": 154,
-      "afterDateFilter": 23,
-      "afterPreFilter": 23,
-      "afterDetail": 19,
-      "afterVenue": 22,
-      "afterMarketing": 22,
-      "wafHits": 4,
+      "afterDateFilter": 24,
+      "afterPreFilter": 24,
+      "afterDetail": 20,
+      "afterVenue": 23,
+      "afterMarketing": 23,
+      "wafHits": 3,
       "listWafHits": 0,
-      "detailWafHits": 4,
-      "detailCircuitBroken": false,
+      "detailWafHits": 3,
+      "detailCircuitBroken": true,
       "cookieCaptured": true,
-      "fetched": 22,
+      "fetched": 23,
       "errors": [
-        "detail hdx-6884535575700: WAF rate limit (哎呀，访问太快了)",
-        "detail hdx-3893439413000: WAF rate limit (哎呀，访问太快了)",
+        "detail hdx-5893608833000: WAF rate limit (哎呀，访问太快了)",
         "detail hdx-8892605569211: WAF rate limit (哎呀，访问太快了)",
-        "detail hdx-3892008437811: WAF rate limit (哎呀，访问太快了)"
+        "detail hdx-7893609438700: WAF rate limit (哎呀，访问太快了)",
+        "detail circuit-broken after 3 consecutive WAF hits"
       ],
       "tier": "A",
       "consecutiveZeroRuns": 0,
@@ -120,12 +125,12 @@
       "fetched": 0,
       "errors": [],
       "tier": "A",
-      "consecutiveZeroRuns": 6,
+      "consecutiveZeroRuns": 7,
       "healthAlert": true
     },
     "douban-hz": {
-      "scanned": 14,
-      "fetched": 8,
+      "scanned": 13,
+      "fetched": 7,
       "errors": [],
       "tier": "B",
       "consecutiveZeroRuns": 0,
@@ -159,7 +164,7 @@
     },
     "hangzhou-hubs": {
       "fetched": 4,
-      "rawScanned": 14,
+      "rawScanned": 15,
       "errors": [],
       "tier": "C",
       "consecutiveZeroRuns": 0,
@@ -206,7 +211,7 @@
       "errors": [],
       "fromCache": true,
       "cacheSavedAt": "2027-01-01T01:04:03.475Z",
-      "cacheAgeHours": 24,
+      "cacheAgeHours": 33.9,
       "tier": "D",
       "consecutiveZeroRuns": 0,
       "healthAlert": false
@@ -229,32 +234,32 @@
   },
   "byLeadPlatform": {},
   "byCategory": {
-    "跨界与学术沙龙": 26,
+    "跨界与学术沙龙": 25,
     "创始人·主理人局": 6,
     "实操工作坊": 3,
     "产业与商业峰会": 3,
-    "黑客松·Demo": 1
+    "黑客松·Demo": 2
   },
   "byHub": {
     "良渚": 0,
-    "未来科技城": 2,
+    "未来科技城": 1,
     "云谷·西湖": 6,
     "滨江高新": 3,
     "钱江新城": 4,
-    "其他片区": 24
+    "其他片区": 25
   },
   "byIntent": {
-    "knowledge": 12,
-    "collab": 5,
+    "knowledge": 11,
+    "collab": 6,
     "both": 22
   },
   "byDistrict": {
     "上城区": 2,
-    "杭州市区": 18,
-    "余杭区": 2,
+    "杭州市区": 19,
     "西湖区": 6,
     "萧山区": 4,
     "拱墅区": 4,
+    "余杭区": 1,
     "滨江区": 3
   }
 }
