@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2027-01-01T19:37:40.620Z",
+  "generatedAt": "2027-01-02T01:01:42.594Z",
   "beijingDate": "2027-01-02",
   "funnel": {
     "rawFetched": 264,
     "afterL1HardFilter": 51,
     "afterL3Dedup": 48,
-    "afterLlmAndL4": 35,
-    "finalPublished": 35,
+    "afterLlmAndL4": 39,
+    "finalPublished": 39,
     "droppedL1": 213,
     "droppedL5": 0,
     "droppedDedup": 3,
-    "droppedLlmSpam": 13,
-    "featuredCount": 9
+    "droppedLlmSpam": 9,
+    "featuredCount": 10
   },
   "droppedCount": 213,
   "droppedByReason": {
@@ -1041,14 +1041,14 @@
       "reason": "非科技/创业/产业主题"
     },
     {
-      "title": "谷歌 Antigravity（反重力）开发者大会",
+      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
       "reason": "超出时间窗口"
     },
     {
-      "title": "AI CHRISTMAS SUMMIT 2026 | 杭向硅谷 From Hangzhou to Silicon Valley",
+      "title": "谷歌 Antigravity（反重力）开发者大会",
       "source": "Luma · 定向直达",
       "tier": "A",
       "stage": "L1",
